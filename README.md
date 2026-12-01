@@ -1,6 +1,6 @@
 # Harvard Simulator
 
-[Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/)
+[Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/) · [Watch the 28-second trailer](https://dev1niscool.github.io/harvard-simulator/assets/trailer/harvard-simulator.mp4)
 
 Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church. The arrows on the title screen switch between five photographed or modeled starting views. The map lets you pick any destination.
 
