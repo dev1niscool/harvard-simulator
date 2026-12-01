@@ -43,11 +43,17 @@ export function createMinimap(canvas,world,stops){
   const ctx=atlas.getContext('2d');
   ctx.scale(scale,scale);ctx.translate(-left,-top);
   ctx.fillStyle='#e7e5d7';ctx.fillRect(left,top,right-left,bottom-top);
-  function fill(ring,color){ctx.fillStyle=color;ctx.beginPath();ring.forEach(([x,z],i)=>i?ctx.lineTo(x,z):ctx.moveTo(x,z));ctx.closePath();ctx.fill();}
+  function fill(ring,color,holes=[]){
+    ctx.fillStyle=color;ctx.beginPath();
+    for(const loop of [ring,...holes]){
+      loop.forEach(([x,z],i)=>i?ctx.lineTo(x,z):ctx.moveTo(x,z));ctx.closePath();
+    }
+    ctx.fill('evenodd');
+  }
   world.parks.forEach(p=>fill(p.ring,'#bbc9a2'));
   world.water.forEach(r=>fill(r,'#9fbfc6'));
-  world.surfaces.forEach(p=>fill(p.ring,p.kind==='road'?'#fffefa':'#efeee2'));
-  world.buildings.forEach(p=>fill(p.ring,'#b4af9c'));
+  world.surfaces.forEach(p=>fill(p.ring,p.kind==='road'?'#fffefa':'#efeee2',p.holes));
+  world.buildings.forEach(p=>fill(p.ring,'#b4af9c',p.holes));
   for(const p of stops){
     const [x,z]=localPoint(p);ctx.fillStyle='#8f4346';ctx.beginPath();ctx.arc(x,z,3,0,2*Math.PI);ctx.fill();
   }

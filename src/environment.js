@@ -145,10 +145,19 @@ function addSurfaces(THREE, group, world, texture, geography) {
   };
   const batches = Object.fromEntries(Object.keys(palette).map(key=>[key,newBatch()]));
   const curbs = newBatch(), roadLines = newBatch();
-  // Enough horizon for the camera's far plane even at the edge of the playable map.
-  polygon(THREE,batches.lawn,[[-4600,-4600],[4600,-4600],[4600,4600],[-4600,4600]],[],0,5.5);
+  // Preserve a textured horizon outside the surveyed area. An enormous, nearly
+  // coplanar grass triangle under the street network can win the GPU depth test
+  // against the pavement at pedestrian camera angles, even several meters away.
+  const horizon=4600;
+  function grassExtent(left,top,right,bottom) {
+    polygon(THREE,batches.lawn,[[left,top],[right,top],[right,bottom],[left,bottom]],[],-.12,5.5);
+  }
   if (world.meta?.bounds) {
     const [west,north,east,south]=world.meta.bounds;
+    grassExtent(-horizon,-horizon,horizon,north);
+    grassExtent(-horizon,south,horizon,horizon);
+    grassExtent(-horizon,north,west,south);
+    grassExtent(east,north,horizon,south);
     const w=east-west, h=south-north;
     const material=new THREE.MeshLambertMaterial({map:texture('terrain',false)});
     // The north-up MassGIS raster supplies parcel-scale color, while repeating
@@ -161,9 +170,11 @@ function addSurfaces(THREE, group, world, texture, geography) {
       shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
         '#include <map_fragment>\nvec3 detail=texture2D(detailGrain,vMapUv*detailRepeat).rgb; diffuseColor.rgb*=clamp(dot(detail,vec3(.19,.78,.03))/.232,.63,1.37);');
     };
-    const terrain=new THREE.Mesh(new THREE.PlaneGeometry(w,h),material);
+    const terrain=new THREE.Mesh(new THREE.PlaneGeometry(w,h,Math.ceil(w/50),Math.ceil(h/50)),material);
     terrain.name='MassGIS terrain imagery';terrain.rotation.x=-Math.PI/2;
-    terrain.position.set((west+east)/2,.008,(north+south)/2);terrain.receiveShadow=true;group.add(terrain);
+    terrain.position.set((west+east)/2,-.018,(north+south)/2);terrain.receiveShadow=true;group.add(terrain);
+  } else {
+    grassExtent(-horizon,-horizon,horizon,horizon);
   }
   for (const item of world.water||[]) {
     const ring = item.ring || item;
