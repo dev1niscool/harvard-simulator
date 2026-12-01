@@ -11,6 +11,10 @@ if(!output)throw Error('Supply an output .bin path');
   try{
     const page=await browser.newPage({viewport:{width:480,height:320}});
     await page.exposeFunction('writeLightMesh',bytes=>fs.writeSync(handle,Buffer.from(bytes,'base64')));
+    // The bake instruments the readable walker entry, also included in Pages releases.
+    await page.route('**/src/campus-scene.js',route=>route.fulfill({
+      contentType:'text/javascript', body:"export {createWalk} from './walk.js';"
+    }));
     await page.route('**/src/walk.js',async route=>{
       const r=await route.fetch();
       const original=await r.text();

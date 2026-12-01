@@ -15,13 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install the pinned site build tools
+        run: npm ci --no-audit --no-fund
       - name: Verify building data and walking routes
         run: npm test
       - uses: actions/configure-pages@v5
       - name: Assemble static site
-        run: |
-          mkdir _site
-          cp -R index.html credits.html style.css game.css walks.css src assets vendor research _site/
+        run: npm run build:pages
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -47,7 +47,18 @@ jobs:
           SITE_URL: ${{ needs.publish.outputs.page_url }}
         run: |
           base="${SITE_URL%/}"
-          for path in index.html src/app.js src/campus-walks.json src/passages.js src/crimson-front.js src/smith-inscriptions.js src/yard-survey-walls.js src/yard-perimeter-data.js assets/environment/yard-window-surroundings.webp src/street-opening-data.js assets/environment/street-window-surroundings.webp research/street-facade-depth.html research/campus-elevations.json research/architecture.html research/kirkland-annex.html research/photo-guide.json; do
+          manifest="$RUNNER_TEMP/release.json"
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 30 "$base/src/release.json?release=$GITHUB_SHA" -o "$manifest" && jq -e --arg sha "$GITHUB_SHA" '.revision == $sha' "$manifest" > /dev/null; then break; fi
+            sleep 5
+          done
+          jq -e --arg sha "$GITHUB_SHA" '.revision == $sha' "$manifest" > /dev/null
+          for bundle in src/campus-menu.js src/campus-scene.js; do
+            expected=$(jq -er --arg bundle "$bundle" '.bundles[$bundle]' "$manifest")
+            curl -fsS --retry 4 --retry-all-errors --max-time 45 "$base/$bundle?release=$GITHUB_SHA" -o "$RUNNER_TEMP/bundle.js"
+            echo "$expected  $RUNNER_TEMP/bundle.js" | sha256sum -c -
+          done
+          for path in index.html src/app.js src/campus-walks.json src/passages.js src/crimson-front.js src/smith-inscriptions.js src/yard-survey-walls.js src/yard-perimeter-data.js assets/environment/yard-window-surroundings.webp src/street-opening-data.js assets/environment/street-window-surroundings.webp research/street-facade-depth.html research/campus-elevations.json research/architecture.html research/architecture.js research/kirkland-annex.html research/photo-guide.json; do
             served="$RUNNER_TEMP/served-file"
             for attempt in {1..12}; do
               if curl --silent --show-error --fail --max-time 30 "$base/$path?release=$GITHUB_SHA" -o "$served" && cmp -s "$path" "$served"; then

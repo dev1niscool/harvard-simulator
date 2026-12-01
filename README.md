@@ -52,4 +52,4 @@ The field guide covers 17 first-year dorms, 12 undergraduate Houses, and the ver
 
 ## Run locally
 
-Serve this repository with a static HTTP server, for example `python3 -m http.server 8765`, and open `http://localhost:8765/` in a WebGL 2 browser. Run `npm test` to check the world, walking routes, camera and map controls, collision geometry, room invitations and photo references. A push to `main` publishes this repository to its own GitHub Pages project site.
+Serve this repository with a static HTTP server, for example `python3 -m http.server 8765`, and open `http://localhost:8765/` in a WebGL 2 browser. Run `npm test` to check the world, walking routes, camera and map controls, collision geometry, room invitations and photo references. To reproduce the hosted build locally, run `npm ci`, then `npm run build:pages`, and serve the resulting `_site` directory. A push to `main` publishes this repository to its own GitHub Pages project site.

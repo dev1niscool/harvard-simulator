@@ -19,6 +19,10 @@ async function capture(){
       const next=window.requestAnimationFrame.bind(window);
       window.requestAnimationFrame=fn=>fn.name==='tick'?0:next(fn);
     });
+    // The bake instruments the readable walker entry, also included in Pages releases.
+    await page.route('**/src/campus-scene.js',route=>route.fulfill({
+      contentType:'text/javascript', body:"export {createWalk} from './walk.js';"
+    }));
     await page.route('**/src/walk.js',async route=>{
       const response=await route.fetch();
       const insertion=`    enter(place){window.streetProbe={camera,renderer,scene,sky,sun,sunlight,lamps,lighting,visibleFurniture};`;

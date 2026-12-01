@@ -1,20 +1,23 @@
-import {corridorPlaces} from './corridor-places.js';
-import {squarePlaces} from './square-places.js';
-import {loadAsset} from './load-asset.js';
-import {places as starts} from './places.js';
-import {yardPlaces} from './yard-guide.js';
-import {firstYearPlaces} from './first-year-places.js';
-import {quadPlaces} from './quad-places.js';
-import {landmarkPlaces} from './landmark-places.js';
-import {clubPlaces} from './club-places.js';
+// Release builds replace the two small re-export modules with self-contained
+// ESM bundles. A fresh URL bypasses a browser's cached failed module import.
+async function loadGameModule(entry,source){
+  const url=new URL(entry,import.meta.url);
+  try{return await import(url.href)}catch{
+    url.searchParams.set('retry',Date.now().toString(36));
+    try{return await import(url.href)}catch{
+      try{return await import(new URL(source,import.meta.url).href)}catch(cause){
+        throw new Error('Campus modules could not be downloaded.',{cause});
+      }
+    }
+  }
+}
+const {
+  corridorPlaces,squarePlaces,loadAsset,starts,yardPlaces,firstYearPlaces,quadPlaces,
+  landmarkPlaces,clubPlaces,createMap,createMinimap,localPoint,bindTouchControls,
+  readProfile,saveProfile,readVisited,saveVisited,readLocation,locationLink,
+  movementPanel,playerPanel,campusWalks,createRoom
+}=await loadGameModule('./campus-menu.js','./app-dependencies.js');
 const places=[...starts,...landmarkPlaces,...corridorPlaces,...squarePlaces,...quadPlaces,...yardPlaces,...firstYearPlaces,...clubPlaces];
-import {createMap,createMinimap} from './map.js';
-import {localPoint} from './navigation.js';
-import {bindTouchControls} from './touch.js';
-import {readProfile,saveProfile,readVisited,saveVisited,readLocation,locationLink} from './preferences.js';
-import {movementPanel,playerPanel} from './game-panels.js';
-import {campusWalks} from './campus-walks.js';
-import {createRoom} from './room.js';
 const $=s=>document.querySelector(s);
 const panel=$('#panel'),body=$('#panel-body'),walk=$('#walk'),load=$('#load');
 const paths={move:'<circle cx="13" cy="4" r="2"/><path d="m9 10 3-3 3 3 4 1m-7-4-2 7 4 2 2 5m-5-8-4 6H4"/>',person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',web:'<path d="M3 21 20 4M4 12l5 3 3 5M7 7l6 3 4 6M12 3l4 3 5 5M4 12l3-5 5-4m0 17 5-4 4-5"/>',book:'<path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/>',play:'<path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/>',map:'<path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/>',pin:'<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',keyboard:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h1m2 0h1m2 0h1m2 0h1m2 0h1M5 12h1m2 0h1m2 0h1m2 0h1m2 0h1m-11 4h8"/>',arrow:'<path d="M4 12h15m-7-7 7 7-7 7"/>',back:'<path d="M20 12H5m7-7-7 7 7 7"/>',x:'<path d="m5 5 14 14M19 5 5 19"/>'};
@@ -214,12 +217,12 @@ async function enter(id,spot=null){
   const progress=(msg,value)=>{$('#boot-label').textContent=msg;load.textContent=msg;if(value)$('#boot-bar').value=value};
   load.hidden=first;progress('Loading '+p.name+'…',12);
   try{
-    if(!enginePromise)enginePromise=Promise.all([import('./walk.js'),world()]).then(([m,data])=>{minimap=createMinimap($('#mini-map'),data,places);return m.createWalk($('#viewport'),data,places,(name,compass,x,z,heading)=>{$('#here').textContent=name;$('#compass').textContent=compass;minimap(x,z,heading,tours.path());markVisit(x,z);tours.update(x,z,heading,engine?.viewState().y??1.78)},progress)}).catch(e=>{enginePromise=null;throw e});
+    if(!enginePromise)enginePromise=Promise.all([loadGameModule('./campus-scene.js','./walk.js'),world()]).then(([m,data])=>{minimap=createMinimap($('#mini-map'),data,places);return m.createWalk($('#viewport'),data,places,(name,compass,x,z,heading)=>{$('#here').textContent=name;$('#compass').textContent=compass;minimap(x,z,heading,tours.path());markVisit(x,z);tours.update(x,z,heading,engine?.viewState().y??1.78)},progress)}).catch(e=>{enginePromise=null;throw e});
     engine=await enginePromise;if(token!==enterToken)return;engine.enter(p);if(spot)engine.restoreView(spot);applyProfile(false);
     if(!resetTouch)resetTouch=bindTouchControls($('#viewport'),$('#joystick'),engine);
     clearTimeout(tipTimer);const tip=$('#touch-tip');tip.hidden=!first||!matchMedia('(pointer: coarse)').matches;if(!tip.hidden)tipTimer=setTimeout(()=>tip.hidden=true,5200);
     if(panel.open){engine.pause(true);if(!panel.contains(document.activeElement))($('#panel-body input, #panel-body select')||$('#close')).focus({preventScroll:true})}$('#boot-bar').value=100;await new Promise(requestAnimationFrame);if(token!==enterToken)return;walk.classList.remove('booting');load.hidden=true;$('#home').hidden=true;arrival(p);
-  }catch(e){console.error(e);if(token!==enterToken)return;walk.classList.remove('booting');load.hidden=false;load.innerHTML='The 3D scene could not open.<br>Check that WebGL is enabled in your browser.<button data-action="home">Return to title</button>'}
+  }catch(e){console.error(e);if(token!==enterToken)return;walk.classList.remove('booting');load.hidden=false;load.innerHTML='The 3D scene could not open.<br>Check your connection and WebGL settings, then try Play again.<button data-action="home">Return to title</button>'}
 }
 function home(){++enterToken;resetTouch?.();room.leave();walk.classList.remove('photo-mode');$('#show-hud').hidden=true;engine?.leave();walk.hidden=true;$('#home').hidden=false;$('#boot-progress').hidden=true;$('#start-actions').hidden=false;document.body.style.overflow='';close()}
 document.addEventListener('click',e=>{

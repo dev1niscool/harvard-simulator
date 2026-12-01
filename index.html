@@ -35,4 +35,14 @@
   <div id="load" role="status" hidden></div>
 </section>
 <dialog id="panel"><div class="modal-head"><div><div class="eyebrow small-cap"><span></span>HARVARD SIMULATOR</div><h2 id="panel-title"></h2></div><button id="close" aria-label="Close dialog"><i data-icon="x"></i></button></div><div id="panel-body"></div></dialog>
-<script type="module" src="src/app.js"></script></body></html>
+<script type="module">
+  try{await import('./src/app.js')}catch{
+    try{await import('./src/app.js?retry='+Date.now().toString(36))}catch{
+      document.getElementById('boot-progress').hidden=true;
+      document.getElementById('start-actions').hidden=false;
+      const play=document.querySelector('.play-game');
+      play.textContent='Reload campus';
+      play.onclick=()=>location.reload();
+    }
+  }
+</script></body></html>
