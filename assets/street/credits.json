@@ -1,0 +1,63 @@
+[
+  {
+    "asset": "book.webp",
+    "title": "Cambridge - USA - Harvard Book Store - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cambridge_-_USA_-_Harvard_Book_Store_-_panoramio.jpg",
+    "credit": "Edgar El",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Cropped, perspective-corrected and converted to WebP."
+  },
+  {
+    "asset": "coop.webp",
+    "title": "2017 The Coop, Harvard Square, Cambridge, Massachusetts.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2017_The_Coop%2C_Harvard_Square%2C_Cambridge%2C_Massachusetts.jpg",
+    "credit": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Cropped, perspective-corrected and converted to WebP."
+  },
+  {
+    "asset": "crimson.webp",
+    "title": "Harvard Crimson, 14 Plympton Street, Cambridge, Massachusetts.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Harvard_Crimson%2C_14_Plympton_Street%2C_Cambridge%2C_Massachusetts.jpg",
+    "credit": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Cropped, perspective-corrected and converted to WebP."
+  },
+  {
+    "asset": "garage-south.webp",
+    "title": "The Garage (former Union Railway stable), September 2026.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Garage_%28former_Union_Railway_stable%29%2C_September_2026.jpg",
+    "credit": "Pi.1415926535",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Cropped, perspective-corrected and converted to WebP."
+  },
+  {
+    "asset": "garage-east.webp",
+    "title": "The Garage (former Union Railway stable), September 2026.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Garage_%28former_Union_Railway_stable%29%2C_September_2026.jpg",
+    "credit": "Pi.1415926535",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Cropped, perspective-corrected and converted to WebP."
+  },
+  {
+    "asset": "lampoon.webp",
+    "title": "2017 Harvard Lampoon Building front, Cambridge, Massachusetts.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2017_Harvard_Lampoon_Building_front%2C_Cambridge%2C_Massachusetts.jpg",
+    "credit": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Cropped, perspective-corrected and converted to WebP."
+  },
+  {
+    "asset": "markings.bin",
+    "title": "City of Cambridge Traffic Pavement Markings",
+    "page": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Traffic/Pavement_Markings",
+    "license": "Open Data Commons PDDL 1.0",
+    "changes": "Subset and triangulation of surveyed paint geometry."
+  }
+]

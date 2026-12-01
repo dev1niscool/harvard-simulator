@@ -247,8 +247,11 @@ function addPlanting(THREE,group,world,texture) {
   for(let i=0;i<(world.trees||[]).length;i++) {
     const [x,z]=world.trees[i], info=world.treeData?.[i]||{};
     const diameter=clamp(Number(info.diameter)||9+19*random(),2,60);
-    const h=clamp(4.2+.43*diameter,4.5,17.8)*(.91+random()*.18);
-    const w=clamp(2.25+.33*diameter,2.9,12.8)*(.88+random()*.18);
+    const byTrunkHeight=4.2+.43*diameter, byTrunkWidth=2.25+.33*diameter;
+    const height=info.height ? .62*byTrunkHeight+.38*info.height : byTrunkHeight;
+    const width=info.radius ? .62*byTrunkWidth+.38*info.radius*2 : byTrunkWidth;
+    const h=clamp(height,4.5,17.8)*(.91+random()*.18);
+    const w=clamp(width,2.9,12.8)*(.88+random()*.18);
     const tileX=Math.floor(x/210)*210+105, tileZ=Math.floor(z/210)*210+105;
     const key=tileX+','+tileZ;
     if(!tiles.has(key))tiles.set(key,{x:tileX,z:tileZ,sets:[[],[],[]]});
@@ -287,6 +290,7 @@ function addPlanting(THREE,group,world,texture) {
 
 function addFurniture(THREE, group, world, geography) {
   const random=randomSequence(1636), stems=[], feet=[], caps=[], globes=[], seats=[], supports=[];
+  const bridgeStone=[], bridgeBrick=[], balusters=[];
   const object=new THREE.Object3D(), occupied=new Map();
   function occupiedNear(x,z,spacing) {
     const cell=12, gx=Math.floor(x/cell), gz=Math.floor(z/cell), steps=Math.ceil(spacing/cell);
@@ -350,6 +354,36 @@ function addFurniture(THREE, group, world, geography) {
       next-=len;
     }
   }
+  // Straight sections between the surveyed abutments. The Weeks pedestrian
+  // crossing has open limestone balusters. The neighboring Anderson road bridge
+  // has solid brick parapets capped with light stone.
+  const bridges=[
+    {ends:[[-58.9,237.7],[-126.6,323.4]],halfWidth:4.0,open:true},
+    {ends:[[-472.0,173.4],[-528.1,262.8]],halfWidth:9.35,open:false},
+  ];
+  for(const bridge of bridges) {
+    const [a,b]=bridge.ends, dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz), tx=dx/length,tz=dz/length;
+    const heading=Math.atan2(tx,tz);
+    for(const side of [-1,1]) {
+      const x=(a[0]+b[0])*.5+tz*side*bridge.halfWidth,z=(a[1]+b[1])*.5-tx*side*bridge.halfWidth;
+      piece(bridgeStone,x,.205,z,.43,.29,length,heading);
+      piece(bridgeStone,x,1.11,z,.48,.16,length,heading);
+      if(bridge.open) {
+        const count=Math.floor(length/.54);
+        for(let j=0;j<count;j++){
+          const distance=length*((j+.5)/count-.5);
+          piece(balusters,x+tx*distance,.69,z+tz*distance,.16,.74,.16);
+        }
+      } else piece(bridgeBrick,x,.71,z,.37,.76,length,heading);
+      const bays=6;
+      for(let j=0;j<=bays;j++){
+        const distance=length*(j/bays-.5), px=x+tx*distance, pz=z+tz*distance;
+        piece(bridgeStone,px,.69,pz,.64,1.22,.72,heading);
+        piece(bridgeStone,px,1.33,pz,.76,.12,.85,heading);
+        if(j%2===0)lamp(px,pz);
+      }
+    }
+  }
   const iron=new THREE.MeshStandardMaterial({color:0x354039,metalness:.32,roughness:.7});
   const timber=new THREE.MeshStandardMaterial({color:0x967053,roughness:.85});
   const glass=new THREE.MeshStandardMaterial({color:0xfff1ca,emissive:0xa19265,emissiveIntensity:.25,roughness:.5});
@@ -359,6 +393,12 @@ function addFurniture(THREE, group, world, geography) {
   instanceGroup(THREE,group,new THREE.CylinderGeometry(.73,1,1,8),iron,caps,'Lamp finials');
   instanceGroup(THREE,group,new THREE.SphereGeometry(1,9,6),glass,globes,'Opal lamp globes');
   const box=new THREE.BoxGeometry();
+  const paleStone=new THREE.MeshStandardMaterial({color:0xcac4ae,roughness:.9});
+  instanceGroup(THREE,group,box,paleStone,bridgeStone,'River bridge limestone rails');
+  instanceGroup(THREE,group,box,new THREE.MeshLambertMaterial({color:0x855f52}),bridgeBrick,'Anderson brick parapets');
+  const profile=[[.68,-.5],[.66,-.44],[.39,-.37],[.37,-.24],[.65,-.08],[.74,.06],[.59,.23],[.39,.34],[.51,.41],[.68,.45],[.68,.5]];
+  const baluster=new THREE.LatheGeometry(profile.map(([x,y])=>new THREE.Vector2(x,y)),8);
+  instanceGroup(THREE,group,baluster,paleStone,balusters,'Weeks footbridge balustrades');
   instanceGroup(THREE,group,box,timber,seats,'Wooden bench slats');
   instanceGroup(THREE,group,box,iron,supports,'Bench frames');
 }

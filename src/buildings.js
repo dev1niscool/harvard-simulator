@@ -338,9 +338,18 @@ function pushMeasured(B,values,s,model,center) {
     let tx=-nz/horizontal,tz=nx/horizontal
     if((Math.abs(tx)>.72 && tx<0)||(Math.abs(tx)<=.72 && tz<0)){tx=-tx;tz=-tz}
     const upper=Math.min(a[1],b[1],c[1])>eave+.55
-    const tiny=Math.max(Math.abs(dx*tx+dz*tz),Math.abs(ex*tx+ez*tz),Math.abs((dx-ex)*tx+(dz-ez)*tz))<1.15
+    const span=Math.max(Math.abs(dx*tx+dz*tz),Math.abs(ex*tx+ez*tz),Math.abs((dx-ex)*tx+(dz-ez)*tz))
+    const tiny=span<1.15
+    const smallRooftop=s.classic && Math.min(a[1],b[1],c[1])>eave*.72 && span<3.0
+    const highY=Math.max(a[1],b[1],c[1]),lowY=Math.min(a[1],b[1],c[1])
+    if(smallRooftop && span>1.12 && span<2.55 && highY-lowY>1.25 && highY-lowY<2.48 && highY<eave+2.6){
+      const along=p=>p[0]*tx+p[2]*tz,min=Math.min(along(a),along(b),along(c))
+      const uv=p=>[(along(p)-min)/span,(p[1]-lowY)/(highY-lowY)]
+      B.tri('dormer',0xffffff,a,b,c,uv(a),uv(b),uv(c))
+      continue
+    }
     const blankEnd=longSide && Math.abs(nx*longSide.nx+nz*longSide.nz)/horizontal<.55
-    const textured=!blankEnd&&!upper&&!tiny&&s.facade.startsWith('facade-')
+    const textured=!blankEnd&&!upper&&!tiny&&!smallRooftop&&s.facade.startsWith('facade-')
     const uv=textured?p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/(s.bay*4)+windowShift,(p[1]-.57)/(floor*4)]:
       p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/11,p[1]/9]
     const bottom=Math.min(a[1],b[1],c[1])
@@ -418,7 +427,7 @@ function church(B,b) {
   box(B,f,0,12.8,-2.48,width+.95,.42,5.9,0xe2dccc)
   roofFace(B,f,0,13.22,-2.55,width+.95,4.42,5.9,0xd0c9b9)
   B.tri('solid',0xbcb6a7,f.p(-6.85,13.66,.425),f.p(6.85,13.66,.425),f.p(0,17.18,.425))
-  box(B,f,0,level,-4.3,width,10.67,.30,0xf5e2cb,'brick')
+  box(B,f,0,level,-4.3,width,10.67,.30,0xc6b6a7,'brick')
   entry(B,f,0,level,-4.07,1.2,false)
   for(const x of [-4.4,4.4])panel(B,f,x,level+1.1,-4.11,1.50,3.65,'arched-window')
   for(const e of outwardEdges(b.ring)){
@@ -480,6 +489,45 @@ function dome(B,f,y,r,height,color) {
   }
 }
 
+function pediment(B,f,width,y,rise,shield) {
+  const cream=0xd7d0bb
+  roofFace(B,f,0,y,.17,width,rise,.50,cream)
+  B.tri('brick',0xffffff,f.p(-width*.425,y+.25,.45),f.p(width*.425,y+.25,.45),f.p(0,y+rise-.49,.45),[0,0],[width*.08,0],[width*.04,rise*.08])
+  box(B,f,0,y-.13,.2,width+.38,.30,.66,cream)
+  box(B,f,0,y-.48,.13,width,.21,.53,0xc2b59b)
+  for(let j=0;j<Math.round(width/.45);j++)box(B,f,-width/2+.2+j*.45,y-.26,.43,.15,.14,.12,cream)
+  if(shield){
+    const h=rise*.46,w=h*.73,b=y+rise*.17
+    const corners=[[-w*.5,b+h],[w*.5,b+h],[w*.42,b+h*.34],[0,b],[-w*.42,b+h*.34]]
+    for(let i=1;i<4;i++)B.tri('solid',shield,f.p(...corners[0],.52),f.p(...corners[i],.52),f.p(...corners[i+1],.52))
+    box(B,f,0,b+h*.7,.54,w*.67,h*.1,.05,0xd7b77a)
+  }
+}
+
+function towerFront(B,type,peak) {
+  const front={
+    dunster:[-.914,.406,6.70,22.7,16.74,3.40],
+    lowell:[-.382,.924,6.25,11.45,14.75,3.84],
+    eliot:[-.850,.527,6.92,25.1,15.8,0]
+  }[type]
+  if(!front)return
+  const [nx,nz,dist,width,h,rise]=front
+  const f=frameAt(peak[0]+nx*dist,peak[1]+nz*dist,-nz,nx,nx,nz)
+  if(type==='eliot'){
+    box(B,f,0,h,.16,width,.25,.55,0xdcd3bd)
+    box(B,f,0,h+.92,.15,width,.19,.48,0xdbd1bb)
+    const count=Math.round(width/.52)
+    for(let k=0;k<=count;k++)box(B,f,width*(k/count-.5),h+.2,.16,k%7===0?.30:.12,.75,.23,0xd4cbb5)
+    return
+  }
+  pediment(B,f,width,h,rise,type==='dunster'?0xa44843:0x43566b)
+  if(type==='dunster'){
+    B.quad('facade-granite',0xf5e8d2,f.p(-width/2,.05,.18),f.p(width/2,.05,.18),f.p(width/2,4.12,.18),f.p(-width/2,4.12,.18),[0,0],[1.75,0],[1.75,.25],[0,.25])
+    box(B,f,0,4.12,.20,width,.25,.54,0xcac0a7)
+    for(let i=0;i<5;i++)panel(B,f,(i-2)*3.25,6.15,.27,1.68,3.63,'arched-window')
+  }
+}
+
 function houseTower(B,b,mesh) {
   const ids={'437-13':'eliot','424-3':'lowell','513-1':'dunster','318-13':'church'}
   const type=ids[b.id]
@@ -491,6 +539,7 @@ function houseTower(B,b,mesh) {
   const nx=Math.cos(axis),nz=Math.sin(axis)
   const x=peak[0],z=peak[1],f=frameAt(x,z,-nz,nx,nx,nz)
   const ivory=0xe1dbcb,gray=0xc4bba6
+  towerFront(B,type,peak)
   if(type==='eliot'){
     box(B,f,0,18.35,0,9.85,10.65,9.85,0xffffff,'brick')
     for(const v of [-4.78,4.78])for(const u of [-4.78,4.78])box(B,f,u,18.35,v,.48,10.65,.48,ivory)
@@ -546,19 +595,83 @@ function mather(B,b) {
   }
 }
 
-function classicalDetails(B,b,s) {
-  const edges=outwardEdges(b.ring)
+function measuredEdges(ring,mesh) {
+  const edges=outwardEdges(ring)
+  if(!mesh)return edges
+  const walls=[]
+  for(let i=0;i<mesh.length;i+=9){
+    const vertices=[[mesh[i],mesh[i+1],mesh[i+2]],[mesh[i+3],mesh[i+4],mesh[i+5]],[mesh[i+6],mesh[i+7],mesh[i+8]]]
+    if(Math.min(...vertices.map(p=>p[1]))>1.35 || Math.max(...vertices.map(p=>p[1]))<3)continue
+    const [a,b,c]=vertices,dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2]
+    const ex=c[0]-a[0],ey=c[1]-a[1],ez=c[2]-a[2]
+    const nx=dy*ez-dz*ey,ny=dz*ex-dx*ez,nz=dx*ey-dy*ex
+    const mag=Math.hypot(nx,nz)
+    if(mag>.01 && Math.abs(ny)/mag<.08)walls.push({vertices,nx:nx/mag,nz:nz/mag,height:Math.max(a[1],b[1],c[1])})
+  }
+  return edges.flatMap(f=>{
+    let best=null,score=0
+    for(const wall of walls){
+      if(wall.nx*f.nx+wall.nz*f.nz<.98)continue
+      const local=wall.vertices.map(p=>[(p[0]-f.x)*f.tx+(p[2]-f.z)*f.tz,(p[0]-f.x)*f.nx+(p[2]-f.z)*f.nz])
+      const offset=average(local.map(p=>p[1]))
+      if(Math.abs(offset)>2.2)continue
+      const left=Math.max(-f.len/2,Math.min(...local.map(p=>p[0]))),right=Math.min(f.len/2,Math.max(...local.map(p=>p[0])))
+      const coverage=(right-left)/f.len
+      if(coverage<.7)continue
+      const rank=coverage+1-Math.abs(offset)/2.2
+      if(rank>score){
+        score=rank
+        const p=f.p((left+right)/2,0,offset)
+        const tops=wall.vertices.filter(v=>v[1]>2)
+        const supported=tops.length===2 && Math.abs(tops[0][1]-tops[1][1])<.30 &&
+          length([tops[0][0],tops[0][2]],[tops[1][0],tops[1][2]])>(right-left)*.94
+        best={...frameAt(p[0],p[2],f.tx,f.tz,f.nx,f.nz),len:right-left,wallHeight:wall.height,levelEave:supported}
+      }
+    }
+    return best?[best]:[]
+  })
+}
+
+function gore(B,b) {
+  const e=outwardEdges(b.ring)
+    .filter(f=>f.nz>.8 && f.len>7.3 && f.len<9.6)
+    .sort((a,b)=>Math.hypot(a.x+136,a.z-79)-Math.hypot(b.x+136,b.z-79))[0]
+  if(!e)return
+  // The river facade has an ashlar central pavilion, a five-bay colonnade and an upper attic.
+  const W=16.6
+  B.quad('facade-granite',0xe1dccf,e.p(-W/2,.0,1.15),e.p(W/2,.0,1.15),e.p(W/2,15.2,1.15),e.p(-W/2,15.2,1.15),[0,0],[1.25,0],[1.25,1],[0,1])
+  for(let i=0;i<6;i++)column(B,e,-W/2+.32+i*(W-.64)/5,1.38,4.0,8.15,.31)
+  for(const [y,h,d] of [[.05,.49,1.05],[3.6,.4,1.2],[12.12,.46,1.3],[15.26,.34,1.32]]){
+    box(B,e,0,y,1.13,W+.5,h,d,0xd9d0bc)
+  }
+  panel(B,e,0,4.92,1.48,2.15,4.35,'arched-window')
+}
+
+function university(B,b) {
+  const sides=outwardEdges(b.ring).filter(e=>e.len>25)
+  for(const f of sides){
+    const count=Math.round(f.len/4.0)
+    for(let i=0;i<count;i++)panel(B,f,(i+.5-count*.5)*f.len/count,6.2,.74,1.53,3.76,'granite-arch')
+    box(B,f,0,5.35,.58,f.len,.13,.50,0xdbd5c5)
+  }
+}
+
+function classicalDetails(B,b,s,mesh) {
+  const edges=measuredEdges(b.ring,mesh)
   if(!edges.length)return
-  const height=b.eave||b.height||12
+  const passage=passageFor(b.id)
   for(const edge of edges){
+    const height=edge.wallHeight||b.eave||b.height||12
     if(edge.len<2.2)continue
     const name=s.landmark
     const ornate=/university|georgian|oldYard|massHall|lowell|eliot|dunster|gore|winthrop|adams/.test(name)
-    const exposed=0.27
+    const exposed=0.095
     if(ornate){
-      box(B,edge,0,.04,exposed,edge.len,.57,.58,s.base)
+      const nearPassage=passage && Math.abs((edge.x-passage.f.x)*passage.f.nx+(edge.z-passage.f.z)*passage.f.nz)<passage.len/2+2.0 &&
+        Math.abs((edge.x-passage.f.x)*passage.f.tx+(edge.z-passage.f.z)*passage.f.tz)<edge.len/2+2
+      if(!nearPassage)box(B,edge,0,.04,exposed,edge.len,.57,.35,s.base)
       if(edge.len>7){
-        box(B,edge,0,height-.14,exposed,edge.len,.20,.67,s.trim)
+        if(edge.levelEave)box(B,edge,0,height-.14,exposed,edge.len,.20,.54,s.trim)
         if(name==='adams'||name==='gore')box(B,edge,0,3.73,exposed,edge.len,.16,.51,s.trim)
       }
     }
@@ -600,7 +713,9 @@ export async function addBuildings(THREE,scene,world) {
     if(s.landmark==='church')church(builder,b)
     if(s.landmark==='sever')sever(builder,b)
     if(s.landmark==='mather')mather(builder,b)
-    if(s.classic)classicalDetails(builder,b,s)
+    if(s.landmark==='university')university(builder,b)
+    if(s.landmark==='gore')gore(builder,b)
+    if(s.classic && s.landmark)classicalDetails(builder,b,s,main)
     if(main)houseTower(builder,b,main)
     const passage=passageFor(b.id)
     if(passage)vault(builder,passage)

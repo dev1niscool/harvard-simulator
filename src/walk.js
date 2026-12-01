@@ -1,5 +1,6 @@
 import * as THREE from '../vendor/three.module.min.js';
 import {addBuildings} from './buildings.js';
+import {addStreetscape} from './streetscape.js';
 import {addEnvironment} from './environment.js';
 import {localPoint,makeNavigator} from './navigation.js';
 import {addPusey,puseyGround,puseyOpen} from './pusey.js';
@@ -27,7 +28,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     fragmentShader:`varying vec3 v;
     float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-    void main(){vec3 d=normalize(v);float h=max(d.y,0.);vec3 c=mix(vec3(.69,.80,.82),vec3(.19,.46,.71),pow(h,.54));vec2 p=d.xz/max(.10,h)*2.;float n=.57*noise(p)+.28*noise(p*2.1)+.15*noise(p*4.2);float cloud=smoothstep(.59,.79,n)*smoothstep(.04,.23,h);c=mix(c,vec3(.93,.93,.87),cloud*.75);gl_FragColor=vec4(c,1.);}`
+    void main(){vec3 d=normalize(v);float h=max(d.y,0.);vec3 c=mix(vec3(.69,.80,.82),vec3(.19,.46,.71),pow(h,.54));vec2 p=d.xz/max(.10,h)*2.;float n=.47*noise(p)+.26*noise(p*2.1)+.15*noise(p*4.2)+.08*noise(p*8.3)+.04*noise(p*17.);float cloud=smoothstep(.50,.75,n)*smoothstep(.04,.26,h);c=mix(c,vec3(.93,.93,.87),cloud*.53);gl_FragColor=vec4(c,1.);}`
   }));
   scene.add(sky);
   onProgress('Laying out streets and paths…');
@@ -36,7 +37,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   addPusey(THREE,scene);
   onProgress('Placing buildings and landmarks…');
   await new Promise(r=>setTimeout(r,40));
-  await addBuildings(THREE,scene,world);
+  await Promise.all([addBuildings(THREE,scene,world),addStreetscape(THREE,scene,world)]);
   const navigation=makeNavigator(world),keys=new Set();
   let active=false,paused=false,yaw=0,pitch=0,previous=0,lastStatus=0,shadowX=Infinity,shadowZ=Infinity,frame=0,pointer=null,lastX,lastY;
   const destinations=places.map(p=>({place:p,point:localPoint(p)}));
@@ -57,11 +58,13 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     b.onpointerdown=e=>{if(paused)return;e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.move)};
     b.onlostpointercapture=()=>keys.delete(b.dataset.move);
   });
-  function resize(){if(!view.clientWidth)return;renderer.setSize(view.clientWidth,view.clientHeight);camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();}
+  let dirty=true,lastDraw=null;
+  THREE.DefaultLoadingManager.onLoad=()=>{dirty=true;renderer.shadowMap.needsUpdate=true};
+  function resize(){dirty=true;if(!view.clientWidth)return;renderer.setSize(view.clientWidth,view.clientHeight);camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();}
   window.addEventListener('resize',resize);
   function tick(t){
     if(!active)return;
-    const dt=Math.min(.05,(t-previous)/1000);previous=t;
+    const dt=Math.max(0,Math.min(.65,(t-previous)/1000));previous=t;
     if(!paused){
       const forward=Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));
       const side=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
@@ -69,8 +72,13 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       const step=(keys.has('ShiftLeft')||keys.has('ShiftRight')?8.4:3.1)*dt/(Math.hypot(forward,side)||1);
       const dx=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*step,dz=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*step;
       let {x,z}=camera.position;
-      if(dx&&navigation.open(x+dx+Math.sign(dx)*.28,z)&&puseyOpen(x+dx,z))x+=dx;
-      if(dz&&navigation.open(x,z+dz+Math.sign(dz)*.28)&&puseyOpen(x,z+dz))z+=dz;
+      // Short collision probes preserve walking speed even when rendering slowly.
+      const steps=Math.ceil(Math.hypot(dx,dz)/.22);
+      for(let i=0;i<steps;i++){
+        const sx=dx/steps,sz=dz/steps;
+        if(sx&&navigation.open(x+sx+Math.sign(sx)*.28,z)&&puseyOpen(x+sx,z))x+=sx;
+        if(sz&&navigation.open(x,z+sz+Math.sign(sz)*.28)&&puseyOpen(x,z+sz))z+=sz;
+      }
       camera.position.set(x,1.76+puseyGround(x,z),z);camera.rotation.set(pitch,yaw,0,'YXZ');
       if(Math.hypot(x-shadowX,z-shadowZ)>45){
         shadowX=x;shadowZ=z;sun.target.position.set(x,0,z);sun.position.set(x-100,185,z+115);
@@ -88,16 +96,19 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
               const sq=(ax+k*vx-x)**2+(az+k*vz-z)**2;if(sq<nearest){nearest=sq;label=road.name;}}
           }
         }
-        onPosition(label,['N','NE','E','SE','S','SW','W','NW'][((Math.round(-yaw/(Math.PI/4))%8)+8)%8]);lastStatus=t;
+        onPosition(label,['N','NE','E','SE','S','SW','W','NW'][((Math.round(-yaw/(Math.PI/4))%8)+8)%8],x,z,-yaw);lastStatus=t;
       }
-      renderer.render(scene,camera);
+      if(dirty||!lastDraw||x!==lastDraw.x||z!==lastDraw.z||yaw!==lastDraw.yaw||pitch!==lastDraw.pitch){
+        renderer.render(scene,camera);
+        lastDraw={x,z,yaw,pitch};dirty=false;
+      }
     }
     frame=requestAnimationFrame(tick);
   }
   return {
     enter(place){
       const [x,z]=navigation.spawn(place);
-      camera.position.set(x,1.76+puseyGround(x,z),z);yaw=-place.heading*Math.PI/180;pitch=.04;lastStatus=0;
+      camera.position.set(x,1.76+puseyGround(x,z),z);yaw=-place.heading*Math.PI/180;pitch=(place.pitch??2.3)*Math.PI/180;lastStatus=0;
       camera.rotation.set(pitch,yaw,0,'YXZ');keys.clear();previous=performance.now();paused=false;
       resize();if(!active){active=true;frame=requestAnimationFrame(tick);}
       view.focus({preventScroll:true});

@@ -18,6 +18,8 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Verify building data and walking routes
+        run: npm test
       - uses: actions/configure-pages@v5
       - name: Assemble static site
         run: |
