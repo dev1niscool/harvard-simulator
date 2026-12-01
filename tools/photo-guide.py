@@ -242,6 +242,11 @@ for item in records('assets/references/yard-perimeter/sources.json'):
     record=photo(item['place'],item['file'],item['source'],item['caption']+' '+item['credit']+'.')
     if item.get('licenseUrl'):
         record['licenseUrl']=item['licenseUrl']
+for collection in ['river-house-ornament', 'yard-architecture-details']:
+    for item in records(f'assets/references/{collection}/sources.json'):
+        record=photo(item['place'],item['file'],item['source'],item['caption']+' '+item['credit']+'.')
+        if item.get('licenseUrl'):
+            record['licenseUrl']=item['licenseUrl']
 bronze=records('assets/sculpture/lamont-bronze.json')
 photo('Lamont Library',bronze['photo'],bronze['source'],'Four separate bronze forms on the low plinth opposite Lamont. Photograph by Daderot. Sculpture by Henry Moore.')
 for study in records('research/campus-elevations.json'):

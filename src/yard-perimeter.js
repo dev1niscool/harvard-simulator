@@ -140,7 +140,7 @@ export function addYardPerimeter(T,scene) {
       if(prev)strap(f,prev,p,.042);prev=p;
     }
   }
-  function leaves(f,width,open,h){
+  function leaves(f,width,open,h,decorateLeaf){
     for(const sign of [-1,1]){
       // Hinge and rotate the entire leaf, keeping its tip parallel to the walk.
       const a=f.at(sign*(width/2-.06),0,.04),len=width/2-.08;
@@ -148,6 +148,7 @@ export function addYardPerimeter(T,scene) {
       const [leaf]=lineFrame([a[0],a[2]],[end[0],end[2]]);
       bars(leaf,len,.10,h,false);hull(leaf,0,.09,0,len,h-.09,.08);
       for(const x of [-len/2,len/2])B.block(leaf,x,.075,0,.075,h-.07,.078,iron);
+      if(decorateLeaf)decorateLeaf(leaf,len);
     }
   }
   function crest(f,width,y,rise,ornate){
@@ -176,8 +177,65 @@ export function addYardPerimeter(T,scene) {
     }else B.block(f,0,y+rise+.16,.045,.34,.22,.065,iron);
     hull(f,0,y,0,width,rise+.37,.080);
   }
-  function portal(f,width,kind,open){
+  function loebIron(f,width,open){
+    const half=width/2;
+    for(const sign of [-1,1]){
+      const u=sign*(half+.19);
+      B.block(f,u,0,0,.48,.16,.48,granite);
+      for(const side of [-1,1])for(const d of [-.14,.14])
+        B.block(f,u+side*.15,.16,d,.045,2.64,.045,iron);
+      for(const y of [.62,1.53,2.49,2.81])B.block(f,u,y,0,.39,.061,.39,iron);
+      for(const side of [-1,1]){
+        scroll(f,u+side*.07,2.98,.11,.14,side);
+        scroll(f,sign*(half*.75),2.68,.25,.20,side);
+      }
+      hull(f,u,0,0,.39,2.91,.39);
+    }
+    // The 1908 date is bent iron with daylight through the digits.
+    // Lay the design out from the street side so it reads from Quincy Street.
+    const letters=[
+      [[.06,.60],[.40,.92],[.40,0]],
+      [[.05,.05],[.53,.29],[.64,.59],[.60,.86],[.44,.98],[.19,.94],[.04,.75],[.07,.56],[.26,.47],[.48,.51],[.63,.70]],
+      [[.38,.98],[.16,.88],[.05,.61],[.06,.26],[.18,.04],[.43,.01],[.60,.15],[.66,.45],[.60,.80],[.47,.95],[.38,.98]],
+      [[.36,.53],[.11,.68],[.10,.85],[.27,.98],[.47,.97],[.62,.80],[.57,.67],[.35,.53],[.09,.37],[.07,.19],[.23,.01],[.47,.01],[.64,.18],[.60,.36],[.36,.53]]
+    ];
+    for(const [i,stroke] of letters.entries())for(let j=1;j<stroke.length;j++){
+      const point=([x,y])=>[.30-.18*i-.18*x,2.82+.155*y];
+      strap(f,point(stroke[j-1]),point(stroke[j]),.021,-.037);
+    }
+    for(const side of [-1,1]){
+      B.block(f,side*.48,2.74,0,.04,.34,.074,iron);
+      scroll(f,side*.31,3.11,.22,.10,side);
+    }
+    for(const y of [2.73,3.01,3.07])B.block(f,0,y,0,1.00,.04,.071,iron);
+    for(const s of [-1,0,1]){
+      let prev=[0,3.13];
+      for(let j=1;j<=12;j++){
+        const a=j*Math.PI/12;
+        const point=[s*.125*Math.sin(a)+(s===0?.043:.060)*Math.sin(a*2),3.13+.23*Math.sin(a)];
+        strap(f,prev,point,.026);prev=point;
+      }
+    }
+    B.block(f,0,2.65,0,width+.35,.068,.09,iron);
+    hull(f,0,2.65,0,width,.095,.09);
+    leaves(f,width,open,2.46);
+  }
+  function monogram(leaf){
+    const paths=[
+      [[-.16,-.13],[-.20,-.16],[-.27,-.13],[-.28,-.07],[-.24,-.05],[-.21,-.08]],
+      [[-.20,-.16],[-.16,-.09],[-.11,.16],[-.07,.21],[.01,.20],[.06,.15],[.04,.08],[-.02,.05],[-.08,.08]],
+      [[.22,.13],[.19,.17],[.13,.15],[.08,.09],[.05,-.02],[.07,-.11],[.13,-.16],[.20,-.16],[.24,-.12],[.21,-.08],[.17,-.09]]
+    ];
+    for(const path of paths)for(let i=1;i<path.length;i++)
+      strap(leaf,[path[i-1][0],1.71+path[i-1][1]],[path[i][0],1.71+path[i][1]],.022,.09);
+    for(let i=0;i<24;i++){
+      const point=j=>[.32*Math.cos(j*Math.PI/12),1.71+.32*Math.sin(j*Math.PI/12)];
+      strap(leaf,point(i),point(i+1),.033,.09);
+    }
+  }
+  function portal(f,width,kind,open,name){
     const half=width/2,regular=kind==='service'||kind==='plain',sever=kind==='sever';
+    if(name==='Loeb House'){loebIron(f,width,open);return}
     if(sever){
       kind='urn';
       // Concave limestone shoulders bring the high entrance masonry down
@@ -267,9 +325,27 @@ export function addYardPerimeter(T,scene) {
       }
       const top=kind==='gable'?3.97:3.60;
       B.block(f,0,top,0,width+w*2+.20,.24,1.11,stoneLight);
-      for(const s of [-1,1])strap(f,[s*(half+w+.12),top+.26],[0,top+.80],.12,.57,limestone);
-      B.block(f,0,top+.23,0,.65,.55,.69,limestone);
-      leaves(f,width,open,2.56);hull(f,0,top,0,width,.37,.92);return;
+      if(kind==='striped'){
+        B.block(f,0,top+.23,0,width+w*2+.32,.10,1.22,limestone);
+        for(const d of [-.52,.52]){
+          for(let i=0;i<29;i++)B.block(f,(i-14)*(width+w*2)/29,top+.04,d,.072,.12,.12,limestone);
+          for(let i=-2;i<=2;i++){
+            const u=i*.59;
+            for(let j=0;j<4;j++){
+              const y=top-.57+j*.14;
+              B.block(f,u*(.86+j*.045),y,d*.82,.24+j*.055,.135,.12,i%2?0xa16850:limestone);
+            }
+          }
+        }
+        B.block(f,0,top+.33,0,.85,.39,.69,limestone);
+        B.block(f,0,top+.72,0,.63,.38,.57,stoneLight);
+        B.block(f,0,top+1.10,0,.69,.09,.62,limestone);
+        for(const s of [-1,1])turned(f,s*(half+.12),top+.33,0,[[0,.22],[.09,.21],[.23,.11],[.27,.03]],limestone);
+      }else{
+        for(const s of [-1,1])strap(f,[s*(half+w+.12),top+.26],[0,top+.80],.12,.57,limestone);
+        B.block(f,0,top+.23,0,.65,.55,.69,limestone);
+      }
+      leaves(f,width,open,2.56,name==='McKean'?monogram:undefined);hull(f,0,top,0,width,.37,.92);return;
     }
     if(kind==='side-arch'){
       const spring=1.94,top=2.80;
@@ -295,12 +371,19 @@ export function addYardPerimeter(T,scene) {
           B.block(f,u,0,0,pierWidth+.05,.32,.91,granite);
           masonry(f,u,.32,0,pierWidth,3.98,.89);hull(f,u,0,0,pierWidth,4.3,.89);
           for(const d of [-.458,.458])B.block(f,u,3.69,d,pierWidth*.76,.25,.05,limestone);
-        }else pier(f,u,pierWidth,3.57);
+        }else if(Math.abs(u)<half){
+          B.block(f,u,0,0,.68,.26,.70,granite);
+          turned(f,u,.26,0,[[0,.31],[.07,.35],[.16,.32],[.22,.27],[3.29,.225],[3.35,.30],[3.41,.31]],limestone);
+          B.block(f,u,3.67,0,.70,.16,.72,stoneLight);
+          hull(f,u,0,0,.61,3.83,.65);
+        }else pier(f,u,.92,3.57);
       });
       for(let i=1;i<inside.length;i++){
         const lo=inside[i-1]+pierWidth/2,hi=inside[i]-pierWidth/2;
         const p=f.at((lo+hi)/2,0,0),sub=frame(p[0],p[2],f.tx,f.tz);
-        leaves(sub,hi-lo,open,2.45);
+        // At the Class of 1875 entrance only the middle pair is folded
+        // alongside the walk. The two side openings are iron screens.
+        leaves(sub,hi-lo,open&&(kind==='three-arches'||i===2),2.45);
         if(kind==='three-arches'){
           const span=(hi-lo)/2,spring=i===2?2.56:2.11,top=4.30;
           for(let j=0;j<14;j++){
@@ -319,7 +402,21 @@ export function addYardPerimeter(T,scene) {
       const h=kind==='three-arches'?4.30:3.83;
       B.block(f,0,h,0,width+1.06,.20,1.0,limestone);
       B.block(f,0,h+.20,0,width+.88,.14,.93,stoneLight);
-      for(const u of [-half,0,half])turned(f,u,h+.34,0,[[0,.17],[.08,.20],[.20,.13],[.33,.06]],limestone);
+      if(kind==='colonnade'){
+        B.block(f,0,h+.34,0,width+1.13,.19,1.10,limestone);
+        for(const u of inside)turned(f,u,h+.53,0,[[0,.17],[.10,.20],[.18,.12],[.30,.17],[.47,.16],[.58,.055]],limestone);
+        B.block(f,0,h+.51,0,1.97,.17,.82,limestone);
+        B.block(f,0,h+.68,0,1.13,.54,.70,stoneLight);
+        for(const d of [-.38,.38])B.block(f,0,h+.79,d,.86,.34,.06,limestone);
+        for(const sign of [-1,1]){
+          turned(f,sign*.57,h+1.20,0,[[0,.11],[.06,.14],[.18,.04]],limestone);
+          for(let j=0;j<6;j++){
+            const u=sign*(.63+j*.061),rise=.34*(1-j/6)**2;
+            B.block(f,u,h+.68,0,.073,.043+rise,.65,limestone);
+          }
+        }
+        turned(f,0,h+1.22,0,[[0,.24],[.07,.19],[.15,.13],[.24,.04]],stoneLight);
+      }else for(const u of [-half,0,half])turned(f,u,h+.34,0,[[0,.17],[.08,.20],[.20,.13],[.33,.06]],limestone);
       hull(f,0,h,0,width,.35,.95);return;
     }
     const w=regular?.56:kind==='urn'||kind==='bacon'?1.02:.74;
@@ -328,6 +425,14 @@ export function addYardPerimeter(T,scene) {
     if(kind==='meyer'||kind==='urn'){
       for(const sign of [-1,1]){
         const u=sign*(half+w/2);
+        if(name==='Morgan'){
+          for(const side of [-1,1])for(const d of [-1,1]){
+            for(let i=0;i<8;i++){
+              const size=i%2?.23:.33;
+              B.block(f,u+side*(w-size)/2,.27+i*.49,d*(w-.21)/2,size,.48,.255,stoneLight);
+            }
+          }
+        }
         for(const v of [-1,1]){
           masonry(f,u,.53,v*w*.47,w*.72,h-.70,.12);
           for(const y of [.40,h-.25])B.block(f,u,y,v*w*.49,w*.79,.14,.15,limestone);
@@ -358,7 +463,7 @@ export function addYardPerimeter(T,scene) {
       const r=g.width/2+(g.kind==='sever'?3.12:g.kind==='lantern'?.40:.44);
       intervals.push([start,g.s-r]);start=g.s+r;
       const p=run.point(g.s),[axis]=lineFrame(run.point(g.s-.42),run.point(g.s+.42));
-      portal(frame(...p,axis.tx,axis.tz),g.width,g.kind,g.open);
+      portal(frame(...p,axis.tx,axis.tz),g.width,g.kind,g.open,g.name);
     }
     intervals.push([start,run.length]);
     for(const [lo,hi] of intervals){

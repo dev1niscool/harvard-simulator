@@ -27,6 +27,7 @@ function cross(label,x,z,tx,tz,open,range=2.5) {
 // Independent sample points from the city basemap and campus gate map.
 for(const row of [
   ['Mass Ave railing',-137.3,-353.7,.20,-.98], ['North railing',-13,-525.3,.967,.255],
+  ['1875 north side screen',-143.56,-317.44,.04,-.999],['1875 south side screen',-143.80,-311.51,.04,-.999],
   ['Quincy railing',184.8,-341.1,.19,-.98], ['South railing',45,-201.25,.94,.34],
   ['1870 gate',-112.73,-478.91,.19,-.98], ['Fire Station gate',152.84,-457.52,.79,.61]
 ])cross(...row,false);

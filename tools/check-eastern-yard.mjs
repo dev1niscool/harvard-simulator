@@ -20,6 +20,20 @@ for(const id of ids){
   const measured=faces.map(f=>[f,easternYardFace(b,f)]).filter(([,p])=>p)
   assert(measured.length>=4,b.name+' should have registered return walls')
   const holes=measured.flatMap(([,p])=>p.openings)
+  if(id==='318-17'){
+    const [,east]=measured.find(([f])=>f.nx>.95&&f.len>21&&f.len<22&&f.bottom<1)
+    const door=east.openings.find(o=>o.door)
+    assert.equal(door.glass,'../eastern-yard/sever-east-door')
+    assert(door.depth>.30&&Math.abs(door.u)<.05,'east portal sits behind its own survey plane')
+    assert.equal(east.openings.filter(o=>Math.abs(o.u)<3&&o.y>5.8&&o.y<6.4).length,5,
+      'five sashes above the east doorway')
+  }
+  if(id==='318-30'){
+    let tablets=0
+    const batch={tri(){},quad(material){if(material.endsWith('/houghton-inscription'))tablets++}}
+    for(const [,p] of measured)p.decorate?.(batch)
+    assert.equal(tablets,1,'the library inscription sits on the door of the curved bow')
+  }
   assert(holes.some(o=>o.door||o.open),b.name+' needs its photographed entrance')
   if(b.name==='Canaday Hall')assert.equal(holes.filter(o=>o.door).length,id==='318-1'?3:2,'seven Canaday entrances across three surveyed ranges')
   assert(holes.filter(o=>o.depth>=.11).length>12,b.name+' needs recessed openings')

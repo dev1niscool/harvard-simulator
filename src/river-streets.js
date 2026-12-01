@@ -86,18 +86,16 @@ export function addRiverStreets(T, scene, createBatch) {
     slab(f,u,.22,0,w,h-.22,w+.03,0xffffff,'pier-brick');
     for(const [y,ext,dh] of [[h,-.01,.065],[h+.065,.08,.09],[h+.155,.16,.075],[h+.23,.11,.08]])slab(f,u,y,0,w+ext,dh,w+ext+.05,lightStone);
     collider(f,u,.02,0,w+.06,h+.28,w+.06);
-    if(!finial)return;
-    const profile=finial==='urn'?
-      [[0,.28],[.06,.30],[.10,.22],[.19,.13],[.24,.12],[.31,.19],[.40,.24],[.53,.23],[.61,.29],[.66,.28],[.69,.19],[.72,.15],[.76,.08],[.80,.11],[.91,.07],[.98,0]]:
-      [[0,.23],[.08,.21],[.15,.095],[.21,.12],[.26,.19],[.39,.22],[.52,.18],[.63,.11],[.71,.035],[.75,0]];
+    // The paired Fly Club Gate urns are Blender meshes seated on these same
+    // caps by addRiverHouseOrnaments.
+    if(finial!=='acorn')return;
+    const profile=[[0,.23],[.08,.21],[.15,.095],[.21,.12],[.26,.19],[.39,.22],[.52,.18],[.63,.11],[.71,.035],[.75,0]];
     spindle(f,u,0,profile.map(([y,r])=>[y+h+.31,r]),lightStone,20);
-    if(finial==='acorn'){
-      for(let i=0;i<10;i++){
-        const a=i*tau/10,b=a+.24,base=h+.31;
-        const P=(r,t,y)=>f.at(u+r*Math.cos(t),base+y,r*Math.sin(t));
-        B.tri('solid',0xb4aa95,[P(.197,a-.09,.27),P(.224,b,.40),P(.188,b+.12,.50)]);
-        B.tri('solid',lightStone,[P(.224,b,.40),P(.192,b+.10,.52),P(.096,b+.17,.62)]);
-      }
+    for(let i=0;i<10;i++){
+      const a=i*tau/10,b=a+.24,base=h+.31;
+      const P=(r,t,y)=>f.at(u+r*Math.cos(t),base+y,r*Math.sin(t));
+      B.tri('solid',0xb4aa95,[P(.197,a-.09,.27),P(.224,b,.40),P(.188,b+.12,.50)]);
+      B.tri('solid',lightStone,[P(.224,b,.40),P(.192,b+.10,.52),P(.096,b+.17,.62)]);
     }
   }
   // Wrought S-scrolls wrap towards their tips. A second tier is mounted on the

@@ -314,6 +314,30 @@ const bow=[
   {f:localFrame(96.354,-236.743,.80563,.59242),w:1.61,host:[96.384,-236.783]},
   {f:localFrame(98.463,-246.496,.91170,-.41085),w:1.61,host:[98.217,-247.040]}
 ]
+// A profile in the vertical plane captures the deep scroll under each end
+// of the window hood on Houghton's rounded east front.
+function houghtonHood(B,f,w,t){
+  for(const side of [-1,1]){
+    const u=side*(w/2+.18)
+    const profile=[[t-.86,.18],[t-.82,.31],[t-.68,.36],[t-.54,.34],
+      [t-.37,.38],[t-.24,.50],[t-.12,.53],[t+.01,.48]]
+    const width=.26
+    for(let j=1;j<profile.length;j++){
+      const [y0,d0]=profile[j-1],[y1,d1]=profile[j]
+      for(const s of [-1,1]){
+        const x=u+s*width/2
+        B.quad('solid',stone,f.at(x,y0,.13),f.at(x,y0,d0),f.at(x,y1,d1),f.at(x,y1,.13))
+      }
+      for(const [a,b,c] of [[-.5,-.27,light],[-.27,.27,stone],[.27,.5,light]]){
+        const setback=c===stone?.025:0
+        B.quad('solid',c,f.at(u+a*width,y0,d0-setback),f.at(u+b*width,y0,d0-setback),
+          f.at(u+b*width,y1,d1-setback),f.at(u+a*width,y1,d1-setback))
+      }
+    }
+  }
+  block(B,f,0,t,w+.67,.16,.65,stone,.24)
+  block(B,f,0,t+.16,w+.81,.12,.76,light,.27)
+}
 function bowedOpening(B,{f,w,door}){
   const y=door?.28:1.19,t=7.28,d=door?.48:.36,at=f.at
   // The individual clipped facets end on this opening's tangent plane.
@@ -327,7 +351,8 @@ function bowedOpening(B,{f,w,door}){
     picture(B,f,part('houghton-door'),0,y,w,3.54,-d)
     doorHardware(B,f,fill(0,y,w,3.54,{depth:d}),0x575341)
     block(B,f,0,3.82,w,t-3.82,.13,light,-d+.05)
-    block(B,f,0,4.13,w-.26,.84,.13,stone,-.31)
+    block(B,f,0,5.87,w-.26,.84,.13,stone,-.31)
+    picture(B,f,part('houghton-inscription'),0,5.90,w-.30,.78,-.236)
     block(B,f,0,5.20,w,.14,.39,white)
     stairs(B,f.at,2.50,2,.14,.18)
   }else{
@@ -336,7 +361,7 @@ function bowedOpening(B,{f,w,door}){
     for(let j=1;j<9;j++)block(B,f,0,y+(t-y)*j/9,w,.044,.05,white,-d+.11)
     block(B,f,0,y-.13,w+.40,.16,.39,light)
   }
-  steppedHead(B,f,0,t,w+.55)
+  houghtonHood(B,f,w,t)
   block(B,f,0,8.36,w*.87,.92,.13,stone)
 }
 
@@ -421,10 +446,30 @@ function lamont(b,f){
 
 function sever(b,f){
   const openings=[],ornament=[],center=near(f,111.744,-377.046),east=f.nx>.92
+  const eastEntry=near(f,134.94,-371.67)
   if(center){
     openings.push(fill(0,.91,2.46,2.82,{arch:1.23,open:true,door:true,depth:.48}))
     for(const [y,h] of [[6.22,3.03],[11.22,2.40]])for(const u of spaced(5,6.94))
       openings.push(fill(u,y,1.13,h,{depth:.36,trim:0x6a4b38,cols:1,rows:3}))
+  }else if(eastEntry){
+    openings.push(leaf(0,.79,2.37,2.95,'sever-east',.39))
+    // The tall five-sash group immediately over the door is flanked by
+    // three lights on either side. The four shortened upper sashes rest
+    // on terracotta panels; only the middle upper sash reaches the sill.
+    for(const side of [-1,1]){
+      openings.push(fill(side*3.00,2.88,1.92,.58,{rows:1,cols:3,trim:bronze,depth:.31}))
+      for(const dx of [-1.27,0,1.27]){
+        for(const [y,h] of [[1.69,3.03],[6.58,2.69],[11.17,2.23]]){
+          openings.push(fill(side*7.43+dx,y,1.13,h,{rows:2,cols:1,trim:0x795644,depth:.32}))
+        }
+      }
+    }
+    for(const u of spaced(5,6.83)){
+      openings.push(fill(u,6.04,1.15,2.06,{rows:2,cols:1,trim:0x795644,depth:.35}))
+      const y=Math.abs(u)<.1?10.05:10.90
+      openings.push(fill(u,y,1.15,12.89-y,{rows:2,cols:1,trim:0x795644,depth:.35}))
+      if(y>10.1)ornament.push([u,10.10,1.13])
+    }
   }else if(f.len<2.3){
     if(f.len>.64)for(const [y,h] of [[2.1,3.30],[6.71,2.96],[11.48,2.51]])
       openings.push(fill(0,y,f.len*.71,h,{depth:.18,sill:false,trim:0x765342,cols:1,rows:2}))
@@ -445,6 +490,25 @@ function sever(b,f){
       openings.push(fill(axis+du,.25,1.33,.57,{depth:.19,sill:false,trim:bronze,rows:1,cols:2}))
   }
   return {openings,decorate(B){
+    if(eastEntry){
+      const brickRed=0xa26351,sand=0xba856c
+      for(const side of [-1,1]){
+        block(B,f,side*1.52,.12,.43,3.79,.40,sand)
+        block(B,f,side*1.52,3.89,.51,.19,.48,brickRed)
+        block(B,f,side*3.04,2.56,2.10,.16,.26,sand)
+      }
+      block(B,f,0,3.73,3.49,.40,.44,brickRed)
+      block(B,f,0,4.13,3.75,.13,.54,sand)
+      gable(B,f.at,0,4.26,.22,3.70,.84,.54,brickRed)
+      gable(B,f.at,0,4.26,.51,3.08,.63,.07,0xc5866c)
+      gable(B,f.at,0,4.26,.55,2.68,.50,.04,brickRed)
+      stairs(B,f.at,3.29,5,.157,.18)
+      block(B,f,0,.82,.055,2.88,.050,0x4b4037,-.32)
+      for(const side of [-1,1])block(B,f,.10*side,2.05,.04,.20,.09,bronze,-.30)
+      block(B,f,0,8.70,4.43,1.0,.21,sand)
+      picture(B,f,part('sever-east-tablet'),0,8.74,4.32,.90,.19)
+      block(B,f,0,5.84,7.27,.18,.39,sand)
+    }
     for(const [u,y,w] of ornament){
       block(B,f,u,y,w,.63,.18,0xba8168)
       picture(B,f,part('sever-relief'),u,y+.04,w-.12,.53,.16)

@@ -26,6 +26,14 @@ for (const id of ids) {
   faces.set(id,elevations);
 }
 const along = (r,heading)=> r.face.nx*Math.sin(heading*Math.PI/180)-r.face.nz*Math.cos(heading*Math.PI/180)>.99;
+const clockGable=faces.get('318-18').find(r=>along(r,283)&&r.face.len>10);
+assert.equal(clockGable.scheme.openings.filter(o=>o.y>9).length,2,'attic sashes flank the restored Massachusetts Hall clock');
+let dialPlane=null;
+clockGable.scheme.decorate({tri(){},quad(material,tint,...values){
+  if(material.endsWith('/massachusetts-clock'))dialPlane=values.slice(0,4).map(clockGable.face.local);
+}},clockGable.face);
+assert(dialPlane&&dialPlane.every(([u,y,d])=>Math.abs(u)<1.75&&y>9&&d>.2),
+  'the dial is mounted above the third floor on the west gable');
 const count = (id,heading,min,max)=>faces.get(id).filter(r=>along(r,heading)).flatMap(r=>r.scheme.openings)
   .filter(o=>o.y>min&&o.y<max&&!o.open&&!o.door&&o.sash!==false).length;
 assert.equal(count('318-6',103,.7,2),1,'Holworthy has one sash on each storey of the east end');

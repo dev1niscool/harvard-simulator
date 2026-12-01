@@ -2,6 +2,7 @@ import {registerHouseDetail} from './house-detail-lod.js'
 import {configureGlazing} from './window-glazing.js'
 import { loadAsset } from './load-asset.js'
 import { addRiverStreets } from './river-streets.js'
+import { addRiverHouseOrnaments, addOrnamentSurfaces } from './river-house-ornaments.js'
 
 // All survey coordinates are in metres east and south of the Cambridge model origin.
 // Frame coordinates are horizontal distance along the elevation, height, and depth.
@@ -573,8 +574,10 @@ export async function addHouseUpgrades(THREE, scene, world) {
     B.setHouse(id)
     model(B,world)
   }
+  addOrnamentSurfaces(B,world,frame)
   B.finish()
   addRiverStreets(THREE, scene, makeGeometry)
+  await addRiverHouseOrnaments(THREE, scene)
 }
 
 export { frame as elevationFrame, makeGeometry as createElevationBatch }

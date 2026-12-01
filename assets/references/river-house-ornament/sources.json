@@ -1,0 +1,194 @@
+[
+  {
+    "place": "Adams House",
+    "file": "assets/references/river-house-ornament/adam-01.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Adam_01.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Painted gold clasp and iron scrollwork on the Plympton Street gate."
+  },
+  {
+    "place": "Adams House",
+    "file": "assets/references/river-house-ornament/adam-04.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Adam_04.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Carved clock surround and minute marks on Westmorly."
+  },
+  {
+    "place": "Adams House",
+    "file": "assets/references/river-house-ornament/adam-05.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Adam_05.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Grotesque carved above the entrance to Randolph Hall at Westmorly Court."
+  },
+  {
+    "place": "Dunster House",
+    "file": "assets/references/river-house-ornament/dunster-01.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Dunster_01.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "Stepped tower and dormer silhouette above the court."
+  },
+  {
+    "place": "Dunster House",
+    "file": "assets/references/river-house-ornament/dunster-02.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Dunster_02.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "The three moose heads in the Dunster shield."
+  },
+  {
+    "place": "Dunster House",
+    "file": "assets/references/river-house-ornament/dunster-03.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Dunster_03.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "Wrought iron scrollwork at the gate."
+  },
+  {
+    "place": "Eliot House",
+    "file": "assets/references/river-house-ornament/eliot-02.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Eliot_02.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "Fluted shell relief set into the brickwork beside the arched entrance."
+  },
+  {
+    "place": "Eliot House",
+    "file": "assets/references/river-house-ornament/eliot-04.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Eliot_04.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "Lantern suspended within a masonry arch."
+  },
+  {
+    "place": "Kirkland House",
+    "file": "assets/references/river-house-ornament/kirkland-01.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Kirkland_01.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "Veritas sundial between paired brick chimneys."
+  },
+  {
+    "place": "Kirkland House",
+    "file": "assets/references/river-house-ornament/kirkland-02.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Kirkland_02.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "Gate spearheads and scrolls at street level."
+  },
+  {
+    "place": "Kirkland House",
+    "file": "assets/references/river-house-ornament/kirkland-03.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Kirkland_03.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "Gate scrollwork silhouetted against the court."
+  },
+  {
+    "place": "Leverett House",
+    "file": "assets/references/river-house-ornament/leverett-01.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Leverett_01.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Courtyard view upward to the tower window grid."
+  },
+  {
+    "place": "Leverett House",
+    "file": "assets/references/river-house-ornament/leverett-02.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Leverett_02.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Mirko Basaldella relief sculpture beside the courtyard."
+  },
+  {
+    "place": "Lowell House",
+    "file": "assets/references/river-house-ornament/lowell-01.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Lowell_01.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Crowned initials in the transom over the gate."
+  },
+  {
+    "place": "Lowell House",
+    "file": "assets/references/river-house-ornament/lowell-02.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Lowell_02.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Lowell House courtyard, site of a historic Danilov bell."
+  },
+  {
+    "place": "Lowell House",
+    "file": "assets/references/river-house-ornament/lowell-03.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Lowell_03.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Raised relief on a Lowell House bell."
+  },
+  {
+    "place": "Mather House",
+    "file": "assets/references/river-house-ornament/mather-01.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Mather_01.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Perspective up the concrete tower grid."
+  },
+  {
+    "place": "Mather House",
+    "file": "assets/references/river-house-ornament/mather-02.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Mather_02.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "The clock seen against concrete formwork from the court."
+  },
+  {
+    "place": "Mather House",
+    "file": "assets/references/river-house-ornament/mather-03.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Mather_03.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Francis von Stade clock with projecting hands and fluted sunburst."
+  },
+  {
+    "place": "Quincy House",
+    "file": "assets/references/river-house-ornament/quincy-02.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Quincy_02.jpg",
+    "credit": "Rose Lincoln/Harvard Staff Photographer",
+    "caption": "Arched entry and third-storey windows of Stone Hall."
+  },
+  {
+    "place": "Winthrop House",
+    "file": "assets/references/river-house-ornament/winthrop-1.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Winthrop_1.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "Flame finial, carved hanging swags, lower flutes and collar on a gate urn."
+  },
+  {
+    "place": "Winthrop House",
+    "file": "assets/references/river-house-ornament/winthrop-04.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Winthrop_04.jpg",
+    "credit": "Stephanie Mitchell/Harvard Staff Photographer",
+    "caption": "Kirkland House reflected in Winthrop House glazing."
+  },
+  {
+    "place": "Mather House",
+    "file": "assets/references/river-house-ornament/mathercrim.webp",
+    "source": "https://www.thecrimson.com/flyby/article/2020/3/6/housing-market-2020-mather-house/",
+    "original": "https://media.thecrimson.com/photos/2020/03/05/212958_1343204.jpg",
+    "credit": "Pei Chao Zhuo/The Harvard Crimson",
+    "caption": "The courtyard clock occupies a pale concrete stair bay between two brick elevations."
+  },
+  {
+    "place": "Quincy House",
+    "file": "assets/references/river-house-ornament/quincycrim.webp",
+    "source": "https://www.thecrimson.com/flyby/image/2017/3/9/quincy-stone-hall/",
+    "original": "https://media.thecrimson.com/photos/2017/03/08/165135_1321438.jpg",
+    "credit": "Gladys M Kisela/The Harvard Crimson",
+    "caption": "Two projecting Stone Hall banners on the courtyard side of the arched entry."
+  }
+]

@@ -62,6 +62,31 @@ function strip(B,f,l,r,b,t,d,color){
   B.quad('solid',color,p(l,b,0),p(l,b,d),p(l,t,d),p(l,t,0));
   B.quad('solid',color,p(r,b,d),p(r,b,0),p(r,t,0),p(r,t,d));
 }
+function massachusettsClock(B,f){
+  const p=f.at,w=3.43,bottom=9.34,top=bottom+w;
+  strip(B,f,-2.00,2.00,bottom-.19,top+.13,.21,pale);
+  strip(B,f,-2.10,2.10,bottom-.31,bottom-.15,.32,cream);
+  B.quad(material('massachusetts-clock'),0xffffff,p(-w/2,bottom,.218),p(w/2,bottom,.218),
+    p(w/2,top,.218),p(-w/2,top,.218),[0,0],[1,0],[1,1],[0,1]);
+  for(const side of [-1,1]){
+    const u=side*1.87;
+    strip(B,f,u-.155,u+.155,bottom-.03,top+.08,.32,cream);
+    for(const dx of [-.084,-.028,.028,.084])strip(B,f,u+dx-.010,u+dx+.010,bottom+.12,top-.13,.334,pale);
+    strip(B,f,u-.21,u+.21,bottom-.065,bottom+.065,.37,pale);
+    strip(B,f,u-.22,u+.22,top-.10,top+.10,.38,pale);
+  }
+  strip(B,f,-2.17,2.17,top+.13,top+.34,.41,cream);
+  const y=top+.34,span=2.22,rise=.68;
+  for(const d of [.04,.36])B.tri('solid',pale,p(-span,y,d),p(span,y,d),p(0,y+rise,d));
+  for(const side of [-1,1]){
+    B.quad('solid',cream,p(side*span,y,.03),p(0,y+rise,.03),p(0,y+rise,.47),p(side*span,y,.47));
+    B.quad('solid',cream,p(side*span,y,.47),p(0,y+rise,.47),p(0,y+rise-.075,.47),p(side*span,y-.075,.47));
+    for(let j=0;j<10;j++){
+      const u=side*(j+.55)*span/10,h=y+rise*(1-Math.abs(u)/span)-.15;
+      strip(B,f,u-.046,u+.046,h,h+.07,.438,cream);
+    }
+  }
+}
 function headStone(B,f,o,kind){
   const {u,y,h,w}=o,top=y+h,p=f.at,left=u-w/2,right=u+w/2;
   if(kind==='wood'){
@@ -193,6 +218,7 @@ export function westernYardFace(building,face){
     axes=long?linear(12):[.175,.39,.61,.825];width=long?.98:1.14;
     if(!long){
       floorRows.push([9.51,1.36]);
+      if(axisDot(face,283)>.95)pick=(a,i,j)=>j===3?{offsets:i===0?[.79]:i===3?[-.79]:[],w:.95,rows:4}:{};
       if(axisDot(face,103)>.95){
         const u=faceU(.61);portal(u);
         add(u,.09,1.53,2.57,{door:true,glass:'solid',glassTint:0x253129,trim:pale,sash:false,depth:.27});
@@ -284,6 +310,7 @@ export function westernYardFace(building,face){
   }
   const ornamentedCornice=['holworthy','hollis','stoughton','straus','wigglesworth','thayer'].includes(name);
   return {wall:material(brick),tint,uv:tileSize[brick],openings,decorate(B,f){
+    if(name==='massachusetts'&&axisDot(f,283)>.95&&f.len>10)massachusettsClock(B,f);
     if(gableDoor!==null){
       const u=gableDoor,p=f.at;
       // The late Georgian door is square-headed. A shallow four-light transom

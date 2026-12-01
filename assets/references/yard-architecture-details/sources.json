@@ -1,0 +1,317 @@
+[
+  {
+    "place": "Bradstreet Gate",
+    "subject": "Bradstreet Gate",
+    "file": "assets/references/yard-architecture-details/gate01.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_011.jpg",
+    "caption": "The square iron side panels contain an interwoven H inside a stepped frame.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Straus Hall",
+    "subject": "Class of 1875 Gate",
+    "file": "assets/references/yard-architecture-details/gate02.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_021.jpg",
+    "caption": "Three passages lead from the Square to the Yard beside Straus. The narrower side aisles are separated from the main walk by columns.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Wigglesworth Hall",
+    "subject": "Class of 1889 Gate",
+    "file": "assets/references/yard-architecture-details/gate03.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_031.jpg",
+    "caption": "Seen from beneath Wigglesworth, the flat lintel has alternating brick and stone blocks, a dentil cornice and a crest.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Wigglesworth Hall",
+    "subject": "McKean Gate",
+    "file": "assets/references/yard-architecture-details/gate04.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_041.jpg",
+    "caption": "A round iron band surrounds the looped P and C on the gate.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Wigglesworth Hall",
+    "subject": "Dexter Gate",
+    "file": "assets/references/yard-architecture-details/gate05.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_051.jpg",
+    "caption": "The Harvard Book Store window reflects the paired red-and-cream piers, flat entablature and raised center of Dexter Gate.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Canaday Hall",
+    "subject": "Class of 1887 Gate",
+    "file": "assets/references/yard-architecture-details/gate06.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_061.jpg",
+    "caption": "The year is worked into the rectangular iron toward Memorial Hall.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Widener Library",
+    "subject": "Morgan Gate",
+    "file": "assets/references/yard-architecture-details/gate07.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_071.jpg",
+    "caption": "The scrolled iron crest rises in front of Widener. An open book sits above the lower circular medallion.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Canaday Hall",
+    "subject": "Class of 1888 Gate",
+    "file": "assets/references/yard-architecture-details/gate08.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_081.jpg",
+    "caption": "The companion opening frames the Memorial Hall rose window through its wrought date.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Harvard Yard",
+    "subject": "Fire Station Gate",
+    "file": "assets/references/yard-architecture-details/gate09.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_091.jpg",
+    "caption": "The rectangular panels on Broadway have paired spiral feet and square collars.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Lamont Library",
+    "subject": "Bacon Gate",
+    "file": "assets/references/yard-architecture-details/gate10.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_101.jpg",
+    "caption": "The limestone lintel has a carved underside under the vines at the southern end of the Yard.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Johnston Gate",
+    "subject": "Johnston Gate",
+    "file": "assets/references/yard-architecture-details/gate11.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_111.jpg",
+    "caption": "The upper rail uses paired scrolls of several sizes, joined by straight springing bars.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Lionel Hall",
+    "subject": "Class of 1874 Gate",
+    "file": "assets/references/yard-architecture-details/gate12.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_121.jpg",
+    "caption": "The openwork alternates small horizontal ovals below upright scrolls.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Holden Chapel",
+    "subject": "Class of 1870 Gate",
+    "file": "assets/references/yard-architecture-details/gate13.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_131.jpg",
+    "caption": "The crest and finials are visible against the Holden Chapel door.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Harvard Yard",
+    "subject": "North Gates fence",
+    "file": "assets/references/yard-architecture-details/gate14.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_141.jpg",
+    "caption": "A close view of the repeating oval band on the northern railing.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Phillips Brooks House",
+    "subject": "Class of 1881 Gate",
+    "file": "assets/references/yard-architecture-details/gate15.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_151.jpg",
+    "caption": "A line of overlapping eye-shaped loops crosses the horizontal rails in front of Phillips Brooks House.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Class of 1885 Gate",
+    "subject": "Class of 1885 Gate",
+    "file": "assets/references/yard-architecture-details/gate16.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_161.jpg",
+    "caption": "Quincy Street and the Harvard Art Museums are framed between the open gate leaves.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Wigglesworth Hall",
+    "subject": "Class of 1889 Gate",
+    "file": "assets/references/yard-architecture-details/gate17.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_171.jpg",
+    "caption": "After dusk the lights pick out the masonry vault through Wigglesworth.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Loeb House",
+    "subject": "Loeb House Gate",
+    "file": "assets/references/yard-architecture-details/gate18.webp",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2017/04/040617_harvard_gates_gallery_181.jpg",
+    "caption": "The separate 1908 numerals sit in a rectangular iron frame flanked by scrolls and a fan crest.",
+    "credit": "Silvia Mazzocchin, Harvard Gazette"
+  },
+  {
+    "place": "Houghton Library",
+    "subject": "Houghton Library east bow",
+    "file": "assets/references/yard-architecture-details/houghton.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/04/renovated-houghton-library-readies-for-eventual-reopening/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2021/04/030321_Houghton_05.jpg",
+    "caption": "The renovated entrance and tall sashes have paired carved console brackets under projecting stone hoods. The simulator uses a rectified crop of the Houghton Library lettering.",
+    "credit": "Stephanie Mitchell, Harvard Staff Photographer"
+  },
+  {
+    "place": "Sever Hall",
+    "subject": "Sever Hall east portal",
+    "file": "assets/references/yard-architecture-details/sever-entry.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sever_Hall_(Harvard_University)_-_east_facade_entry.JPG",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/4/46/Sever_Hall_%28Harvard_University%29_-_east_facade_entry.JPG",
+    "caption": "The double bronze doors are set within a triangular brick pediment. Above them are five central sash windows and a terra-cotta tablet. The simulator uses rectified details from the door leaves and tablet.",
+    "credit": "Daderot, Wikimedia Commons, CC BY-SA 3.0, resized from the original",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "place": "Sever Hall",
+    "subject": "Sever Hall east elevation",
+    "file": "assets/references/yard-architecture-details/sever-east.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sever_Hall_(Harvard_University)_-_east_facade.JPG",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Sever_Hall_%28Harvard_University%29_-_east_facade.JPG",
+    "caption": "The east doorway faces the Quincy Street gate between the rounded stair bays. The flanking windows and central clerestory remain visible.",
+    "credit": "Daderot, Wikimedia Commons, CC BY-SA 3.0, resized from the original",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "place": "Straus Hall",
+    "subject": "Class of 1875 Gate",
+    "file": "assets/references/yard-architecture-details/1875.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cambridge,_Massachusetts_(2019)_-_171.jpg",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/1/16/Cambridge%2C_Massachusetts_%282019%29_-_171.jpg",
+    "caption": "From the Yard, two pale round inner columns, the outside brick piers and four egg finials are visible against Harvard Square.",
+    "credit": "Another Believer, Wikimedia Commons, CC BY-SA 4.0, resized from the original",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "place": "Widener Library",
+    "subject": "Morgan Gate",
+    "file": "assets/references/yard-architecture-details/yard6.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1877_Gate,_Harvard_University_-_Cambridge,_Massachusetts_-_01.jpg",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/2/26/1877_Gate%2C_Harvard_University_-_Cambridge%2C_Massachusetts_-_01.jpg",
+    "caption": "Pale quoins step around inset brick panels of the two urn-bearing gate piers.",
+    "credit": "Daderot, Wikimedia Commons, CC0, resized from the original",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "place": "Widener Library",
+    "subject": "Morgan Gate",
+    "file": "assets/references/yard-architecture-details/yard7.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1877_Gate,_Harvard_University_-_Cambridge,_Massachusetts_-_DSC09216.jpg",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/f/fc/1877_Gate%2C_Harvard_University_-_Cambridge%2C_Massachusetts_-_DSC09216.jpg",
+    "caption": "The top of the Morgan gate and its large stone urns are silhouetted against the windows of Widener Library.",
+    "credit": "Daderot, Wikimedia Commons, Public domain, resized from the original",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "place": "Class of 1885 Gate",
+    "subject": "Class of 1885 Gate",
+    "file": "assets/references/yard-architecture-details/yard12.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1885_Gate_ironwork_-_Harvard_Yard.jpg",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/f/f8/1885_Gate_ironwork_-_Harvard_Yard.jpg",
+    "caption": "The metal scrolls can be seen against the sky above the entrance opposite the art museums.",
+    "credit": "Daderot, Wikimedia Commons, Public domain, resized from the original",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "place": "Class of 1885 Gate",
+    "subject": "Class of 1885 Gate",
+    "file": "assets/references/yard-architecture-details/yard13.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cambridge,_Massachusetts_(2019)_-_139.jpg",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/d/da/Cambridge%2C_Massachusetts_%282019%29_-_139.jpg",
+    "caption": "The Quincy Street approach appears beyond the open leaves and red-brick piers of the Class of 1885 Gate.",
+    "credit": "Another Believer, Wikimedia Commons, CC BY-SA 4.0, resized from the original",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "place": "Wigglesworth Hall",
+    "subject": "Class of 1889 Gate",
+    "file": "assets/references/yard-architecture-details/yard16.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1889_Gate,_Harvard_University_-_Cambridge,_Massachusetts.jpg",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/3/30/1889_Gate%2C_Harvard_University_-_Cambridge%2C_Massachusetts.jpg",
+    "caption": "Alternating brick and limestone cross the flat header below the gate crest at Massachusetts Avenue.",
+    "credit": "Daderot, Wikimedia Commons, CC0, resized from the original",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "place": "Massachusetts Hall",
+    "subject": "Massachusetts Hall west clock",
+    "file": "assets/references/yard-architecture-details/clock.webp",
+    "source": "https://news.harvard.edu/gazette/story/2018/05/historic-massachusetts-hall/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2018/03/clock-2008-101508_feature_nw_089.jpg",
+    "caption": "The gilded Roman dial projects from the gable alongside the attic windows. A pediment with dentils caps the case.",
+    "credit": "Stephanie Mitchell, Harvard Gazette"
+  },
+  {
+    "place": "Massachusetts Hall",
+    "subject": "Massachusetts Hall restoration",
+    "file": "assets/references/yard-architecture-details/repair1.webp",
+    "source": "https://www.shawmut.com/project/harvard-university-real-estate-services-massachusetts-hall/",
+    "originalPhoto": "https://www.shawmut.com/wp-content/uploads/2024/10/Harvard-University-Real-Estate-Services-Massachusetts-Hall__1-IMG_1850-2560x2133.3333333333-c-default.webp",
+    "caption": "The long side has slate dormers above a continuous eave, two white doorways and paired brick stacks.",
+    "credit": "Shawmut Design and Construction, Massachusetts Hall project photography"
+  },
+  {
+    "place": "Massachusetts Hall",
+    "subject": "Massachusetts Hall restoration",
+    "file": "assets/references/yard-architecture-details/repair2.webp",
+    "source": "https://www.shawmut.com/project/harvard-university-real-estate-services-massachusetts-hall/",
+    "originalPhoto": "https://www.shawmut.com/wp-content/uploads/2024/10/Harvard-University-Real-Estate-Services-Massachusetts-Hall__2-IMG_1834-2560x1204.7058823529-c-default.webp",
+    "caption": "Massachusetts Avenue elevation seen obliquely after restoration, with the clock case projecting from the attic front.",
+    "credit": "Shawmut Design and Construction, Massachusetts Hall project photography"
+  },
+  {
+    "place": "Massachusetts Hall",
+    "subject": "Massachusetts Hall restoration",
+    "file": "assets/references/yard-architecture-details/repair3.webp",
+    "source": "https://www.shawmut.com/project/harvard-university-real-estate-services-massachusetts-hall/",
+    "originalPhoto": "https://www.shawmut.com/wp-content/uploads/2024/10/Harvard-University-Real-Estate-Services-Massachusetts-Hall__3-IMG_1832-2560x1204.7058823529-c-default.webp",
+    "caption": "The restored black and gilded dial fills the center of the west attic wall. Two white-framed sash windows flank the clock. The simulator uses a rectified detail from the dial.",
+    "credit": "Shawmut Design and Construction, Massachusetts Hall project photography"
+  },
+  {
+    "place": "Widener Library",
+    "subject": "Widener Library in 1932",
+    "file": "assets/references/yard-architecture-details/widener-1932.webp",
+    "source": "https://news.harvard.edu/gazette/story/2020/10/harvard-campus-photographs-1932-2020-then-now-rittase/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2020/10/2020-Widener-B4A-LOOP.mp4#t=0.6",
+    "caption": "An oblique 1932 view shows Widener’s deep columned porch, upper sash and ivy on the stone stair wall.",
+    "credit": "William Rittase, Harvard University Archives, still from the Harvard Gazette photographic comparison",
+    "mediaTimeSeconds": 0.6
+  },
+  {
+    "place": "Widener Library",
+    "subject": "Widener Library in 2020",
+    "file": "assets/references/yard-architecture-details/widener-2020.webp",
+    "source": "https://news.harvard.edu/gazette/story/2020/10/harvard-campus-photographs-1932-2020-then-now-rittase/",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2020/10/2020-Widener-B4A-LOOP.mp4#t=3.95",
+    "caption": "The 2020 retake shows the exposed stone flank of Widener’s stairs, overhanging trees and the windows behind the colonnade.",
+    "credit": "Stephanie Mitchell, Harvard Staff Photographer, still from the Harvard Gazette photographic comparison",
+    "mediaTimeSeconds": 3.95
+  }
+]
