@@ -2,7 +2,7 @@
 
 ![MassGIS roof photographs beside game views of Sever Hall and Leverett F Tower before and after survey refinement](lidar-roof-comparison.webp)
 
-At Sever Hall, the 2021 laser returns support a higher cap on the east chimney. The spring 2025 roof photograph also displaced that chimney farther from its true position than the lower parts of the roof. At Leverett F Tower the calibrated photograph and the vents traced from it now share the surveyed deck position. The two screen captures for each building use the same camera, game lighting and renderer. [Fly over Sever Hall](../?spot=140,-393,242.8,-43.8,39,fly&camera=first&light=day&play=1) · [Fly over Leverett F Tower](../?spot=44,143,158.2,-26.3,42,fly&camera=first&light=day&play=1) · [MassGIS aerial imagery](https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00)
+At Sever Hall, the 2021 laser returns support a higher cap on the east chimney. The spring 2025 roof photograph also displaced that chimney farther from its true position than the lower parts of the roof. At Leverett F Tower the calibrated photograph and the vents traced from it now share the surveyed deck position. The screen captures use the same camera and game lighting as the earlier simulator at revision `f74a062`. [Fly over Sever Hall](https://dev1niscool.github.io/harvard-simulator/?spot=140,-393,242.8,-43.8,39,fly&camera=first&light=day&play=1) · [Fly over Leverett F Tower](https://dev1niscool.github.io/harvard-simulator/?spot=44,143,158.2,-26.3,42,fly&camera=first&light=day&play=1) · [MassGIS aerial imagery](https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00)
 
 ## Vertical geometry
 
@@ -12,7 +12,7 @@ The roof of Pforzheimer's long Quad wing rises 0.738 m along its ridge after fit
 
 ## Registering the aerial photographs
 
-Spring 2025 aerial images supplied the roof colors, seams and shadows. At some sites a cap appeared twice: once as actual 3D geometry and again in the roof texture several metres away. We sampled municipal roof edges supported by laser returns, sought edges of the same orientation in the photograph and checked whether a second set of six-metre blocks independently recovered the same translation.
+Spring 2025 aerial images supplied the roof colors, seams and shadows. At some sites the cap appeared both as actual 3D geometry and in the texture of the roof several metres away. We sampled municipal roof edges supported by laser returns, sought edges of the same orientation in the photograph and checked whether a second set of six-metre blocks independently recovered the same translation.
 
 Thirty-nine roof photographs passed the displacement, edge-strength and held-out error checks. Thirteen also passed a separate height-dependent image correction. Across 26,489 held-out edge samples on these records, mean distance to a similarly oriented photographed edge fell from 0.691 m to 0.459 m. This is a texture-registration measurement in the horizontal plane. The archival roof images retain the original pixels. Rendering uses a separately rebuilt local atlas. Where a higher object hid a strip of lower roofing in the original aerial, the height-aware atlas samples nearby visible material at the same elevation. [Offsets and measurements by building](lidar-roof-registration.json) · [Original roof photographs](../assets/references/roof-survey/sources.json) · [Campus-wide survey comparison](lidar-roofs.md)
 

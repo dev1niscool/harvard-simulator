@@ -27,7 +27,7 @@ for x,label in [(32,'SOURCE PHOTOGRAPH'),(311,'PREVIOUS MODEL'),(885,'SURVEY-REF
 views=[
     ('Sever Hall', 'The chimney cap gains measured height and its photograph follows the elevation of each roof plane.',
      '318-17','sever-roof',(125,-380),35),
-    ('Leverett House · F Tower','The roof photograph moves 0.18 m east and 0.90 m south in source sampling; the traced vents follow the registered image.',
+    ('Leverett House · F Tower','The deck samples the aerial image 0.18 m farther east and 0.90 m farther south. The modeled vents follow the registered photograph.',
      '498-2','leverettF',(50,157.7),29)
 ]
 for n,(name,note,building,filename,(x,z),width) in enumerate(views):

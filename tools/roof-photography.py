@@ -39,7 +39,8 @@ def tile(key):
     if not dest.exists():
         for attempt in range(5):
             try:
-                with urllib.request.urlopen(f'{SOURCE}/tile/20/{y}/{x}',timeout=25) as response:
+                query='?blankTile=false' if attempt%2 else ''
+                with urllib.request.urlopen(f'{SOURCE}/tile/20/{y}/{x}{query}',timeout=25) as response:
                     data=response.read()
                 with Image.open(io.BytesIO(data)) as im:im.verify()
                 dest.write_bytes(data)

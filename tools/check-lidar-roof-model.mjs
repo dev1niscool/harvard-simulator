@@ -22,6 +22,10 @@ scene.add(architecture);
 const measured=addLidarRoofForms(T,scene,world);
 const collision=createCampusCollision(T,scene,world);
 const forms=Object.values(lidarRoofForms).flat();
+const reviewedForms=(await read('research/lidar-roof-review.csv')).toString().trim().split('\n').slice(1);
+const reviewedRidges=JSON.parse(await read('research/lidar-ridge-review.json'));
+assert.equal(forms.length,reviewedForms.length);
+assert.equal(Object.values(lidarRidges).flat().length,reviewedRidges.length);
 assert.equal(collision.triangleCount,forms.length*10);
 assert.equal(measured.children.length,2);
 const caps=measured.children.find(m=>m.material===texture);
@@ -61,6 +65,10 @@ for(const row of archive){
   assert(Math.hypot(...row.photoOffsetM.map((p,i)=>p-row.independentOffsetM[i]))<.60);
   assert(row.brightnessEdgeGain>=.11);
   if(row.atHeightOffsetM)assert(row.afterWithRelief<row.after && row.referenceHeightM>4);
-  if(towerPhotoOffsets[row.id])assert.deepEqual(towerPhotoOffsets[row.id],row.photoOffsetM);
+  if(towerPhotoOffsets[row.id]){
+    const deck={'498-2':[34.63,-2.43,-1.05],'498-6':[34.87,-2.10,-.49],'513-4':[56.85,-2.25,2.20]}[row.id];
+    const expected=row.atHeightOffsetM?.map((v,i)=>(v+deck[i+1])*deck[0]/row.referenceHeightM-deck[i+1])||row.photoOffsetM;
+    assert(expected.every((v,i)=>Math.abs(towerPhotoOffsets[row.id][i]-v)<.001));
+  }
 }
 console.log('Verified '+forms.length+' measured roof forms in rendering and collision, '+Object.values(lidarRidges).flat().length+' ridge corrections, and '+archive.length+' registered roof photographs.');
