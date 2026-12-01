@@ -1,0 +1,198 @@
+{
+  "location": "Kirkland Annex · Bryan Hall and the faculty deans’ residence, 85–87 Dunster Street, Cambridge",
+  "coordinates": [
+    42.3710061,
+    -71.1200535
+  ],
+  "photos": [
+    {
+      "file": "assets/references/kirkland-boundaries/south-street-oblique-2014.webp",
+      "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/hscdstudy/hscd_prelim_report_11202019.pdf#page=49",
+      "caption": "Bryan Hall occupies the near edge of this southwest aerial view. The two connected ranges follow South Street and turn onto Dunster.",
+      "credit": "Cambridge GIS, reproduced in the Cambridge Historical Commission preliminary Harvard Square report, page 49.",
+      "date": "2014"
+    },
+    {
+      "file": "assets/references/kirkland-boundaries/planning-bryan.webp",
+      "source": "https://harvardplanning.emuseum.com/sites/details/930A/kirkland-house--bryan-hall",
+      "caption": "The front elevation faces Dunster. A low planted granite curb ends at the red door. The small two-storey wing has a round-headed stair window and a carved festoon.",
+      "credit": "Harvard University Planning and Project Management · record 930A",
+      "date": null
+    },
+    {
+      "file": "assets/references/kirkland-boundaries/planning-residence.webp",
+      "source": "https://harvardplanning.emuseum.com/sites/details/930D/kirkland-house-faculty-dean-residence",
+      "caption": "The gabled lodging and its shorter wing seen obliquely from Dunster. The doorway and garden edging meet the public pavement.",
+      "credit": "Harvard University Planning and Project Management · record 930D",
+      "date": null
+    },
+    {
+      "file": "assets/references/kirkland-boundaries/court-terrace.webp",
+      "source": "https://www.thecrimson.com/flyby/article/2021/3/10/kirkland-housing-2021/",
+      "caption": "Stone balusters, a paved terrace and metal garden furniture face the dormitory range inside Kirkland. The precise position of the photographer within the courtyard is unregistered.",
+      "credit": "Angela Dela Cruz / The Harvard Crimson",
+      "date": "March 2021"
+    }
+  ],
+  "streetViews": [
+    {
+      "label": "Annex walk and enameled oval plaque",
+      "url": "https://www.google.com/maps/@42.3710061,-71.1200535,0a,73.7y,299h,90t/data=!3m4!1e1!3m2!1seLZAqRm8LoNQ2p-7qi768g!2e0?source=apiv3",
+      "credit": "Google Street View",
+      "latitude": 42.3710061,
+      "longitude": -71.1200535,
+      "heading": 299,
+      "pitch": 0,
+      "observation": "Two adjacent iron sections have pointed pickets. Scroll panels frame a blue oval plaque on the street side. The narrow concrete walk enters on the Smith side.",
+      "storage": "External interactive photograph"
+    },
+    {
+      "label": "Tapered granite and planted street railing",
+      "url": "https://www.google.com/maps/@42.3710895,-71.1200002,0a,73.7y,267h,90t/data=!3m4!1e1!3m2!1sR51AQ7XRvSOLnIZsRnwRCw!2e0?source=apiv3",
+      "credit": "Google Street View",
+      "latitude": 42.3710895,
+      "longitude": -71.1200002,
+      "heading": 267,
+      "pitch": 0,
+      "observation": "The low granite blocks taper down towards the taller garden iron. Daylilies and shrubs grow between this railing and the white-shuttered brick residence.",
+      "storage": "External interactive photograph"
+    },
+    {
+      "label": "Faculty deans’ door and front steps",
+      "url": "https://www.google.com/maps/@42.3711738,-71.1199538,0a,73.7y,250h,90t/data=!3m4!1e1!3m2!1seka8B8oO1d6ZvCzntDInOw!2e0?source=apiv3",
+      "credit": "Google Street View",
+      "latitude": 42.3711738,
+      "longitude": -71.1199538,
+      "heading": 250,
+      "pitch": 0,
+      "observation": "A cream broken-scroll pediment caps the dark red door. The short flight of granite steps has dark strips, paired pots and an iron handrail.",
+      "storage": "External interactive photograph"
+    },
+    {
+      "label": "Corner of South and Dunster",
+      "url": "https://www.google.com/maps/@42.3712615,-71.1199114,0a,73.7y,253h,90t/data=!3m4!1e1!3m2!1snM-BlXmwzIKqlNekHiwdcQ!2e0?source=apiv3",
+      "credit": "Google Street View",
+      "latitude": 42.3712615,
+      "longitude": -71.1199114,
+      "heading": 253,
+      "pitch": 0,
+      "observation": "The tall gable and the lower projecting wing have different floor counts. A granite curb follows the corner and the South Street pavement narrows.",
+      "storage": "External interactive photograph"
+    },
+    {
+      "label": "Clipped junipers and service approach",
+      "url": "https://www.google.com/maps/@42.3715082,-71.1205995,0a,73.7y,138h,90t/data=!3m4!1e1!3m2!1s_5N-RADfHJqL04f8gptwVQ!2e0?source=apiv3",
+      "credit": "Google Street View",
+      "latitude": 42.3715082,
+      "longitude": -71.1205995,
+      "heading": 138,
+      "pitch": 0,
+      "observation": "A row of compact junipers sits on exposed brown stems against the base of the north-facing Bryan wing.",
+      "storage": "External interactive photograph"
+    },
+    {
+      "label": "South Street balconies",
+      "url": "https://www.google.com/maps/@42.3713797,-71.1202665,0a,73.7y,170h,92t/data=!3m4!1e1!3m2!1sGUSZpByON9gytoCaje2aeQ!2e0?source=apiv3",
+      "credit": "Google Street View",
+      "latitude": 42.3713797,
+      "longitude": -71.1202665,
+      "heading": 170,
+      "pitch": 2,
+      "observation": "Two separate stacks of projecting balconies have picket railings, central scrolls and curled diagonal brackets above raised, clipped planting.",
+      "storage": "External interactive photograph"
+    },
+    {
+      "label": "Granite-post and timber-rail boundary",
+      "url": "https://www.google.com/maps/@42.371552,-71.1207113,0a,73.7y,205h,92t/data=!3m4!1e1!3m2!1s6s5niCVSJu1kHXEAJXrJ_Q!2e0?source=apiv3",
+      "credit": "Google Street View",
+      "latitude": 42.371552,
+      "longitude": -71.1207113,
+      "heading": 205,
+      "pitch": 2,
+      "observation": "The service wing of Hicks faces South Street. Horizontal weathered rails end at granite posts each side of the walkway.",
+      "storage": "External interactive photograph"
+    },
+    {
+      "label": "Smith Hall opposite the annex garden",
+      "url": "https://www.google.com/maps/@42.3710061,-71.1200535,0a,73.7y,250h,98t/data=!3m4!1e1!3m2!1seLZAqRm8LoNQ2p-7qi768g!2e0?source=apiv3",
+      "credit": "Google Street View",
+      "latitude": 42.3710061,
+      "longitude": -71.1200535,
+      "heading": 250,
+      "pitch": 8,
+      "observation": "Two pairs of small oculi flank the center balcony. White diamond-cut shutters alternate with narrow ground-level sash; a tripartite sash sits below the projecting central balcony.",
+      "storage": "External interactive photograph"
+    }
+  ],
+  "materials": [
+    {
+      "file": "assets/references/kirkland-boundaries/bryan-pediment.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Masters_Lodging,_Kirkland_House,_Harvard_University,_Cambridge_MA.jpg",
+      "original": "assets/references/kirkland/bryan-dean-residence.webp",
+      "adaptation": "Perspective-corrected detail of the broken scroll over the door",
+      "credit": "John Phelan, 2013. Adapted for Harvard Simulator.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "assets/references/kirkland-boundaries/bryan-fanlight.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Masters_Lodging,_Kirkland_House,_Harvard_University,_Cambridge_MA.jpg",
+      "original": "assets/references/kirkland/bryan-dean-residence.webp",
+      "adaptation": "Perspective-corrected detail of the door fanlight",
+      "credit": "John Phelan, 2013. Adapted for Harvard Simulator.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "assets/references/kirkland-boundaries/bryan-festoon.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Masters_Lodging,_Kirkland_House,_Harvard_University,_Cambridge_MA.jpg",
+      "original": "assets/references/kirkland/bryan-dean-residence.webp",
+      "adaptation": "Perspective-corrected detail of the carved festoon",
+      "credit": "John Phelan, 2013. Adapted for Harvard Simulator.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "assets/references/kirkland-boundaries/bryan-cartouche.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Masters_Lodging,_Kirkland_House,_Harvard_University,_Cambridge_MA.jpg",
+      "original": "assets/references/kirkland/bryan-dean-residence.webp",
+      "adaptation": "Perspective-corrected detail of the gable cartouche",
+      "credit": "John Phelan, 2013. Adapted for Harvard Simulator.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "assets/references/kirkland-boundaries/bryan-stair-window.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Masters_Lodging,_Kirkland_House,_Harvard_University,_Cambridge_MA.jpg",
+      "original": "assets/references/kirkland/bryan-dean-residence.webp",
+      "adaptation": "Perspective-corrected detail of the round-headed stair window",
+      "credit": "John Phelan, 2013. Adapted for Harvard Simulator.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "geometry": [
+    {
+      "feature": "Garden entrance and passage",
+      "source": "https://www.openstreetmap.org/way/1307976951",
+      "observation": "Mapped in August 2024 between the two buildings. The seven street viewpoints establish additional street-side ironwork at the edge of the planted garden."
+    },
+    {
+      "feature": "Hicks corner",
+      "source": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Fences",
+      "observation": "Municipal April 2018 fence 11760 gives the two outer runs and the sidewalk bend. Photographs distinguish white palings, weathered wood rails and stone posts."
+    },
+    {
+      "feature": "Street-side and courtyard paths",
+      "source": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Private_Walkways",
+      "observation": "Municipal path edges and sidewalk corners establish the narrow concrete approach from Dunster; ornamental dimensions were estimated relative to the measured building frontage."
+    },
+    {
+      "feature": "Surveyed site and elevations",
+      "source": "https://www.cambridgema.gov/gis/3d/3ddata/scenelayerpackage",
+      "observation": "Existing measured walls and roof silhouettes determine the shorter wing and taller gable elevations."
+    }
+  ],
+  "limits": "Ironwork heights, ornamental profiles, planting and door proportions are modeled from the photographs. The opaque text of the small enamel plaque is not transcribed. Municipal source lines and photographs span multiple dates. Google photographs remain at their interactive source.",
+  "comparison": "research/kirkland-annex.html"
+}

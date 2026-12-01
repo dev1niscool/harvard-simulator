@@ -1,4 +1,5 @@
 import { loadAsset } from './load-asset.js'
+import { addRiverStreets } from './river-streets.js'
 
 // All survey coordinates are in metres east and south of the Cambridge model origin.
 // Frame coordinates are horizontal distance along the elevation, height, and depth.
@@ -614,6 +615,7 @@ export async function addHouseUpgrades(THREE, scene, world) {
     model(B,world)
   }
   B.finish()
+  addRiverStreets(THREE, scene, makeGeometry)
 }
 
 export { frame as elevationFrame, makeGeometry as createElevationBatch }

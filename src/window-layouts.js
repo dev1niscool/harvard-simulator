@@ -33,7 +33,16 @@ const memo=new Map()
 export function windowLayout(material){
   if(memo.has(material))return memo.get(material)
   let result=null
-  if(material.startsWith('../yard-architecture/'))result=institution(material.slice('../yard-architecture/'.length))
+  if(material==='../dorms/matthews-east'){
+    const windows=[],width=692,height=196;
+    for(const [index,[top,bottom]] of [[6,39],[50,85],[93,130],[143,182]].entries()){
+      for(const u of [99,115,166,181,218,244,265,280,295,320,338]){
+        if(index===3&&Math.abs(u-210)<17)continue;
+        for(const x of [u,width-u])windows.push([(x-4.2)/width,1-(bottom-4)/height,(x+4.2)/width,1-(top+7)/height]);
+      }
+    }
+    result={type:'residence',custom:true,windows};
+  }else if(material.startsWith('../yard-architecture/'))result=institution(material.slice('../yard-architecture/'.length))
   else if(material.startsWith('../dorms/')){
     const name=material.slice('../dorms/'.length),data=dorms[name]
     if(data){

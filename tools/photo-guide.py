@@ -191,5 +191,38 @@ for name in ['Widener Library','Memorial Church','Houghton Library','Holden Chap
     entries[name]['comparison']='research/yard-closeup-comparison.webp'
 for name in ['Matthews Hall','Malkin Athletic Center']:
     entries[name]['comparison']='research/official-tour-exterior-comparison.webp'
+for asset in records('assets/references/archive-walks/sources.json'):
+    name=asset['name']
+    if not entries[name]['photos']:
+        entries[name].update(guideOnly=True, category='Architectural archive',source=asset['source'],
+                             description='Photographs, postcards and architectural records of this location.')
+    date=asset.get('date') or 'Undated'
+    label='Archival view' if asset.get('archival') else 'Exterior study'
+    caption=f"{label}. {asset['title']}. {date}. {asset['credit']}. {asset['rights']}"
+    photo(name,asset['file'],asset['source'],caption)
+    if asset.get('licenseUrl'):
+        entries[name]['photos'][-1]['licenseUrl']=asset['licenseUrl']
+# Add the outdoor details at the approach where each can be observed.
+for directory in ['yard-arrival','river-streets','canopy','portico-bell']:
+    for asset in records('assets/references/'+directory+'/sources.json'):
+        names=asset.get('locations') or asset.get('places') or [asset.get('place','Memorial Church')]
+        for name in names:
+            photo(name,asset['file'],asset['source'],asset['caption']+' '+asset['credit']+'.')
+            if asset.get('licenseUrl'):
+                entries[name]['photos'][-1]['licenseUrl']=asset['licenseUrl']
+boundaries=records('assets/references/kirkland-boundaries/sources.json')
+for name in ['Kirkland House','Kirkland annex fence']:
+    for asset in boundaries['photos']:
+        photo(name,asset['file'],asset['source'],asset['caption']+' '+asset['credit'])
+    entries[name].setdefault('panoramas',[]).extend(boundaries['streetViews'])
+    previous=entries[name].get('panoramaCoverage','')
+    entries[name]['panoramaCoverage']=' '.join(filter(None,[previous,boundaries['limits']]))
+entries['Kirkland annex fence']['comparison']='research/kirkland-annex-comparison.webp'
+entries['John Harvard statue']['comparison']='research/john-harvard-comparison.webp'
+for name in ['Eliot House river gate','Winthrop Gate, Mill Street','Fly Club Gate, Memorial Drive']:
+    entries[name]['comparison']='research/river-gate-comparison.webp'
+for asset in records('assets/references/archive-walks/sources.json'):
+    if asset['name']=='University Hall' and 'john harvard' in asset['title'].lower():
+        photo('John Harvard statue',asset['file'],asset['source'],asset['title']+'. '+(asset.get('date') or 'Undated')+'. '+asset['credit']+'.')
 (root/'research/photo-guide.json').write_text(json.dumps(entries,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(entries),'locations;',len({p['file'] for r in entries.values() for p in r['photos']}),'local photographs')

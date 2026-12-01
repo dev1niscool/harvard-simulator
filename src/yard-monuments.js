@@ -1,3 +1,4 @@
+import {addPorticoBell} from './portico-bell.js';
 import {addYardCloseup,addHoldenSculpture} from './yard-closeup.js';
 // Principal elevations of Widener Library and Memorial Church, in the simulator's
 // unchanged Cambridge meter grid. Photo sources and adaptations are recorded
@@ -217,5 +218,7 @@ export function addYardMonuments(THREE,scene,world) {
   if(ids.has('318-24'))addWidener(B);
   if(ids.has('318-13'))addChurch(B);
   addYardCloseup(B,frame,ids);
-  const group=B.finish();addHoldenSculpture(THREE,group,ids);group.name='Yard landmark architectural details';scene.add(group);return group;
+  const group=B.finish();
+  if(ids.has('318-13'))addPorticoBell(THREE,group,frame([73,-412.25],southEast));
+  addHoldenSculpture(THREE,group,ids);group.name='Yard landmark architectural details';scene.add(group);return group;
 }

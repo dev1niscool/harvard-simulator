@@ -2,7 +2,13 @@
 
 [Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/)
 
-Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church, or choose a destination on the map.
+Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church. The arrows on the title screen switch between five photographed or modeled starting views. The map lets you pick any destination.
+
+## Campus walks
+
+**Campus walks** on the title screen offers three photo-led routes. Near a stop, select **Look closer** or press **E** on foot. The route follows the pavements on the minimap. **From the archive** opens a dated historical view where one is available. The completed stops are saved locally. [Through the Old Yard](https://dev1niscool.github.io/harvard-simulator/?walk=old-yard) · [Gates of the River Houses](https://dev1niscool.github.io/harvard-simulator/?walk=river-gates) · [Signs of Harvard Square](https://dev1niscool.github.io/harvard-simulator/?walk=harvard-square)
+
+**Movement & camera** includes optional spatial campus sound and Cambridge local time. You can listen to the bells near Memorial Church or Lowell, and hear a Harvard Square recording close to the kiosk. Pedestrians walk along surveyed paths. Their visibility is adjustable.
 
 ## Controls
 
@@ -18,7 +24,8 @@ Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Hou
 | Attach a web, then coast | Hold Space or right mouse, then release |
 | First or third person | C |
 | Hide or show controls | P |
-| Map or field guide | M or G |
+| Map, field guide or campus walks | M, G or J |
+| Examine a nearby detail on foot | E |
 | Close a panel or return to title | Esc |
 
 On a touchscreen, put your left thumb anywhere on the left half of the scene and drag to move. Use your right thumb to look. Open **Movement & camera** to select a mode, adjust its speed, switch camera, or change between daylight and dusk. Flight and web swinging have separate touch buttons.
@@ -32,6 +39,8 @@ The minimap opens the full map. Tap open ground to teleport, drag to pan, or pin
 Cambridge roof surveys, measured footprints, street polygons, MassGIS imagery, OpenStreetMap lawn geometry and the city tree inventory provide the spatial layout. Recessed sashes, porticoes, bays and storefronts use photographs and architectural records. Furnishings and room illumination behind the glass are illustrative. Nearby window geometry streams in as the player approaches.
 
 The field guide covers 17 first-year dorms, 12 undergraduate Houses, and the verified clubhouses. Open a building to compare its reference photos with the modeled exterior. Harvard College's 360° photographs can be examined from inside the guide. The street audit records verified photo matches and the remaining gaps for 358 corridor footprints. Sources include city assessing photographs, GPS-recorded KartaView sequences, Harvard College film, archival footage and the College’s official virtual tour. Captures span several dates. [Field guide](https://dev1niscool.github.io/harvard-simulator/?guide=Matthews%20Hall) · [Photo audit](research/corridor-photo-audit.csv) · [Credits](https://dev1niscool.github.io/harvard-simulator/credits.html)
+
+[Kirkland annex study](https://dev1niscool.github.io/harvard-simulator/research/kirkland-annex.html) · [Five reference games](research/peer-walkthroughs.md) · [Walks and photographic archive](research/campus-walks.md)
 
 ## Run locally
 

@@ -1,0 +1,174 @@
+[
+  {
+    "locations": [
+      "Harvard Yard",
+      "Matthews Hall",
+      "Grays Hall"
+    ],
+    "file": "assets/references/yard-arrival/project.webp",
+    "source": "https://jacquelinehpark.com/vox",
+    "original": "https://images.squarespace-cdn.com/content/v1/568c80c105f8e2af802b4a18/1457311238937-B58S4RQ4DCKSO9M41EC7/VOX_Image_Harvard+Yard_Chairs.jpg",
+    "credit": "Jacqueline Park, VOX Pavilion project study",
+    "caption": "Low armchairs and tall side chairs gather in loose groups on the turf between Matthews and Grays. The narrow path is free of furniture."
+  },
+  {
+    "locations": [
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/colors.webp",
+    "source": "https://news.harvard.edu/gazette/story/2011/04/how-inviting/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2011/04/040611_chairs_035_605.jpg",
+    "credit": "Rose Lincoln / Harvard University, Harvard Gazette, 2011",
+    "caption": "Rear close-up of the curved two-part back, rolled frame, metal slats and splayed legs of the garden chairs."
+  },
+  {
+    "locations": [
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/crimson.webp",
+    "source": "https://www.thecrimson.com/flyby/article/2020/5/13/flyby-investigates-yard-chairs/",
+    "original": "https://thumbnails.thecrimson.com/photos/2015/11/18/201607_1310938.jpg.1499x1124_q95_crop-smart_upscale.jpg",
+    "credit": "Heather M. Forbes / The Harvard Crimson",
+    "caption": "Autumn study of the wide back slats and the pink, red, and blue finish."
+  },
+  {
+    "locations": [
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/spring.webp",
+    "source": "https://www.thecrimson.com/image/2016/4/13/colorful-chairs/",
+    "original": "https://thumbnails.thecrimson.com/photos/2016/04/12/223140_1314807.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Lauren A. Sierra / The Harvard Crimson",
+    "caption": "Two tall back slats on the upright side chair; low slung loungers appear behind the upright chairs in the University Hall-facing lawn."
+  },
+  {
+    "locations": [
+      "Memorial Church",
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/ramp-spring.webp",
+    "source": "https://www.thecrimson.com/article/2025/9/15/memorial-church-budget-cuts/",
+    "original": "https://thumbnails.thecrimson.com/photos/2025/04/03/143704_1377871.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "E. Matteo Diaz / The Harvard Crimson",
+    "caption": "Western return viewed from the theatre. The approach has two runs with iron rails, masonry cheeks, a high landing and a column notice case. The former flowering-dogwood entries at the landing are also absent in this leaf-off view."
+  },
+  {
+    "locations": [
+      "Memorial Church",
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/ramp-summer.webp",
+    "source": "https://www.thecrimson.com/article/2025/9/4/charleston-morning-prayers-2025/",
+    "original": "https://thumbnails.thecrimson.com/photos/2025/09/05/011446_1380040.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Hugo C. Chiasson / The Harvard Crimson",
+    "caption": "Looking northeast at the permanent ramp and south steps. The porch rail curves toward the staircase and a dark bell cradle stands behind the upper landing rail. The clear landing and return contradict Harvard inventory stems H1545120 and H1545121. Their catalog records remain intact."
+  },
+  {
+    "locations": [
+      "Memorial Church"
+    ],
+    "file": "assets/references/yard-arrival/ramp-map.webp",
+    "source": "https://memorialchurch.harvard.edu/accessibility",
+    "original": "https://memorialchurch.harvard.edu/sites/g/files/omnuum7126/files/thememorialchurch/files/accessibility_map.jpg",
+    "credit": "The Memorial Church at Harvard University",
+    "caption": "University map marking the public accessible entry at the west side of the portico."
+  },
+  {
+    "locations": [
+      "Memorial Church"
+    ],
+    "file": "assets/references/yard-arrival/historic-approach.webp",
+    "source": "https://www.faainc.com/project/harvard-memorial-church",
+    "original": "https://assets.website-files.com/5db85faa1251c46219e9721a/5e8e421d522c850fd26dbd44_DSC_1877.jpg",
+    "credit": "Finegold Alexander Architects",
+    "caption": "Entrance study for the portico floor, column alignment and granite stair treads."
+  },
+  {
+    "locations": [
+      "Memorial Church"
+    ],
+    "file": "assets/references/yard-arrival/porch.webp",
+    "source": "https://news.harvard.edu/gazette/story/2013/04/view-from-the-porch/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2013/04/faust_ribbon_605.jpg",
+    "credit": "Kris Snibbe / Harvard University",
+    "caption": "The 2013 Porch dedication shows the cast hanging lanterns flanking the central door. Later photographs guide the built exterior."
+  },
+  {
+    "locations": [
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/theatre-edging.webp",
+    "source": "https://www.youvisit.com/tour/64032",
+    "original": "https://www.youvisit.com/media/80618/panoramas/320468/4096.jpg",
+    "credit": "Harvard College · YouVisit official tour",
+    "caption": "A single upright course of brick follows the measured asphalt path, with a slight turf lip and narrow joints.",
+    "view": {
+      "yaw": 150,
+      "pitch": -30,
+      "horizontalFov": 80
+    }
+  },
+  {
+    "locations": [
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/theatre-tree-well.webp",
+    "source": "https://www.youvisit.com/tour/64032",
+    "original": "https://www.youvisit.com/media/80618/panoramas/320468/4096.jpg",
+    "credit": "Harvard College · YouVisit official tour",
+    "caption": "The newly planted tree has a bare soil ring with an irregular turf edge.",
+    "view": {
+      "yaw": 240,
+      "pitch": -13,
+      "horizontalFov": 91
+    }
+  },
+  {
+    "locations": [
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/old-yard-surface.webp",
+    "source": "https://www.youvisit.com/tour/64032",
+    "original": "https://www.youvisit.com/media/80618/panoramas/297771/4096.jpg",
+    "credit": "Harvard College · YouVisit official tour",
+    "caption": "The darker Old Yard paths have a continuous one-brick edging and scattered dry oak leaves.",
+    "view": {
+      "yaw": 171,
+      "pitch": -32,
+      "horizontalFov": 70
+    }
+  },
+  {
+    "locations": [
+      "Matthews Hall",
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/matthews-full.webp",
+    "source": "https://www.bostonhiddengems.com/tours/mit-harvard-tour",
+    "original": "https://images.squarespace-cdn.com/content/62db227779f36e51d2786802/9880292e-bf2c-45cc-b2c7-dd238586a9e5/Harvard%2BYard%2B-%2BMatthews%2BHall.jpg",
+    "credit": "Boston Hidden Gems",
+    "caption": "Wide oblique showing twin pointed entrance canopies and the raised bays with stone bands on Matthews."
+  },
+  {
+    "locations": [
+      "Matthews Hall",
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/matthews-door.webp",
+    "source": "https://www.thecrimson.com/article/2020/5/27/commencement-2020-freshmen/",
+    "original": "https://thumbnails.thecrimson.com/photos/2020/05/26/142110_1344640.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Ryan N. Gajarawala / The Harvard Crimson",
+    "caption": "The double-arched Victorian Gothic entrance canopies have broad granite feet, deep side returns, slender iron handrails and a pierced terrace between them."
+  },
+  {
+    "locations": [
+      "Matthews Hall",
+      "Harvard Yard"
+    ],
+    "file": "assets/references/yard-arrival/matthews-field.webp",
+    "source": "https://www.annestravels.net/harvard/",
+    "original": "https://res.cloudinary.com/dy0pldcln/image/upload/v1753321473/Matthews_Hall_and_another_building_txwzrh.webp",
+    "credit": "Anne’s Travels",
+    "caption": "A second summer oblique shows the depth of the projecting entrance terrace and the position of the paths."
+  }
+]

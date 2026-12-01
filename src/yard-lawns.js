@@ -1,6 +1,8 @@
+import {addYardArrival} from './yard-arrival.js';
 // OSM separates the grass panels at Tercentenary Theatre. The College's spherical
 // photograph shows these panels edged in dark stakes with a pale, slightly slack cord.
-export function addYardRopes(T,group,lawns){
+export function addYardRopes(T,group,lawns,world,texture){
+  addYardArrival(T,group,world,lawns,texture);
   const posts=[],rope=[],transform=new T.Matrix4();
   for(const lawn of lawns){
     const ring=lawn.ring;if(lawn.way<1228009002||lawn.way>1228009027)continue;

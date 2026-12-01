@@ -24,10 +24,31 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir _site
-          cp -R index.html credits.html style.css game.css src assets vendor research _site/
+          cp -R index.html credits.html style.css game.css walks.css src assets vendor research _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Publish
         id: publish
         uses: actions/deploy-pages@v4
+      - name: Verify the published release
+        env:
+          SITE_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          base="${SITE_URL%/}"
+          for path in index.html src/app.js src/campus-walks.json research/kirkland-annex.html research/photo-guide.json; do
+            served="$RUNNER_TEMP/served-file"
+            for attempt in {1..12}; do
+              if curl --silent --show-error --fail --max-time 30 "$base/$path?release=$GITHUB_SHA" -o "$served" && cmp -s "$path" "$served"; then
+                break
+              fi
+              sleep 5
+            done
+            cmp "$path" "$served"
+          done
+      - name: Play the published game on a touch viewport
+        env:
+          TEST_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/harvard-qa" --no-save --no-audit --no-fund playwright@1.58.2
+          CHROMIUM_PATH="$(command -v google-chrome)" NODE_PATH="$RUNNER_TEMP/harvard-qa/node_modules" node tools/check-live-controls.cjs

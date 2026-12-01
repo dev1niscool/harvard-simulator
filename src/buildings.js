@@ -1,3 +1,4 @@
+import {johnHarvardMesh} from './john-harvard-statue.js'
 import {createWindowDepth} from './window-depth.js'
 import {squareReplacement,squareLandmarkStyle} from './square-landmarks.js'
 import {addYardClassic,addJohnstonGate,isYardClassic,classicSurface} from './yard-classics.js'
@@ -710,10 +711,11 @@ function classicalDetails(B,b,s,mesh) {
 
 export async function addBuildings(THREE,scene,world) {
   const builder=makeBuilder(THREE,scene)
-  let geometry=null
-  if(world.meshes?.length) {
-    geometry=new Float32Array(await loadAsset(new URL('structures.bin',assetRoot),'arrayBuffer'))
-  }
+  const [structures,statue]=await Promise.all([
+    world.meshes?.length ? loadAsset(new URL('structures.bin',assetRoot),'arrayBuffer') : null,
+    world.buildings.some(b=>b.id==='318-16') ? loadAsset(johnHarvardMesh,'arrayBuffer') : null
+  ])
+  const geometry=structures ? new Float32Array(structures) : null
   const drawn=new Set()
   for(const b of world.buildings){
     if(!b.ring||b.ring.length<3||b.id==='424-2'||squareReplacement(b.id))continue
@@ -742,7 +744,7 @@ export async function addBuildings(THREE,scene,world) {
     if(s.landmark==='widener')widener(builder,b)
     if(s.landmark==='church')church(builder,b)
     if(s.landmark==='mather')mather(builder,b)
-    if(isYardClassic(b.id))addYardClassic(builder,b,{box,panel,round,roofFace})
+    if(isYardClassic(b.id))addYardClassic(builder,b,{box,panel,round,roofFace,statue})
     if(s.landmark==='gore')gore(builder,b)
     if(isDorm(b.id))addDormDetails(builder,b,main)
     else if(isYardInstitution(b.id))addYardInstitutionDetails(builder,b,main)

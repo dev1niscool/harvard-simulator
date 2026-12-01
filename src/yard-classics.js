@@ -1,6 +1,7 @@
+import {addJohnHarvardStatue} from './john-harvard-statue.js'
 // Wall origins and lengths are from the Cambridge LOD2+ facades, in scene metres.
 // Reference elevations and texture attributions are in assets/references/yard-classics.
-const cream=0xe4dcca, granite=0xbcb7a9, iron=0x31352f, bronze=0x615d4b
+const cream=0xe4dcca, granite=0xbcb7a9, iron=0x31352f
 const white=0xeeeadd, brick=0x9c6654, clay=0xa1644e
 const ids=new Set(['318-14','318-16','318-17','318-29'])
 export const isYardClassic=id=>ids.has(id)
@@ -139,41 +140,6 @@ function boylston(B,H){
   }
 }
 
-function ellipsoid(B,f,u,y,v,ru,ry,rv,color,lean=0){
-  const rings=7,segments=12
-  const P=(a,b)=>f.p(u+ru*Math.cos(a)*Math.sin(b),y+ry*Math.cos(b),v+rv*Math.sin(a)*Math.sin(b)+lean*Math.cos(b))
-  for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){
-    const a=i*2*Math.PI/segments,aa=(i+1)*2*Math.PI/segments,b=j*Math.PI/rings,bb=(j+1)*Math.PI/rings
-    B.quad('solid',color,P(a,b),P(aa,b),P(aa,bb),P(a,bb))
-  }
-}
-function johnHarvard(B,H){
-  const f=frame(-16.27,-384.92,-.974,-.228),{box}=H
-  for(const [y,w,d,h,c] of [[.0,2.35,2.52,.21,0xaaa394],[.19,1.95,2.13,.22,0xa79e8f],[.41,1.73,1.90,1.18,0xab9e8f],[1.58,1.94,2.09,.16,0xb1a394],[1.73,1.71,1.87,.10,bronze]])box(B,f,0,y,0,w,h,d,c)
-  box(B,f,0,.76,.964,.83,.51,.039,0x665d49)
-  for(const u of [-.43,.43]){
-    box(B,f,u,1.84,-.31,.08,1.62,.13,bronze)
-    box(B,f,u,1.84,.25,.08,.85,.09,bronze)
-    box(B,f,u,2.62,-.02,.13,.09,.77,bronze)
-  }
-  box(B,f,0,2.39,-.08,.94,.16,.74,bronze)
-  box(B,f,0,2.47,-.45,.89,.86,.12,bronze)
-  // Seated figure in an academic gown, the book resting on his left knee.
-  ellipsoid(B,f,0,2.82,-.03,.37,.58,.23,bronze,-.12)
-  ellipsoid(B,f,0,2.38,.19,.44,.22,.42,bronze)
-  ellipsoid(B,f,0,3.43,-.13,.169,.215,.16,0x6b6655,-.03)
-  ellipsoid(B,f,.008,3.53,-.18,.177,.14,.154,0x565446)
-  ellipsoid(B,f,0,3.42,.007,.047,.073,.042,0x736c58)
-  for(const u of [-.28,.25]){
-    ellipsoid(B,f,u*.93,2.12,.47,.14,.34,.13,bronze,-.04)
-    ellipsoid(B,f,u,1.89,.58,.14,.109,.24,u>0?0x98825d:bronze)
-    ellipsoid(B,f,u*1.29,2.87,-.02,.129,.32,.12,bronze,-.09)
-    ellipsoid(B,f,u*1.34,2.65,.16,.102,.084,.21,bronze)
-  }
-  box(B,f,-.29,2.55,.22,.36,.066,.33,0x6e6551)
-  for(let j=-3;j<4;j++)ribbon(B,f,[[j*.052,3.16],[j*.072,2.83],[j*.09,2.42]],.022,.207,0x575747)
-}
-
 function universityHall(B,H){
   const {box,panel,round}=H
   const faces=[[-14.18,-386.20,-.974,-.228,44],[1.84,-382.42,.974,.228,44],[-1.16,-405.71,.230,-.973,16.45],[-11.18,-362.90,-.230,.973,16.46]]
@@ -212,7 +178,7 @@ function universityHall(B,H){
     }
     if(long)balustrade(B,f,13.04,len-.58,-.18,H,.70)
   }
-  johnHarvard(B,H)
+  addJohnHarvardStatue(B,frame(-16.27,-384.92,-.974,-.228),H.box,H.statue)
 }
 
 function severHall(B,H){
@@ -254,6 +220,14 @@ function scroll(B,f,x,y,rx,ry,mirror,v,width=.042) {
     tail.push([x+mirror*rx*r*Math.cos(angle),y+ry*r*Math.sin(angle)])
   }
   ribbon(B,f,tail,width,v,iron)
+}
+function ellipsoid(B,f,u,y,v,ru,ry,rv,color,lean=0){
+  const rings=7,segments=12
+  const P=(a,b)=>f.p(u+ru*Math.cos(a)*Math.sin(b),y+ry*Math.cos(b),v+rv*Math.sin(a)*Math.sin(b)+lean*Math.cos(b))
+  for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){
+    const a=i*2*Math.PI/segments,aa=(i+1)*2*Math.PI/segments,b=j*Math.PI/rings,bb=(j+1)*Math.PI/rings
+    B.quad('solid',color,P(a,b),P(aa,b),P(aa,bb),P(a,bb))
+  }
 }
 function johnston(B,H){
   const {box,round,panel}=H

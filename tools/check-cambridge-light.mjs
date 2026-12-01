@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {cambridgeSun,cambridgeClock} from '../src/cambridge-light.js';
+const midsummer=cambridgeSun(new Date('2026-06-21T16:45:00Z'));
+const midwinter=cambridgeSun(new Date('2026-12-21T16:45:00Z'));
+assert.ok(midsummer.altitude>69&&midsummer.altitude<73);
+assert.ok(midwinter.altitude>23&&midwinter.altitude<26);
+assert.ok(midsummer.south>.2);
+assert.ok(cambridgeSun(new Date('2026-06-21T11:00:00Z')).east>0);
+assert.ok(cambridgeSun(new Date('2026-06-21T22:00:00Z')).east<0);
+assert.ok(cambridgeSun(new Date('2026-12-21T05:00:00Z')).altitude<-45);
+assert.match(cambridgeClock(new Date('2026-06-21T16:45:00Z')),/12:45/);
+console.log('Verified Cambridge winter and summer sun, bearing, local time and night.');

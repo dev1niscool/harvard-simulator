@@ -1,3 +1,4 @@
+import {presentTree,treeSize,trunkPoint} from './canopy.js';
 // The eye sits inside a 0.64 m wide, 1.94 m tall player volume. All movement
 // queries the final rendered architectural triangles, including open passages.
 export const EYE_HEIGHT=1.76;
@@ -39,13 +40,19 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
     }
     record.end=triangleCount;record.source=source;
   }
+  const registeredSolids=new Set();
+  function registerMesh(obj,webAnchor){
+    if(obj.userData.playerSolid)registeredSolids.add(obj);
+    if(!obj.isInstancedMesh){register(obj.geometry,obj.matrixWorld,webAnchor);return}
+    for(let i=0;i<obj.count;i++){
+      obj.getMatrixAt(i,instance);matrix.multiplyMatrices(obj.matrixWorld,instance);
+      register(obj.geometry,matrix,webAnchor);
+    }
+  }
   for(const root of roots){
     root.updateMatrixWorld(true);
     root.traverseVisible(obj=>{
-      if(!obj.isMesh||obj.userData.noPlayerCollision)return;
-      if(obj.isInstancedMesh){
-        for(let i=0;i<obj.count;i++){obj.getMatrixAt(i,instance);matrix.multiplyMatrices(obj.matrixWorld,instance);register(obj.geometry,matrix)}
-      }else register(obj.geometry,obj.matrixWorld);
+      if(obj.isMesh&&!obj.userData.noPlayerCollision)registerMesh(obj,true);
     });
   }
   const landscape=scene.getObjectByName('Cambridge landscape');
@@ -53,22 +60,24 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
     landscape.updateMatrixWorld(true);
     const hardscape=/^(Lamp shafts|Cast iron lamp bases|Lamp finials|Opal lamp globes|River bridge limestone rails|Anderson brick parapets|Weeks footbridge balustrades|Wooden bench slats|Bench frames|Kirkland teak garden seats|Kirkland lawn stakes)$/;
     landscape.traverseVisible(obj=>{
-      if(!obj.isMesh||!hardscape.test(obj.name))return;
-      if(!obj.isInstancedMesh){register(obj.geometry,obj.matrixWorld,false);return}
-      for(let i=0;i<obj.count;i++){
-        obj.getMatrixAt(i,instance);matrix.multiplyMatrices(obj.matrixWorld,instance);register(obj.geometry,matrix,false);
-      }
+      if(obj.isMesh&&hardscape.test(obj.name))registerMesh(obj,false);
     });
-    // The visual trees are camera-facing cutouts. A round trunk at the surveyed
-    // location uses the inventory's diameter in inches; leaf transparencies
-    // remain open around the solid wood.
+    // Keep leaf gaps open around the surveyed roots. Missing trunk diameters
+    // use the same crown/height estimate as the visible three-dimensional stem.
     const trunk=new T.CylinderGeometry(.78,1,1,8,1);
-    for(const [i,[x,z]] of (world.trees||[]).entries()){
-      const data=world.treeData?.[i]||{},diameter=Math.max(2,Math.min(60,Number(data.diameter)||12));
-      const trunkRadius=diameter*.0127,height=Math.max(1.3,Math.min(7.2,(data.height||4.2+.43*diameter)*.45));
+    for(const [i,point] of (world.trees||[]).entries()){
+      const data=world.treeData?.[i]||{};
+      if(!presentTree(data))continue;
+      const tree=treeSize(data,i),[x,z]=trunkPoint(point,data);
+      const trunkRadius=tree.trunkRadius,height=Math.max(1.3,Math.min(7.2,tree.height*.43));
       matrix.makeScale(trunkRadius,height,trunkRadius);matrix.setPosition(x,height*.5,z);register(trunk,matrix,false);
     }
   }
+  // A gate, low wall or ramp may have a simpler invisible physical mesh.
+  scene.traverse(obj=>{
+    if(!obj.isMesh||!obj.userData.playerSolid||obj.userData.noPlayerCollision||registeredSolids.has(obj))return;
+    obj.updateWorldMatrix(true,false);registerMesh(obj,false);
+  });
   const owners=new Uint32Array(triangleCount),seen=new Uint32Array(triangleCount);
   for(const record of sources)owners.fill(record.source,record.first,record.end);
   for(const [k,ids] of cells)cells.set(k,Uint32Array.from(ids));

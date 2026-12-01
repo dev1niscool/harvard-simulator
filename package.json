@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tools/check-map-input.mjs && node tools/check-room.mjs && node tools/check-photo-guide.mjs && node tools/check-swing.mjs && node tools/check-world.mjs"
+    "test": "node tools/check-yard-arrival.mjs && node tools/check-river-gates.mjs && node tools/check-render-budget.mjs && node tools/check-canopy.mjs && node tools/check-campus-sound.mjs && node tools/check-cambridge-light.mjs && node tools/check-campus-life.mjs && node tools/check-campus-walks.mjs && node tools/check-map-input.mjs && node tools/check-room.mjs && node tools/check-photo-guide.mjs && node tools/check-swing.mjs && node tools/check-world.mjs"
   }
 }

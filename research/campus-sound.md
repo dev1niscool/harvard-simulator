@@ -1,0 +1,28 @@
+# Harvard’s outdoor sounds
+
+Open **Movement & camera** and switch on **Campus sound**. Near either bell tower, **Hear Memorial Church bell** or **Hear Lowell House bells** returns to the walk and plays its sound from the tower. Headphones make it easier to place a sound as you turn. Sound starts muted, the choice is remembered on the device, and opening a menu or hiding the tab suspends playback.
+
+## Harvard Square and the Charles
+
+Harvard Square uses **streets.mp3** by **themfish**, published April 11, 2007 under Creative Commons Attribution 4.0. The field recording contains pedestrian conversation, a passing truck and an audible crossing signal. It plays around the recordist’s pin at 42.373486418, −71.119104624, near the Harvard Square subway headhouse. The game uses an 86-second mono adaptation of the 88-second original with filtering, normalized level and a two-second overlapping join. [Recording and author](https://freesound.org/people/themfish/sounds/33544/) · [Recording license](https://creativecommons.org/licenses/by/4.0/)
+
+Near Memorial Drive an original synthesized wash of tires follows the city’s mapped road alignment. Quiet water against the bank is audible only within 28 meters of the mapped shoreline. Jacek Smolicki’s recorded soundwalk at Harvard describes traffic masking the sound of the river. Walking and running trigger separate heel and toe sounds on brick, gravel, paved and soft ground according to Cambridge’s mapped surfaces. [WBUR’s Charles River soundwalk](https://www.wbur.org/news/2026/04/15/walking-festival-of-sound) · [Harvard Design Magazine’s walk near Weld Boathouse](https://www.harvarddesignmagazine.org/articles/jacek-smolicki-designers-and-soundwalk-loeb-fellow-2/) · [Cambridge GIS](https://www.cambridgema.gov/gis)
+
+## Wildlife recordings
+
+Each source has a limited audible area. Bird calls play intermittently in daylight and the snowy tree cricket plays at dusk. The game uses a normalized, filtered, faded mono excerpt from each credited field recording. All four recording excerpts carry the Creative Commons Attribution 4.0 license. [License](https://creativecommons.org/licenses/by/4.0/)
+
+| Recording | What you hear in the simulator | Source |
+| --- | --- | --- |
+| American robin, *Turdus migratorius* | An American robin was documented in Harvard Yard on April 22, 2025. The 10.1-second vocal excerpt uses Peter Kisner’s March 15, 2024 recording from Cambridge, about 2.5 km away. Audio from 1.6 to 11.7 seconds. | [Yard observation by Khaleem Ali](https://www.inaturalist.org/observations/272303945) · [Recording by Peter Kisner](https://www.inaturalist.org/observations/202583342) |
+| Snowy tree cricket, *Oecanthus fultoni* | The source in the game is the September 21, 2025 observation by Lowell House. The 7.8-second excerpt uses Jonathan Layman’s recording in nearby Somerville, 3.6 km away. Audio from 2.0 to 9.8 seconds. | [Lowell observation](https://www.inaturalist.org/observations/315704753) · [Recording by Jonathan Layman](https://www.inaturalist.org/observations/30834526) |
+| Blue jay, *Cyanocitta cristata* | Placed at the observer’s coordinates east of the Yard. Ms. Borrelli and her students recorded the bird on April 11, 2024. Audio from 4.9 to 11.0 seconds. | [Field recording by Ms. Borrelli and her students](https://www.inaturalist.org/observations/206655870) |
+| Killdeer, *Charadrius vociferus* | Placed at Connor McInerney’s July 16, 2023 observation on the Allston side, recorded to an estimated accuracy of three meters. Audio from 34.0 to 39.8 seconds. | [Field recording by Connor McInerney](https://www.inaturalist.org/observations/173349473) |
+
+## The bells
+
+Harvard’s replacement Memorial Church bell was tuned to C in 2014. The game synthesizes the strike, beating partials and decay of a large bronze bell at the modeled belfry. It marks weekdays on the hour from 9 a.m. through 4 p.m., using Cambridge local time and the daylight setting. The listening control plays a single strike at any time. [The foundry and the church bell](https://news.harvard.edu/gazette/story/2014/06/sound-technique/) · [Harvard’s Memorial Church bell recording](https://www.youtube.com/watch?v=aDDFX0YCHVY)
+
+Lowell House has a set of 17 Russian bells. The Society of Russian Bell Ringers rings them on Sundays at 1 p.m. and on special occasions. The game plays a short original peal from the belfry at the start of the Sunday ringing time. Its separate bass, middle tones and faster treble figures interpret the style. The listening control can play the phrase whenever you visit. [Lowell House bell history and technique](https://lowell.harvard.edu/lowell-house-bells) · [The bell ringers’ performance](https://www.youtube.com/watch?v=kpEFvrz67kc)
+
+The bronze bell on Memorial Church’s west landing is the retired 1926 instrument. Harvard installed it here in 2017. In the model, a curved iron yoke straddles a hollow bronze profile on two flared pedestals. The dark band, lettered waist and freestanding hardware follow the 2017 restoration photographs and R. J. O’Hara’s 2025 photographs. The bronze body is approximately 1.52 meters across. Other measurements are estimated from the images. The marker uses a rectified crop of O’Hara’s frontal photo. The audible bell remains anchored in the tower. [Harvard’s installation photographs](https://memorialchurch.harvard.edu/news/cracked-bell-granted-new-life-memorial-church) · [R. J. O’Hara’s three photographs](https://www.hmdb.org/m.asp?m=283131) · [Photograph and simulator comparison](memorial-bell-comparison.webp) · [Photograph ledger](../assets/references/portico-bell/sources.json)

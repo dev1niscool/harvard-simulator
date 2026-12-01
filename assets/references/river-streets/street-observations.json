@@ -1,0 +1,100 @@
+[
+  {
+    "approach": "fly-0",
+    "panoramaId": "aMhFbapkh2m36aKCX_MsoA",
+    "lat": 42.3699055,
+    "lon": -71.1193154,
+    "url": "https://www.google.com/maps/@42.3699055,-71.1193154,0a,73.7y,-115.15h,93t/data=!3m4!1e1!3m2!1saMhFbapkh2m36aKCX_MsoA!2e0?source=apiv3"
+  },
+  {
+    "approach": "fly-1",
+    "panoramaId": "FzFK1i0R9-Er3EL56U5R3Q",
+    "lat": 42.3698143,
+    "lon": -71.119566,
+    "url": "https://www.google.com/maps/@42.3698143,-71.119566,0a,73.7y,26h,93t/data=!3m4!1e1!3m2!1sFzFK1i0R9-Er3EL56U5R3Q!2e0?source=apiv3"
+  },
+  {
+    "approach": "fly-2",
+    "panoramaId": "xEz9xbPp32TdOekUdxtmUg",
+    "lat": 42.3697884,
+    "lon": -71.1192067,
+    "url": "https://www.google.com/maps/@42.3697884,-71.1192067,0a,73.7y,332h,93t/data=!3m4!1e1!3m2!1sxEz9xbPp32TdOekUdxtmUg!2e0?source=apiv3"
+  },
+  {
+    "approach": "fly-3",
+    "panoramaId": "BbsTnAH872diNX8m7oAMBA",
+    "lat": 42.3702269,
+    "lon": -71.1193395,
+    "url": "https://www.google.com/maps/@42.3702269,-71.1193395,0a,73.7y,170h,93t/data=!3m4!1e1!3m2!1sBbsTnAH872diNX8m7oAMBA!2e0?source=apiv3"
+  },
+  {
+    "approach": "mill-0",
+    "panoramaId": "1KqH9Wc70ArAddDn-NtWQw",
+    "lat": 42.370612,
+    "lon": -71.1192613,
+    "url": "https://www.google.com/maps/@42.370612,-71.1192613,0a,73.7y,193h,93t/data=!3m4!1e1!3m2!1s1KqH9Wc70ArAddDn-NtWQw!2e0?source=apiv3"
+  },
+  {
+    "approach": "mill-1",
+    "panoramaId": "TB2O-RRdOrvj0FPJisAhRA",
+    "lat": 42.3706084,
+    "lon": -71.1194931,
+    "url": "https://www.google.com/maps/@42.3706084,-71.1194931,0a,73.7y,132h,93t/data=!3m4!1e1!3m2!1sTB2O-RRdOrvj0FPJisAhRA!2e0?source=apiv3"
+  },
+  {
+    "approach": "mill-2",
+    "panoramaId": "NPmiVuu5cHNolCd27drH2A",
+    "lat": 42.3706036,
+    "lon": -71.1191294,
+    "url": "https://www.google.com/maps/@42.3706036,-71.1191294,0a,73.7y,247h,93t/data=!3m4!1e1!3m2!1sNPmiVuu5cHNolCd27drH2A!2e0?source=apiv3"
+  },
+  {
+    "approach": "mill-3",
+    "panoramaId": "WU9L5OON4ikaB9oIkEw0Ew",
+    "lat": 42.3703941,
+    "lon": -71.11932,
+    "url": "https://www.google.com/maps/@42.3703941,-71.11932,0a,73.7y,357h,93t/data=!3m4!1e1!3m2!1sWU9L5OON4ikaB9oIkEw0Ew!2e0?source=apiv3"
+  },
+  {
+    "approach": "eliot-0",
+    "panoramaId": "cwlecM-7ksZGVG6qRjqbIQ",
+    "lat": 42.3697129,
+    "lon": -71.1213336,
+    "url": "https://www.google.com/maps/@42.3697129,-71.1213336,0a,73.7y,357h,93t/data=!3m4!1e1!3m2!1scwlecM-7ksZGVG6qRjqbIQ!2e0?source=apiv3"
+  },
+  {
+    "approach": "eliot-1",
+    "panoramaId": "nPl51kulJG9wjOicZYrrmw",
+    "lat": 42.3697028,
+    "lon": -71.1214655,
+    "url": "https://www.google.com/maps/@42.3697028,-71.1214655,0a,73.7y,46h,93t/data=!3m4!1e1!3m2!1snPl51kulJG9wjOicZYrrmw!2e0?source=apiv3"
+  },
+  {
+    "approach": "eliot-2",
+    "panoramaId": "FdrtiKOLFQuQaLS8JUF2UA",
+    "lat": 42.3697242,
+    "lon": -71.1212137,
+    "url": "https://www.google.com/maps/@42.3697242,-71.1212137,0a,73.7y,319h,93t/data=!3m4!1e1!3m2!1sFdrtiKOLFQuQaLS8JUF2UA!2e0?source=apiv3"
+  },
+  {
+    "approach": "eliot-3",
+    "panoramaId": "cwlecM-7ksZGVG6qRjqbIQ",
+    "lat": 42.3697129,
+    "lon": -71.1213336,
+    "url": "https://www.google.com/maps/@42.3697129,-71.1213336,0a,73.7y,179h,93t/data=!3m4!1e1!3m2!1scwlecM-7ksZGVG6qRjqbIQ!2e0?source=apiv3"
+  },
+  {
+    "approach": "standish",
+    "panoramaId": "ssDmr1CvRS9dFNIeSeIwaw",
+    "lat": 42.3698222,
+    "lon": -71.1198093,
+    "url": "https://www.google.com/maps/@42.3698222,-71.1198093,0a,73.7y,1h,92t/data=!3m4!1e1!3m2!1sssDmr1CvRS9dFNIeSeIwaw!2e0?source=apiv3"
+  },
+  {
+    "approach": "standish-in",
+    "panoramaId": "k3K9ooowj-M0IAOc8HT7Ew",
+    "lat": 42.3702538,
+    "lon": -71.1194251,
+    "url": "https://www.google.com/maps/@42.3702538,-71.1194251,0a,73.7y,184h,92t/data=!3m4!1e1!3m2!1sk3K9ooowj-M0IAOc8HT7Ew!2e0?source=apiv3"
+  }
+]

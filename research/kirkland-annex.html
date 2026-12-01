@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirkland Annex from Dunster Street · Harvard Simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e8;color:#24281f;font:16px/1.45 system-ui,sans-serif}main{max-width:1340px;margin:0 auto;padding:clamp(17px,3.5vw,48px)}a{color:#594030;text-underline-offset:.2em}header{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0}h1{font:normal clamp(32px,4.5vw,62px)/1.09 Georgia,serif;margin:0}nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}select,button{font:inherit;background:#fffdf6;border:1px solid #aeac9e;border-radius:5px;padding:7px 10px;color:#222a22}button[aria-pressed=true]{background:#273b33;color:#fff}button{cursor:pointer}.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{margin:0}figure>a{display:block;position:relative}figure>a>img,figure>img{width:100%;aspect-ratio:1.64;background:#deded2;display:block;border:0}figure>a>img{object-fit:cover}.photo-credit{position:absolute;bottom:6px;left:7px;padding:2px 6px;font-size:12px;color:white;background:#19211bc9}figcaption{font-size:14px;color:#535748;margin-top:7px}#observed{max-width:74ch}footer{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #d1cfbf;margin:25px 0 0;padding:15px 0}@media(max-width:730px){.layout{grid-template-columns:1fr}header{margin:12px 0}main{padding:14px}}
+</style></head><body><main>
+<a href="../?start=kirkland-annex">Harvard Simulator</a>
+<header><h1>Kirkland Annex</h1><span>Dunster and South streets</span></header>
+<nav aria-label="Comparison controls"><label>View <select id="view"></select></label><button id="after" aria-pressed="true">Current model</button><button id="before" aria-pressed="false">Previous model</button></nav>
+<div class="layout"><figure><a id="photo-link" target="_blank" rel="noopener" aria-label="Open the original street panorama"><img id="photo" alt=""><span class="photo-credit" id="photo-credit">Imagery © Google</span></a><figcaption><a id="source" target="_blank" rel="noopener">Turn in the original 360° street photograph ↗</a></figcaption></figure><figure><img id="render" alt=""><figcaption id="model-caption"></figcaption></figure></div>
+<p id="observed"></p><footer><a id="play">Walk here in the simulator</a><a href="../assets/references/kirkland-boundaries/sources.json">Photographs, map survey and credits</a></footer>
+<script type="module">
+const views=[
+ {id:'walk',title:'The annex walk at 87 Dunster',pano:'eLZAqRm8LoNQ2p-7qi768g',lat:42.3710061,lon:-71.1200535,x:-250.9,z:-.81,heading:299,tilt:2,detail:'Look for the oval blue plaque, spear-tipped iron panels, and the narrow path immediately to their left. The beech forks just behind the railing.'},
+ {id:'iron',title:'The garden railing at 85 Dunster',pano:'R51AQ7XRvSOLnIZsRnwRCw',lat:42.3710895,lon:-71.1200002,x:-246.32,z:-9.95,heading:267,tilt:1,detail:'The granite block wall slopes down to the taller garden fence. The lower rail protects a narrow planted bed under the white shutters.'},
+ {id:'entrance',title:'The faculty deans’ entrance',pano:'eka8B8oO1d6ZvCzntDInOw',lat:42.3711738,lon:-71.1199538,x:-242.5,z:-19.32,heading:250,tilt:7,detail:'The red paneled door is framed by a fanlight, a broken-scroll pediment and granite steps. The round-headed stair window belongs to the shorter wing.'},
+ {id:'balcony',title:'The South Street balconies',pano:'GUSZpByON9gytoCaje2aeQ',lat:42.3713797,lon:-71.1202665,x:-268.18,z:-42.20,heading:170,tilt:10,detail:'Stacked iron balconies project over the street-facing windows. The curved supports and the line of clipped junipers are visible from the pavement.'},
+ {id:'hicks',title:'The boundary beside Hicks House',pano:'6s5niCVSJu1kHXEAJXrJ_Q',lat:42.371552,lon:-71.1207113,x:-304.71,z:-61.34,heading:202,tilt:0,detail:'Square granite posts and low, weathered rails follow South Street past the clapboard service wing. A gap aligns with the side entrance.'}
+];
+const el=id=>document.getElementById(id),picker=el('view');
+for(const item of views)picker.add(new Option(item.title,item.id));
+if(views.some(v=>v.id===location.hash.slice(1)))picker.value=location.hash.slice(1);
+let phase='after';
+function updateModel(){
+ const v=views.find(v=>v.id===picker.value);
+ el('render').src='kirkland-annex-views/'+phase+'-'+v.id+'.webp';
+ el('render').alt=(phase==='after'?'Current':'Previous')+' game view of '+v.title;
+ el('model-caption').textContent=(phase==='after'?'Current':'Previous')+' model from the street camera’s approximate position and direction.';
+ for(const id of ['before','after'])el(id).setAttribute('aria-pressed',String(phase===id));
+}
+function updateView(){
+ const v=views.find(v=>v.id===picker.value);
+ const fallback={walk:'planning-bryan.webp',iron:'planning-residence.webp',entrance:'planning-bryan.webp',balcony:'south-street-oblique-2014.webp',hicks:'../kirkland/south-street-approach.webp'};
+ const direct='https://www.google.com/maps/@'+v.lat+','+v.lon+',0a,73.7y,'+v.heading+'h,'+(90+v.tilt)+'t/data=!3m4!1e1!3m2!1s'+v.pano+'!2e0?source=apiv3';
+ const image=el('photo');
+ el('photo-link').href=el('source').href=direct;
+ const googlePhoto=new URL('https://streetviewpixels-pa.googleapis.com/v1/thumbnail');
+ googlePhoto.search=new URLSearchParams({cb_client:'maps_sv.tactile',w:900,h:540,yaw:v.heading,pitch:v.tilt,thumbfov:85,panoid:v.pano});
+ image.alt='Google Street View of '+v.title;el('photo-credit').textContent='Imagery © Google';
+ image.onerror=()=>{
+  if(picker.value!==v.id)return;
+  image.onerror=null;image.alt='Archival context photograph of the Kirkland block';
+  image.src='../assets/references/kirkland-boundaries/'+fallback[v.id];
+  const photographer=v.id==='hicks'?'M2545 · CC BY 4.0':v.id==='balcony'?'Cambridge GIS · 2014':'Harvard University Planning and Project Management';
+  el('photo-credit').textContent='Archival view · '+photographer;
+ };
+ image.src=googlePhoto.href;
+ el('play').href='../?spot='+[v.x,v.z,v.heading,v.tilt,1.76,'walk'].join(',');
+ el('observed').textContent=v.detail;updateModel();
+}
+picker.onchange=()=>{history.replaceState(null,'','#'+picker.value);updateView()};
+for(const id of ['before','after'])el(id).onclick=()=>{phase=id;updateModel()};
+updateView();
+</script></main></body></html>

@@ -43,10 +43,11 @@ function playerDot(ctx,x,y,heading=0){
   ctx.fillStyle='#157f93';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.fill();ctx.stroke();ctx.restore();
 }
 
-export function createMap(canvas,world,places,{selected,player,visited,choose}){
+export function createMap(canvas,world,places,{selected,player,visited,choose,trail}){
   const [west,north,east,south]=world.meta.bounds;
   const bounds=world.meta.bounds,atlas=mapAtlas(world),ctx=canvas.getContext('2d');
   const points=places.map(place=>({place,point:localPoint(place)}));
+  let undiscovered=false;
   let selectedId=selected,photo=false,active=true,interacted=false,cameras=false,rows=[];
   let w=canvas.clientWidth,h=canvas.clientHeight;
   const initial=player||points.find(v=>v.place.id===selected)?.point||[0,0];
@@ -64,6 +65,7 @@ export function createMap(canvas,world,places,{selected,player,visited,choose}){
     const [left,top]=camera.toScreen(west,north),s=camera.scale;
     ctx.drawImage(atlas,left,top,(east-west)*s,(south-north)*s);
     if(photo&&aerial.naturalWidth){ctx.drawImage(aerial,left,top,(east-west)*s,(south-north)*s)}
+    if(trail)drawTrail(ctx,trail,p=>camera.toScreen(...p));
     const labels=[];
     function label(text,x,y,important){
       ctx.font=(important?'600 ':'')+'12px system-ui';const width=ctx.measureText(text).width+10;
@@ -74,6 +76,7 @@ export function createMap(canvas,world,places,{selected,player,visited,choose}){
     }
     const visible=[];
     for(const {place,point} of points){
+      if(undiscovered&&visited.has(place.id))continue;
       const [x,y]=camera.toScreen(...point);if(x<0||x>w||y<0||y>h)continue;
       ctx.beginPath();ctx.arc(x,y,place.id===selectedId?5:3.3,0,Math.PI*2);ctx.fillStyle=visited.has(place.id)?'#963d46':'#675c4f';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle='#fff';ctx.stroke();visible.push({x,y,place});
     }
@@ -117,16 +120,27 @@ export function createMap(canvas,world,places,{selected,player,visited,choose}){
     interacted=true;draw();
   };
   const observer=new ResizeObserver(draw);observer.observe(canvas);draw();
-  return {select(place){if(!points.some(v=>v.place.id===place.id))points.push({place,point:localPoint(place)});selectedId=place.id;camera.focus(localPoint(place),Math.max(camera.scale,interacted?1:1.2));draw()},destroy(){active=false;observer.disconnect();pointers.clear()}};
+  return {filterUnvisited(on){undiscovered=on;draw()},select(place){if(!points.some(v=>v.place.id===place.id))points.push({place,point:localPoint(place)});selectedId=place.id;camera.focus(localPoint(place),Math.max(camera.scale,interacted?1:1.2));draw()},destroy(){active=false;observer.disconnect();pointers.clear()}};
 }
 
 export function createMinimap(canvas,world){
   const atlas=mapAtlas(world),[west,north,east,south]=world.meta.bounds,sx=atlas.width/(east-west),sz=atlas.height/(south-north);
   const out=canvas.getContext('2d'),side=168,extent=220;
   canvas.width=canvas.height=side*2;out.scale(2,2);
-  return (x,z,heading)=>{
+  return (x,z,heading,trail)=>{
     out.fillStyle='#e7e5d7';out.fillRect(0,0,side,side);
     out.drawImage(atlas,(x-west-extent/2)*sx,(z-north-extent/2)*sz,extent*sx,extent*sz,0,0,side,side);
+    if(trail)drawTrail(out,trail,p=>[side/2+(p[0]-x)*side/extent,side/2+(p[1]-z)*side/extent]);
     playerDot(out,side/2,side/2,heading);
   };
+}
+
+function drawTrail(ctx,line,toScreen){
+  if(!line?.length)return;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();line.forEach((p,i)=>{const [x,y]=toScreen(p);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});
+  ctx.strokeStyle='#fff5e2';ctx.lineWidth=5.3;ctx.stroke();
+  ctx.strokeStyle='#ac4151';ctx.lineWidth=2.6;ctx.stroke();
+  const [x,y]=toScreen(line.at(-1));ctx.beginPath();ctx.arc(x,y,5.2,0,Math.PI*2);
+  ctx.fillStyle='#a52c41';ctx.fill();ctx.strokeStyle='#fffaf0';ctx.lineWidth=1.8;ctx.stroke();ctx.restore();
 }

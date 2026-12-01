@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ef"><meta name="description" content="Walk through Harvard Yard, the undergraduate Houses, and the streets of Cambridge in a free, photographic-reference-based 3D campus simulator."><title>Harvard Simulator — Explore Cambridge</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="game.css"><link rel="preload" as="image" href="assets/photos/title-lowell.webp"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ef"><meta name="description" content="Walk through Harvard Yard, the undergraduate Houses, and the streets of Cambridge in a free, photographic-reference-based 3D campus simulator."><title>Harvard Simulator — Explore Cambridge</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="walks.css"><link rel="preload" as="image" href="assets/references/yard-monuments/church-yard.webp"></head>
 <body>
 <main id="home" class="title-screen">
   <div class="title-landscape" aria-hidden="true"></div><div class="title-scrim" aria-hidden="true"></div>
@@ -9,7 +9,7 @@
     <button class="choose-start" data-action="map"><i data-icon="pin"></i> Choose starting point</button></div>
     <div id="boot-progress" role="status" hidden><progress id="boot-bar" value="0" max="100" aria-label="Loading campus"></progress><span id="boot-label">Loading campus…</span></div>
   </section>
-  <div class="title-bottom"><div class="title-credit"><i data-icon="pin"></i><span>Lowell House <b>·</b> Charles River</span></div><nav aria-label="Game information"><button data-action="guide">Field guide</button><a href="credits.html">Credits</a></nav></div>
+  <div class="title-bottom"><div class="title-credit" aria-label="Featured starting points"><button type="button" data-title-step="-1" aria-label="Previous featured starting point"><i data-icon="back"></i></button><span id="featured-start" aria-live="polite">Harvard Yard</span><button type="button" data-title-step="1" aria-label="Next featured starting point"><i data-icon="arrow"></i></button></div><nav aria-label="Game information"><button data-action="walks">Campus walks</button><button data-action="guide">Field guide</button><a href="credits.html">Credits</a></nav></div>
 </main>
 <section id="walk" aria-label="Campus simulator" hidden>
   <div id="viewport" tabindex="0" aria-label="3D campus. Move with WASD or the left thumb. Drag with the right thumb to look."></div>
@@ -17,6 +17,8 @@
   <div class="walk-tools"><button id="mode-toggle" data-action="mode" aria-label="Movement and camera" title="Movement and camera"><i data-icon="move"></i></button><button data-action="guide" aria-label="Field guide" title="Field guide (G)"><i data-icon="book"></i></button><button data-action="player" aria-label="Player settings" title="Player settings"><i data-icon="person"></i></button></div>
   <button class="mini-wrap" data-action="map" aria-label="Expand the campus minimap"><canvas id="mini-map"></canvas><span>↑ N</span></button>
   <div id="crosshair"></div><div id="joystick" hidden aria-hidden="true"><b></b></div>
+  <button id="walk-discovery" hidden><span class="walk-bearing" aria-hidden="true">↑</span><span class="walk-cue"><small></small><strong></strong><em></em></span></button>
+  <div id="arrival" aria-hidden="true"><span></span><strong></strong></div>
   <div class="quick-modes" aria-label="Movement shortcuts"><button data-quick-mode="run" aria-pressed="false">Run</button><button data-quick-mode="fly" aria-pressed="false">Fly</button><button data-quick-mode="web" aria-pressed="false">Web</button></div>
   <div class="touch-actions"><button id="touch-web" aria-label="Hold to attach a web" hidden>Hold web</button><div id="lift-controls" hidden><button data-lift="1" aria-label="Fly up">↑</button><button data-lift="-1" aria-label="Fly down">↓</button></div></div>
   <div class="walk-status"><span id="compass">N</span><span id="hint">WASD to walk · Drag to look · M for map</span></div>

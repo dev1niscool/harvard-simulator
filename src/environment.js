@@ -1,10 +1,9 @@
+import {addCanopy} from './canopy.js';
 import {addYardRopes} from './yard-lawns.js';
+import {isTheatreLawn,isOldYardLawn} from './yard-arrival.js';
 import {smithCourt,addSmithGarden} from './court-garden.js';
 
 // Surface coordinates, vegetation and furniture use local east/south meters.
-const TAU = Math.PI * 2;
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-
 function randomSequence(seed) {
   let state = seed >>> 0;
   return () => {
@@ -141,6 +140,7 @@ function paintKey(surface) {
 
 function addSurfaces(THREE, group, world, texture, geography, landscape) {
   const palette = {
+    yardTurf: ['yard-fescue',1.85,.103], theatrePath: ['theatre-aggregate',1.36,.104],
     lawn: ['lawn',5.5,0.013], asphalt: ['asphalt',5.0,0.032],
     sidewalk: ['sidewalk',3.4,0.085], gravel: ['gravel',3.6,0.091],
     pavers: ['pavers',2.5,0.094], path: ['gravel',3.9,0.089],
@@ -189,8 +189,11 @@ function addSurfaces(THREE, group, world, texture, geography, landscape) {
     polygon(THREE,batches[key],surface.ring,surface.holes,y,tile);
     if (key==='sidewalk' || key==='pavers') edge(curbs,surface.ring,y);
   }
-  for (const patch of landscape.lawns) polygon(THREE,batches.lawn,patch.ring,patch.holes,.103,5.5);
-  for (const patch of landscape.theatrePaths) polygon(THREE,batches.asphaltPath,patch.ring,patch.holes,.104,4.4);
+  for(const patch of landscape.lawns){
+    const key=isTheatreLawn(patch)||isOldYardLawn(patch)?'yardTurf':'lawn';
+    polygon(THREE,batches[key],patch.ring,patch.holes,.103,palette[key][1]);
+  }
+  for (const patch of landscape.theatrePaths) polygon(THREE,batches.theatrePath,patch.ring,patch.holes,.104,palette.theatrePath[1]);
   const measured = Boolean(world.surfaces?.length);
   for (const road of world.roads||[]) {
     const line=road.line;
@@ -235,67 +238,14 @@ function instanceGroup(THREE, group, geometry, material, instances, name, cast =
   group.add(mesh);
 }
 
-// Photographic-style, alpha-tested trees keep the holes between branches visible.
-// Both the visible material and its depth pass turn around the trunk's vertical axis.
-function faceTreeCamera(shader) {
-  shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>', `
-    vec3 horizontalRight = normalize(vec3(viewMatrix[0][0], 0.0, viewMatrix[2][0]));
-    vec4 treeCenter = modelMatrix * instanceMatrix[3];
-    vec3 offset = horizontalRight * position.x * instanceMatrix[0][0]
-                + vec3(0.0, position.y * instanceMatrix[1][1], 0.0);
-    vec4 mvPosition = viewMatrix * vec4(treeCenter.xyz + offset, 1.0);
-    gl_Position = projectionMatrix * mvPosition;
-  `);
-}
-
-function addPlanting(THREE,group,world,texture) {
-  const random=randomSequence(1891), tiles=new Map(), shadows=[], object=new THREE.Object3D();
-  const geometry=new THREE.PlaneGeometry();
-  const names=['tree-green','tree-elm','tree-amber'];
-  const materials=names.map(name=>{
-    const map=texture(name,false);
-    const material=new THREE.MeshBasicMaterial({map,alphaTest:.38,side:THREE.DoubleSide});
-    material.onBeforeCompile=faceTreeCamera;
-    const depth=new THREE.MeshDepthMaterial({map,alphaTest:.4,depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide});
-    depth.onBeforeCompile=faceTreeCamera;
-    return {material,depth};
+function addTreeContactShadows(THREE,group,trees){
+  if(!trees.length)return;
+  const object=new THREE.Object3D();
+  const shadows=trees.map(({x,z,radius})=>{
+    object.position.set(x,.113,z);object.rotation.set(-Math.PI/2,0,0);object.scale.set(radius*1.15,radius*.89,1);
+    object.updateMatrix();return {matrix:object.matrix.clone()};
   });
-  for(let i=0;i<(world.trees||[]).length;i++) {
-    const [x,z]=world.trees[i], info=world.treeData?.[i]||{};
-    const diameter=clamp(Number(info.diameter)||9+19*random(),2,60);
-    const byTrunkHeight=4.2+.43*diameter, byTrunkWidth=2.25+.33*diameter;
-    const height=info.height ? .62*byTrunkHeight+.38*info.height : byTrunkHeight;
-    const width=info.radius ? .62*byTrunkWidth+.38*info.radius*2 : byTrunkWidth;
-    const h=clamp(height,4.5,17.8)*(.91+random()*.18);
-    const w=clamp(width,2.9,12.8)*(.88+random()*.18);
-    const tileX=Math.floor(x/210)*210+105, tileZ=Math.floor(z/210)*210+105;
-    const key=tileX+','+tileZ;
-    if(!tiles.has(key))tiles.set(key,{x:tileX,z:tileZ,sets:[[],[],[]]});
-    const roll=random(), amber=/maple|sweetgum|cherry|oak/i.test(info.species||'')?.15:.055;
-    const variant=roll<amber?2:roll<.50?1:0;
-    const brightness=.82+random()*.28, mirrored=random()<.5?-1:1;
-    const color=new THREE.Color().setRGB(brightness*(.95+.10*random()),brightness,brightness*(.89+.13*random()));
-    object.position.set(x-tileX,h*.481+.07,z-tileZ);object.rotation.set(0,0,0);object.scale.set(mirrored*w,h,1);object.updateMatrix();
-    tiles.get(key).sets[variant].push({matrix:object.matrix.clone(),color});
-    object.position.set(x,.112,z);object.rotation.set(-Math.PI/2,0,0);object.scale.set(w*.49,w*.38,1);object.updateMatrix();
-    shadows.push({matrix:object.matrix.clone()});
-  }
-  for(const tile of tiles.values()) {
-    tile.sets.forEach((items,id)=>{
-      if(!items.length)return;
-      const {material,depth}=materials[id];
-      const mesh=new THREE.InstancedMesh(geometry,material,items.length);
-      mesh.position.set(tile.x,0,tile.z);mesh.name='Tree crowns and trunks · '+names[id];
-      items.forEach(({matrix,color},i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,color);});
-      mesh.computeBoundingSphere();mesh.boundingSphere.radius+=14;mesh.customDepthMaterial=depth;mesh.castShadow=true;
-      let ready=false;
-      mesh.onBeforeRender=renderer=>{
-        if(!ready && material.map.image) {ready=true;renderer.shadowMap.needsUpdate=true;}
-      };
-      group.add(mesh);
-    });
-  }
-  if(!shadows.length)return;
+  const geometry=new THREE.PlaneGeometry();
   const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
   const context=canvas.getContext('2d'), gradient=context.createRadialGradient(32,32,0,32,32,32);
   gradient.addColorStop(0,'rgba(27,32,25,.51)');gradient.addColorStop(.31,'rgba(31,40,30,.30)');gradient.addColorStop(1,'rgba(29,38,29,0)');
@@ -419,7 +369,7 @@ function addFurniture(THREE, group, world, geography) {
   instanceGroup(THREE,group,box,iron,supports,'Bench frames');
 }
 
-export async function addEnvironment(THREE,scene,world) {
+export async function addEnvironment(THREE,scene,world,compact=false) {
   const group=new THREE.Group();
   group.name='Cambridge landscape';
   const textures=new Map(), loader=new THREE.TextureLoader();
@@ -446,8 +396,10 @@ export async function addEnvironment(THREE,scene,world) {
     addSmithGarden(THREE,group,smith);
   }
   addSurfaces(THREE,group,world,texture,geography,landscape);
-  addYardRopes(THREE,group,landscape.lawns);
-  addPlanting(THREE,group,world,texture);
+  addYardRopes(THREE,group,landscape.lawns,world,texture);
+  const canopy=addCanopy(THREE,group,world,texture,compact);
+  addTreeContactShadows(THREE,group,canopy.data);
+  scene.userData.updateCanopy=canopy.update;
   addFurniture(THREE,group,world,geography);
   scene.add(group);
   return group;

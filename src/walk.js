@@ -1,4 +1,8 @@
+import {measureRenderer,surveyFurniture} from './render-budget.js';
+import {campusLife} from './campus-life.js';
+import {cambridgeSun} from './cambridge-light.js';
 import {createEveningLights} from './lamps.js';
+import {createCampusSound} from './campus-sound.js';
 import {createPlayer} from './player.js';
 import {addSquareLandmarks} from './square-landmarks.js';
 import {createGroundMotion,standingHeight} from './ground-motion.js';
@@ -22,14 +26,16 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     THREE.DefaultLoadingManager.setURLModifier(url=>{
       if(!url.startsWith(assets))return url;
       const path=url.slice(assets.length);
-      if(path==='ground.jpg'||path==='environment/terrain.webp'||/^textures\/facade-street-[a-z-]+\.webp$/.test(path)){
+      if(path==='ground.jpg'||path==='environment/terrain.webp'||/^environment\/canopy-(bark|boughs|distance)\.webp$/.test(path)||/^textures\/facade-street-[a-z-]+\.webp$/.test(path)){
         return assets+'compact/'+path.replace(/\.jpg$/,'.webp');
       }
       return url;
     });
   }
   const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(compact?1.25:1.5,window.devicePixelRatio));
+  const maxRatio=Math.min(compact?1.25:1.5,window.devicePixelRatio);
+  renderer.setPixelRatio(maxRatio);
+  const timing=measureRenderer(renderer,maxRatio),budget=timing.budget;
   renderer.setClearColor(0xb4d5e8);
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -45,12 +51,22 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   Object.assign(sun.shadow.camera,{left:-118,right:118,top:118,bottom:-118,near:1,far:490});
   sun.shadow.normalBias=.045;sun.shadow.bias=-.00016;
   scene.add(sun,sun.target);
+  const skyPhotograph=new THREE.TextureLoader().load(new URL('../assets/environment/radcliffe-sky.webp',import.meta.url).href);
+  skyPhotograph.wrapS=THREE.RepeatWrapping;
   const sky=new THREE.Mesh(new THREE.SphereGeometry(1500,32,16),new THREE.ShaderMaterial({
-    side:THREE.BackSide,depthWrite:false,uniforms:{dusk:{value:0}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec3 v; uniform float dusk;
-    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-    float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-    void main(){vec3 d=normalize(v);float h=max(d.y,0.);vec3 c=mix(vec3(.69,.80,.82),vec3(.19,.46,.71),pow(h,.54));vec2 p=d.xz/max(.10,h)*2.;float n=.47*noise(p)+.26*noise(p*2.1)+.15*noise(p*4.2)+.08*noise(p*8.3)+.04*noise(p*17.);float cloud=smoothstep(.50,.75,n)*smoothstep(.04,.26,h);c=mix(c,vec3(.93,.93,.87),cloud*.53);vec3 evening=mix(vec3(.80,.53,.43),vec3(.092,.125,.26),pow(h,.43)); evening=mix(evening,vec3(.46,.37,.47),cloud*.42); gl_FragColor=vec4(mix(c,evening,dusk),1.);}`
+    side:THREE.BackSide,depthWrite:false,uniforms:{dusk:{value:0},night:{value:0},clouds:{value:skyPhotograph},azimuth:{value:Math.atan2(-100,-115)},sunHeight:{value:.88}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`varying vec3 v; uniform float dusk; uniform float night; uniform sampler2D clouds; uniform float azimuth; uniform float sunHeight;
+    void main(){
+      vec3 d=normalize(v); float h=max(d.y,0.); float angle=asin(clamp(h,0.,1.));
+      float sun=clamp(sunHeight,.18,1.32), original=1.02;
+      float sampleAngle=angle<sun?original*angle/sun:original+(angle-sun)*(1.570796-original)/(1.570796-sun);
+      vec2 uv=vec2(fract(.185+(atan(d.x,-d.z)-azimuth)/6.283185),clamp(sampleAngle/1.570796,0.,1.));
+      vec3 day=texture2D(clouds,uv).rgb;
+      float cloud=clamp((day.r-day.b*.82)*4.,0.,1.);
+      vec3 evening=mix(vec3(.80,.53,.43),vec3(.092,.125,.26),pow(h,.43))+vec3(.06,.035,.05)*cloud;
+      vec3 midnight=mix(vec3(.19,.205,.27),vec3(.034,.054,.115),pow(h,.36));
+      gl_FragColor=vec4(mix(mix(day,evening,dusk),midnight,night),1.);
+    }`
   }));
   scene.add(sky);
   const materials=THREE.DefaultLoadingManager;
@@ -64,7 +80,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   try{
     onProgress('Laying out streets and paths…',37);
     await new Promise(requestAnimationFrame);
-    await addEnvironment(THREE,scene,world);
+    await addEnvironment(THREE,scene,world,compact);
     addPusey(THREE,scene);
     const landscape=new Set(scene.children);
     onProgress('Placing buildings and landmarks…',57);
@@ -78,10 +94,14 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   }
   await ready;
   materials.onProgress=undefined;
-  const navigation=makeNavigator(world),keys=new Set();
+  const navigation=makeNavigator(world),keys=new Set(),sound=createCampusSound(world);
   const section=document.querySelector('#walk'),hint=document.querySelector('#hint'),modeLabel=document.querySelector('#mode-label');
   const collision=createCampusCollision(THREE,scene,world,puseyGround);
   const player=createPlayer(THREE,scene,camera,collision),peers=new Map(),lamps=createEveningLights(THREE,scene);
+  const pedestrians=campusLife(THREE,scene,world,navigation,collision);
+  const visibleFurniture=surveyFurniture(THREE,scene);
+  let showPeople=true,liveTime=false,lightMinute=-1;
+  const sunlight=new THREE.Vector3(-100,185,115);
   const swing=createSwing(THREE,scene,world,null,message=>{hint.textContent=message},collision);
   const flight=createFlight(THREE,collision);
   const land=makeNavigator({...world,buildings:[]});
@@ -127,7 +147,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   window.addEventListener('keydown',e=>key(e,true));
   window.addEventListener('keyup',e=>key(e,false));
   window.addEventListener('blur',()=>{clearInput();pointer=null;dirty=true});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput()});
+  document.addEventListener('visibilitychange',()=>{budget.resetTiming();previous=performance.now();if(document.hidden)clearInput()});
   view.addEventListener('contextmenu',e=>e.preventDefault());
   view.addEventListener('pointerdown',e=>{
     if(!active||paused||e.pointerType==='touch')return;
@@ -164,6 +184,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     if(Number.isFinite(heading))yaw=-(heading%360)*Math.PI/180;
     if(Number.isFinite(tilt))pitch=THREE.MathUtils.clamp(tilt*Math.PI/180,-1.42,1.42);
     camera.rotation.set(pitch,yaw,0,'YXZ');lastStatus=0;dirty=true;
+    sound.update(x,y,z,-yaw,mode,!!scene.userData.dusk);
     return [x,z];
   }
   function teleportPoint(x,z,heading,tilt){
@@ -206,14 +227,39 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     if(fallback)setMode(knownMode&&y==null?spot.mode:'walk');
     return fallback;
   }
-  let dirty=true,lastDraw=null;
+  let dirty=true,lastDraw=null,lastCompactCrowns=false;
+  const lightTint=new THREE.Color();
+  function lighting(twilight,night,windows){
+    if(scene.userData.dusk!==windows){
+      scene.userData.dusk=windows;scene.userData.setWindowDusk?.(windows);lamps.set(windows);
+    }
+    sky.material.uniforms.azimuth.value=Math.atan2(sunlight.x,-sunlight.z);
+    sky.material.uniforms.sunHeight.value=Math.asin(sunlight.y/sunlight.length());
+    sky.material.uniforms.dusk.value=twilight;sky.material.uniforms.night.value=night;
+    function mix(color,day,dusk,dark){color.set(day).lerp(lightTint.set(dusk),twilight).lerp(lightTint.set(dark),night)}
+    mix(ambient.color,0xf4f8ff,0xa6b6e1,0x99afe0);mix(ambient.groundColor,0x899486,0x685755,0x514a51);
+    mix(sun.color,0xffefdb,0xffb47b,0xaebce0);mix(scene.fog.color,0xbfced0,0x8f818e,0x414b61);
+    ambient.intensity=(1.78-1.06*twilight)*(1-.24*night);
+    sun.intensity=(2.1-1.04*twilight)*(1-.76*night);
+    shadowX=Infinity;dirty=true;renderer.shadowMap.needsUpdate=true;
+  }
+  function liveLighting(){
+    const now=new Date(),minute=Math.floor(now.valueOf()/60000);if(minute===lightMinute)return;
+    lightMinute=minute;const solar=cambridgeSun(now);
+    const twilight=1-THREE.MathUtils.smoothstep(solar.altitude,-2,18);
+    const night=1-THREE.MathUtils.smoothstep(solar.altitude,-14,-2);
+    if(solar.up>0)sunlight.set(solar.east,Math.max(.13,solar.up),solar.south).normalize().multiplyScalar(250);
+    else sunlight.set(-98,80,115);
+    lighting(twilight,night,solar.altitude<4);
+  }
   THREE.DefaultLoadingManager.onLoad=()=>{dirty=true;renderer.shadowMap.needsUpdate=true};
   function resize(){dirty=true;if(!view.clientWidth)return;renderer.setSize(view.clientWidth,view.clientHeight);camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();}
   window.addEventListener('resize',resize);
   function tick(t){
     if(!active)return;
     const dt=Math.max(0,Math.min(.65,(t-previous)/1000));previous=t;
-    if(!paused){
+    if(!paused&&!document.hidden){
+      timing.frame(t);
       let forward=stickForward+Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));
       let side=stickSide+Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
       const magnitude=Math.hypot(side,forward);if(magnitude>1){side/=magnitude;forward/=magnitude}
@@ -232,8 +278,9 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
         teleportPoint(...safeGround);x=camera.position.x;z=camera.position.z;
       }else if(navigation.open(x,z)&&puseyOpen(x,z))safeGround=[x,z];
       camera.rotation.set(pitch,yaw,0,'YXZ');swing.draw(camera);
+      if(liveTime)liveLighting();
       if(Math.hypot(x-shadowX,z-shadowZ)>45){
-        shadowX=x;shadowZ=z;sun.target.position.set(x,0,z);sun.position.set(x-100,scene.userData.dusk?49:185,z+115);
+        shadowX=x;shadowZ=z;sun.target.position.set(x,0,z);sun.position.set(x+sunlight.x,sunlight.y,z+sunlight.z);
         renderer.shadowMap.needsUpdate=true;
       }
       sky.position.copy(camera.position);
@@ -249,12 +296,20 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
               const sq=(ax+k*vx-x)**2+(az+k*vz-z)**2;if(sq<nearest){nearest=sq;label=road.name;}}
           }
         }
+        sound.update(x,camera.position.y,z,-yaw,mode,!!scene.userData.dusk);
         onPosition(label,['N','NE','E','SE','S','SW','W','NW'][((Math.round(-yaw/(Math.PI/4))%8)+8)%8],x,z,-yaw);lastStatus=t;
       }
+      const moved=lastDraw&&(camera.position.y!==lastDraw.y||x!==lastDraw.x||z!==lastDraw.z||yaw!==lastDraw.yaw||pitch!==lastDraw.pitch);
+      const quality=budget.setting(t,moved);
+      if(renderer.getPixelRatio()!==quality.ratio){renderer.setPixelRatio(quality.ratio);dirty=true}
+      if(lastCompactCrowns!==quality.compactCrowns){lastCompactCrowns=quality.compactCrowns;dirty=true}
+      if(pedestrians.update(t,x,camera.position.y,z,showPeople,budget.peopleInterval))dirty=true;
       for(const avatar of peers.values())if(avatar.interpolate(t))dirty=true;
-      if(dirty||!lastDraw||camera.position.y!==lastDraw.y||x!==lastDraw.x||z!==lastDraw.z||yaw!==lastDraw.yaw||pitch!==lastDraw.pitch){
+      if(dirty||!lastDraw||moved){
+        scene.userData.updateCanopy?.(x,camera.position.y,z,!!scene.userData.dusk,quality.compactCrowns);
         scene.userData.updateWindowDetail?.(x,camera.position.y,z);lamps.update(x,camera.position.y,z,view.clientHeight);
-        renderer.render(scene,player.getCamera(mode,t));
+        const renderCamera=player.getCamera(mode,t);visibleFurniture(renderCamera,quality.compactCrowns);
+        timing.begin();renderer.render(scene,renderCamera);timing.end(t);
         lastDraw={x,y:camera.position.y,z,yaw,pitch};dirty=false;
       }
     }
@@ -267,10 +322,12 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       setMode('walk');
       const spawn=teleportPoint(x,z,place.heading,place.pitch??2.3);
       if(!spawn)throw Error('No safe starting point near '+place.name);
-      previous=performance.now();paused=false;
+      previous=performance.now();paused=false;lastDraw=null;budget.resetTiming();
+      sound.setActive(true);
       resize();if(!active){active=true;frame=requestAnimationFrame(tick);}
       view.focus({preventScroll:true});
     },
+    sound,
     setPeers(roster){
       if(!roster.length&&!peers.size)return;
       const present=new Set(roster.map(p=>p.key));
@@ -284,13 +341,11 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       }
     },
     setPlayer(profile){
-      player.setProfile(profile);dirty=true;
-      if(scene.userData.dusk===profile.dusk)return;
-      scene.userData.dusk=profile.dusk;scene.userData.setWindowDusk?.(profile.dusk);lamps.set(profile.dusk);
-      const dusk=profile.dusk;sky.material.uniforms.dusk.value=dusk?1:0;
-      ambient.color.set(dusk?0xa6b6e1:0xf4f8ff);ambient.groundColor.set(dusk?0x685755:0x899486);ambient.intensity=dusk?.72:1.78;
-      sun.color.set(dusk?0xffb47b:0xffefdb);sun.intensity=dusk?1.06:2.1;scene.fog.color.set(dusk?0x8f818e:0xbfced0);
-      shadowX=Infinity;renderer.shadowMap.needsUpdate=true;
+      player.setProfile(profile);dirty=true;showPeople=profile.people!==false;
+      const wasLive=liveTime;liveTime=profile.liveTime===true;
+      if(liveTime){if(!wasLive)lightMinute=-1;liveLighting();return}
+      if(!wasLive&&scene.userData.dusk===profile.dusk)return;
+      sunlight.set(-100,profile.dusk?49:185,115);lighting(profile.dusk?1:0,0,profile.dusk);
     },
     toggle(){if(active&&!paused)setMode(mode==='web'?groundMode:'web')},
     setMode,getMode:()=>mode,teleportPoint,restoreView,look,setWebHeld,
@@ -304,8 +359,8 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     setVertical(value){if(active&&!paused)stickUp=THREE.MathUtils.clamp(Number(value)||0,-1,1)},
     raycast:(origin,direction,range)=>collision.raycast(origin,direction,range),
     viewState(){return {x:camera.position.x,y:camera.position.y,z:camera.position.z,heading:(-yaw*180/Math.PI%360+360)%360,pitch:pitch*180/Math.PI,mode,speed}},
-    pause(value){paused=value;clearInput();dirty=true},
-    leave(){swing.reset();flight.reset();active=false;clearInput();cancelAnimationFrame(frame)},
+    pause(value){paused=value;budget.resetTiming();previous=performance.now();sound.setActive(active&&!value);clearInput();dirty=true},
+    leave(){swing.reset();flight.reset();active=false;sound.setActive(false);clearInput();cancelAnimationFrame(frame)},
     position(){return [camera.position.x,camera.position.z]}
   };
 }

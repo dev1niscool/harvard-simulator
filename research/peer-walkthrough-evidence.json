@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-01",
+  "sites": [
+    {
+      "name": "Berkeley Simulator",
+      "url": "https://berkeley-simulator.pages.dev/",
+      "creatorHandleAsSupplied": "@rikh1l",
+      "interactions": [
+        "Entered Sather Gate, switched from walking to flying.",
+        "Opened M map with nearby fountain, steps and building entries."
+      ],
+      "openingCapture": {
+        "producer": "Playwright in Chromium, desktop and emulated touch sessions; a separate short loading capture was used for the HTTP archive.",
+        "originalResponseCount": 40,
+        "reviewedResponseCount": 23,
+        "originalSha256": "3036db71a83e7187d1f9fe6730eb30cc50df85a34c71e881fcd044bf8f8f2bec",
+        "reviewedSha256": "4dd6eed0b099b3a75eadaee0959794bfafad9b4b4177072d6d12a109a6f6edd3",
+        "reaVersion": "7.0.0",
+        "reaCaptureEvidence": "ev_2b6f80972ae9ade9ad448b96262ea25526907886e8f2bc59cddf66b4b59901a6",
+        "exampleFirstPartyResourcePaths": [
+          "/",
+          "/assets/fonts/inter-latin-wght.woff2",
+          "/assets/index-B7mobtp9.js",
+          "/assets/rolldown-runtime-B0fFmPBj.js",
+          "/assets/three.core-BIKXYNGZ.js",
+          "/assets/three.module-BVZi-vhH.js",
+          "/assets/noise-DBExMyH2.js",
+          "/assets/BufferGeometryUtils-rweEemR3.js"
+        ]
+      }
+    },
+    {
+      "name": "Yale Simulator",
+      "url": "https://yale-walk-flow.base44.app/",
+      "creatorHandleAsSupplied": "@alanwu379",
+      "interactions": [
+        "Opened both start screens, entered Old Campus and rode the bicycle.",
+        "Opened campus directory and read Travel and Guide cards on a phone viewport."
+      ],
+      "openingCapture": {
+        "producer": "Playwright in Chromium, desktop and emulated touch sessions; a separate short loading capture was used for the HTTP archive.",
+        "originalResponseCount": 12,
+        "reviewedResponseCount": 12,
+        "originalSha256": "9aeae84b1a718e7beda5ff0089d6f72261e8834fda7c0da432a227def07c9c3e",
+        "reviewedSha256": "9aeae84b1a718e7beda5ff0089d6f72261e8834fda7c0da432a227def07c9c3e",
+        "reaVersion": "7.0.0",
+        "reaCaptureEvidence": "ev_aa611cf4c21324f1a9916c57c7b2316554d15b474e882d0af88fdb6b67019933",
+        "exampleFirstPartyResourcePaths": [
+          "/",
+          "/assets/index-BeGcnrYd.css",
+          "/assets/index-DqzSG82q.js",
+          "/assets/routes-DHAJvCkW.js",
+          "/static/js/badge.js",
+          "/api/app-logs/6b0cf8a6441e65e11a36c4bb/log-user-in-app/home",
+          "/api/apps/6b0cf8a6441e65e11a36c4bb/analytics/track/batch"
+        ]
+      }
+    },
+    {
+      "name": "Find the Owl",
+      "url": "https://www.findtheowl.dev/",
+      "creatorHandleAsSupplied": "@haileyhmt",
+      "interactions": [
+        "Selected seasons, lighting, detail and audio.",
+        "Entered the WebGPU world, confirmed pointer capture and toggled M."
+      ],
+      "openingCapture": {
+        "producer": "Playwright in Chromium, desktop and emulated touch sessions; a separate short loading capture was used for the HTTP archive.",
+        "originalResponseCount": 4,
+        "reviewedResponseCount": 4,
+        "originalSha256": "62dc4e45b67e4a33bb55332fa6eebfa5889acf97e7c75506db666296881c76d1",
+        "reviewedSha256": "62dc4e45b67e4a33bb55332fa6eebfa5889acf97e7c75506db666296881c76d1",
+        "reaVersion": "7.0.0",
+        "reaCaptureEvidence": "ev_c2945baa319f65d324cca1d90e21ff46ebe31b9b465ded9d1e1e7521682f133b",
+        "exampleFirstPartyResourcePaths": [
+          "/"
+        ]
+      }
+    },
+    {
+      "name": "Vanderbilt Simulator",
+      "url": "https://vanderbiltsimulator.com/",
+      "creatorHandleAsSupplied": "@sefika_ozturk_",
+      "interactions": [
+        "Entered late-November Nashville and walked by Kirkland Hall.",
+        "Opened the map on a touch viewport."
+      ],
+      "openingCapture": {
+        "producer": "Playwright in Chromium, desktop and emulated touch sessions; a separate short loading capture was used for the HTTP archive.",
+        "originalResponseCount": 7,
+        "reviewedResponseCount": 7,
+        "originalSha256": "63158c57ef56d9cb44f8840e35cb26d765aa49923546bec09443fafc390e1716",
+        "reviewedSha256": "63158c57ef56d9cb44f8840e35cb26d765aa49923546bec09443fafc390e1716",
+        "reaVersion": "7.0.0",
+        "reaCaptureEvidence": "ev_abc6f7722bfeb4ef830981ea2926d7fbaf9753463344e9c029fd20e92322bf08",
+        "exampleFirstPartyResourcePaths": [
+          "/"
+        ]
+      }
+    },
+    {
+      "name": "UT Dallas Simulator",
+      "url": "https://utdsimulator.vercel.app/",
+      "creatorHandleAsSupplied": "@abd4laTX",
+      "interactions": [
+        "Entered the Campus Mall, cycled, and observed the discovery of Chess Plaza.",
+        "Opened the map and selected its Not visited filter."
+      ],
+      "openingCapture": {
+        "producer": "Playwright in Chromium, desktop and emulated touch sessions; a separate short loading capture was used for the HTTP archive.",
+        "originalResponseCount": 14,
+        "reviewedResponseCount": 14,
+        "originalSha256": "24194e79e9c5a4a08de0f622adccb57943f526b41d05f309fd002d9351abc934",
+        "reviewedSha256": "24194e79e9c5a4a08de0f622adccb57943f526b41d05f309fd002d9351abc934",
+        "reaVersion": "7.0.0",
+        "reaCaptureEvidence": "ev_d0ff93f406801e7c18280f0782bf55c6094c2fa4b5d2af330c99679eaff78bba",
+        "exampleFirstPartyResourcePaths": [
+          "/",
+          "/style.css",
+          "/vendor/three.module.min.js",
+          "/src/main.js",
+          "/src/data.js",
+          "/src/world.js",
+          "/src/sky.js",
+          "/src/avatar.js"
+        ]
+      }
+    }
+  ]
+}

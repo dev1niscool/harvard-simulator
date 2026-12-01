@@ -1,0 +1,21 @@
+# The walk from Mill Street to the Charles
+
+The public path between Gore Hall and Standish Hall crosses two different iron gates. At Mill Street the curved wall, black-and-green acanthus, Winthrop shield, house name tablet and acorn-shaped finials mark the entrance to Kaneb Courtyard. At Memorial Drive, a gold panther, the year 1914 and stone urns identify the Fly Club Gate. The through-walk is open in the simulator. Winthrop House documents the hours of the real gate. [Winthrop House history](https://winthrop.harvard.edu/history) · [Courtyards](https://winthrop.harvard.edu/courtyards) · [Gate photographs](../assets/references/river-streets/sources.json)
+
+The two outer river courts have their own fences. At Gore, pairs of limestone piers carry small brick diamonds below the stone shields. At Standish, the main piers are exposed brick, with globes and limestone shields. Contemporary winter photographs and street panoramas give different views of these boundaries. The simulation shows open leaves for a continuous walk. Inside the public Fly Club Gate, inverted-U racks occupy the two sides of the approach. The two parked bicycles illustrate how the racks are used. A frontal photograph is registered to the 32.4 m Standish courtyard elevation. The projecting middle pavilion carries three individual iron balconies and a carved pediment above the fanlit green door. Sash, sills, jambs and the steps project or recede from the wall in the simulation. [Harvard Gazette](https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/) · [Street camera records](../assets/references/river-streets/street-observations.json)
+
+At Eliot, Memorial Drive meets an ashlar arch with a curved pediment and central cartouche. Brick wings with recessed niches join the arch to the iron screen. A 1931 drawing shows the complete elevation, a 2018 geolocated photograph establishes its depth and materials, and Harvard's 2020 close photograph shows the gate’s radial fanlight. The street panoramas captured during Eliot’s renewal show construction hoarding. This model represents the documented permanent entrance before the renewal. [Original architectural plate, page 223](https://www.usmodernist.org/AM/AM-1931-10.pdf#page=53) · [2018 street frame](https://kartaview.org/details/1305171/549/track-info) · [2020 photograph](https://www.cambridgema.gov/-/media/files/cdd/planning/towngown/tg2020/town_gown_2020_harvard.pdf#page=20) · [Eliot renewal](https://construction.harvard.edu/current-projects/harvard-undergrad-house-renewal/eliot-house-2/)
+
+## Geometry and verification
+
+| Entrance | Model centre, metres east and south of the campus origin | Alignment evidence |
+| --- | --- | --- |
+| Winthrop Gate, Mill Street | −188.65, 50.86 | OSM gate 9152454122, walls 990472878 and 990472879, Cambridge fence survey |
+| Fly Club Gate, Memorial Drive | −192.77, 95.49 | OSM gate 9152445195 and wing walls 1299385615 and 1299385616, Cambridge fence survey |
+| Gore courtyard | −147.03, 110.34 | Gore colonnade axis and OSM 990472881 |
+| Standish courtyard | −231.42, 102.53 | Street photograph and OSM 990472880 |
+| Eliot House river gate | −353.70, 125.47 | Gap between Cambridge surveyed fence runs. OSM 9322361876 locates the entrance |
+
+Pier positions and alignments follow the city survey and OpenStreetMap. Heights, scroll profiles, masonry widths and the positions of individual racks are visual estimates. All five openings admit the player’s swept body. Contact checks catch both flanking piers on every gate. The main three overheads are solid. The arms and gold animal are small photographic details on a three-dimensional frame. The gate leaves, scrollwork, pickets, urns, wings, arches, masonry recesses and bike stands all have geometry. [Cambridge fence polylines](https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Fences) · [OpenStreetMap](https://www.openstreetmap.org/?mlat=42.37015&mlon=-71.11935#map=18/42.37015/-71.11935)
+
+[Photographs and game views](river-gate-comparison.webp) · [Inside Kaneb and the river courtyards](river-courtyard-views.webp) · [Standish Hall entrance comparison](standish-courtyard-comparison.webp) · [Source photographs and adaptations](../assets/references/river-streets/sources.json)

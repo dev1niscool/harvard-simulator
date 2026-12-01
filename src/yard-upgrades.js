@@ -31,8 +31,8 @@ export function dormWallProfile(building) {
   const p=profiles[building.id];
   if (!p) return null;
   const spans=new Map();
-  const courtyard=building.id==='318-21'?matthewsCourtyardWall(building.ring):null;
-  return {material:'../dorms/'+p[0], height:p[1], courtyard, uv(point, tx, tz) {
+  const elevations=building.id==='318-21'?[matthewsWall(building.ring,283,'matthews-courtyard'),matthewsWall(building.ring,103,'matthews-east')]:[];
+  return {material:'../dorms/'+p[0], height:p[1], elevations, uv(point, tx, tz) {
     const key=Math.round(Math.atan2(tz,tx)*90);
     let range=spans.get(key);
     if (!range) {
@@ -105,17 +105,17 @@ function drawPolygon(builder,material,color,points,uv) {
 
 // A survey triangle can run from the slab to the ridge. Split at the eaves
 // so the stories stay level and the brick gable above them remains separate.
-function matthewsCourtyardWall(ring) {
-  const a=283*Math.PI/180, ux=Math.cos(a),uz=Math.sin(a), nx=Math.sin(a),nz=-Math.cos(a);
+function matthewsWall(ring,heading,name) {
+  const a=heading*Math.PI/180, ux=Math.cos(a),uz=Math.sin(a), nx=Math.sin(a),nz=-Math.cos(a);
   const sizes=ring.map(([x,z])=>x*ux+z*uz),low=Math.min(...sizes),span=Math.max(...sizes)-low;
-  return {material:'../dorms/matthews-courtyard',uv:p=>[1-(p[0]*ux+p[2]*uz-low)/span,p[1]/16.2],faces([a,b,c]){
+  return {material:'../dorms/'+name,uv:p=>[1-(p[0]*ux+p[2]*uz-low)/span,p[1]/16.2],faces([a,b,c]){
     const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],ex=c[0]-a[0],ey=c[1]-a[1],ez=c[2]-a[2];
     const x=dy*ez-dz*ey,z=dx*ey-dy*ex;
     return x*nx+z*nz>Math.hypot(x,z)*.94;
   }};
 }
 export function drawDormWall(builder,profile,points,tx,tz) {
-  const wall=profile.courtyard?.faces(points)?profile.courtyard:profile;
+  const wall=profile.elevations.find(elevation=>elevation.faces(points))||profile;
   const uv=p=>wall.uv(p,tx,tz);
   if(Math.max(...points.map(p=>p[1]))<=profile.height+.025){
     drawPolygon(builder,wall.material,0xffffff,points,uv);
@@ -300,10 +300,11 @@ function masonryBands(B,mesh,heights,color) {
 }
 // The tour faces east across the lawn between Straus and Matthews, toward
 // two Gothic porches flanking separate pierced-brick terrace walls.
-function matthewsCourt(B,building,walls) {
-  const F=entranceFrame(walls,building.ring,283,.5);if(!F)return;
+function matthewsCourt(B,building,walls,heading) {
+  const east=heading===103;
+  const F=entranceFrame(walls,building.ring,heading,.5);if(!F)return;
   for(const sign of [-1,1]) {
-    const door=entranceFrame(walls,building.ring,283,.5+sign*.242);
+    const door=entranceFrame(walls,building.ring,heading,.5+sign*(east?.20:.242));
     if(door){
       const y=.80,spring=3.50,depth=2.38;
       box(B,door,0,.02,1.2,3.9,y,2.40,C.stone);
@@ -339,7 +340,7 @@ function matthewsCourt(B,building,walls) {
       }
       box(B,door,0,6.05,depth-.2,.24,.30,.28,C.shade);
     }
-    const center=sign*6.89,width=9.10,depth=2.42;
+    const center=sign*(east?5.83:6.89),width=east?7.65:9.10,depth=2.42;
     box(B,F,center,.03,1.31,width, .82,2.60,C.red);
     box(B,F,center,.62,depth,width,.15,.47,C.shade);
     box(B,F,center,.84,depth,width,.14,.42,C.stone);
@@ -350,7 +351,7 @@ function matthewsCourt(B,building,walls) {
     }
     box(B,F,center,1.43,depth,width+.10,.16,.47,C.shade);
     for(const tip of [-1,1])box(B,F,center+tip*width/2,.02,depth,.36,1.55,.47,C.red);
-    const bay=entranceFrame(walls,building.ring,283,.5+sign*.114);
+    const bay=entranceFrame(walls,building.ring,heading,.5+sign*(east?.103:.114));
     if(bay){
       gableDetails(B,bay,'matthews');
       for(const y of [8.32,12.04]){
@@ -360,6 +361,7 @@ function matthewsCourt(B,building,walls) {
       }
     }
   }
+  if(east)return;
   // Three pale, thin steel chairs sit on the lawn in the official tour view.
   for(const [u,v,angle] of [[1.21,7.56,-.46],[-.16,7.1,.02],[-1.52,7.56,.49]]){
     const frame=(x,y,z)=>F(u+x*Math.cos(angle)-z*Math.sin(angle),y,v+x*Math.sin(angle)+z*Math.cos(angle));
@@ -369,13 +371,45 @@ function matthewsCourt(B,building,walls) {
     for(const y of [.68,.80])box(B,frame,0,y,-.194,.48,.080,.036,paint);
   }
 }
+// Harvard Planning's two Grays elevations and the oblique Yard photograph
+// locate the raised central pavilion, the interlocking granite quoins, and
+// the paired inscribed tablets above the shield on the Old Yard front.
+function graysFront(B,building,mesh,walls){
+  const face=entranceFrame(walls,building.ring,13,.5);if(!face)return;
+  masonryBands(B,mesh,[.61,4.14,8.15,12.06],0xb7b6a9);
+  for(const side of [-1,1]){
+    const edge=entranceFrame(walls,building.ring,13,.5+side*.165);
+    if(!edge)continue;
+    for(let j=0;j<35;j++){
+      const y=.61+.437*j,w=j%2?.47:.72;
+      box(B,edge,-side*w*.38,y,.067,w,.374,.20,j%3?0xaead9f:0xbdbbb0);
+      box(B,edge,side*.055,y,-.12,.19,.374,j%2?.55:.37,0xa5a698);
+    }
+  }
+  for(let j=0;j<21;j++){
+    const u=(j-10)*.62;
+    box(B,face,u,15.25,.11,.17,.34,.23,0x815a49);
+    box(B,face,u,15.55,.11,.25,.10,.28,0x92735b);
+  }
+  function tablet(u,y,w,h,index){
+    box(B,face,u,y-.025,.085,w+.048,h+.05,.15,0x908b7d);
+    const a=face(u-w/2,y,.171),b=face(u+w/2,y,.171);
+    const c=face(u+w/2,y+h,.171),d=face(u-w/2,y+h,.171);
+    const left=(index+.013)/3,right=(index+.987)/3;
+    B.tri('../dorms/grays-tablets',0xffffff,a,b,c,[left,0],[right,0],[right,1]);
+    B.tri('../dorms/grays-tablets',0xffffff,a,c,d,[left,0],[right,1],[left,1]);
+  }
+  tablet(-2.01,13.53,1.38,.55,0);tablet(2.01,13.53,1.38,.55,1);
+  tablet(0,7.07,.64,.85,2);
+}
 function details(B,building,mesh) {
   const profile=profiles[building.id];if(!profile||!mesh)return;
   const [name, , ,kind,doors]=profile,walls=groundWalls(mesh);
+  if(name==='grays')graysFront(B,building,mesh,walls);
   if(name==='matthews'||name==='weld'){
-    if(name==='matthews')matthewsCourt(B,building,walls);
+    if(name==='matthews')for(const heading of [103,283])matthewsCourt(B,building,walls,heading);
     masonryBands(B,mesh,name==='matthews'?[.60,3.82,7.75,11.67,15.45]:[.80,3.82,7.72,11.57,15.22],0xba9d83);
-    for(const frac of name==='matthews'?[.37,.59]:[.25,.70]){
+    for(const frac of name==='weld'?[.25,.70]:[]){
       const F=entranceFrame(walls,building.ring,103,frac);if(F)gableDetails(B,F,name);
     }
   } else if(name==='hollis'||name==='stoughton'){
@@ -387,6 +421,7 @@ function details(B,building,mesh) {
       for(let y=4.14,i=0;y<19.22;y+=.48,i++)box(B,F,0,y,.10,i%2?.52:.78,.38,.23,C.cream);
     }
   }
+  if(name==='matthews')return;
   for(const [angle,frac] of doors){
     const F=entranceFrame(walls,building.ring,angle,frac);if(!F)continue;
     if(kind==='modern')modern(B,F);

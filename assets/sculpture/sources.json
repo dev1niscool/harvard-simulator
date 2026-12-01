@@ -1,0 +1,120 @@
+{
+  "title": "John Harvard, 1884, by Daniel Chester French",
+  "record": "https://www.si.edu/object/john-harvard-sculpture%3Asiris_ari_10495",
+  "construction": "Three traced silhouette views registered using corresponding visible points. The mesh is carved from their intersection and sculpted at the face. Photo-weighted triangle colors represent the seated bronze and chair. The pedestal profile is modeled separately, including the leaf course, engraved lettering and oval reliefs. Hidden rear bronze is inferred. Front lettering contrast is reinforced for screen legibility.",
+  "materials": [
+    {
+      "path": "bronze.webp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePages": [
+        "30347840",
+        "4380404",
+        "60201138"
+      ]
+    },
+    {
+      "path": "john-harvard.bin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePages": [
+        "30347840",
+        "4380404",
+        "60201138"
+      ]
+    },
+    {
+      "path": "pedestal.webp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePages": [
+        "129090131",
+        "144092561",
+        "126971011",
+        "144092696"
+      ]
+    }
+  ],
+  "restoration": "https://news.harvard.edu/gazette/story/2021/09/the-iconic-john-harvard-statue-gets-a-refresh/",
+  "photos": [
+    {
+      "id": "60201138",
+      "title": "Cambridge - USA - Harvard University - John Harvard Statue - panoramio (1)",
+      "collection": "Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_USA_-_Harvard_University_-_John_Harvard_Statue_-_panoramio_(1).jpg",
+      "credit": "giggel",
+      "rights": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "use": "Opposite oblique projection, head, chair and legs"
+    },
+    {
+      "id": "144092696",
+      "title": "John Harvard statue Emmanuel College Harvard University Seal",
+      "collection": "Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Harvard_statue_Emmanuel_College_Harvard_University_Seal.jpg",
+      "credit": "EgorovaSvetlana",
+      "rights": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "use": "Emmanuel College seal applied to modeled bronze medallion"
+    },
+    {
+      "id": "126971011",
+      "title": "John Harvard Statue Harvard College Logo",
+      "collection": "Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Harvard_Statue_Harvard_College_Logo.jpg",
+      "credit": "Daderot",
+      "rights": "Public domain",
+      "licenseUrl": "",
+      "use": "Harvard arms and seal applied to modeled bronze medallion"
+    },
+    {
+      "id": "129090131",
+      "title": "John Harvard statue, Cambridge, MA, 2023-02-20",
+      "collection": "Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Harvard_statue,_Cambridge,_MA,_2023-02-20.jpg",
+      "credit": "Crisco 1492",
+      "rights": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "use": "Pink granite grain and carved double-leaf frieze"
+    },
+    {
+      "id": "4380404",
+      "title": "John Harvard statue",
+      "collection": "Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Harvard_statue.jpg",
+      "credit": "alainedouard",
+      "rights": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "use": "Oblique projection facing the polished shoe"
+    },
+    {
+      "id": "30347840",
+      "title": "John Harvard Statue",
+      "collection": "Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Harvard_Statue.JPG",
+      "credit": "WonderWhy",
+      "rights": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "use": "Front projection of the figure and chair"
+    },
+    {
+      "id": "144092561",
+      "title": "JOHN HARVARD • FOUNDER • Statue Inscription",
+      "collection": "Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:JOHN_HARVARD_%E2%80%A2_FOUNDER_%E2%80%A2_Statue_Inscription.jpg",
+      "credit": "EgorovaSvetlana",
+      "rights": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "use": "Original front inscription, locally contrast-enhanced with a legibility overlay"
+    }
+  ],
+  "comparisonPhoto": {
+    "id": "30347841",
+    "title": "John Harvard Statue 2",
+    "collection": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Harvard_Statue_2.JPG",
+    "credit": "WonderWhy",
+    "rights": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+}

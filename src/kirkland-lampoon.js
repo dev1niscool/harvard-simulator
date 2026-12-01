@@ -1,4 +1,5 @@
 import {lampPatterns,lampPhotoBays,lampWall,lampLowerBay} from './lampoon-bays.js'
+import {addKirklandBoundaries,bryanDeanFront,smithGardenFront} from './kirkland-boundaries.js'
 import {lampoonTowerFace} from './lampoon-oculi.js'
 // The Lampoon elevations follow Wheelwright's wedge plan and the 2025 Cambridge
 // Historical Commission submission (case 5370, sheets EX0.0 and A4.1). Kirkland
@@ -260,9 +261,19 @@ function sash(B,H,f,u,y,v,w,h,shutter=false,dark=false){
   else flat()
   box(B,f,u,y-.072,v+.03,w+.12,.072,.16,0xc9bda2)
   if(shutter)for(const side of [-1,1]){
-    const sx=u+side*(w*.68+.06),sw=w*.31
-    box(B,f,sx,y+.015,v+.035,sw,h-.03,.075,dark?0x3e554e:0xdcd9c8)
-    for(let i=0;i<10;i++)box(B,f,sx,y+.1+i*(h-.22)/10,v+.082,sw*.83,.024,.02,dark?0x65756b:0xb9b9ac)
+    const sw=w*(dark?.31:.45),sx=u+side*(w*.5+sw*.5+.047)
+    box(B,f,sx,y+.015,v+.035,sw,h-.03,.075,dark?0x3e554e:0xe4e1d4)
+    if(dark){
+      for(let i=0;i<10;i++)box(B,f,sx,y+.1+i*(h-.22)/10,v+.082,sw*.83,.024,.02,0x65756b)
+    }else{
+      // The River-facing white shutters are paneled boards with a pierced diamond.
+      for(const [base,height] of [[.09,.35],[.52,.36]]){
+        box(B,f,sx,y+h*base,v+.080,sw*.79,h*height,.020,0xc6c7bc)
+        box(B,f,sx,y+h*base+.029,v+.092,sw*.73,h*height-.059,.018,0xdadbd0)
+      }
+      const dy=.075,dx=.038,cy=y+h*.70,d=v+.111
+      B.quad('solid',0x4a4541,f.p(sx-dx,cy,d),f.p(sx,cy+dy,d),f.p(sx+dx,cy,d),f.p(sx,cy-dy,d))
+    }
   }
 }
 function bench(B,H,f,u,v) {
@@ -353,8 +364,6 @@ function hicksDetails(B,H,f,i,w){
     box(B,f,u,.03,1.29,2.05,.12,1.92,0xb4aea0)
     const pathWidth=1.09
     B.quad('stone',0xb8b3a9,f.p(-2.67-pathWidth/2,.037,.67),f.p(-2.67+pathWidth/2,.037,.67),f.p(-2.67+pathWidth/2,.037,4.28),f.p(-2.67-pathWidth/2,.037,4.28))
-    for(const u of [-3.36,-1.99,.28,2.58])box(B,f,u,.01,3.78,.24,.73,.24,0xa49f90,'stone')
-    for(const [a,b] of [[-1.99,.28],[.28,2.58]])for(const y of [.20,.53])box(B,f,(a+b)/2,y,3.78,b-a,.085,.08,0x777c68)
   } else {
     const bays=street?5:gable?2:3,upper=.16
     for(let j=0;j<bays;j++){
@@ -394,6 +403,8 @@ function kirkland(B,H,rows) {
     f.windowOwner=id
     B.select([x,z])
     if(id==='437-9'){hicksDetails(B,H,f,i,w);continue}
+    if(id==='437-3'&&i===10){bryanDeanFront(B,H,f,sash);continue}
+    if(id==='437-1'&&!hole&&i===9){smithGardenFront(B,H,f,sash);continue}
     if(w<3.05)continue
     const supported=(u,y,span)=>[-span/2,0,span/2].every(du=>{
       const k=Math.round(((u+du)/w+.5)*(tops.length-1))
@@ -501,5 +512,6 @@ export async function addKirklandLampoon(B,helpers) {
   const response=await fetch(url)
   if(!response.ok)throw Error('Kirkland wall survey could not load')
   kirkland(B,helpers,await response.json())
+  addKirklandBoundaries(B,helpers)
   lampoon(B,helpers)
 }
