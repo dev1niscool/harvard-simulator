@@ -32,7 +32,17 @@ let worldPromise,enginePromise,engine,minimap,enterToken=0,currentId='yard',moda
 const profile=readProfile(),visited=readVisited(places),mapped=places.map(p=>[p.id,localPoint(p)]);
 const room=createRoom(()=>engine?.viewState(),()=>profile,peers=>engine?.setPeers(peers));
 const world=()=>worldPromise??=loadAsset(new URL('../assets/world.json',import.meta.url),'json').catch(e=>{worldPromise=null;throw e});
-function close(){if(panel.open)panel.close()}
+function finishModal(){
+  modalId='';endPanorama?.();endPanorama=null;activeMap?.destroy();activeMap=null;
+  engine?.pause(false);
+  if(!walk.hidden)$('#viewport').focus({preventScroll:true});
+}
+function close(){
+  if(!panel.open)return;
+  panel.close();
+  // Returning to the game must accept the very next key or touch in this frame.
+  finishModal();
+}
 function modal(type,title){
   endPanorama?.();endPanorama=null;modalId=type;activeMap?.destroy();resetTouch?.();engine?.pause(true);$('#panel-title').textContent=title;
   if(!panel.open)panel.showModal();
@@ -201,8 +211,11 @@ document.addEventListener('click',e=>{
 });
 $('#close').onclick=close;
 panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
-panel.addEventListener('cancel',event=>{if(modalId==='panorama'){event.preventDefault();backToGuide?.()}});
-panel.onclose=()=>{endPanorama?.();endPanorama=null;activeMap?.destroy();activeMap=null;engine?.pause(false);if(!walk.hidden)$('#viewport').focus({preventScroll:true})};
+panel.addEventListener('cancel',event=>{
+  event.preventDefault();
+  if(modalId==='panorama')backToGuide?.();else close();
+});
+panel.onclose=()=>{if(!panel.open&&modalId)finishModal()};
 window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input, select, textarea'))return;if(e.code==='Enter'&&walk.hidden&&!panel.open&&!e.target.closest('button,a')){e.preventDefault();document.querySelector('.play-game').click()}else if(e.code==='KeyM'&&!panel.open){e.preventDefault();showMap()}else if(e.code==='KeyG'&&!panel.open){e.preventDefault();guide()}else if(!panel.open&&!walk.hidden){if(e.code==='KeyC'){e.preventDefault();switchCamera()}else if(e.code==='KeyP'){e.preventDefault();photoMode()}else if(e.key==='Escape'){if(walk.classList.contains('photo-mode'))photoMode();else home()}}});
 walk.addEventListener('movementmodechange',e=>{const mode=e.detail.mode;for(const b of walk.querySelectorAll('[data-quick-mode]'))b.setAttribute('aria-pressed',String(b.dataset.quickMode===mode));engine?.setSpeed(profile.speeds[mode]);$('#lift-controls').hidden=mode!=='fly';$('#touch-web').hidden=mode!=='web'});
 icons();
