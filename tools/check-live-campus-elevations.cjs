@@ -2,6 +2,10 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 
+function canonical(url){
+  const path=new URL(url);path.searchParams.delete('gallery-retry');return path.href;
+}
+
 (async()=>{
   const base=new URL(process.env.TEST_URL||'http://127.0.0.1:8775/');
   const entry=new URL('research/architecture.html',base);
@@ -10,10 +14,10 @@ const {chromium}=require('playwright');
     const page=await browser.newPage({viewport:{width:720,height:450},ignoreHTTPSErrors:true});
     const imageResponses=new Map();
     page.on('response',response=>{
-      if(response.request().resourceType()==='image')imageResponses.set(response.url(),'HTTP '+response.status());
+      if(response.request().resourceType()==='image')imageResponses.set(canonical(response.url()),'HTTP '+response.status()+' '+response.url());
     });
     page.on('requestfailed',request=>{
-      if(request.resourceType()==='image')imageResponses.set(request.url(),request.failure()?.errorText||'request failed');
+      if(request.resourceType()==='image')imageResponses.set(canonical(request.url()),(request.failure()?.errorText||'request failed')+' '+request.url());
     });
     page.setDefaultTimeout(180000);
     await page.goto(entry.href+'#campus/university-hall');
@@ -31,7 +35,8 @@ const {chromium}=require('playwright');
         await page.waitForFunction(({id,expected})=>location.hash==='#campus/'+id&&
           Object.entries(expected).every(([key,url])=>{
             const image=document.getElementById(key);
-            return image.src===url&&image.complete;
+            const current=new URL(image.src);current.searchParams.delete('gallery-retry');
+            return current.href===url&&['ready','error'].includes(image.dataset.state);
           }),{id:view.id,expected},{timeout:30000});
       }catch(error){
         const status=Object.entries(expected).map(([key,url])=>`${key} ${url} (${imageResponses.get(url)||'no image response'})`);
@@ -42,7 +47,8 @@ const {chromium}=require('playwright');
           const image=document.getElementById(key);
           try{
             await image.decode();
-            if(image.currentSrc!==url||!image.naturalWidth)throw Error('Unexpected decoded image '+image.currentSrc);
+            const decoded=new URL(image.currentSrc);decoded.searchParams.delete('gallery-retry');
+            if(decoded.href!==url||!image.naturalWidth||image.dataset.state!=='ready')throw Error('Unexpected decoded image '+image.currentSrc);
           }catch(error){return {key,url,reason:error.name+': '+error.message}}
         }));
         return results.filter(Boolean);

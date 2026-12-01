@@ -17,8 +17,8 @@ p{font-size:1.04rem;line-height:1.55;max-width:76ch}.play{display:inline-flex;al
 </style></head><body><main><nav><a href="../"><img src="../assets/mark.svg" alt="">Harvard Simulator</a><div class="controls"><label>Collection <select id="collection"><option value="campus">Yard and Houses</option><option value="archive">Earlier field studies</option></select></label><label>Viewpoint <select id="location"></select></label></div></nav>
 <section id="study" hidden><div class="heading"><h1 id="place"></h1><a class="play" id="play" href="../">Walk to this view →</a></div>
 <div class="pair">
-<figure><a id="original-image" target="_blank" rel="noopener"><img id="photo" alt=""></a><figcaption><b>Reference photograph</b><a id="credit" target="_blank" rel="noopener"></a></figcaption></figure>
-<figure><a id="full-model" target="_blank" rel="noopener"><img id="model" alt=""></a><figcaption><b>In the simulator</b><span id="time"></span></figcaption></figure>
+<figure><a id="original-image" target="_blank" rel="noopener"><img id="photo" alt=""></a><figcaption><b>Reference photograph</b><a id="credit" target="_blank" rel="noopener"></a></figcaption><p id="photo-error" role="status" hidden>The reference photograph could not load after three attempts.</p></figure>
+<figure><a id="full-model" target="_blank" rel="noopener"><img id="model" alt=""></a><figcaption><b>In the simulator</b><span id="time"></span></figcaption><p id="model-error" role="status" hidden>The simulator image could not load after three attempts.</p></figure>
 </div><h2 id="subject"></h2><p id="detail"></p></section><p role="status" id="status">Loading viewpoints…</p>
 <div class="foot"><a href="../credits.html">Sources and credits</a> · <a href="city-world-bld-frames.webp">CityBLD and WorldBLD visual study</a></div>
 </main><script type="module" src="architecture.js"></script></body></html>

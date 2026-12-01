@@ -20,6 +20,29 @@ async function load(key){
 
 function hashFor(collection,id){return collection==='campus'?'campus/'+id:id}
 
+async function showImage(id,source,alt,token){
+  const image=el(id),warning=el(id+'-error'),url=new URL(source,location.href);
+  image.alt=alt;if(warning)warning.hidden=true;
+  const delays=[0,350,1100];
+  for(const delay of delays){
+    if(delay){
+      image.dataset.state='retrying';
+      await new Promise(resolve=>setTimeout(resolve,delay));
+      if(token!==request)return;
+      url.searchParams.set('gallery-retry',Date.now().toString(36));
+    }
+    image.dataset.state='loading';image.src=url.href;
+    try{
+      await image.decode();
+      if(token===request)image.dataset.state='ready';
+      return;
+    }catch{
+      if(token!==request)return;
+    }
+  }
+  image.dataset.state='error';if(warning)warning.hidden=false;
+}
+
 async function select(){
   const token=++request;
   const hash=location.hash.slice(1),campus=hash===''||hash==='campus'||hash.startsWith('campus/');
@@ -40,8 +63,8 @@ async function select(){
     collectionMenu.value=key;selector.value=view.id;
     el('place').textContent=view.place;el('subject').textContent=view.title;el('detail').textContent=view.caption;
     const photo=new URL(view.photo,new URL('../',location.href)),model=spec.images+'/'+view.id+'.webp';
-    el('photo').src=photo;el('photo').alt=view.title+', reference photograph';el('original-image').href=photo;
-    el('model').src=model;el('model').alt=view.title+', in-game view';el('full-model').href=model;
+    showImage('photo',photo,view.title+', reference photograph',token);el('original-image').href=photo;
+    showImage('model',model,view.title+', in-game view',token);el('full-model').href=model;
     const flight=view.mode==='fly';
     el('time').textContent=flight?'Daylight · in flight':view.light==='dusk'?'Dusk':'Daylight';
     el('credit').href=view.source;el('credit').textContent=view.credit+' ↗';
