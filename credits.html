@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="Photography, map data, and architectural references for Harvard Simulator.">
+  <title>Sources and credits — Harvard Simulator</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .credits { max-width: 1050px; margin: auto; padding: 65px 5% 64px; }
+    .credits h1 { font: clamp(52px,7vw,90px)/.98 var(--serif); letter-spacing: -.035em; }
+    .credits h2 { font: clamp(32px,4vw,47px)/1.1 var(--serif); letter-spacing: -.018em; }
+    .credits p { max-width: 72ch; line-height: 1.65; margin-top: 14px; }
+    .credits .intro { font-size: 18px; color: #59584e; max-width: 60ch; }
+    .credits section { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 24px; }
+    .credits a, .credits-footer a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+    .credits a:hover, .credits-footer a:hover { color: #6b252e; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
+    .sources { list-style: none; padding: 0; margin: 18px 0 0; }
+    .sources li { display: grid; grid-template-columns: minmax(165px, .75fr) 1.6fr; gap: 20px; border-top: 1px solid var(--line); padding: 12px 0; }
+    .sources strong { font-size: 15px; }
+    .sources .credit-line { display: block; line-height: 1.5; }
+    .sources .source-line { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 2px; font-size: 13px; color: #626157; }
+    .credit-notes { font-size: 14px; color: #56554d; }
+    .credits-footer { margin: 0; }
+    @media(max-width:620px) {
+      .credits { padding: 38px 5% 42px; }
+      .credits .intro { font-size: 16px; }
+      .sources li { grid-template-columns: 1fr; gap: 3px; }
+      .credits section { margin-top: 27px; padding-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="./"><img src="assets/mark.svg" alt=""><span>Harvard <i>Simulator</i></span></a>
+    <a class="outline" href="./">Back to simulator</a>
+  </header>
+  <main class="credits">
+    <h1>Sources <em>and</em> credits</h1>
+    <p class="intro">The walk connects Harvard Yard and the nine River Houses. City surveys establish where the buildings stand. Photographs help identify what you see from the paths.</p>
+    <section aria-labelledby="records">
+      <h2 id="records">Architectural field notes</h2>
+      <p>The photo inventories identify buildings and viewpoints, describe the features examined and link to the originals. The street inventory records which parts of a street appear in the available views.</p>
+      <div class="downloads">
+        <a href="research/yard.csv" download>Harvard Yard (CSV)</a>
+        <a href="research/river-houses.csv" download>River Houses (CSV)</a>
+        <a href="research/streets.csv" download>Surrounding streets (CSV)</a>
+      </div>
+    </section>
+    <section aria-labelledby="survey">
+      <h2 id="survey">How the campus was mapped</h2>
+      <p>The City of Cambridge supplies the building outlines, three-dimensional roof shapes, street and walkway geometry, and tree inventory. The starting points follow pedestrian routes in the city data. The model uses photographs to approximate façade materials, windows, tower details and planting. Nearby blocks use simpler repeated details.</p>
+      <p class="credit-notes"><a href="https://github.com/cambridgegis/cambridgegis_data">Cambridge GIS data</a> · <a href="https://opendatacommons.org/licenses/pddl/1-0/">Public Domain Dedication and License 1.0</a> · <a href="https://www.cambridgema.gov/gis/3d/3ddata/scenelayerpackage">Cambridge 3D buildings</a> · <a href="https://www.cambridgema.gov/gis/gisdatadictionary/environmental/environmental_treecanopy2024">2024 tree canopy</a></p>
+      <p>The ground imagery comes from MassGIS’s spring 2025 aerial survey. The Massachusetts Bureau of Geographic Information, within the Executive Office of Technology Services and Security, provides the imagery and elevation data.</p>
+      <p class="credit-notes"><a href="https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00">MassGIS aerial imagery</a> · <a href="https://www.arcgis.com/home/item.html?id=8bba74ddf38e4254aa08b83847e2501d">MassGIS lidar elevation</a></p>
+    </section>
+    <section aria-labelledby="photos">
+      <h2 id="photos">Photography</h2>
+      <p>The cover and location cards use resized photographs with crops that adjust to the screen. Each link opens the original publication or file record. The Creative Commons terms shown apply to the corresponding photograph and its crop.</p>
+      <ul class="sources">
+        <li><strong>Cover · Memorial Church</strong><div><span class="credit-line">Robert Mullan / Getty</span><span class="source-line"><a href="https://www.newyorker.com/culture/culture-desk/harvards-ugly-offshoot-of-campus-meme-culture">The New Yorker</a></span></div></li>
+        <li><strong>Harvard Yard</strong><div><span class="credit-line">Nina R</span><span class="source-line"><a href="https://commons.wikimedia.org/wiki/File:Harvard_Yard_in_autumn,_Boston,_Massachusetts,_2015.jpg">Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span></div></li>
+        <li><strong>Adams House</strong><div><span class="credit-line">Megan M. Ross</span><span class="source-line"><a href="https://www.thecrimson.com/article/2018/4/13/adams-preserve-historic-features/">The Harvard Crimson</a></span></div></li>
+        <li><strong>Dunster House</strong><div><span class="credit-line">Margaret Maloney</span><span class="source-line"><a href="https://commons.wikimedia.org/wiki/File:Dunster_House.jpg">Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a></span></div></li>
+        <li><strong>Eliot House</strong><div><span class="credit-line">Stephanie Mitchell / Harvard University</span><span class="source-line"><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">Harvard Gazette</a></span></div></li>
+        <li><strong>Kirkland House</strong><div><span class="credit-line">Ywu01</span><span class="source-line"><a href="https://commons.wikimedia.org/wiki/File:Kirkland_House_Courtyard.jpg">Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span></div></li>
+        <li><strong>Leverett House</strong><div><span class="credit-line">Mancala</span><span class="source-line"><a href="https://commons.wikimedia.org/wiki/File:LeverettHouse.JPG">Wikimedia Commons</a> &middot; Public domain</span></div></li>
+        <li><strong>Lowell House</strong><div><span class="credit-line">Ekonomikzz, English Wikipedia</span><span class="source-line"><a href="https://commons.wikimedia.org/wiki/File:Lowell_House_belltower.JPG">Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span></div></li>
+        <li><strong>Mather House</strong><div><span class="credit-line">Daderot</span><span class="source-line"><a href="https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03006.JPG">Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></span></div></li>
+        <li><strong>Quincy House</strong><div><span class="credit-line">Bostonian13</span><span class="source-line"><a href="https://commons.wikimedia.org/wiki/File:Mather_Hall.JPG">Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span></div></li>
+        <li><strong>Winthrop House</strong><div><span class="credit-line">Nick Allen</span><span class="source-line"><a href="https://commons.wikimedia.org/wiki/File:Winthrop_House_aerial_extract.jpg">Wikimedia Commons</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></div></li>
+      </ul>
+    </section>
+    <section aria-labelledby="software">
+      <h2 id="software">Type and rendering</h2>
+      <p>The interface uses Instrument Serif and DM Sans. Three.js renders the campus in the browser.</p>
+      <p class="credit-notes"><a href="https://github.com/google/fonts/blob/main/ofl/instrumentserif/OFL.txt">Instrument Serif license and authors</a> · <a href="https://github.com/google/fonts/blob/main/ofl/dmsans/OFL.txt">DM Sans license and authors</a> · <a href="vendor/THREE-LICENSE.txt">Three.js MIT license</a></p>
+    </section>
+  </main>
+  <footer class="credits-footer"><span>Harvard Simulator</span><a href="./">Explore Cambridge</a></footer>
+</body>
+</html>
