@@ -1,0 +1,64 @@
+[
+  {
+    "places": [
+      "Kirkland House"
+    ],
+    "file": "assets/references/river-west-fronts/kirkland-evening.webp",
+    "source": "https://www.thecrimson.com/tag/kirkland/",
+    "credit": "The Harvard Crimson",
+    "caption": "Dining wing at dusk. Sash variations, glazed fanlights, red six-panel double doors, two lanterns and stairs.",
+    "original": "https://thumbnails.thecrimson.com/photos/2021/11/07/235025_1352726.jpg.2000x1333_q95_crop-smart_upscale.jpg"
+  },
+  {
+    "places": [
+      "Winthrop House"
+    ],
+    "file": "assets/references/river-west-fronts/gore-court.webp",
+    "source": "https://winthrop.harvard.edu/courtyards",
+    "credit": "Winthrop House, Harvard University",
+    "caption": "Davis Courtyard. Seven principal stone bays, three central ovals, the door, flanking flights of steps and terrace balustrade.",
+    "original": "https://winthrop.harvard.edu/sites/g/files/omnuum9706/files/styles/hwp_1_1__960x960_scale/public/winthrop-house/files/gorecourtyard.892.jpg?itok=oPpRh2WC"
+  },
+  {
+    "places": [
+      "Winthrop House"
+    ],
+    "file": "assets/references/river-west-fronts/gore-ornament.webp",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "credit": "Harvard Gazette",
+    "caption": "Close view of the three oval windows, draped carving, Corinthian capitals and GORE HALL lettering.",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Winthrop_09.jpg"
+  },
+  {
+    "places": [
+      "Dunster House"
+    ],
+    "file": "assets/references/river-west-fronts/dunster-turner.webp",
+    "source": "https://turnerconstruction.com/projects/harvard-university-dunster-house-renewal",
+    "credit": "Turner Construction",
+    "caption": "Renovated five-bay range, broad pilasters, white sashes below stone balcony parapets and brick court apron.",
+    "original": "https://ep-turnerconstruction-prod-asdcetgubtducba3.z01.azurefd.net/uploads/33764-001.jpg?v=a5de9"
+  },
+  {
+    "places": [
+      "Eliot House"
+    ],
+    "file": "assets/references/river-west-fronts/eliot-court.webp",
+    "source": "https://thumbnails.thecrimson.com/photos/2014/03/11/164121_1294778.jpg.2000x1333_q95_crop-smart_upscale.jpg",
+    "credit": "The Harvard Crimson",
+    "caption": "Court elevation. Eight round-headed openings, two sets of glazed doors, three metal lanterns and attic balustrades.",
+    "original": "https://thumbnails.thecrimson.com/photos/2014/03/11/164121_1294778.jpg.2000x1333_q95_crop-smart_upscale.jpg"
+  },
+  {
+    "places": [
+      "Dunster House"
+    ],
+    "file": "assets/references/houses/dunster0.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunster_House.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Dunster_House.jpg",
+    "credit": "Margaret Maloney",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "caption": "Frontal daylight view of the five separate stone balconies, radial glazing and projecting window surrounds. The adapted sash and parapet portions in assets/river-west-fronts/dunster.webp retain the source license."
+  }
+]

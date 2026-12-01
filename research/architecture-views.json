@@ -1,0 +1,290 @@
+[
+  {
+    "id": "adams",
+    "place": "Adams House",
+    "group": "River Houses",
+    "title": "Claverly Hall on Mount Auburn Street",
+    "caption": "The 2021 renewal photograph looks toward the rounded corner at Linden Street. The shorter 17 m street front carries the arch, iron balconies and the front windows.",
+    "photo": "assets/references/river-east-fronts/adams-reference.webp",
+    "credit": "Boston Real Estate Times",
+    "source": "https://bostonrealestatetimes.com/lee-kennedy-completes-phase-one-of-historic-renovation-of-harvards-adam-house/",
+    "pose": [
+      -61.82,
+      -72.3,
+      351.33,
+      13.318,
+      2.05
+    ],
+    "light": "day"
+  },
+  {
+    "id": "dunster",
+    "place": "Dunster House",
+    "group": "River Houses",
+    "title": "The five bays below Dunster’s tower",
+    "caption": "Each tall arched window sits above its own stone balcony. From the court you can see the gaps between the balcony rails and the round windows in the side gables.",
+    "photo": "assets/references/river-west-fronts/dunster-turner.webp",
+    "credit": "Turner Construction",
+    "source": "https://turnerconstruction.com/projects/harvard-university-dunster-house-renewal",
+    "pose": [
+      50.553,
+      272.855,
+      63.44,
+      15,
+      1.85
+    ],
+    "light": "day"
+  },
+  {
+    "id": "eliot",
+    "place": "Eliot House",
+    "group": "River Houses",
+    "title": "The dining terrace",
+    "caption": "Three black wall lanterns break the row of arched windows and glazed doors. Look up to see the balustrades against the roofline.",
+    "photo": "assets/references/river-west-fronts/eliot-court.webp",
+    "credit": "The Harvard Crimson",
+    "source": "https://thumbnails.thecrimson.com/photos/2014/03/11/164121_1294778.jpg.2000x1333_q95_crop-smart_upscale.jpg",
+    "pose": [
+      -358.503,
+      77.659,
+      77.227,
+      13,
+      1.85
+    ],
+    "light": "day"
+  },
+  {
+    "id": "kirkland",
+    "place": "Kirkland House",
+    "group": "River Houses",
+    "title": "Smith Hall dining entrance",
+    "caption": "Red paired doors sit behind the white columns. Above them the fanlights catch the evening light. The Dunster Street passage is to the side of the dining wing.",
+    "photo": "assets/references/river-west-fronts/kirkland-evening.webp",
+    "credit": "The Harvard Crimson",
+    "source": "https://www.thecrimson.com/tag/kirkland/",
+    "pose": [
+      -301.235,
+      21.604,
+      247.513,
+      8,
+      1.85
+    ],
+    "light": "dusk"
+  },
+  {
+    "id": "leverett",
+    "place": "Leverett House",
+    "group": "River Houses",
+    "title": "Leverett Library from the Towers courtyard",
+    "caption": "Five screen bays, projecting concrete beam ends, open ground-level crossway in the fourth bay, elevated landing, steps, low terrace and setback glass roof monitor.",
+    "photo": "assets/references/river-east-fronts/leverett-reference.webp",
+    "credit": "Harvard Gazette",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "pose": [
+      40.97,
+      185.42,
+      282.218,
+      7.901,
+      1.9
+    ],
+    "light": "day"
+  },
+  {
+    "id": "lowell",
+    "place": "Lowell House",
+    "group": "River Houses",
+    "title": "Bell tower entrance from the courtyard",
+    "caption": "Raised triangular pediment with blue/gold shield and limestone scrolls, bracketed raking cornices, brick pilasters with pale capitals, and paired wall lanterns surrounding the open passage.",
+    "photo": "assets/references/river-east-fronts/lowell-reference.webp",
+    "credit": "Harvard College / YouVisit",
+    "source": "https://www.youvisit.com/tour/64032",
+    "pose": [
+      -118.36,
+      9.15,
+      42.535,
+      17.823,
+      1.9
+    ],
+    "light": "day"
+  },
+  {
+    "id": "mather",
+    "place": "Mather House",
+    "group": "River Houses",
+    "title": "Inside the low-rise courtyard",
+    "caption": "Broad pale precast lower panels above low windows contrast with alternating narrow and ribbon openings in a brown upper wall. The glazed entrance interrupts the regular ground-floor sequence.",
+    "photo": "assets/references/river-east-fronts/mather-reference.webp",
+    "credit": "The Harvard Crimson",
+    "source": "https://www.thecrimson.com/article/2017/5/22/mather-house-construction-1967/",
+    "pose": [
+      148.65,
+      296.6,
+      324.928,
+      7.181,
+      1.9
+    ],
+    "light": "day"
+  },
+  {
+    "id": "quincy",
+    "place": "Quincy House",
+    "group": "River Houses",
+    "title": "Stone Hall from its courtyard",
+    "caption": "Mixed single and paired sashes, fanlights above red side doors, projecting cornice, fourth-floor balustrade and a central barrel-vault passage to the street.",
+    "photo": "assets/references/river-east-fronts/quincy-reference.webp",
+    "credit": "Harvard Gazette",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "pose": [
+      -7.78,
+      61.09,
+      294.326,
+      16.193,
+      1.85
+    ],
+    "light": "day"
+  },
+  {
+    "id": "winthrop",
+    "place": "Winthrop House",
+    "group": "River Houses",
+    "title": "Gore Hall from Davis Courtyard",
+    "caption": "The staircase splits in two below the three oval windows. Follow either flight up to the stone terrace. The reference records the courtyard before renewal.",
+    "photo": "assets/references/river-west-fronts/gore-court.webp",
+    "credit": "Winthrop House, Harvard University",
+    "source": "https://winthrop.harvard.edu/courtyards",
+    "pose": [
+      -147.522,
+      99.828,
+      28.285,
+      14,
+      1.85
+    ],
+    "light": "day"
+  },
+  {
+    "id": "grays-hall",
+    "place": "Grays Hall",
+    "group": "Harvard Yard",
+    "title": "The north elevation",
+    "caption": "The paired segment-headed sashes flank a single centre light over each of the three entrances. The taller centre contains a fourth full row. A projecting brick corbel table runs separately below each mansard.",
+    "photo": "assets/references/yard-facade-depth/grays-sashes.webp",
+    "credit": "Harvard College",
+    "source": "https://calendar.college.harvard.edu/event/complete-the-fy-housing-questionnaire",
+    "pose": [
+      -59.532,
+      -328.369,
+      191.014,
+      16.271,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "hollis-hall",
+    "place": "Hollis Hall",
+    "group": "Harvard Yard",
+    "title": "The Old Yard entrance",
+    "caption": "Arthur C. Haskell’s HABS photograph shows glazed sidelights at the white central door, fluted pilasters with carved capitals, a cut-stone plinth and projecting dentils beneath its flat head.",
+    "photo": "assets/references/yard-facade-depth/hollis-entry.webp",
+    "credit": "Arthur C. Haskell, Historic American Buildings Survey, Library of Congress",
+    "source": "https://www.loc.gov/pictures/item/ma0762.photos.080021p/",
+    "pose": [
+      -49.424,
+      -440.285,
+      290.501,
+      7.027,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "memorial-church",
+    "place": "Memorial Church",
+    "group": "Harvard Yard",
+    "title": "The nave from the south",
+    "caption": "The southern nave has three round-headed lights per main wing and a continuous alternating frieze under a projecting pale cornice. The leaf-off view isolates the east wing from the trees. The lower windows are separate from the smaller side-entrance openings at the ends.",
+    "photo": "assets/references/yard-facade-depth/church-nave.webp",
+    "credit": "Chamberlain, Samuel, 1895-1975 · Phillips Library at the Peabody Essex Museum",
+    "source": "https://www.digitalcommonwealth.org/search/commonwealth:f1884d47h",
+    "pose": [
+      82.308,
+      -399.469,
+      23.99,
+      7.831,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "sever-hall",
+    "place": "Sever Hall",
+    "group": "Harvard Yard",
+    "title": "The carved western entrance",
+    "caption": "The closed double doors have four branching black iron hinge straps. Concentric rolls of carved brick and projecting end blocks surround the deep entry, and the granite treads flare toward the public path.",
+    "photo": "assets/references/yard-facade-depth/sever-iron.webp",
+    "credit": "Kenneth C. Zirkel",
+    "source": "https://commons.wikimedia.org/wiki/File:Sever_Hall,_west_side_entrance.jpg",
+    "pose": [
+      100.784,
+      -378.5,
+      97.589,
+      10.956,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "thayer-hall",
+    "place": "Thayer Hall",
+    "group": "Harvard Yard",
+    "title": "The stone-framed entrance",
+    "caption": "At the west entrance, a paneled dark-green door and narrow transom sit inside deeply jointed dressed-stone sides. Seven voussoirs flare above the fan. The steps start between black handrails below the projecting flat cornice.",
+    "photo": "assets/references/yard-facade-depth/thayer-entry.webp",
+    "credit": "Jules Verne Times Two",
+    "source": "https://commons.wikimedia.org/wiki/File:Thayer_Hall_building,_Harvard_Yard,_Cambridge,_Massachusetts,_US_(PPL3-Altered)_julesvernex2.jpg",
+    "pose": [
+      1.444,
+      -453.103,
+      105.43,
+      9.119,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "university-hall",
+    "place": "University Hall",
+    "group": "Harvard Yard",
+    "title": "The cast-iron stair",
+    "caption": "At each side of the granite stair, paired iron ribs meet a pierced shoulder and slope to a rounded return. The surrounding stone arch is formed from separate wedge-shaped blocks.",
+    "photo": "assets/references/yard-facade-depth/university-stair.webp",
+    "credit": "Another Believer",
+    "source": "https://commons.wikimedia.org/wiki/File:University_Hall,_Harvard,_Cambridge,_Massachusetts_(2019)_-_010.jpg",
+    "pose": [
+      -19.039,
+      -402.748,
+      122.615,
+      8.704,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "widener-library",
+    "place": "Widener Library",
+    "group": "Harvard Yard",
+    "title": "The brick attic above the portico",
+    "caption": "The north elevation’s tall red-brick attic has a broad central recessed field, narrower side panels, paired projecting brick strips and a pale coping above the carved inscription.",
+    "photo": "assets/references/yard-facade-depth/widener-attic.webp",
+    "credit": "Wgreaves",
+    "source": "https://commons.wikimedia.org/wiki/File:Widener_Library.jpg",
+    "pose": [
+      58.866,
+      -359.042,
+      189.554,
+      12.846,
+      1.76
+    ],
+    "light": "day"
+  }
+]

@@ -16,8 +16,11 @@ def photo(name, file, source, caption):
     if not file or not (root/file).is_file():
         raise ValueError('Missing photo: '+str(file))
     dest = entries[name]['photos']
-    if all(item['file'] != file for item in dest):
-        dest.append({'file':file, 'source':source, 'caption':caption})
+    for item in dest:
+        if item['file']==file:return item
+    item={'file':file,'source':source,'caption':caption}
+    dest.append(item)
+    return item
 
 for r in records('assets/references/kirkland/sources.csv'):
     if r['file']:
@@ -203,13 +206,13 @@ for asset in records('assets/references/archive-walks/sources.json'):
     if asset.get('licenseUrl'):
         entries[name]['photos'][-1]['licenseUrl']=asset['licenseUrl']
 # Add the outdoor details at the approach where each can be observed.
-for directory in ['yard-arrival','river-streets','canopy','portico-bell']:
+for directory in ['yard-arrival','river-streets','canopy','portico-bell','roof-survey','yard-facade-depth','river-west-fronts']:
     for asset in records('assets/references/'+directory+'/sources.json'):
         names=asset.get('locations') or asset.get('places') or [asset.get('place','Memorial Church')]
         for name in names:
-            photo(name,asset['file'],asset['source'],asset['caption']+' '+asset['credit']+'.')
+            record=photo(name,asset['file'],asset['source'],asset['caption']+' '+asset['credit']+'.')
             if asset.get('licenseUrl'):
-                entries[name]['photos'][-1]['licenseUrl']=asset['licenseUrl']
+                record['licenseUrl']=asset['licenseUrl']
 boundaries=records('assets/references/kirkland-boundaries/sources.json')
 for name in ['Kirkland House','Kirkland annex fence']:
     for asset in boundaries['photos']:
@@ -224,5 +227,9 @@ for name in ['Eliot House river gate','Winthrop Gate, Mill Street','Fly Club Gat
 for asset in records('assets/references/archive-walks/sources.json'):
     if asset['name']=='University Hall' and 'john harvard' in asset['title'].lower():
         photo('John Harvard statue',asset['file'],asset['source'],asset['title']+'. '+(asset.get('date') or 'Undated')+'. '+asset['credit']+'.')
+for view in records('research/architecture-views.json'):
+    entries[view['place']]['exteriorStudy']='research/architecture.html#'+view['id']
+for view in records('assets/references/river-east-fronts/views.json'):
+    photo(view['house'],view['photo'],view['source'],view['observations']+' '+view['credit']+'.')
 (root/'research/photo-guide.json').write_text(json.dumps(entries,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(entries),'locations;',len({p['file'] for r in entries.values() for p in r['photos']}),'local photographs')

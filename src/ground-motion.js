@@ -1,3 +1,4 @@
+import {passageFloorHeight} from './passages.js';
 import {carpenterRampHeight} from './carpenter-ramp.js';
 import {puseyGround,puseyOpen} from './pusey.js';
 import {EYE_HEIGHT,PLAYER_RADIUS} from './collision.js';
@@ -5,10 +6,12 @@ import {EYE_HEIGHT,PLAYER_RADIUS} from './collision.js';
 function walkGround(x,z){return carpenterRampHeight(x,z)??puseyGround(x,z);}
 export function standingHeight(x,z){
   const ramp=carpenterRampHeight(x,z);
-  if(ramp===null)return puseyGround(x,z)+EYE_HEIGHT;
-  let height=ramp;
+  const surface=ramp===null?passageFloorHeight:carpenterRampHeight;
+  const center=ramp??surface(x,z);
+  if(center===null)return puseyGround(x,z)+EYE_HEIGHT;
+  let height=center;
   // The toes of the player volume meet the uphill edge of a sloping deck.
-  for(const dx of [-PLAYER_RADIUS,PLAYER_RADIUS])for(const dz of [-PLAYER_RADIUS,PLAYER_RADIUS])height=Math.max(height,carpenterRampHeight(x+dx,z+dz)??ramp);
+  for(const dx of [-PLAYER_RADIUS,PLAYER_RADIUS])for(const dz of [-PLAYER_RADIUS,PLAYER_RADIUS])height=Math.max(height,surface(x+dx,z+dz)??center);
   return height+EYE_HEIGHT+.003;
 }
 function sameWalkingSurface(x,z,xx,zz){
@@ -32,19 +35,19 @@ export function createGroundMotion(T,collision,land){
       }
       start.copy(pos);
       const rise=nearGround?Math.max(0,walkGround(pos.x+mx,pos.z+mz)-base):0;
-      const blocked=collision.move(pos,moveDelta.set(mx,rise,mz)).wall;
+      const blocked=collision.moveOnFoot(pos,moveDelta.set(mx,rise,mz)).wall;
       if(blocked&&supported&&(mx||mz)){
         // Small risers can be climbed only if the whole body also clears the
         // overhead space. Compare progress to avoid hopping against flat walls.
-        stepped.copy(start);collision.move(stepped,moveDelta.set(0,.32,0));
+        stepped.copy(start);collision.moveOnFoot(stepped,moveDelta.set(0,.32,0));
         if(stepped.y>start.y+.30){
-          collision.move(stepped,moveDelta.set(mx,0,mz));
-          const landed=collision.move(stepped,moveDelta.set(0,-.36,0)).grounded;
+          collision.moveOnFoot(stepped,moveDelta.set(mx,0,mz));
+          const landed=collision.moveOnFoot(stepped,moveDelta.set(0,-.36,0)).grounded;
           if(landed&&(stepped.x-pos.x)*mx+(stepped.z-pos.z)*mz>1e-6)pos.copy(stepped);
         }
       }
       fallSpeed=Math.max(-46,fallSpeed-19*h);
-      supported=collision.move(pos,moveDelta.set(0,fallSpeed*h,0)).grounded;
+      supported=collision.moveOnFoot(pos,moveDelta.set(0,fallSpeed*h,0)).grounded;
       if(supported)fallSpeed=0;
     }
   }

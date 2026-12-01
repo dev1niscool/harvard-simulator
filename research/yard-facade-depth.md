@@ -1,0 +1,15 @@
+# Seven Harvard Yard elevations
+
+The photographs and game views below show details a visitor can see from a public walk. The two game columns use identical camera positions, headings and pitch. The earlier captures show the release at `d8f0f0e`. [Photographic comparison](yard-facade-depth-comparison.webp) · [Source photographs, credits and adaptations](../assets/references/yard-facade-depth/sources.json)
+
+| Building | Photographic evidence used in the model | Stand here |
+| --- | --- | --- |
+| Widener Library | A broad recessed brick panel centers the attic. Narrower panels, projecting brick strips and pale coping run above the twelve columns. | [North front](../?spot=58.9,-359.0,189.6,12.8,1.76,walk) |
+| Memorial Church | The nave has three arched sash per main wing, a pale stone sill and a continuous frieze. Two smaller round-headed lights flank the southeast side door beneath a flat projecting cornice and inscription tablet. Shrubs reach up around the steps in the Harvard Planning photograph. | [South nave](../?spot=82.3,-399.5,24.0,7.8,1.76,walk) · [Southeast entrance](../?spot=99.5,-404.8,14.1,9.1,1.76,walk) |
+| Sever Hall | Seven granite treads widen toward the path. The closed green doors carry branching black ironwork. Receding brick mouldings, radial joints and carved blocks follow the arch. Each flat flanking bay has three sash on each lower floor and four above. | [West portal](../?spot=100.8,-378.5,97.6,11.0,1.76,walk) |
+| University Hall | Pierced cast-iron standards support the returned handrails. Separate granite voussoirs frame the door. The flag hangs from an inclined staff above the statue on the west façade. | [Stair](../?spot=-19.0,-402.7,122.6,8.7,1.76,walk) · [Flag and statue](../?spot=-27.7,-389.7,103,16.3,1.76,walk) |
+| Thayer Hall | The green west door sits below a narrow transom, dressed-stone sides and a projecting horizontal cornice. The model uses a rectified photograph on the recessed door. | [West entrance](../?spot=1.4,-453.1,105.4,9.1,1.76,walk) |
+| Hollis Hall | The Historic American Buildings Survey records eleven vertical bays on the east elevation, three doors and a short fourth row. Paired centre panes, the white centre door, fluted pilasters, cornice dentils and a lantern are visible in the present-day and archival photographs. | [East elevation](../?spot=-49.4,-440.3,290.5,7.0,1.76,walk) |
+| Grays Hall | Pairs of segment-headed windows flank a single light above each entrance. The center rises one storey above the wings. The corbel tables return at the shoulders of the projecting pavilion. | [North elevation](../?spot=-59.5,-328.4,191.0,16.3,1.76,walk) |
+
+The ground-motion check reached the top of the Sever steps at 0.916 m, Thayer’s west threshold at 0.622 m and Hollis’s central landing at 0.322 m. The Hollis and Grays window layouts drive the geometry for nearby recessed panes as well as the distant wall images. Ornamental dimensions, glazing reflections and the resting shape of University Hall’s flag are estimates from the public photographs. The southeast entrance’s tablet has its photographed proportions. Its lettering could not be resolved in the available views.

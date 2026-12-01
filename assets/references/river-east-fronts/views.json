@@ -1,0 +1,127 @@
+[
+  {
+    "id": "adams",
+    "house": "Adams House",
+    "title": "Claverly Hall on Mount Auburn Street",
+    "view": {
+      "x": -61.82,
+      "z": -72.3,
+      "y": 2.05,
+      "heading": 351.32973488413677,
+      "pitch": 13.318290269730642,
+      "mode": "fly"
+    },
+    "photo": "assets/references/river-east-fronts/adams-reference.webp",
+    "credit": "Boston Real Estate Times",
+    "source": "https://bostonrealestatetimes.com/lee-kennedy-completes-phase-one-of-historic-renovation-of-harvards-adam-house/",
+    "original": "https://i0.wp.com/bostonrealestatetimes.com/wp-content/uploads/2021/07/Adam-House.jpg?fit=1280%2C853&ssl=1",
+    "cambridgeBuilding": "389-15",
+    "observations": "2021 renewal photograph; the other side of the rounded corner is Linden Street. The shorter 17 m street front carries the arch, iron balconies and the front windows.",
+    "additional": [
+      "https://commons.wikimedia.org/wiki/File:Claverly_Hall_-_Harvard_University_-_DSC05337.JPG"
+    ],
+    "comparison": "assets/references/river-east-fronts/adams-comparison.webp",
+    "render": "assets/references/river-east-fronts/adams-game.webp"
+  },
+  {
+    "id": "leverett",
+    "house": "Leverett House",
+    "title": "Leverett Library from the Towers courtyard",
+    "view": {
+      "x": 40.97,
+      "z": 185.42,
+      "y": 1.9,
+      "heading": 282.21772197285037,
+      "pitch": 7.900585015617259,
+      "mode": "fly"
+    },
+    "photo": "assets/references/river-east-fronts/leverett-reference.webp",
+    "credit": "Harvard Gazette",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Leverett_04.jpg",
+    "cambridgeBuilding": "498-3",
+    "observations": "Five screen bays, projecting concrete beam ends, open ground-level crossway in the fourth bay, elevated landing, steps, low terrace and setback glass roof monitor.",
+    "additional": [
+      "https://harvardplanning.emuseum.com/sites/details/940C/leverett-library-building",
+      "https://harvardplanning.emuseum.com/internal/media/dispatcher/182940/preview"
+    ],
+    "comparison": "assets/references/river-east-fronts/leverett-comparison.webp",
+    "render": "assets/references/river-east-fronts/leverett-game.webp"
+  },
+  {
+    "id": "mather",
+    "house": "Mather House",
+    "title": "Inside the low-rise courtyard",
+    "view": {
+      "x": 148.65,
+      "z": 296.6,
+      "y": 1.9,
+      "heading": 324.9280159823204,
+      "pitch": 7.181103955881864,
+      "mode": "fly"
+    },
+    "photo": "assets/references/river-east-fronts/mather-reference.webp",
+    "credit": "The Harvard Crimson",
+    "source": "https://www.thecrimson.com/article/2017/5/22/mather-house-construction-1967/",
+    "original": "https://thumbnails.thecrimson.com/photos/2017/03/06/165538_1321276.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+    "cambridgeBuilding": "513-3",
+    "observations": "Broad pale precast lower panels above low windows contrast with alternating narrow and ribbon openings in a brown upper wall. The glazed entrance interrupts the regular ground-floor sequence.",
+    "additional": [
+      "https://harvardplanning.emuseum.com/sites/991/mather-house",
+      "https://harvardplanning.emuseum.com/internal/media/dispatcher/147076/preview"
+    ],
+    "comparison": "assets/references/river-east-fronts/mather-comparison.webp",
+    "render": "assets/references/river-east-fronts/mather-game.webp"
+  },
+  {
+    "id": "quincy",
+    "house": "Quincy House",
+    "title": "Stone Hall from its courtyard",
+    "view": {
+      "x": -7.78,
+      "z": 61.09,
+      "y": 1.85,
+      "heading": 294.32592429927195,
+      "pitch": 16.193220960047015,
+      "mode": "fly"
+    },
+    "photo": "assets/references/river-east-fronts/quincy-reference.webp",
+    "credit": "Harvard Gazette",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "original": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Quincy_02.jpg",
+    "cambridgeBuilding": "438-6",
+    "observations": "Mixed single and paired sashes, fanlights above red side doors, projecting cornice, fourth-floor balustrade and a central barrel-vault passage to the street.",
+    "additional": [
+      "https://harvardplanning.emuseum.com/sites/details/969A/quincy-house--stone-hall",
+      "https://harvardplanning.emuseum.com/internal/media/dispatcher/182982/preview",
+      "https://commons.wikimedia.org/wiki/File:Stone_Hall_2.jpg"
+    ],
+    "comparison": "assets/references/river-east-fronts/quincy-comparison.webp",
+    "render": "assets/references/river-east-fronts/quincy-game.webp"
+  },
+  {
+    "id": "lowell",
+    "house": "Lowell House",
+    "title": "Bell tower entrance from the courtyard",
+    "view": {
+      "x": -118.36,
+      "z": 9.15,
+      "y": 1.9,
+      "heading": 42.53491415434564,
+      "pitch": 17.823102837556856,
+      "mode": "fly"
+    },
+    "photo": "assets/references/river-east-fronts/lowell-reference.webp",
+    "credit": "Harvard College / YouVisit",
+    "source": "https://www.youvisit.com/tour/64032",
+    "original": "https://www.youvisit.com/media/80618/panoramas/294471/4096.jpg",
+    "cambridgeBuilding": "424-3",
+    "observations": "Raised triangular pediment with blue/gold shield and limestone scrolls, bracketed raking cornices, brick pilasters with pale capitals, and paired wall lanterns surrounding the open passage.",
+    "additional": [
+      "https://harvardplanning.emuseum.com/sites/947/lowell-house",
+      "https://harvardplanning.emuseum.com/internal/media/dispatcher/190959/preview"
+    ],
+    "comparison": "assets/references/river-east-fronts/lowell-comparison.webp",
+    "render": "assets/references/river-east-fronts/lowell-game.webp"
+  }
+]

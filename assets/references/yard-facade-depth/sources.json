@@ -1,0 +1,191 @@
+[
+  {
+    "locations": [
+      "Widener Library"
+    ],
+    "file": "assets/references/yard-facade-depth/widener-attic.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Widener_Library.jpg",
+    "original": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Widener_Library.jpg?width=1600",
+    "credit": "(User: Wgreaves )",
+    "caption": "The north elevation’s tall red-brick attic has a broad central recessed field, narrower side panels, paired projecting brick strips and a pale coping above the carved inscription.",
+    "adaptation": "Rectified the photographed brick into a map for the attic. Resized and cropped the upper facade for the field guide.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "materials": [
+      "assets/yard-architecture/widener-attic-brick.webp"
+    ]
+  },
+  {
+    "locations": [
+      "Sever Hall"
+    ],
+    "file": "assets/references/yard-facade-depth/sever-iron.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sever_Hall,_west_side_entrance.jpg",
+    "original": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sever_Hall%2C_west_side_entrance.jpg?width=1600",
+    "credit": "Kenneth C. Zirkel",
+    "caption": "The closed double doors have four branching black iron hinge straps. Concentric rolls of carved brick and projecting end blocks surround the deep entry, and the granite treads flare toward the public path.",
+    "adaptation": "Cropped and resized for the field guide.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "locations": [
+      "Sever Hall"
+    ],
+    "file": "assets/references/yard-facade-depth/sever-west-windows.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sever_Hall_(7981319021).jpg",
+    "original": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sever_Hall_%287981319021%29.jpg?width=1600",
+    "credit": "Ken Zirkel from Providence",
+    "caption": "Three sash fill each lower west bay and four fill the upper group. The caps of the central mullions project above the pale reveals. The front groups have an uninterrupted sill above the brick. The east elevation has a different panel arrangement.",
+    "adaptation": "Source supplied the cropped glazing for the individual west sashes and a frontal detail for the field guide.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "materials": [
+      "assets/yard-architecture/sever-ground-sash.webp",
+      "assets/yard-architecture/sever-upper-sash.webp"
+    ]
+  },
+  {
+    "locations": [
+      "Memorial Church"
+    ],
+    "file": "assets/references/yard-facade-depth/church-nave.webp",
+    "source": "https://www.digitalcommonwealth.org/search/commonwealth:f1884d47h",
+    "original": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:ft84ch38d/full/!800,680/0/default.jpg",
+    "credit": "Chamberlain, Samuel, 1895-1975 · Phillips Library at the Peabody Essex Museum",
+    "caption": "The southern nave has three round-headed lights per main wing and a continuous alternating frieze under a projecting pale cornice. The leaf-off view isolates the east wing from the trees. The lower windows are separate from the smaller side-entrance openings at the ends.",
+    "adaptation": "Cropped and resized for the field guide.",
+    "license": "No known restrictions on use."
+  },
+  {
+    "locations": [
+      "Memorial Church"
+    ],
+    "file": "assets/references/yard-facade-depth/church-winter-sash.webp",
+    "source": "https://www.digitalcommonwealth.org/search/commonwealth:rv045g61h",
+    "original": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:f1884915m/full/!800,680/0/default.jpg",
+    "credit": "Mitchell, Edmund L., 1905-1981 · Boston Public Library",
+    "caption": "The 1961 colour view shows a pale perimeter, radiating fan at the top and orthogonal lower muntins. The game sets the photographed glass behind individual frames.",
+    "adaptation": "Cropped and resized for the field guide.",
+    "license": "No known restrictions on use.",
+    "materials": [
+      "assets/yard-architecture/church-nave-glass.webp"
+    ]
+  },
+  {
+    "locations": [
+      "University Hall"
+    ],
+    "file": "assets/references/yard-facade-depth/university-stair.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:University_Hall,_Harvard,_Cambridge,_Massachusetts_(2019)_-_010.jpg",
+    "original": "https://commons.wikimedia.org/wiki/Special:Redirect/file/University_Hall%2C_Harvard%2C_Cambridge%2C_Massachusetts_%282019%29_-_010.jpg?width=1600",
+    "credit": "Another Believer",
+    "caption": "At each side of the granite stair, paired iron ribs meet a pierced shoulder and slope to a rounded return. The surrounding stone arch is formed from separate wedge-shaped blocks.",
+    "adaptation": "Cropped and resized for the field guide.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "locations": [
+      "University Hall"
+    ],
+    "file": "assets/references/yard-facade-depth/university-flag.webp",
+    "source": "https://dso.college.harvard.edu/office-culture-community",
+    "original": "https://dso.college.harvard.edu/office-culture-community",
+    "credit": "Harvard College, Dean of Students Office",
+    "caption": "A bracket on the west facade carries an inclined staff and the United States flag immediately above the John Harvard statue. Its hanging fabric interrupts the central row of windows.",
+    "adaptation": "Cropped and resized for the field guide."
+  },
+  {
+    "locations": [
+      "Thayer Hall"
+    ],
+    "file": "assets/references/yard-facade-depth/thayer-entry.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Thayer_Hall_building,_Harvard_Yard,_Cambridge,_Massachusetts,_US_(PPL3-Altered)_julesvernex2.jpg",
+    "original": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Thayer_Hall_building%2C_Harvard_Yard%2C_Cambridge%2C_Massachusetts%2C_US_%28PPL3-Altered%29_julesvernex2.jpg?width=1600",
+    "credit": "Jules Verne Times Two",
+    "caption": "At the west entrance, a paneled dark-green door and narrow transom sit inside deeply jointed dressed-stone sides. Seven voussoirs flare above the fan. The steps start between black handrails below the projecting flat cornice.",
+    "adaptation": "Cropped and resized for the field guide.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "materials": [
+      "assets/yard-architecture/thayer-green-door.webp"
+    ]
+  },
+  {
+    "locations": [
+      "Hollis Hall"
+    ],
+    "file": "assets/references/yard-facade-depth/hollis-entry.webp",
+    "source": "https://www.loc.gov/pictures/item/ma0762.photos.080021p/",
+    "original": "https://cdn.loc.gov/service/pnp/habshaer/ma/ma0700/ma0762/photos/080021pv.jpg",
+    "credit": "Arthur C. Haskell, Historic American Buildings Survey, Library of Congress",
+    "caption": "Arthur C. Haskell’s HABS photograph shows glazed sidelights at the white central door, fluted pilasters with carved capitals, a cut-stone plinth and projecting dentils beneath its flat head.",
+    "adaptation": "Cropped and resized for the field guide.",
+    "license": "See Library of Congress collection rights statement"
+  },
+  {
+    "locations": [
+      "Hollis Hall"
+    ],
+    "file": "assets/references/yard-facade-depth/hollis-east-elevation.webp",
+    "source": "https://www.loc.gov/pictures/item/ma0762.sheet.00001a/",
+    "original": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ma/ma0700/ma0762/sheet/00001r.jpg",
+    "credit": "Library of Congress",
+    "caption": "HABS sheet 1 records eleven vertical bays on the east facade, paired narrow windows at the midpoint, three ground-floor doorways and a short fourth row under the eaves. Their rectified spacing controls both the image and the near-player window wells.",
+    "adaptation": "Cropped and resized for the field guide.",
+    "license": "See Library of Congress collection rights statement"
+  },
+  {
+    "locations": [
+      "Grays Hall"
+    ],
+    "file": "assets/references/yard-facade-depth/grays-sashes.webp",
+    "source": "https://calendar.college.harvard.edu/event/complete-the-fy-housing-questionnaire",
+    "original": "https://calendar.college.harvard.edu/event/complete-the-fy-housing-questionnaire",
+    "credit": "Harvard College",
+    "caption": "The paired segment-headed sashes flank a single centre light over each of the three entrances. The taller centre contains a fourth full row. A projecting brick corbel table runs separately below each mansard.",
+    "adaptation": "Photo samples of brick and individual sashes are placed on the measured north facade. Window holes align with this registered layout.",
+    "materials": [
+      "assets/dorms/grays-north.webp"
+    ]
+  },
+  {
+    "locations": [
+      "Hollis Hall"
+    ],
+    "file": "assets/references/yard-facade-depth/hollis-modern-east.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Hollis_Hall,_Harvard_University.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Hollis_Hall%2C_Harvard_University.JPG",
+    "credit": "Daderot",
+    "caption": "The current east facade retains the paired centre panes, dark-green outside entrance doors and white centre doorway. A black lantern now hangs above the centre cornice.",
+    "adaptation": "The modern photo supplies rectified sash and brick for the east facade. The HABS measurement controls their locations.",
+    "license": "GFDL / CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "materials": [
+      "assets/dorms/hollis-east.webp"
+    ]
+  },
+  {
+    "file": "assets/references/yard-facade-depth/church-current-yard.webp",
+    "locations": [
+      "Memorial Church"
+    ],
+    "source": "https://harvardplanning.emuseum.com/sites/305/memorial-church-appleton-chapel",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/144294/full",
+    "credit": "Harvard University Planning and Project Management, site 305",
+    "caption": "Leaf-off frontal site photograph. The east end retains a flat-topped stone door surround and inscription tablet. Evergreen shrubs flank the low steps.",
+    "adaptation": "Resized for the field guide. A crop of foliage supplies the colour texture for the shrubs at the east side entrance."
+  },
+  {
+    "file": "assets/references/yard-facade-depth/church-current-west.webp",
+    "locations": [
+      "Memorial Church"
+    ],
+    "source": "https://harvardplanning.emuseum.com/sites/305/memorial-church-appleton-chapel",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/144295/full",
+    "credit": "Harvard University Planning and Project Management, site 305",
+    "caption": "The side view shows the separated pale window surrounds, projecting cornice and shrubs against the lower brick wall west of the south portico.",
+    "adaptation": "Resized for the field guide."
+  }
+]

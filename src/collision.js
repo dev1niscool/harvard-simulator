@@ -1,9 +1,9 @@
 import {presentTree,treeSize,trunkPoint} from './canopy.js';
-// The eye sits inside a 0.64 m wide, 1.94 m tall player volume. All movement
-// queries the final rendered architectural triangles, including open passages.
+// A 1.94 m high player sweeps against the actual rendered triangles. On foot
+// the shoulders have 3.5 cm of give when brushing a jamb or a bench corner.
 export const EYE_HEIGHT=1.76;
 export const PLAYER_RADIUS=.32;
-const radius=PLAYER_RADIUS,halfHeight=.97,eyeOffset=EYE_HEIGHT-halfHeight;
+const walkingRadius=PLAYER_RADIUS-.035,halfHeight=.97,eyeOffset=EYE_HEIGHT-halfHeight;
 const cellSize=8,skin=.002,epsilon=1e-8;
 const key=(x,z)=>(x+4096)*8192+z+4096;
 
@@ -101,7 +101,7 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
   // triangle. The face normal and the nine edge/box cross axes also catch
   // corner impacts that a ray from the centre would miss.
   const center=new T.Vector3(),movement=new T.Vector3(),normal=new T.Vector3();
-  let entry,exit,nx,ny,nz,overlap,ox,oy,oz,stationary;
+  let entry,exit,nx,ny,nz,overlap,ox,oy,oz,stationary,radius;
   function axis(x,y,z){
     const len2=x*x+y*y+z*z;if(len2<1e-15)return true;
     const p=(triA.x-center.x)*x+(triA.y-center.y)*y+(triA.z-center.z)*z;
@@ -141,8 +141,8 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
   const remaining=new T.Vector3();
   const hits={grounded:false,ceiling:false,wall:false};
   const [west,north,east,south]=world.meta.bounds;
-  function move(pos,delta,velocity){
-    remaining.copy(delta);hits.grounded=hits.ceiling=hits.wall=false;
+  function move(pos,delta,velocity,bodyRadius=PLAYER_RADIUS){
+    radius=bodyRadius;remaining.copy(delta);hits.grounded=hits.ceiling=hits.wall=false;
     for(let pass=0;pass<5&&remaining.lengthSq()>1e-13;pass++){
       center.copy(pos);center.y-=eyeOffset;movement.copy(remaining);stationary=false;
       let best=Infinity;
@@ -169,8 +169,9 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
     if(pos.y<=floor+.00001){pos.y=floor;hits.grounded=true;if(velocity&&velocity.y<0)velocity.y=0}
     return hits;
   }
-  function clear(pos){
-    let result=true;center.copy(pos);center.y-=eyeOffset;movement.set(0,0,0);stationary=true;
+  function moveOnFoot(pos,delta){return move(pos,delta,null,walkingRadius)}
+  function clear(pos,onFoot=false){
+    radius=onFoot?walkingRadius:PLAYER_RADIUS;let result=true;center.copy(pos);center.y-=eyeOffset;movement.set(0,0,0);stationary=true;
     visit(pos.x-radius,pos.x+radius,pos.z-radius,pos.z+radius,()=>{if(intersects()){result=false;return false}});
     return result;
   }
@@ -200,5 +201,5 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
     }
     return found?{point:found,distance:best,webAnchor}:null;
   }
-  return {move,clear,raycast,triangleCount};
+  return {move,moveOnFoot,clear,raycast,triangleCount};
 }

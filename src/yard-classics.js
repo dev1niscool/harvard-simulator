@@ -159,12 +159,7 @@ function universityHall(B,H){
           box(B,f,u+d*1.59,11.48,.24,.75,.32,.69,cream)
         }
         for(let k=0;k<8;k++)box(B,f,u,0,.47+(7-k)*.31,3.33,(k+1)*.174,.36,granite)
-        for(const s of [-1,1]){
-          const u2=u+s*1.50
-          for(let t=0;t<6;t++)round(B,f,u2,.29+t*.21,2.58-t*.38,.039,.045,.76,iron,7)
-          const rail=reframe(f,u2,0,f.tx,f.tz)
-          ribbon(B,rail,[[.42,2.10],[2.59,.97]],.079,.0,iron)
-        }
+        // The photo-registered cast rails are built in yard-facade-depth.js.
       } else{
         sash(u,1.45,.108,1.58,3.05)
         box(B,f,u,1.35,.11,1.80,.13,.28,granite)
@@ -183,14 +178,10 @@ function universityHall(B,H){
 
 function severHall(B,H){
   const {box,panel,roofFace}=H, west=frame(111.74,-377.04,-.973,-.230)
-  for(let j=0;j<4;j++)box(B,west,0,0,.49+(3-j)*.29,5.81,(j+1)*.12,.35,granite)
-  arched(B,west,0,.47,.21,5.18,4.38,'sever-portal',0xa15f48,.13)
-  for(const [r,c] of [[2.67,0x9a5c47],[2.80,0x86513e]]){
-    ribbon(B,west,[[-r,.46],[-r,2.20],...arcPoints(0,2.20,r,r,Math.PI,0),[r,.46]],.105,.23,c)
-  }
+  // The west gate, granite stairs and deep archivolts are built in yard-facade-depth.js.
   // The west pavilion has two sets of five sashes and a carved terracotta apron.
   for(const [y,h] of [[6.1,3.20],[11.05,2.63]])panel(B,west,0,y,.32,7.40,h,'sever-center')
-  panel(B,west,0,4.83,.36,9.04,1.05,'sever-spandrel')
+  panel(B,west,0,5.53,.36,7.54,.70,'sever-spandrel')
   panel(B,west,0,10.03,.30,7.58,.71,'sever-spandrel')
   roofFace(B,west,0,15.06,.10,10.26,2.57,1.05,0x9c6151)
   panel(B,west,0,15.1,.66,9.30,.56,'sever-head')
@@ -200,7 +191,8 @@ function severHall(B,H){
     const f=frame(x,z,nx,nz),n=len>17?3:len>10?2:1
     for(let i=0;i<n;i++){
       const u=len*(i+.5-n/2)/n
-      for(const [y,h] of [[1.93,3.38],[6.51,3.02],[11.27,2.80]])panel(B,f,u,y,.078,len/n*.79,h,'sever-group')
+      // The two flat bays beside the portal carry independent 3/3/4-sash groups.
+      if(nx>-.95||len>7)for(const [y,h] of [[1.93,3.38],[6.51,3.02],[11.27,2.80]])panel(B,f,u,y,.078,len/n*.79,h,'sever-group')
       panel(B,f,u,.27,.081,len/n*.67,.65,'university-sash',0xdbba9e)
     }
     for(const [y,h,mat] of [[1.20,.19,brick],[5.71,.12,clay],[10.30,.14,clay],[14.65,.27,brick],[15.28,.20,clay]])box(B,f,0,y,.09,len+.05,h,.32,mat)

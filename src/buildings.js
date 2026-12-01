@@ -1,7 +1,9 @@
+import {roofPhotograph} from './architectural-roofs.js'
 import {johnHarvardMesh} from './john-harvard-statue.js'
 import {createWindowDepth} from './window-depth.js'
 import {squareReplacement,squareLandmarkStyle} from './square-landmarks.js'
 import {addYardClassic,addJohnstonGate,isYardClassic,classicSurface} from './yard-classics.js'
+import {passages,passageOpen,dunsterSteps,dunsterLanding,leverettLanding} from './passages.js'
 import {addKirklandLampoon,isKirkland} from './kirkland-lampoon.js'
 import {corridorStyle} from './corridor-surfaces.js'
 import {drawStreetShopWall,streetFace,streetStyle,streetWallUV} from './street-architecture.js'
@@ -74,7 +76,8 @@ function makeBuilder(T, scene) {
     const data = {vertexColors:true, side:T.DoubleSide}
     if (key === 'street-fronts') Object.assign(data, {transparent:true, depthWrite:false})
     if (key !== 'solid') {
-      const texture = loader.load(key==='aerial'?new URL('ground.jpg',assetRoot).href:key.endsWith('.webp')?key:new URL(key + '.webp',textureRoot).href)
+      const roof=key.match(/^roof-photo-(\d+)$/)
+      const texture = loader.load(roof?new URL('roofs/campus-'+roof[1]+'.webp',assetRoot).href:key==='aerial'?new URL('ground.jpg',assetRoot).href:key.endsWith('.webp')?key:new URL(key + '.webp',textureRoot).href)
       texture.wrapS = texture.wrapT = T.RepeatWrapping
       texture.colorSpace = T.SRGBColorSpace
       texture.anisotropy = 4
@@ -267,24 +270,19 @@ function summit(mesh) {
   return Number.isFinite(west)?[(west+east)/2,(north+south)/2,top]:null
 }
 
-const passageEnds = {
-  '437-1': [[-291.64,17.87],[-279.19,25.98]],
-  '437-jfk': [[-330.1,-6.75],[-341.1,-13.77]],
-  '424-3': [[-102.80,-7.81],[-98.35,-19.08]]
-}
-
 function passageFor(id) {
-  if (!passageEnds[id]) return null
-  const [a,b]=passageEnds[id], len=length(a,b), nx=(b[0]-a[0])/len,nz=(b[1]-a[1])/len
+  const route=passages[id]
+  if(!route)return null
+  const {court:a,street:b,len,nx,nz,radius,spring,ceiling}=route
   const f=frameAt((a[0]+b[0])/2,(a[1]+b[1])/2,-nz,nx,nx,nz)
-  const radius=1.62,spring=2.25
   const local=p=>[(p[0]-f.x)*f.tx+(p[2]-f.z)*f.tz,p[1],(p[0]-f.x)*nx+(p[2]-f.z)*nz]
   const planes=[[0,0,1,len/2+2.0],[0,0,-1,len/2+2.0],[1,0,0,radius],[-1,0,0,radius]]
-  for(let i=0;i<10;i++) {
+  if(ceiling)planes.push([0,1,0,ceiling])
+  else for(let i=0;i<10;i++) {
     const angle=(i+.5)*Math.PI/10, c=Math.cos(angle),s=Math.sin(angle)
     planes.push([c,s,0,radius*Math.cos(Math.PI/20)+spring*s])
   }
-  return {f,len,radius,spring,local,planes}
+  return {id,f,len,radius,spring,ceiling,local,planes}
 }
 
 // Subtract an arched prism from the original wall triangles, preserving all
@@ -316,14 +314,30 @@ function carvePassage(points,passage) {
 function vault(B,pass) {
   const {f,len,radius:r,spring}=pass, depth=len/2+.12
   const side=(u,h,v)=>f.p(u,h,v)
-  const shape=[[-r,0],[-r,spring]]
-  for(let i=1;i<=10;i++){const a=Math.PI*(1-i/10);shape.push([Math.cos(a)*r,spring+Math.sin(a)*r])}
+  const shape=[[-r,0]]
+  if(pass.ceiling)shape.push([-r,pass.ceiling],[r,pass.ceiling])
+  else{
+    shape.push([-r,spring])
+    for(let i=1;i<=10;i++){const a=Math.PI*(1-i/10);shape.push([Math.cos(a)*r,spring+Math.sin(a)*r])}
+  }
   shape.push([r,0])
   for(let j=1;j<shape.length;j++){
     const [u,y]=shape[j-1],[u2,y2]=shape[j]
-    B.quad('brick',0xaaa39a,side(u,y,-depth),side(u2,y2,-depth),side(u2,y2,depth),side(u,y,depth),[0,0],[.22,0],[.22,len/9],[0,len/9])
+    B.quad(pass.ceiling?'stone':'brick',pass.ceiling?0xbcb6a6:0xaaa39a,side(u,y,-depth),side(u2,y2,-depth),side(u2,y2,depth),side(u,y,depth),[0,0],[.22,0],[.22,len/9],[0,len/9])
   }
-  B.quad('stone',0xaaa49c,side(-r,.035,-depth),side(r,.035,-depth),side(r,.035,depth),side(-r,.035,depth))
+  if(pass.id==='437-1'){
+    // The passage comes up gently from Smith Court to the head of the
+    // Dunster steps. Their highest tread reaches 0.375 m above the street.
+    const landing=dunsterLanding, street=len/2, tread=street+dunsterSteps.topCenter
+    B.quad('stone',0xaaa49c,side(-r,0,-depth),side(r,0,-depth),side(r,landing,street),side(-r,landing,street))
+    B.quad('stone',0xaaa49c,side(-r,landing,street),side(r,landing,street),side(r,landing,tread),side(-r,landing,tread))
+  }else if(pass.id==='498-3'){
+    // The raised library's east landing meets the five exterior treads.
+    // A walkable deck under the bookstacks joins it to the lower west court.
+    B.quad('stone',0xb6b09f,side(-r,0,-depth),side(r,0,-depth),side(r,leverettLanding,len/2),side(-r,leverettLanding,len/2))
+  }else{
+    B.quad('stone',0xaaa49c,side(-r,.035,-depth),side(r,.035,-depth),side(r,.035,depth),side(-r,.035,depth))
+  }
 }
 
 // Photographed rooftop stages replace the coarse survey tower shells on these three Houses.
@@ -380,6 +394,11 @@ function pushMeasured(B,values,s,model,center,bounds) {
     }
     if(s.landmark==='church' && Math.min(a[1],b[1],c[1])>29.1)continue
     if(slope>.34){
+      const surveyed=roofPhotograph(model,a,b,c)
+      if(surveyed){
+        B.tri(surveyed.material,0xffffff,a,b,c,...surveyed.uv)
+        continue
+      }
       if(!s.landmark && (slope>.95 || !s.slate)) {
         const geo=p=>[(p[0]-bounds[0])/(bounds[2]-bounds[0]),1-(p[2]-bounds[1])/(bounds[3]-bounds[1])]
         B.tri('aerial',0xffffff,a,b,c,geo(a),geo(b),geo(c))
@@ -388,6 +407,12 @@ function pushMeasured(B,values,s,model,center,bounds) {
       const slate=s.slate && (slope<.997 || /sever|georgian|oldYard|massHall/.test(s.landmark))
       const roof=v=>[(v[0]-center[0])*.18,(v[2]-center[1])*.18+v[1]*.095]
       B.tri(slate?'slate':'solid',slate?s.roofColor:(s.slate?0x666766:0x797873),a,b,c,roof(a),roof(b),roof(c))
+      continue
+    }
+    // Leverett's serrated rooftop screens enclose mechanical fans. The pale
+    // folded faces have no apartment sash above the occupied floors.
+    if((model.id==='498-2'||model.id==='498-6')&&Math.min(a[1],b[1],c[1])>=31){
+      B.tri('solid',0xbcbab2,a,b,c)
       continue
     }
     // Opposing triangle windings must agree on a common along-wall axis.
@@ -499,6 +524,8 @@ function church(B,b) {
   for(const e of outwardEdges(b.ring)){
     if(e.len<12 || Math.abs(e.nz)<.65)continue
     if(Math.abs(e.x-f.x)<2 && Math.abs(e.z-f.z)<2)continue
+    // The two long south nave walls have individually recessed arched sash.
+    if(e.nz>.90&&e.len>14&&e.len<16)continue
     const count=Math.max(2,Math.round(e.len/5.9))
     for(let j=0;j<count;j++)panel(B,e,e.len*((j+.5)/count-.5),2.6,.99,2.1,5.2,'arched-window')
   }
@@ -664,21 +691,6 @@ function measuredEdges(ring,mesh) {
   })
 }
 
-function gore(B,b) {
-  const e=outwardEdges(b.ring)
-    .filter(f=>f.nz>.8 && f.len>7.3 && f.len<9.6)
-    .sort((a,b)=>Math.hypot(a.x+136,a.z-79)-Math.hypot(b.x+136,b.z-79))[0]
-  if(!e)return
-  // The river facade has an ashlar central pavilion, a five-bay colonnade and an upper attic.
-  const W=16.6
-  B.quad('facade-granite',0xe1dccf,e.p(-W/2,.0,1.15),e.p(W/2,.0,1.15),e.p(W/2,15.2,1.15),e.p(-W/2,15.2,1.15),[0,0],[1.25,0],[1.25,1],[0,1])
-  for(let i=0;i<6;i++)column(B,e,-W/2+.32+i*(W-.64)/5,1.38,4.0,8.15,.31)
-  for(const [y,h,d] of [[.05,.49,1.05],[3.6,.4,1.2],[12.12,.46,1.3],[15.26,.34,1.32]]){
-    box(B,e,0,y,1.13,W+.5,h,d,0xd9d0bc)
-  }
-  panel(B,e,0,4.92,1.48,2.15,4.35,'arched-window')
-}
-
 function classicalDetails(B,b,s,mesh) {
   const edges=measuredEdges(b.ring,mesh)
   if(!edges.length)return
@@ -706,7 +718,12 @@ function classicalDetails(B,b,s,mesh) {
   const first=faces[0]
   if(!first)return
   const opposite=faces.find(e=>e.nx*first.nx+e.nz*first.nz<-.8)
-  for(const f of [first,opposite].filter(Boolean))entry(B,f,0,.13,.53,1.0,true)
+  for(const f of [first,opposite].filter(Boolean)){
+    // A generic front door would close a documented arch a second time,
+    // even though its opening has already been cut from the survey mesh.
+    if([-1.3,0,1.3].some(u=>passageOpen(f.x+u*f.tx,f.z+u*f.tz,b.id)))continue
+    entry(B,f,0,.13,.53,1.0,true)
+  }
 }
 
 export async function addBuildings(THREE,scene,world) {
@@ -745,7 +762,6 @@ export async function addBuildings(THREE,scene,world) {
     if(s.landmark==='church')church(builder,b)
     if(s.landmark==='mather')mather(builder,b)
     if(isYardClassic(b.id))addYardClassic(builder,b,{box,panel,round,roofFace,statue})
-    if(s.landmark==='gore')gore(builder,b)
     if(isDorm(b.id))addDormDetails(builder,b,main)
     else if(isYardInstitution(b.id))addYardInstitutionDetails(builder,b,main)
     else if(s.classic && s.landmark && !isYardClassic(b.id))classicalDetails(builder,b,s,main)

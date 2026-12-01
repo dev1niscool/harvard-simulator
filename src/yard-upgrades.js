@@ -7,7 +7,7 @@ const profiles = {
   '318-9': ['canaday', 15.6, 3.2, 'modern', [[193,.23],[193,.74]]],
   '318-26': ['grays', 15.7, 3.1, 'segment', [[13,.16],[13,.50],[13,.84]]],
   '349-18': ['greenough', 15.2, 3.55, 'greenough', [[282,.22],[282,.74]]],
-  '318-12': ['hollis', 12.1, 2.78, 'pilaster', [[103,.20],[103,.50],[103,.80]]],
+  '318-12': ['hollis', 12.1, 2.78, 'pilaster', [[103,.259],[103,.50],[103,.746]]],
   '318-6': ['holworthy', 13.7, 2.86, 'pilaster', [[193,.17],[193,.50],[193,.83]]],
   '349-1': ['hurlbut', 16.2, 3.25, 'hurlbut', [[21,.54],[201,.50]]],
   '318-11': ['lionel', 7.25, 2.93, 'pilaster', [[103,.19],[103,.78]]],
@@ -31,7 +31,10 @@ export function dormWallProfile(building) {
   const p=profiles[building.id];
   if (!p) return null;
   const spans=new Map();
-  const elevations=building.id==='318-21'?[matthewsWall(building.ring,283,'matthews-courtyard'),matthewsWall(building.ring,103,'matthews-east')]:[];
+  const elevations=[];
+  if(building.id==='318-21')for(const [heading,material] of [[283,'matthews-courtyard'],[103,'matthews-east']])elevations.push(surveyElevation(building.ring,heading,material,p[1]));
+  if(building.id==='318-12')elevations.push(surveyElevation(building.ring,103,'hollis-east',p[1]));
+  if(building.id==='318-26')elevations.push(surveyElevation(building.ring,13,'grays-north',p[1]));
   return {material:'../dorms/'+p[0], height:p[1], elevations, uv(point, tx, tz) {
     const key=Math.round(Math.atan2(tz,tx)*90);
     let range=spans.get(key);
@@ -105,10 +108,10 @@ function drawPolygon(builder,material,color,points,uv) {
 
 // A survey triangle can run from the slab to the ridge. Split at the eaves
 // so the stories stay level and the brick gable above them remains separate.
-function matthewsWall(ring,heading,name) {
+function surveyElevation(ring,heading,name,height) {
   const a=heading*Math.PI/180, ux=Math.cos(a),uz=Math.sin(a), nx=Math.sin(a),nz=-Math.cos(a);
   const sizes=ring.map(([x,z])=>x*ux+z*uz),low=Math.min(...sizes),span=Math.max(...sizes)-low;
-  return {material:'../dorms/'+name,uv:p=>[1-(p[0]*ux+p[2]*uz-low)/span,p[1]/16.2],faces([a,b,c]){
+  return {material:'../dorms/'+name,uv:p=>[1-(p[0]*ux+p[2]*uz-low)/span,p[1]/height],faces([a,b,c]){
     const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],ex=c[0]-a[0],ey=c[1]-a[1],ez=c[2]-a[2];
     const x=dy*ez-dz*ey,z=dx*ey-dy*ex;
     return x*nx+z*nz>Math.hypot(x,z)*.94;
@@ -423,6 +426,8 @@ function details(B,building,mesh) {
   }
   if(name==='matthews')return;
   for(const [angle,frac] of doors){
+    // The surveyed west entrance at Thayer and Hollis's central east portal have their own full masonry models.
+    if((name==='thayer'&&angle===283)||(name==='hollis'&&frac===.50))continue;
     const F=entranceFrame(walls,building.ring,angle,frac);if(!F)continue;
     if(kind==='modern')modern(B,F);
     else if(['arcade','gothic','segment','thayer','greenough'].includes(kind))arched(B,F,kind);

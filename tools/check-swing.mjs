@@ -115,3 +115,37 @@ for(const route of carpenterRoutes){
   assert.ok(Math.abs(body.y-EYE_HEIGHT-end.y)<.10,'body must arrive at the modeled deck height');
 }
 console.log('Both sloping Carpenter approaches and the raised central through-passage admit continuous movement.');
+
+// The shallow trim on these two otherwise open piers leaves 0.61 m between
+// them. Walking shoulders can brush past; airborne and web bodies still have
+// the original 0.64 m lateral clearance, even at maximum speed.
+const trimScene=new THREE.Scene(),jambs=new THREE.Group();
+jambs.userData.webAnchor=true;trimScene.add(jambs);
+for(const x of [-1.305,1.305]){
+  const jamb=new THREE.Mesh(new THREE.BoxGeometry(2,4,.12),new THREE.MeshBasicMaterial());
+  jamb.position.set(x,2,0);jambs.add(jamb);
+}
+const trim=createCampusCollision(THREE,trimScene,emptyWorld);
+const onFoot=createGroundMotion(THREE,trim,{open:()=>true});
+const foot=new THREE.Vector3(0,EYE_HEIGHT,2),stone=new THREE.Vector3(.75,EYE_HEIGHT,2);
+for(const p of [foot,stone]){
+  onFoot.reset(true);
+  for(let j=0;j<40;j++)onFoot.update(p,0,-.1,1/30);
+}
+assert(foot.z< -1.98,'A walker clears the two projecting jambs');
+assert(stone.z>.34&&stone.z<.36,'Walking directly at a stone pier stays blocked');
+const inFlight=createFlight(THREE,trim),inWeb=createSwing(THREE,trimScene,emptyWorld,null,()=>{},trim);
+const flyer=new THREE.Vector3(0,2.1,2),swinger=flyer.clone();
+for(let j=0;j<90;j++){
+  inFlight.update(flyer,0,1,0,0,false,1/60,3);
+  inWeb.update(swinger,0,1,0,1/60,3);
+}
+for(const p of [flyer,swinger])assert(p.z>.37&&p.z<.40,'Airborne mode keeps full clearance against doorway trim');
+// Switching modes while one's shoulders are already touching the trim must
+// permit backing out and prevent deeper motion through the stone.
+const shoulder=new THREE.Vector3(-.97,EYE_HEIGHT,stone.z);
+trim.move(shoulder,new THREE.Vector3(0,0,-15));
+assert(shoulder.z>.34,'Mode change against a pier cannot tunnel forward');
+trim.move(shoulder,new THREE.Vector3(0,0,.75));
+assert(shoulder.z>1,'A player can back out after switching modes beside a pier');
+console.log('Verified walking clearance at shallow trim, solid piers, unchanged fly/web volume and recovery after a mode switch.');

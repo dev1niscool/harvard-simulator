@@ -1,3 +1,7 @@
+import {loadMasonryRelief,setMasonryRelief} from './masonry-relief.js';
+import {addRoofEquipment} from './roof-equipment.js';
+import {addRoofCaps} from './architectural-roofs.js';
+import {applyArchitecturalLight} from './architectural-light.js';
 import {measureRenderer,surveyFurniture} from './render-budget.js';
 import {campusLife} from './campus-life.js';
 import {cambridgeSun} from './cambridge-light.js';
@@ -10,6 +14,8 @@ import * as THREE from '../vendor/three.module.min.js';
 import {createSwing,createFlight} from './swing.js';
 import {createCampusCollision,EYE_HEIGHT} from './collision.js';
 import {addBuildings} from './buildings.js';
+import {addRiverEastFronts} from './river-east-fronts.js';
+import {addRiverWestFronts} from './river-west-fronts.js';
 import {addHouseUpgrades} from './house-upgrades.js';
 import {addCorridorLandmarks} from './corridor-landmarks.js';
 import {addClubhouses} from './club-streets.js';
@@ -26,7 +32,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     THREE.DefaultLoadingManager.setURLModifier(url=>{
       if(!url.startsWith(assets))return url;
       const path=url.slice(assets.length);
-      if(path==='ground.jpg'||path==='environment/terrain.webp'||/^environment\/canopy-(bark|boughs|distance)\.webp$/.test(path)||/^textures\/facade-street-[a-z-]+\.webp$/.test(path)){
+      if(/^roofs\/campus-\d+\.webp$/.test(path)||path==='ground.jpg'||path==='environment/terrain.webp'||/^environment\/canopy-(bark|boughs|distance)\.webp$/.test(path)||/^textures\/facade-street-[a-z-]+\.webp$/.test(path)){
         return assets+'compact/'+path.replace(/\.jpg$/,'.webp');
       }
       return url;
@@ -71,6 +77,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   scene.add(sky);
   const materials=THREE.DefaultLoadingManager;
   const loadingBatch='campus-scene';
+  const surfaceStudy=loadMasonryRelief(THREE);
   let requestedAll=false;
   const ready=new Promise(resolve=>{materials.onLoad=resolve});
   materials.itemStart(loadingBatch);
@@ -86,13 +93,18 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     onProgress('Placing buildings and landmarks…',57);
     await new Promise(requestAnimationFrame);
     await Promise.all([addBuildings(THREE,scene,world),addStreetscape(THREE,scene,world)]);
-    await Promise.all([addHouseUpgrades(THREE,scene,world),addYardMonuments(THREE,scene,world),addClubhouses(THREE,scene,world),addSquareLandmarks(THREE,scene,world),addCorridorLandmarks(THREE,scene,world)]);
+    await Promise.all([addRoofCaps(THREE,scene),addHouseUpgrades(THREE,scene,world),addYardMonuments(THREE,scene,world),addClubhouses(THREE,scene,world),addSquareLandmarks(THREE,scene,world),addCorridorLandmarks(THREE,scene,world)]);
+    addRiverWestFronts(THREE,scene);
+    addRiverEastFronts(THREE,scene,world);
+    addRoofEquipment(THREE,scene,world);
     for(const object of scene.children)if(!landscape.has(object))object.userData.webAnchor=true;
+    applyArchitecturalLight(THREE,scene);
     requestedAll=true;
   }finally{
     materials.itemEnd(loadingBatch);
   }
   await ready;
+  setMasonryRelief(scene,surfaceStudy);
   materials.onProgress=undefined;
   const navigation=makeNavigator(world),keys=new Set(),sound=createCampusSound(world);
   const section=document.querySelector('#walk'),hint=document.querySelector('#hint'),modeLabel=document.querySelector('#mode-label');
@@ -159,7 +171,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   view.addEventListener('lostpointercapture',e=>{if(pointer===e.pointerId)pointer=null});
   window.addEventListener('pointerup',e=>{if(e.button===2)setWebHeld(false)});
   const upDirection=new THREE.Vector3(0,1,0),exitDirection=new THREE.Vector3(),exitProbe=new THREE.Vector3();
-  function openToOutside(pos){
+  function openToOutside(pos,onFoot){
     // A point can miss all triangles while sitting inside a closed annex.
     // Beneath a roof, require a body-width exit into daylight. This also
     // admits the documented open arcades and covered campus passages.
@@ -172,7 +184,9 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
         exitProbe.copy(pos).addScaledVector(exitDirection,distance);
         if(collision.raycast(exitProbe,upDirection,140))continue;
         const x=exitProbe.x,z=exitProbe.z;
-        exitProbe.copy(pos);collision.move(exitProbe,moveDelta.copy(exitDirection).multiplyScalar(distance));
+        exitProbe.copy(pos);
+        const sweep=onFoot?collision.moveOnFoot:collision.move;
+        sweep(exitProbe,moveDelta.copy(exitDirection).multiplyScalar(distance));
         if(Math.hypot(exitProbe.x-x,exitProbe.z-z)<.04)return true;
       }
     }
@@ -187,11 +201,12 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     sound.update(x,y,z,-yaw,mode,!!scene.userData.dusk);
     return [x,z];
   }
-  function teleportPoint(x,z,heading,tilt){
+  function teleportPoint(x,z,heading,tilt,arrivalMode=mode){
     if(!Number.isFinite(x)||!Number.isFinite(z))return null;
+    const onFoot=arrivalMode==='walk'||arrivalMode==='run';
     const valid=(xx,zz)=>{
       if(!navigation.open(xx,zz)||!puseyOpen(xx,zz))return false;
-      probe.set(xx,standingHeight(xx,zz)+.008,zz);return collision.clear(probe)&&openToOutside(probe);
+      probe.set(xx,standingHeight(xx,zz)+.008,zz);return collision.clear(probe,onFoot)&&openToOutside(probe,onFoot);
     };
     const [west,north,east,south]=world.meta.bounds;
     if(x<west||x>east||z<north||z>south)return null;
@@ -210,21 +225,22 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     if(!spot||!Number.isFinite(spot.x)||!Number.isFinite(spot.z))return null;
     const {x,z,y,heading,pitch:tilt}=spot,[west,north,east,south]=world.meta.bounds;
     if(x<west+1||z<north+1||x>east-1||z>south-1)return null;
-    const knownMode=modes.includes(spot.mode);
+    const knownMode=modes.includes(spot.mode),onFoot=spot.mode==='walk'||spot.mode==='run';
     const minimum=puseyGround(x,z)+EYE_HEIGHT;
     // Reject unrepresentable extreme heights before they enter camera math.
     if(knownMode&&Number.isFinite(y)&&y>=minimum-.03&&Math.abs(y)<1e6){
       for(const clearance of [0,.04]){
         const eye=Math.max(minimum,y)+clearance;probe.set(x,eye,z);
-        if(!collision.clear(probe)||!openToOutside(probe))continue;
+        if(!collision.clear(probe,onFoot)||!openToOutside(probe,onFoot))continue;
         if(eye<=minimum+.10&&!land.open(x,z)&&spot.mode!=='fly')continue;
         setMode(spot.mode);
         if(navigation.open(x,z)&&puseyOpen(x,z))safeGround=[x,z];
         return placePlayer(x,eye,z,heading,tilt,false);
       }
     }
-    const fallback=teleportPoint(x,z,heading,tilt);
-    if(fallback)setMode(knownMode&&y==null?spot.mode:'walk');
+    const fallbackMode=knownMode&&y==null?spot.mode:'walk';
+    const fallback=teleportPoint(x,z,heading,tilt,fallbackMode);
+    if(fallback)setMode(fallbackMode);
     return fallback;
   }
   let dirty=true,lastDraw=null,lastCompactCrowns=false;

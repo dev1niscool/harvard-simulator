@@ -147,6 +147,11 @@ async function guide(query=''){
           (photo.sourceRecord?' <a href="'+escape(photo.sourceRecord)+'" target="_blank" rel="noopener">Film record ↗</a>':'')+
           (photo.licenseUrl?' <a href="'+escape(photo.licenseUrl)+'" target="_blank" rel="noopener">License ↗</a>':'')+'</figcaption></figure>'
         ).join('');
+        if(record.exteriorStudy){
+          const link=document.createElement('a');
+          link.className='guide-walk';link.href=record.exteriorStudy;link.target='_blank';link.rel='noopener';
+          link.textContent='Compare the photographed elevation ↗';gallery.before(link);
+        }
         if(record.comparison)gallery.insertAdjacentHTML('beforebegin','<figure class="model-comparison"><a href="'+escape(record.comparison)+'" target="_blank" rel="noopener"><img src="'+escape(record.comparison)+'" alt="Reference photograph and in-game reconstruction of '+escape(p.name)+'"></a></figure>');
         if(record.spheres?.length){
           const actions=document.createElement('div');actions.className='sphere-actions';gallery.before(actions);
@@ -281,3 +286,4 @@ sharedSpot=readLocation(params.has('spot')?params:new URLSearchParams(location.h
 if(sharedSpot){const data=await world();const [w,n,e,s]=data.meta.bounds;if(sharedSpot.x<w||sharedSpot.x>e||sharedSpot.z<n||sharedSpot.z>s)sharedSpot=null}
 if(sharedSpot)document.querySelector('.play-game').title='Play from the shared location';
 if(room.invitation&&!params.get('guide'))groupRoom();
+else if(params.get('play')==='1'&&sharedSpot&&!panel.open)$('.play-game').click();

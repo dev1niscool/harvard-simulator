@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ed"><title>Architectural field studies · Harvard Simulator</title>
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../style.css">
+<style>
+body{margin:0;background:#f6f4ed;color:#26251e}main{max-width:1350px;padding:25px clamp(18px,5vw,84px) 42px;margin:auto}
+nav,.heading,.actions{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+nav{padding-bottom:22px;border-bottom:1px solid #c9c5b9}nav a{display:flex;align-items:center;gap:9px;font-weight:650}
+nav img{width:27px;height:31px}nav label{display:flex;gap:10px;align-items:center;font-size:.85rem}select{font:inherit;border:1px solid #a9a69a;background:#fffdf6;padding:8px 24px 8px 10px;border-radius:3px;color:inherit}
+.heading{margin:35px 0 22px;align-items:flex-end}h1{font:clamp(46px,7vw,92px)/.97 var(--serif);letter-spacing:-.035em;margin:0}
+h2{font:clamp(23px,3.2vw,39px)/1.06 var(--serif);margin:24px 0 9px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0;min-width:0}figure img{width:100%;display:block;aspect-ratio:1.58;object-fit:contain;background:#e7e4db}
+figcaption{display:flex;gap:12px;justify-content:space-between;align-items:baseline;margin-top:7px;font-size:.84rem}figcaption a{color:#713041;text-decoration:underline}
+p{font-size:1.04rem;line-height:1.55;max-width:76ch}.play{display:inline-flex;align-items:center;background:#752437;color:#fff9eb!important;padding:11px 16px;border-radius:3px;font-weight:640;text-decoration:none}
+.foot{margin-top:34px;border-top:1px solid #c9c5b9;padding-top:12px;font-size:.85rem;color:#4d4940}
+@media(max-width:680px){.pair{grid-template-columns:1fr}.heading{margin:25px 0 16px}h1{font-size:clamp(43px,10vw,64px)}nav label{flex-wrap:wrap;gap:3px}nav{gap:10px}figure img{max-height:36svh}.actions{gap:9px}}
+</style></head><body><main><nav><a href="../"><img src="../assets/mark.svg" alt="">Harvard Simulator</a><label>Viewpoint <select id="location"></select></label></nav>
+<section id="study" hidden><div class="heading"><h1 id="place"></h1><a class="play" id="play" href="../">Walk to this view →</a></div>
+<div class="pair">
+<figure><a id="original-image" target="_blank" rel="noopener"><img id="photo" alt=""></a><figcaption><b>Reference photograph</b><a id="credit" target="_blank" rel="noopener"></a></figcaption></figure>
+<figure><a id="full-model" target="_blank" rel="noopener"><img id="model" alt=""></a><figcaption><b>In the simulator</b><span id="time"></span></figcaption></figure>
+</div><h2 id="subject"></h2><p id="detail"></p></section><p role="status" id="status">Loading viewpoints…</p>
+<div class="foot"><a href="../credits.html">Sources and credits</a> · <a href="city-world-bld-frames.webp">CityBLD and WorldBLD visual study</a></div>
+</main><script type="module" src="architecture.js"></script></body></html>

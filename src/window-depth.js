@@ -1,3 +1,5 @@
+import {configureGlazing,windowOptics,reflectionFunction,paneSeed} from './window-glazing.js'
+import {glazingLayout} from './glazing-layouts.js'
 import {windowLayout} from './window-layouts.js'
 import {clubhouses} from './club-places.js'
 
@@ -9,7 +11,6 @@ const epsilon=1e-6
 const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
 const bound=(n,a,b)=>Math.min(b,Math.max(a,n))
 const distanceBox=(a,b,v)=>Math.max(a-v,0,v-b)
-const repeatHash=(x,z,y)=>Math.abs(Math.imul(Math.round(x*7),73856093)^Math.imul(Math.round(z*7),19349663)^Math.imul(Math.round(y*7),83492791))>>>0
 function area(poly){let sum=0;for(let i=1;i+1<poly.length;i++)sum+=cross(poly[0],poly[i],poly[i+1]);return sum}
 function split(poly,axis,value,positive){
   const inside=n=>positive?n>=value-epsilon:n<=value+epsilon
@@ -65,54 +66,35 @@ export function createWindowDepth(T,scene){
   const underlay=new T.Group();underlay.name='Near architectural window depth';scene.add(underlay)
   const colors=new Map()
   const plain=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
-  const duskLevel={value:scene.userData.dusk?1:0}
+  const optics=windowOptics(T,scene),duskLevel=optics.dusk
   const cutShadow=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide})
   function material(key,m){
-    const pattern=windowLayout(key),layout=pattern?.custom?null:pattern
     m.defaultAttributeValues={...m.defaultAttributeValues,campusCover:[0]}
     m.onBeforeCompile=shader=>{
       shader.vertexShader='attribute float campusCover;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nif(campusCover>.5)gl_Position=vec4(2.,2.,2.,1.);')
-      if(!layout)return
-      const sample=layout.windows[0],rows=layout.rows||4
-      const perTile=rows
-      const bounds=[sample[0]*4,sample[1]*perTile,sample[2]*4,sample[3]*perTile].map(v=>v.toFixed(4)).join(',')
-      shader.uniforms.campusDusk=duskLevel
-      shader.vertexShader='varying vec3 campusWorld;\n'+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\ncampusWorld=(modelMatrix*vec4(transformed,1.)).xyz;')
-      shader.fragmentShader='varying vec3 campusWorld; uniform float campusDusk;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
-        if(campusDusk>.01) {
-          vec2 cells=vMapUv*vec2(4.,${Number(perTile).toFixed(1)}), normalized=fract(cells);
-          vec4 opening=vec4(${bounds});
-          float m=step(opening.x,normalized.x)*step(opening.y,normalized.y)*step(normalized.x,opening.z)*step(normalized.y,opening.w);
-          float seed=fract(sin(dot(floor(cells),vec2(17.13,93.7))+floor((campusWorld.x+campusWorld.z)*.012)*3.117)*4375.18);
-          float glazing=1.-smoothstep(.19,.53,max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b));
-          outgoingLight+=vec3(.35,.185,.071)*campusDusk*step(.71,seed)*glazing*m;
-        }
-        #include <opaque_fragment>`)
     }
-    m.customProgramCacheKey=()=>layout?'campus-window-'+layout.windows[0].map(v=>v.toFixed(3)).join(',')+'-'+(layout.rows||4):'campus-window-coverage'
-    return m
+    m.customProgramCacheKey=()=>'campus-window-coverage'
+    return configureGlazing(T,scene,key,m)
   }
   material('shadow',cutShadow)
   const glints=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.50,depthWrite:false})
-  const reflection=new T.TextureLoader().load(new URL('../assets/textures/window-reflection.webp',import.meta.url).href)
-  reflection.colorSpace=T.SRGBColorSpace;reflection.wrapS=T.RepeatWrapping
+  glints.userData.photoGlazing='pane'
   glints.onBeforeCompile=shader=>{
-    shader.uniforms.campusReflection={value:reflection};shader.uniforms.campusDusk=duskLevel
+    shader.uniforms.campusSurroundings={value:optics.surroundings};shader.uniforms.campusDusk=duskLevel
     shader.vertexShader='varying vec3 paneWorld; varying vec3 paneNormal;\n'+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\npaneWorld=(modelMatrix*vec4(transformed,1.)).xyz; paneNormal=normalize(mat3(modelMatrix)*normal);')
-    shader.fragmentShader='uniform sampler2D campusReflection; uniform float campusDusk; varying vec3 paneWorld; varying vec3 paneNormal;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+    shader.fragmentShader=reflectionFunction+'varying vec3 paneWorld; varying vec3 paneNormal;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 incident=normalize(paneWorld-cameraPosition),normalWorld=normalize(paneNormal);
       vec3 r=reflect(incident,normalWorld);
-      vec2 sampleUv=vec2(.5+atan(r.z,r.x)/6.2831853,clamp(.48+asin(clamp(r.y,-1.,1.))/2.65,.03,.97));
-      vec3 outside=texture2D(campusReflection,sampleUv).rgb;
+      vec3 outside=campusOutside(paneWorld,r);
       float fresnel=pow(1.-abs(dot(normalWorld,incident)),2.);
-      outgoingLight=mix(vec3(.08,.13,.15),outside*vec3(.80,.92,1.04),.87)*mix(1.,.42,campusDusk);
-      diffuseColor.a=clamp(.18+fresnel*.60+outside.r*.18,.12,.81)*mix(1.,.52,campusDusk);
+      outgoingLight=outside*vec3(.69,.84,.95)+vec3(.006,.010,.013);
+      diffuseColor.a=(.34+fresnel*.49)*mix(1.,.70,campusDusk);
       #include <opaque_fragment>`)
   }
-  const interiorMap=new T.TextureLoader().load(new URL('../assets/textures/window-rooms.webp',import.meta.url).href)
-  interiorMap.colorSpace=T.SRGBColorSpace;interiorMap.anisotropy=2
+  const interiorMap=optics.rooms
   const rooms=new T.MeshLambertMaterial({map:interiorMap,side:T.DoubleSide,vertexColors:true})
   const litRooms=new T.MeshBasicMaterial({map:interiorMap,side:T.DoubleSide,vertexColors:true})
+  rooms.userData.photoGlazing=litRooms.userData.photoGlazing='room'
   const warm=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
   let dusk=!!scene.userData.dusk,last=[Infinity,Infinity,Infinity],tick=0,installed=false
   const mobile=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches
@@ -199,7 +181,7 @@ export function createWindowDepth(T,scene){
       const w=(rect[2]-rect[0])*face.scaleU,h=(rect[3]-rect[1])*face.scaleV
       if(w<.38||w>5.6||h<.56||h>5.9)return
       if(!item&&!contained(face,rect))return
-      found.push({rect,item,w,h,seed:repeatHash(mid[0],mid[2],mid[1]),distance})
+      found.push({rect,item,w,h,seed:paneSeed(...mid),distance})
     }
     if(layout){
       for(let v=Math.floor(r[1]);v<r[3];v++)for(let u=Math.floor(r[0]);u<r[2];u++)for(const k of layout.windows){
@@ -262,15 +244,19 @@ export function createWindowDepth(T,scene){
       const rim=type==='modern'||type==='shop'?.043:.072
       // The front bead and sash occupy different depth planes; masonry is absent behind them.
       for(const [a,b,c,d] of [[0,0,rim,h],[w-rim,0,w,h],[rim,0,w-rim,rim],[rim,h-rim,w-rim,h]])flat(inside,trim,a,b,c,d,-depth+.015)
-      const reflective=seed%17<5,luminous=seed%13<3
+      const reflective=seed%17<5
+      const lightChance=glazingLayout(face.mat)?.lightChance??(type==='stone'?.14:.245)
+      const luminous=(seed&65535)/65536>=1-lightChance
       const room=reflective?0x4e5e5c:luminous?0xafa087:[0x665e50,0x676d69,0x786e5e,0x616965,0x72665c][seed%5]
       // Photographic furnishing planes occupy the actual back of the reveal box.
       // Close foreground furnishings and the reflective glass use their own depths.
       if(type==='shop')flat(luminous?light:inside,room,0,0,w,h,back)
       else{
-        const which=type==='modern'?(seed%3===0?7:seed%2===0?3:2):seed%7
-        const x=(which%4)/4,y=(1-Math.floor(which/4))/2,inset=.0025
-        const tex=[[x+inset,y+inset],[x+.25-inset,y+inset],[x+.25-inset,y+.5-inset],[x+inset,y+.5-inset]]
+        const civic=glazingLayout(face.mat)?.civic||type==='stone'
+        const draw=Math.floor((seed>>>16)*12/65536)
+        const which=civic?8+Math.floor((seed>>>16)/16384):draw<8?Math.floor(draw/2):draw-4
+        const x=(which%4)/4,y=(2-Math.floor(which/4))/3,inset=.0025
+        const tex=[[x+inset,y+inset],[x+.25-inset,y+inset],[x+.25-inset,y+1/3-inset],[x+inset,y+1/3-inset]]
         const p=[P(0,0,back),P(w,0,back),P(w,h,back),P(0,h,back)]
         const tint=rgb(luminous?0xe1ccaa:reflective?0x9da191:0xb5b3a6),dest=luminous?litRoomSkin:roomSkin
         triangle(dest,p[0],p[1],p[2],tint,[tex[0],tex[1],tex[2]])
@@ -383,8 +369,8 @@ export function createWindowDepth(T,scene){
   function setDusk(value){
     dusk=!!value;duskLevel.value=dusk?1:0
     warm.color.setRGB(...(dusk?[1.38,1.09,.78]:[.78,.78,.73]))
-    litRooms.color.setRGB(...(dusk?[1.58,1.21,.88]:[.71,.72,.68]))
-    glints.opacity=dusk?.095:.19
+    litRooms.color.setRGB(...(dusk?[1.32,.97,.63]:[.27,.31,.33]))
+    rooms.color.setRGB(...(dusk?[.22,.24,.27]:[.37,.41,.44]))
   }
   setDusk(dusk)
   scene.userData.updateWindowDetail=update

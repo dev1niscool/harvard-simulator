@@ -1,3 +1,4 @@
+import {configureGlazing} from './window-glazing.js'
 import { loadAsset } from './load-asset.js'
 import { addRiverStreets } from './river-streets.js'
 
@@ -68,7 +69,8 @@ function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photo
           options.map = map
           options.alphaTest = .10
         }
-        materials.set(data.material, new THREE.MeshLambertMaterial(options))
+        const material = new THREE.MeshLambertMaterial(options)
+        materials.set(data.material,configureGlazing(THREE,scene,data.material,material))
       }
       const geometry = new THREE.BufferGeometry()
       for (const [attr, n] of [['position', 3], ['color', 3], ['uv', 2]]) {
@@ -368,30 +370,6 @@ function archedSash(B, f, u, base, depth, width, height) {
 
 function eliot(B) {
   const f=frame(-331.0742,70.6551,-.850,.527)
-  B.panel(f,'eliot-brick',0,.32,7.20,25.34,6.19,0xffffff,[14,6])
-  B.block(f,0,.12,7.20,25.62,.62,.36,0xb6afa0)
-  for(let i=0;i<8;i++) archedSash(B,f,(i-3.5)*3.12,.86,7.31,1.90,4.97)
-  B.block(f,0,6.42,7.18,25.47,.18,.32,stone)
-  B.panel(f,'eliot-sash',0,6.62,7.20,24.88,8.95,0xffffff,[8,2])
-  B.block(f,0,11.0,7.24,25.14,.085,.19,stone)
-  // The 2012 courtyard film and the side photograph both show a low stone
-  // terrace rail below the arched windows, with urns at the walk openings.
-  const railingDepth=12.8, limestone=0xbfb5a2
-  for(const sign of [-1,1]){
-    const center=sign*7.32
-    B.block(f,center,.06,railingDepth,10.30,.20,.40,limestone)
-    B.block(f,center,.79,railingDepth,10.38,.15,.43,limestone)
-    for(let i=0;i<19;i++) {
-      const u=center+(i-9)*.52
-      turned(B,f,u,railingDepth,[[.24,.088],[.33,.072],[.44,.115],[.60,.070],[.79,.085]],limestone,7)
-    }
-    for(const delta of [-5.13,0,5.13]){
-      const u=center+delta
-      B.block(f,u,.06,railingDepth,.41,.89,.47,limestone)
-      B.block(f,u,.90,railingDepth,.52,.10,.56,stone)
-    }
-    turned(B,f,sign*2.19,railingDepth,[[.99,.19],[1.07,.22],[1.18,.11],[1.26,.16],[1.39,.26],[1.53,.28],[1.55,.34]],limestone,14)
-  }
   for(let i=0;i<4;i++){
     const angle=Math.atan2(f.nz,f.nx)+i*Math.PI/2
     const side=frame(f.x,f.z,Math.cos(angle),Math.sin(angle))
@@ -492,9 +470,6 @@ function adams(B) {
     archedSash(B,randolph,u,13.98,1.02,1.15,1.71)
     for(const dy of [3.88,7.15,10.47,13.70])B.block(randolph,u,dy,.91,4.52,.13,.35,0xb39984)
   }
-  const claverly=frame(-45.5,-116.8,.95,.33)
-  B.panel(claverly,'claverly-front',0,.38,.39,36.80,18.18)
-  B.block(claverly,0,18.29,.43,37.19,.29,.64,0x9c8368)
   const west=frame(24.05,-103.6,-.95,-.31)
   B.panel(west,'westmorly-plympton',0,.10,.40,10.48,8.96)
   B.block(west,0,8.94,.41,10.57,.15,.21,0x715349)
@@ -517,7 +492,6 @@ function adams(B) {
 function dunster(B) {
   const f=frame(86.9103,254.6805,-.914,.406)
   gable(B,f,0,16.77,7.36,22.73,3.43,'dunster-pediment')
-  for(const u of [-6.50,-3.25,0,3.25,6.50])archedSash(B,f,u,6.17,7.14,1.72,3.60)
   dunsterTower(B,f)
 }
 
@@ -540,40 +514,16 @@ function lowell(B){
   }
 }
 
-function winthrop(B) {
-  const f=frame(-136.56,79.24,-.32,.948)
-  B.panel(f,'solid',0,12.59,1.65,16.39,2.59,0xcac3ae)
-  for(const u of [-5.44,-2.72,0,2.72,5.44]){
-    B.panel(f,'solid',u,12.61,1.69,2.16,2.42,0xc1b8a5)
-    relief(B,f,u,13.84,1.72,.88,1.18,ivory,32)
-    relief(B,f,u,13.84,1.73,.60,.92,0x4d5351,32)
-    for(const col of [-.23,.20])B.block(f,u+col,13.05,1.76,.046,1.60,.055,ivory)
-    for(const row of [-.39,.09,.52])B.block(f,u,13.84+row,1.76,1.01,.042,.05,ivory)
-    for(let i=0;i<26;i++){
-      const t=i*TAU/26, rx=(.73+.04*Math.cos(t*4)),ry=1.03
-      relief(B,f,u+rx*Math.cos(t),13.84+ry*Math.sin(t),1.78,.077,.115, i%2?0xc6bba1:0xe0d7bf,8)
-    }
-    for(const sign of [-1,1]){
-      trimLine(B,f,[u+sign*.57,14.64],[u+sign*.99,14.40],.09,1.80,ivory)
-      trimLine(B,f,[u+sign*.99,14.40],[u+sign*.89,14.16],.08,1.80,ivory)
-    }
-  }
-  B.block(f,0,12.35,1.61,16.76,.23,.58,stone)
-  B.block(f,0,15.19,1.62,16.77,.28,.62,ivory)
-}
-
 function quincy(B) {
   // The New Quincy court has deep horizontal galleries while the street elevation
   // uses the asymmetric sequence of red infill and sash visible in its reference.
-  const stoneHall=frame(-37.20,47.8,-.92,-.40)
-  B.panel(stoneHall,'stone-portal',0,.06,.51,4.85,5.20)
   const f=frame(22.40,47.00,-.92,-.40)
   for(let j=0;j<6;j++){
     const y=2.6+j*3.02
     B.block(f,0,y,.40,46.89,.20,.83,0xc4bbab)
     for(let i=0;i<8;i++){
       const u=(i-3.5)*5.71
-      B.panel(f,'solid',u,y+.25,.13,4.21,1.45,0x515752)
+      B.panel(f,'new-quincy-gallery',u,y+.25,.13,4.21,1.45)
       B.block(f,u,y+.58,.73,4.31,.10,.13,0x807a70)
       B.block(f,u,y+.87,.73,4.31,.07,.11,0x8c8276)
       for(const offset of [-1.68,0,1.68])B.block(f,u+offset,y+.21,.72,.05,.68,.09,0x867a6b)
@@ -610,7 +560,7 @@ export async function addHouseUpgrades(THREE, scene, world) {
       modernTowers(B,b,'mather')
     }
   }
-  for(const [id,model] of Object.entries({adams,cabot,currier,dunster,eliot,lowell,pforzheimer:moors,quincy,winthrop})){
+  for(const [id,model] of Object.entries({adams,cabot,currier,dunster,eliot,lowell,pforzheimer:moors,quincy})){
     B.setHouse(id)
     model(B,world)
   }

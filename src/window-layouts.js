@@ -33,7 +33,27 @@ const memo=new Map()
 export function windowLayout(material){
   if(memo.has(material))return memo.get(material)
   let result=null
-  if(material==='../dorms/matthews-east'){
+  if(material==='../dorms/hollis-east'){
+    const windows=[];
+    for(const [row,[bottom,top]] of [[.65,2.93],[3.84,6.05],[6.98,9.19],[10.06,11.60]].entries()){
+      for(const [column,x] of [.092,.17,.259,.344,.417,.5,.583,.66,.746,.83,.915].entries()){
+        if(row===0&&[2,5,8].includes(column))continue;
+        const halfWidth=column===5?.0046:.0147;
+        for(const u of (column===5?[x-.010,x+.010]:[x]))windows.push([u-halfWidth,(bottom+.12)/12.1,u+halfWidth,(top-.15)/12.1]);
+      }
+    }
+    result={type:'residence',custom:true,windows};
+  }else if(material==='../dorms/grays-north'){
+    const windows=[];
+    for(const [row,[bottom,top]] of [[1,3.60],[4.63,7.37],[8.61,11.20],[12.56,15.06]].entries()){
+      for(const center of [1/6,1/2,5/6])for(const offset of [-.108,-.078,0,.078,.108]){
+        if((row===0&&!offset)||(row===3&&center!==.5))continue;
+        const halfWidth=(offset?.0246:.025)*.38;
+        windows.push([center+offset-halfWidth,(bottom+.15)/15.7,center+offset+halfWidth,(top-.30)/15.7]);
+      }
+    }
+    result={type:'residence',custom:true,windows};
+  }else if(material==='../dorms/matthews-east'){
     const windows=[],width=692,height=196;
     for(const [index,[top,bottom]] of [[6,39],[50,85],[93,130],[143,182]].entries()){
       for(const u of [99,115,166,181,218,244,265,280,295,320,338]){

@@ -1,3 +1,5 @@
+import {addYardFacadeDepth} from './yard-facade-depth.js';
+import {configureGlazing} from './window-glazing.js';
 import {addPorticoBell} from './portico-bell.js';
 import {addYardCloseup,addHoldenSculpture} from './yard-closeup.js';
 // Principal elevations of Widener Library and Memorial Church, in the simulator's
@@ -13,7 +15,7 @@ function frame(center,normal) {
   return {nx,nz,yaw:Math.atan2(nx,nz),p:(u,y,v)=>[center[0]+nz*u+nx*v,y,center[1]-nx*u+nz*v]};
 }
 
-function builder(T) {
+function builder(T,scene) {
   const root=new T.Group(),batches=new Map(),maps=new Map(),loader=new T.TextureLoader();
   const box=new T.BoxGeometry(),flat=new T.PlaneGeometry(),round=new T.CylinderGeometry(1,1,1,14);
   const spike=new T.ConeGeometry(1,1,4),ornament=new T.SphereGeometry(1,8,6);
@@ -33,6 +35,7 @@ function builder(T) {
         map=maps.get(texture);
       }
       const material=new T.MeshLambertMaterial({map,side:T.DoubleSide});
+      if(texture)configureGlazing(T,scene,texture,material);
       batches.set(key,{geometry,material,matrices:[],colors:[]});
     }
     return batches.get(key);
@@ -85,11 +88,6 @@ function addWidener(B) {
   }
   B.item(north,0,10.92,-2.23,3.34,1.17,.24,lightStone);
   B.picture(north,0,10.92,-2.10,3.17,1.06,'widener-relief');
-  // The raised attic behind the horizontal inscription has a blank central
-  // tablet. Its long flat upper edge is conspicuous from the theatre.
-  B.item(north,0,22.04,-2.20,40.8,1.45,.42,0xbdb09b);
-  B.item(north,0,22.83,-2.17,41.15,.20,.59,lightStone);
-  B.item(north,0,21.35,-2.14,41.03,.16,.48,stone);
   // The two long lateral courts show tall attached columns against brick
   // between the projecting end pavilions in the 1915 photographs.
   for(const side of [
@@ -213,11 +211,12 @@ function addChurch(B) {
 }
 
 export function addYardMonuments(THREE,scene,world) {
-  const B=builder(THREE);B.T=THREE;
+  const B=builder(THREE,scene);B.T=THREE;
   const ids=new Set((world.buildings||[]).map(building=>building.id));
   if(ids.has('318-24'))addWidener(B);
   if(ids.has('318-13'))addChurch(B);
   addYardCloseup(B,frame,ids);
+  addYardFacadeDepth(B,frame,world);
   const group=B.finish();
   if(ids.has('318-13'))addPorticoBell(THREE,group,frame([73,-412.25],southEast));
   addHoldenSculpture(THREE,group,ids);group.name='Yard landmark architectural details';scene.add(group);return group;

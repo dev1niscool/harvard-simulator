@@ -1,3 +1,4 @@
+import {passages,dunsterSteps} from './passages.js'
 import {lampPatterns,lampPhotoBays,lampWall,lampLowerBay} from './lampoon-bays.js'
 import {addKirklandBoundaries,bryanDeanFront,smithGardenFront} from './kirkland-boundaries.js'
 import {lampoonTowerFace} from './lampoon-oculi.js'
@@ -166,10 +167,10 @@ function lampoon(B,H){
 }
 
 const portals=[
-  {p:[-279.19,25.98],n:[.838,.546],kind:'dunster',w:7.4},
-  {p:[-291.64,17.87],n:[-.838,-.546],kind:'court',w:4.25},
-  {p:[-330.1,-6.75],n:[.841,.541],kind:'court',w:4.25},
-  {p:[-341.1,-13.77],n:[-.841,-.541],kind:'jfk',w:4.2}
+  {p:passages['437-1'].street,n:[.838,.546],kind:'dunster',w:7.4},
+  {p:passages['437-1'].court,n:[-.838,-.546],kind:'court',w:4.25},
+  {p:passages['437-jfk'].court,n:[.841,.541],kind:'court',w:4.25},
+  {p:passages['437-jfk'].street,n:[-.841,-.541],kind:'jfk',w:4.2}
 ]
 function frontOf(port){
   const [nx,nz]=port.n
@@ -203,8 +204,9 @@ function mainPortal(B,H,port){
     const top=13.63
     // A solid brick tympanum rises behind the white pilasters above the arcade.
     box(B,f,0,4.47,-.03,w-.12,top-4.47,.61,0xffffff,'kirk-masonry')
-    for(let j=0;j<4;j++){
-      box(B,f,0,.015,1.54+(3-j)*.38,w+.85-j*.12,.09*(j+1),.39,0xb6b1a3)
+    const {count,run,rise,base,topCenter,depth}=dunsterSteps
+    for(let j=0;j<count;j++){
+      box(B,f,0,base,topCenter+(count-1-j)*run,w+.85-j*.12,rise*(j+1),depth,0xb6b1a3)
     }
     for(const x of [-3.18,-2.43,2.43,3.18]){
       box(B,f,x,4.61,.69,.54,top-5.05,.49,cream)
@@ -485,6 +487,8 @@ function kirkland(B,H,rows) {
       const half=w*.5
       const nearWall=[[-half+.2,half-.2]]
       const gaps=protectedPort?[[holeU-2.7,holeU+2.7]]:[]
+      if(dining)gaps.push([w*3/11-1.84,w*3/11+1.84])
+      gaps.sort((a,b)=>a[0]-b[0])
       for(const [start,end] of nearWall){
         let cursor=start
         for(const [a,b] of gaps){
@@ -493,15 +497,31 @@ function kirkland(B,H,rows) {
         }
         if(end>cursor+.6)shrubRow(B,f,cursor,end)
       }
-      if(w>22)for(const side of [-1,1])bench(B,H,f,side*(w*.27),3.25)
+      if(w>22)for(const side of [-1,1]){
+        if(dining && side>0){
+          // The seat photographed beside the red doors leaves the stair open.
+          bench(B,H,f,w*3/11-3.24,1.73)
+        }else bench(B,H,f,side*(w*.27),3.25)
+      }
     }
     if(smith && !hole && [26,28,32,34].includes(i) && w>8){
-      const fence=2.72,count=Math.max(2,Math.round(w/4.8))
-      box(B,f,0,.06,fence,w,.14,.30,sandstone)
-      for(const y of [.48,1.39])box(B,f,0,y,fence,w,.04,.055,iron)
-      for(let k=0;k<count;k++)box(B,f,-w/2+k*w/count,.06,fence,.37,1.55,.37,sandstone)
-      const rails=Math.floor(w/.16)
-      for(let k=0;k<rails;k++)box(B,f,-w/2+k*w/rails,.18,fence,.025,1.31,.03,iron)
+      const fence=2.72
+      let start=-w/2,end=w/2
+      if(i===28||i===32){
+        // These two runs meet the walk leading to the JFK arch. The roof
+        // polygon's short bay between them is offset from that walk.
+        const gate=frontOf(portals.find(port=>port.kind==='jfk'))
+        const center=fWidth(gate,f.p(0,0,fence)),across=f.tx*gate.tx+f.tz*gate.tz
+        if(i===28)end=(-1.86-center)/across
+        else start=(1.86-center)/across
+      }
+      const span=end-start,mid=(start+end)/2,count=Math.max(2,Math.round(span/4.8))
+      box(B,f,mid,.06,fence,span,.14,.30,sandstone)
+      for(const y of [.48,1.39])box(B,f,mid,y,fence,span,.04,.055,iron)
+      for(let k=0;k<count;k++)box(B,f,start+k*span/count,.06,fence,.37,1.55,.37,sandstone)
+      if(i===28)box(B,f,end,.06,fence,.37,1.55,.37,sandstone)
+      const rails=Math.floor(span/.16)
+      for(let k=0;k<rails;k++)box(B,f,start+k*span/rails,.18,fence,.025,1.31,.03,iron)
     }
   }
   for(const port of portals)mainPortal(B,H,port)

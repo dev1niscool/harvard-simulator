@@ -1,0 +1,612 @@
+[
+  {
+    "locations": [
+      "Quincy House"
+    ],
+    "building": "438-1",
+    "file": "assets/references/roof-survey/438-1.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Mather Hall, Quincy House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Dunster House"
+    ],
+    "building": "513-1",
+    "file": "assets/references/roof-survey/513-1.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Dunster House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Lowell House"
+    ],
+    "building": "424-3",
+    "file": "assets/references/roof-survey/424-3.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Lowell House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Mather House"
+    ],
+    "building": "513-3",
+    "file": "assets/references/roof-survey/513-3.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Mather House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Eliot House"
+    ],
+    "building": "437-13",
+    "file": "assets/references/roof-survey/437-13.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Eliot House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Kirkland House"
+    ],
+    "building": "437-1",
+    "file": "assets/references/roof-survey/437-1.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Smith Hall, Kirkland House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Widener Library"
+    ],
+    "building": "318-24",
+    "file": "assets/references/roof-survey/318-24.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Widener Library. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Quincy House"
+    ],
+    "building": "438-6",
+    "file": "assets/references/roof-survey/438-6.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Quincy House Stone Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Winthrop House"
+    ],
+    "building": "437-10",
+    "file": "assets/references/roof-survey/437-10.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Gore Hall, Winthrop House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Thayer Hall"
+    ],
+    "building": "318-2",
+    "file": "assets/references/roof-survey/318-2.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Thayer Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Leverett House"
+    ],
+    "building": "438-2",
+    "file": "assets/references/roof-survey/438-2.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "McKinlock Hall, Leverett House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Sever Hall"
+    ],
+    "building": "318-17",
+    "file": "assets/references/roof-survey/318-17.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Sever Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Winthrop House"
+    ],
+    "building": "437-5",
+    "file": "assets/references/roof-survey/437-5.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Standish Hall, Winthrop House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Adams House"
+    ],
+    "building": "401-10",
+    "file": "assets/references/roof-survey/401-10.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Westmorely Court, Adams House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Straus Hall"
+    ],
+    "building": "318-20",
+    "file": "assets/references/roof-survey/318-20.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Straus Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Matthews Hall"
+    ],
+    "building": "318-21",
+    "file": "assets/references/roof-survey/318-21.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Matthews Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Adams House"
+    ],
+    "building": "395-3",
+    "file": "assets/references/roof-survey/395-3.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Randolph Hall, Adams House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Adams House"
+    ],
+    "building": "389-15",
+    "file": "assets/references/roof-survey/389-15.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Claverly Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Greenough Hall"
+    ],
+    "building": "349-18",
+    "file": "assets/references/roof-survey/349-18.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Greenough Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Leverett House"
+    ],
+    "building": "438-10",
+    "file": "assets/references/roof-survey/438-10.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Leverett Masters House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Weld Hall"
+    ],
+    "building": "318-22",
+    "file": "assets/references/roof-survey/318-22.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Weld Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "University Hall"
+    ],
+    "building": "318-16",
+    "file": "assets/references/roof-survey/318-16.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "University Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Lamont Library"
+    ],
+    "building": "318-35",
+    "file": "assets/references/roof-survey/318-35.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Lamont Library. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Kirkland House"
+    ],
+    "building": "437-3",
+    "file": "assets/references/roof-survey/437-3.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Bryan Hall, Kirkland House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Lehman Hall"
+    ],
+    "building": "318-25",
+    "file": "assets/references/roof-survey/318-25.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Lehman Hall, Dudley House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Eliot House"
+    ],
+    "building": "437-2",
+    "file": "assets/references/roof-survey/437-2.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Eliot House Masters Residence. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Memorial Church"
+    ],
+    "building": "318-13",
+    "file": "assets/references/roof-survey/318-13.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Memorial Church. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Houghton Library"
+    ],
+    "building": "318-30",
+    "file": "assets/references/roof-survey/318-30.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Houghton Library. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Wadsworth House"
+    ],
+    "building": "318-28",
+    "file": "assets/references/roof-survey/318-28.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Wadsworth House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Loeb House"
+    ],
+    "building": "318-27",
+    "file": "assets/references/roof-survey/318-27.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Loeb House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Wigglesworth Hall"
+    ],
+    "building": "318-32",
+    "file": "assets/references/roof-survey/318-32.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Wigglesworth Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Hollis Hall"
+    ],
+    "building": "318-12",
+    "file": "assets/references/roof-survey/318-12.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Hollis Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Canaday Hall"
+    ],
+    "building": "318-1",
+    "file": "assets/references/roof-survey/318-1.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Canaday Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Stoughton Hall"
+    ],
+    "building": "318-7",
+    "file": "assets/references/roof-survey/318-7.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Stoughton Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Leverett House"
+    ],
+    "building": "498-6",
+    "file": "assets/references/roof-survey/498-6.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Leverett Tower G. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Robinson Hall"
+    ],
+    "building": "318-15",
+    "file": "assets/references/roof-survey/318-15.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Robinson Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Canaday Hall"
+    ],
+    "building": "318-10",
+    "file": "assets/references/roof-survey/318-10.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Canaday Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Emerson Hall"
+    ],
+    "building": "318-23",
+    "file": "assets/references/roof-survey/318-23.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Emerson Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Lionel Hall"
+    ],
+    "building": "318-11",
+    "file": "assets/references/roof-survey/318-11.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Lionel Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Mower Hall"
+    ],
+    "building": "318-5",
+    "file": "assets/references/roof-survey/318-5.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Mower Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Pennypacker Hall"
+    ],
+    "building": "349-2",
+    "file": "assets/references/roof-survey/349-2.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Pennypacker Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Adams House"
+    ],
+    "building": "401-11",
+    "file": "assets/references/roof-survey/401-11.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Russell Hall, Adams House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Wigglesworth Hall"
+    ],
+    "building": "318-36",
+    "file": "assets/references/roof-survey/318-36.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Wigglesworth Hall C. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Boylston Hall"
+    ],
+    "building": "318-29",
+    "file": "assets/references/roof-survey/318-29.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Boylston Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Lowell House"
+    ],
+    "building": "424-9",
+    "file": "assets/references/roof-survey/424-9.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Lowell Masters House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Leverett House"
+    ],
+    "building": "498-3",
+    "file": "assets/references/roof-survey/498-3.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Leverett Library Building. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Harvard Hall"
+    ],
+    "building": "318-14",
+    "file": "assets/references/roof-survey/318-14.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Harvard Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Leverett House"
+    ],
+    "building": "498-2",
+    "file": "assets/references/roof-survey/498-2.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Leverett Tower F. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Grays Hall"
+    ],
+    "building": "318-26",
+    "file": "assets/references/roof-survey/318-26.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Grays Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Kirkland House"
+    ],
+    "building": "437-9",
+    "file": "assets/references/roof-survey/437-9.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Hicks House, Kirkland House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Hurlbut Hall"
+    ],
+    "building": "349-1",
+    "file": "assets/references/roof-survey/349-1.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Hurlbut Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Apley Court"
+    ],
+    "building": "389-13",
+    "file": "assets/references/roof-survey/389-13.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Apley Court at Dudley House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Holworthy Hall"
+    ],
+    "building": "318-6",
+    "file": "assets/references/roof-survey/318-6.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Holworthy Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Massachusetts Hall"
+    ],
+    "building": "318-18",
+    "file": "assets/references/roof-survey/318-18.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Massachusetts Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Adams House"
+    ],
+    "building": "395-5",
+    "file": "assets/references/roof-survey/395-5.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Apthorp, Adams House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Phillips Brooks House"
+    ],
+    "building": "318-4",
+    "file": "assets/references/roof-survey/318-4.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Phillips Brooks House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Dunster House"
+    ],
+    "building": "513-2",
+    "file": "assets/references/roof-survey/513-2.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Dunster House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Mather House"
+    ],
+    "building": "513-4",
+    "file": "assets/references/roof-survey/513-4.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Mather House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Canaday Hall"
+    ],
+    "building": "318-9",
+    "file": "assets/references/roof-survey/318-9.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Canaday Hall. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Quincy House"
+    ],
+    "building": "438-8",
+    "file": "assets/references/roof-survey/438-8.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Mather Hall, Quincy House. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  },
+  {
+    "locations": [
+      "Holden Chapel"
+    ],
+    "building": "318-3",
+    "file": "assets/references/roof-survey/318-3.webp",
+    "source": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "caption": "Holden Chapel. Spring 2025 orthophotograph, north up. The roof plane and setbacks can be compared with the game in flight.",
+    "credit": "MassGIS, Commonwealth of Massachusetts EOTSS"
+  }
+]

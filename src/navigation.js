@@ -1,3 +1,4 @@
+import {passageOpen} from './passages.js';
 import {gundArcadeOpen,gundPostFootprints} from './gund-arcade.js';
 import {carpenterRampBuilding,carpenterRampHeight} from './carpenter-ramp.js';
 export function localPoint(place) {
@@ -13,20 +14,10 @@ export function inside(x,z,ring) {
   return result;
 }
 
-// The roof survey includes the wings above these three documented vaulted passages.
-const passageAxes=new Map([
-  ['437-1',[[-294.5,16,-274,29.4],[-327.8,-5.3,-344.1,-15.7]]],
-  ['424-3',[[-104.3,-4,-96.9,-22.7]]]
-]);
 function inPassage(x,z,building) {
   if(building.id==='299-6')return gundArcadeOpen(x,z);
   if(building.id==='333-2'||carpenterRampBuilding(building.id))return carpenterRampHeight(x,z)!==null;
-  const axes=passageAxes.get(building.id);
-  return !!axes?.some(([ax,az,bx,bz])=>{
-    const dx=bx-ax,dz=bz-az;
-    const t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));
-    return (x-ax-t*dx)**2+(z-az-t*dz)**2<1.5**2;
-  });
+  return passageOpen(x,z,building.id);
 }
 export function makeNavigator(world) {
   const grid=new Map(), cell=32;

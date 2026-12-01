@@ -3,7 +3,7 @@
 const detailPoint=(id,name,group,[x,z],heading,pitch,description,source)=>({id,name,group,
   lon:-71.117+x/82100,lat:42.371-z/111132,heading,pitch,description,source});
 export const landmarkPlaces = [
-  detailPoint('kirkland-annex','Kirkland annex fence','River Houses',[-250.9,-.8],299,2,
+  detailPoint('kirkland-annex','Kirkland annex fence','River Houses',[-254.75,-.62],301,2,
     'Look along the granite and iron boundary at 87 Dunster Street. The narrow garden path separates the annex from Smith Halls.',
     'https://harvardplanning.emuseum.com/sites/details/930C/kirkland-house--smith-hall'),
   detailPoint('eliot-river-gate','Eliot House river gate','River Houses',[-355.5,141],6.7,9,
