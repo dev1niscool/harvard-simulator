@@ -259,6 +259,58 @@ function currier(B) {
   for(let i=0;i<3;i++)B.block(f,.80,i*.11,.95-i*.26,9.26,.11,1.32-i*.33,0xaaa69e)
 }
 
+// The rectified river elevation is a 450 × 265 photograph with seven bays and
+// four rows. Fold its photographed jambs, blinds, sills and concrete fins
+// onto their own surfaces so the deep returns remain visible from the side.
+function matherWindows(B, f, span, bottom, height, count) {
+  const openings=[[5,58],[72,125],[138,191],[204,257],[269,321],[333,384],[396,447]]
+  const step=265/4, floor=height/count
+  const front=.94, glass=.51
+  for(let row=0;row<count;row++){
+    const py=(row%4)*step, ceiling=bottom+height-row*floor
+    const corner=([x,y,depth])=>f.at((x/450-.5)*span,ceiling-(y-py)/step*floor,depth)
+    const uv=([x,y])=>[x/450,1-y/265]
+    function patch(a,b,c,d){
+      for(const triangle of [[a,b,d],[b,c,d]]){
+        B.tri('concrete-bands',0xffffff,triangle.map(corner),triangle.map(uv))
+      }
+    }
+    function strip(x0,x1,top,base,depth){
+      patch([x0,top,depth],[x1,top,depth],[x1,base,depth],[x0,base,depth])
+    }
+    openings.forEach(([start,end],i)=>{
+      const x0=i?(openings[i-1][1]+start)/2:0
+      const x1=i===6?450:(end+openings[i+1][0])/2
+      const head=py+6.3+i*1.55, sill=py+60+i*.72
+      strip(x0,start,py,py+step,front)
+      strip(end,x1,py,py+step,front)
+      strip(start,end,py,head,front)
+      strip(start,end,sill,py+step,front)
+
+      const left=start+2.6,right=end-5.2,top=head+2.8,base=sill-9.5
+      patch([start,head,front],[end,head,front],[right,top,glass],[left,top,glass])
+      patch([end,head,front],[end,sill,front],[right,base,glass],[right,top,glass])
+      patch([end,sill,front],[start,sill,front],[left,base,glass],[right,base,glass])
+      patch([start,sill,front],[start,head,front],[left,top,glass],[left,base,glass])
+
+      // Every other bay has a broad concrete fin between two narrow lights.
+      // In the others a slender divider moves to the opposite side of the sash.
+      const fin=i%2===1,division=fin ? .48 : (i%4===0 ? .26 : .70)
+      const mid=left+(right-left)*division
+      const half=fin?9.2:1.8,bevel=fin?2.2:.65,projection=fin?front+.015:.77
+      strip(left,mid-half,top,base,glass)
+      strip(mid+half,right,top,base,glass)
+      patch([mid-half,top,glass],[mid-half+bevel,top,projection],[mid-half+bevel,base,projection],[mid-half,base,glass])
+      strip(mid-half+bevel,mid+half-bevel,top,base,projection)
+      patch([mid+half-bevel,top,projection],[mid+half,top,glass],[mid+half,base,glass],[mid+half-bevel,base,projection])
+      for(const y of [top,base]){
+        B.quad('solid',0x9d856b,...[[mid-half,y,glass],[mid+half,y,glass],
+          [mid+half-bevel,y,projection],[mid-half+bevel,y,projection]].map(corner))
+      }
+    })
+  }
+}
+
 function modernTowers(B, building, house) {
   const ring=building.ring
   for(let i=0;i<ring.length;i++){
@@ -277,12 +329,16 @@ function modernTowers(B, building, house) {
       B.panel(f,'concrete-end',0,.06,.76,width,56.24,0xffffff,[1,2.05])
       continue
     }
-    B.panel(f,'solid',0,.06,.77,width,56.31,0xc7bda0)
     const span=width-2.85
-    for(const [bottom,height,rows] of [[.65,14.15,1.26],[16.95,14.88,1.31],[34.02,11.24,1.0],[47.22,7.43,.75]]){
-      B.panel(f,'concrete-bands',0,bottom,.79,span,height,0xffffff,[1,rows])
-      if(bottom>.7)B.panel(f,'concrete-vent',0,bottom-1.85,.80,span,1.65)
+    for(const side of [-1,1])B.panel(f,'solid',side*(width+span)/4,.06,.82,(width-span)/2,56.31,0xc7bda0)
+    let previous=.06
+    for(const [bottom,height,rows] of [[.65,14.15,5],[16.95,14.88,5],[34.02,11.24,4],[47.22,7.43,3]]){
+      B.panel(f,'solid',0,previous,.82,span,bottom-previous,0xc7bda0)
+      if(bottom>.7)B.panel(f,'concrete-vent',0,bottom-1.85,.84,span,1.65)
+      matherWindows(B,f,span,bottom,height,rows)
+      previous=bottom+height
     }
+    B.panel(f,'solid',0,previous,.82,span,56.37-previous,0xc7bda0)
     for(const u of [-width/2+.16,width/2-.16])B.block(f,u,.07,.75,.30,56.22,.31,0xb3aa92)
     B.block(f,0,55.63,.76,width,.64,.28,0xc7bda4)
   }
@@ -317,6 +373,24 @@ function eliot(B) {
   B.block(f,0,6.42,7.18,25.47,.18,.32,stone)
   B.panel(f,'eliot-sash',0,6.62,7.20,24.88,8.95,0xffffff,[8,2])
   B.block(f,0,11.0,7.24,25.14,.085,.19,stone)
+  // The 2012 courtyard film and the side photograph both show a low stone
+  // terrace rail below the arched windows, with urns at the walk openings.
+  const railingDepth=12.8, limestone=0xbfb5a2
+  for(const sign of [-1,1]){
+    const center=sign*7.32
+    B.block(f,center,.06,railingDepth,10.30,.20,.40,limestone)
+    B.block(f,center,.79,railingDepth,10.38,.15,.43,limestone)
+    for(let i=0;i<19;i++) {
+      const u=center+(i-9)*.52
+      turned(B,f,u,railingDepth,[[.24,.088],[.33,.072],[.44,.115],[.60,.070],[.79,.085]],limestone,7)
+    }
+    for(const delta of [-5.13,0,5.13]){
+      const u=center+delta
+      B.block(f,u,.06,railingDepth,.41,.89,.47,limestone)
+      B.block(f,u,.90,railingDepth,.52,.10,.56,stone)
+    }
+    turned(B,f,sign*2.19,railingDepth,[[.99,.19],[1.07,.22],[1.18,.11],[1.26,.16],[1.39,.26],[1.53,.28],[1.55,.34]],limestone,14)
+  }
   for(let i=0;i<4;i++){
     const angle=Math.atan2(f.nz,f.nx)+i*Math.PI/2
     const side=frame(f.x,f.z,Math.cos(angle),Math.sin(angle))
@@ -331,6 +405,76 @@ function eliot(B) {
     B.panel(side,'eliot-lantern',0,29.70,3.62,7.10,5.89)
   }
 
+}
+
+function plymptonGate(B) {
+  // The survey leaves a 2.66 m opening between the dining wing and Russell Hall.
+  const base=frame(21.25,-95.00,-.950,-.312)
+  // One edge is recessed from the neighboring masonry. Align the ironwork to
+  // the measured wall faces as well as the two plan corners.
+  const f={at:(u,y,d=0)=>base.at(u-.86,y,d+.73+.37*u)}
+  const iron=0x272728, gold=0xc99a44, crimson=0xa32232
+  function scroll(u,y,r,sign) {
+    let last=[u+sign*r*1.55,y-r*1.14]
+    for(let k=0;k<=18;k++){
+      const angle=-.66+k*.35, radius=r*(1-k/23)
+      const end=[u+sign*radius*Math.cos(angle),y+radius*Math.sin(angle)]
+      trimLine(B,f,last,end,.025,.035,iron)
+      last=end
+    }
+  }
+  function flower(u,y,r) {
+    for(let i=0;i<6;i++){
+      const a=i*Math.PI/3
+      relief(B,f,u+Math.cos(a)*r*.46,y+Math.sin(a)*r*.46,.060,r*.49,r*.49,crimson,8)
+    }
+    relief(B,f,u,y,.075,r*.20,r*.20,gold,10)
+  }
+  for(const side of [-1,1]){
+    for(const u of [1.05,1.29])B.block(f,side*u,.04,0,.045,2.75,.19,iron)
+    for(let j=0;j<8;j++)scroll(side*1.16,.32+j*.30,.095,side*(j%2?1:-1))
+    for(const d of [-.12,-.35,-.58,-.81])B.block(f,side*1.16,.05,d,.044,2.54,.047,iron)
+    for(const y of [.22,1.26,2.45])B.block(f,side*1.16,y,-.46,.05,.045,.93,iron)
+    for(let i=0;i<3;i++) {
+      const u=.29+i*.32,y=3.48-i*.25
+      scroll(side*u,y,.18,side)
+      flower(side*u,y-.02,.075)
+      trimLine(B,f,[side*(u-.08),y+.14],[side*(u+.03),y+.25],.035,.046,gold)
+    }
+  }
+  for(const y of [2.60,2.70,2.86])B.block(f,0,y,0,2.64,.041,.11,iron)
+  for(let i=-5;i<=5;i++)scroll(i*.216,2.77,.072,i%2?1:-1)
+  for(let i=0;i<36;i++) {
+    const a=i*TAU/36,b=(i+1)*TAU/36
+    trimLine(B,f,[.26*Math.cos(a),3.55+.28*Math.sin(a)],[.26*Math.cos(b),3.55+.28*Math.sin(b)],.039,.045,iron)
+  }
+  flower(0,3.55,.17)
+  for(const side of [-1,1])scroll(side*.12,3.87,.10,side)
+  B.block(f,0,3.94,0,.041,.17,.06,gold)
+  for(let row=0;row<6;row++) {
+    const stagger=row%2===0?0:.63
+    for(let j=-1;j<6;j++){
+      const start=Math.max(.39,.39+stagger+j*1.27)
+      const end=Math.min(7.45,.39+stagger+(j+1)*1.27)
+      if(end>start)B.block(base,(start+end)/2,row*.44+.035,1.27,end-start-.016,.427,.12,
+        [0xbdb6a9,0xc1baaf,0xc5beb2][(row+j+1)%3])
+    }
+  }
+  B.block(base,3.92,2.65,1.27,7.09,.13,.23,stone)
+  B.panel(base,'adams-address',1.34,1.70,1.35,.85,.22)
+  // The photographed red paired door stands at the far end of this narrow passage.
+  const back=-9.1
+  B.block(f,0,.06,back,2.39,3.34,.25,stone)
+  B.block(f,0,.11,back+.16,1.46,2.00,.12,0x762d2a)
+  B.block(f,0,.13,back+.24,.028,1.95,.025,0x42312c)
+  relief(B,f,0,2.12,back+.17,.73,.73,0x36383a)
+  for(const side of [-1,1]){
+    B.block(f,side*.93,.11,back+.18,.23,2.60,.20,ivory)
+    B.block(f,side*.37,1.53,back+.24,.45,.4,.03,0x292c30)
+    trimLine(B,f,[0,2.12],[side*.51,2.63],.032,back+.20,ivory)
+  }
+  gable(B,f,0,3.25,back+.21,2.66,.59,'solid',ivory)
+  B.panel(f,'adams-passage-door',0,.10,back+.28,2.33,3.20)
 }
 
 function adams(B) {
@@ -351,10 +495,22 @@ function adams(B) {
   B.panel(claverly,'claverly-front',0,.38,.39,36.80,18.18)
   B.block(claverly,0,18.29,.43,37.19,.29,.64,0x9c8368)
   const west=frame(24.05,-103.6,-.95,-.31)
-  B.panel(west,'westmorly-arches',0,.13,.51,10.35,7.35)
-  gable(B,west,0,7.48,.60,10.72,2.00,'solid',stone)
-  relief(B,west,0,8.24,.67,.33,.43,0x647171)
-  for(const u of [-4.9,-1.62,1.6,4.9])B.block(west,u,.05,.62,.31,7.06,.31,ivory)
+  B.panel(west,'westmorly-plympton',0,.10,.40,10.48,8.96)
+  B.block(west,0,8.94,.41,10.57,.15,.21,0x715349)
+  const wing=frame(22.35,-97.3,-.95,-.31)
+  B.panel(wing,'westmorly-wing',-.90,.08,.68,2.58,5.90)
+  const bow=frame(40.1,-63.9,-.314,.949)
+  B.panel(bow,'westmorly-arches',0,.08,.42,10.97,4.81)
+  gable(B,bow,0,4.89,.52,11.13,2.39,'solid',ivory)
+  relief(B,bow,0,5.83,.60,.48,.51,stone)
+  relief(B,bow,0,5.83,.63,.37,.40,0x586063)
+  for(let i=0;i<6;i++){
+    const a=i*TAU/6
+    trimLine(B,bow,[0,5.83],[.37*Math.cos(a),5.83+.4*Math.sin(a)],.038,.65,ivory)
+  }
+  for(const u of [-4.40,-.39,2.64,5.04])turned(B,bow,u,.48,
+    [[.06,.32],[.19,.34],[.25,.28],[4.52,.24],[4.58,.31],[4.76,.32],[4.83,.36]],stone)
+  plymptonGate(B)
 }
 
 function dunster(B) {

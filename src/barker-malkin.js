@@ -43,7 +43,7 @@ function project(builder,raw,b,isRotunda) {
     if(m<.04||Math.abs(ny)>.12*m)continue;
     const n=[nx/m,nz/m],h=athletic?22.84:isRotunda?7.62:12.23,low=Math.min(...pts.map(p=>p[1]));
     if(low>=h-.07)continue;
-    const front=facing(n,axis)>.95&&(athletic||outward(a,axis)>-202.10),z=isRotunda?'barker-rotunda':athletic?(front?'malkin-front':'malkin-bay'):(front?'barker-street':'barker-bay');
+    const front=facing(n,axis)>.95&&(athletic||outward(a,axis)>-202.10),z=isRotunda?'barker-rotunda':athletic?(front?'malkin-tour-front':'malkin-bay'):(front?'barker-street':'barker-bay');
     let poly=clipHeight(pts,h,false);if(poly.length<3)continue;
     if(isRotunda) {
       const base=clipHeight(poly,1.94,false).map(p=>[p[0]+n[0]*.063,p[1],p[2]+n[1]*.063]);
@@ -78,24 +78,42 @@ function malkin(B,b,raw) {
     ledge(B,f,0,21.97,w,.45,stone);
     for(let j=-w/2+.32;j<w/2;j+=.61)box(B,f,j,21.76,.25,.19,.25,.32,cream);
   }
-  for(let i=0;i<6;i++)box(B,front,0,.015,1.80-i*.31,22.9,.15*(i+1),.80,stone);
-  // These five entrances occupy the center openings in the assessor photograph.
-  for(const offset of [-10.28,-5.14,0,5.14,10.28]){
-    const width=2.11,top=3.90;
-    for(const side of [-1,1])box(B,front,offset+side*(width+.10)/2,.93,.18,.15,top-.93,.24,cream);
-    ledge(B,front,offset,top,width+.50,.34,stone);
-    gable(B,front,offset,top+.28,.18,width+.58,.68,.39,cream);
+  // The Holyoke Street panorama shows a broad lower flight and a narrower
+  // upper flight, with an intermediate landing across the full lower stair.
+  const upper=29.9,lower=40.6,step=.34,rise=.16,landing=.85;
+  for(let i=0;i<8;i++)box(B,front,0,.025,1.0+(i+.5)*step,upper,(12-i)*rise,step+.018,stone);
+  box(B,front,0,.025,.49,upper,12*rise,1.02,stone);
+  const middle=1+step*8;
+  box(B,front,0,.025,middle+landing/2,lower,4*rise,landing+.025,stone);
+  for(let i=0;i<4;i++)box(B,front,0,.025,middle+landing+(i+.5)*step,lower,(4-i)*rise,step+.018,stone);
+  for(const sign of [-1,1]) {
+    box(B,front,sign*(upper+lower)*.25,.025,middle/2,(lower-upper)/2,4*rise,middle+.02,stone);
+    for(const [u,from,to,top,base] of [[sign*11.3,.8,middle-.12,2.90,1.76],[sign*13.5,middle+.45,middle+landing+4*step-.09,1.68,.96]]){
+      const a=front(u,top,from),b=front(u,base,to);
+      for(const sd of [-.032,.032]){
+        const c=front(u+sd,top,from),d=front(u+sd,base,to);
+        B.quad('solid',iron,c,d,[d[0],d[1]+.065,d[2]],[c[0],c[1]+.065,c[2]]);
+      }
+      for(const [v,y] of [[from,top],[to,base]])box(B,front,u,y-.94,v,.062,.98,.065,iron);
+      B.quad('solid',iron,a,b,front(u+.06,base,to),front(u+.06,top,from));
+    }
   }
-  for(const u of [-13.1,0,13.1]){
-    for(const v of [.25,1.18,2.15])box(B,front,u,1.06-v*.30,v,.054,1.02,.054,iron);
-    const a=front(u,2.065,.22),c=front(u,1.49,2.16);
-    for(const side of [-.029,.029]){const b=front(u+side,2.065,.22),d=front(u+side,1.49,2.16);B.quad('solid',iron,a,b,d,c);}
+  for(const offset of [-9.45,-5.13,-.81,3.51,7.83]){
+    const width=2.11,top=5.76,base=1.94;
+    for(const side of [-1,1])box(B,front,offset+side*(width+.14)/2,base,.16,.16,top-base,.23,cream);
+    ledge(B,front,offset,top,width+.53,.34,stone);
+    for(const sign of [-1,1]){
+      const u=offset+sign*(width+.66)/2;
+      const lower=front(u,top+.29,.37),upper=front(offset,top+.98,.37);
+      B.quad('solid',cream,lower,upper,front(offset,top+1.05,.37),front(u,top+.36,.37));
+      B.quad('solid',stone,lower,upper,front(offset,top+.98,.075),front(u,top+.29,.075));
+    }
   }
   for(const sign of [-1,1]) {
-    const u=sign*14.45;
-    box(B,front,u,4.84,.20,.25,.46,.4,iron);box(B,front,u,5.10,.43,.12,.19,.50,iron);
-    box(B,front,u,5.16,.63,.34,.54,.30,0xc5b69a);box(B,front,u,5.66,.63,.45,.12,.43,iron);
-    for(const edge of [-1,1])box(B,front,u+.16*edge,5.13,.76,.036,.55,.04,iron);
+    const u=sign*12.55-.70;
+    box(B,front,u,6.84,.20,.25,.46,.4,iron);box(B,front,u,7.10,.43,.12,.19,.50,iron);
+    box(B,front,u,7.16,.63,.34,.54,.30,0xb8ac99);box(B,front,u,7.66,.63,.45,.12,.43,iron);
+    for(const edge of [-1,1])box(B,front,u+.16*edge,7.13,.76,.036,.55,.04,iron);
   }
   masonryBands(B,raw,[1.30,9.70,14.22],0xb8a589);
 }

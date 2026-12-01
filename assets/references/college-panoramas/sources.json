@@ -1,0 +1,401 @@
+[
+  {
+    "locations": [
+      "Harvard Yard"
+    ],
+    "title": "Old Yard paths",
+    "heading": 15,
+    "pitch": 3,
+    "fov": 72,
+    "caption": "Old Yard lawn and tree-lined paths beside the colonial halls.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Harvard Yard",
+    "stopId": 288242,
+    "original": "https://www.youvisit.com/media/80618/panoramas/297771/4096.jpg",
+    "file": "assets/references/college-panoramas/297771.webp",
+    "thumbnail": "assets/references/college-panoramas/297771-view.webp"
+  },
+  {
+    "locations": [
+      "Matthews Hall",
+      "Straus Hall",
+      "Harvard Yard"
+    ],
+    "title": "Matthews–Straus courtyard",
+    "heading": 0,
+    "pitch": 8,
+    "fov": 72,
+    "caption": "The two projecting Gothic porches and stepped landings on the west side of Matthews face Straus across the narrow court.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "First Year Dorms",
+    "stopId": 288243,
+    "original": "https://www.youvisit.com/media/80618/panoramas/294472/4096.jpg",
+    "file": "assets/references/college-panoramas/294472.webp",
+    "thumbnail": "assets/references/college-panoramas/294472-view.webp"
+  },
+  {
+    "locations": [
+      "Phillips Brooks House"
+    ],
+    "title": "Phillips Brooks House common room",
+    "heading": 0,
+    "pitch": 1,
+    "fov": 72,
+    "caption": "Interior photograph. Tall timber-trimmed windows open onto a brick fireplace and rows of armchairs.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Phillips Brooks House",
+    "stopId": 288244,
+    "original": "https://www.youvisit.com/media/80618/panoramas/19648/4096.jpg",
+    "file": "assets/references/college-panoramas/19648.webp",
+    "thumbnail": "assets/references/college-panoramas/19648-view.webp"
+  },
+  {
+    "locations": [
+      "Harvard Yard",
+      "Memorial Church",
+      "Widener Library"
+    ],
+    "title": "Tercentenary Theatre paths",
+    "heading": 130,
+    "pitch": 4,
+    "fov": 72,
+    "caption": "The paths, tree canopy and distinct lawn panels in Tercentenary Theatre.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Tercentenary Theatre",
+    "stopId": 288245,
+    "original": "https://www.youvisit.com/media/80618/panoramas/320468/4096.jpg",
+    "file": "assets/references/college-panoramas/320468.webp",
+    "thumbnail": "assets/references/college-panoramas/320468-view.webp"
+  },
+  {
+    "locations": [
+      "Widener Library"
+    ],
+    "title": "Widener reading room",
+    "heading": 0,
+    "pitch": 9,
+    "fov": 72,
+    "caption": "Interior photograph. Barrel-vaulted ceiling, reading desks and the long window wall.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Widener Library",
+    "stopId": 288246,
+    "original": "https://www.youvisit.com/media/80618/panoramas/19510/4096.jpg",
+    "file": "assets/references/college-panoramas/19510.webp",
+    "thumbnail": "assets/references/college-panoramas/19510-view.webp"
+  },
+  {
+    "locations": [
+      "Lamont Library"
+    ],
+    "title": "Lamont entrance hall",
+    "heading": -43,
+    "pitch": 0,
+    "fov": 72,
+    "caption": "Interior photograph of the lobby and entrance glazing.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Lamont Library",
+    "stopId": 288247,
+    "original": "https://www.youvisit.com/media/80618/panoramas/19512/4096.jpg",
+    "file": "assets/references/college-panoramas/19512.webp",
+    "thumbnail": "assets/references/college-panoramas/19512-view.webp"
+  },
+  {
+    "locations": [
+      "Memorial Hall",
+      "Annenberg Hall"
+    ],
+    "title": "Annenberg dining hall",
+    "heading": 0,
+    "pitch": 12,
+    "fov": 72,
+    "caption": "Interior photograph. Hammerbeam roof, tall stained-glass windows and the long dining tables.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Annenberg Hall",
+    "stopId": 288248,
+    "original": "https://www.youvisit.com/media/80618/panoramas/19649/4096.jpg",
+    "file": "assets/references/college-panoramas/19649.webp",
+    "thumbnail": "assets/references/college-panoramas/19649-view.webp"
+  },
+  {
+    "locations": [
+      "Memorial Hall"
+    ],
+    "title": "Memorial Hall transept",
+    "heading": 0,
+    "pitch": 9,
+    "fov": 72,
+    "caption": "Interior photograph of the tiled floor, memorial panels and high timber ceiling.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Memorial Hall/Sanders Theatre",
+    "stopId": 288249,
+    "original": "https://www.youvisit.com/media/80618/panoramas/322009/4096.jpg",
+    "file": "assets/references/college-panoramas/322009.webp",
+    "thumbnail": "assets/references/college-panoramas/322009-view.webp"
+  },
+  {
+    "locations": [
+      "Harvard Science Center"
+    ],
+    "title": "Science Center Plaza",
+    "heading": 100,
+    "pitch": 4,
+    "fov": 72,
+    "caption": "The paved public plaza between the Science Center and the north end of Harvard Yard.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Science Center & Plaza",
+    "stopId": 288250,
+    "original": "https://www.youvisit.com/media/80618/panoramas/320992/4096.jpg",
+    "file": "assets/references/college-panoramas/320992.webp",
+    "thumbnail": "assets/references/college-panoramas/320992-view.webp"
+  },
+  {
+    "locations": [
+      "Pierce Hall"
+    ],
+    "title": "Pierce Hall exterior",
+    "heading": 0,
+    "pitch": 5,
+    "fov": 72,
+    "caption": "The long red-brick elevation on the open lawn.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Pierce Hall",
+    "stopId": 288251,
+    "original": "https://www.youvisit.com/media/80618/panoramas/294474/4096.jpg",
+    "file": "assets/references/college-panoramas/294474.webp",
+    "thumbnail": "assets/references/college-panoramas/294474-view.webp"
+  },
+  {
+    "locations": [
+      "Northwest Labs"
+    ],
+    "title": "Northwest Labs terrace",
+    "heading": 0,
+    "pitch": 5,
+    "fov": 72,
+    "caption": "Terraced planting beds lie below the broad glazed laboratory frontage.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Northwest Labs",
+    "stopId": 288252,
+    "original": "https://www.youvisit.com/media/80618/panoramas/24697/4096.jpg",
+    "file": "assets/references/college-panoramas/24697.webp",
+    "thumbnail": "assets/references/college-panoramas/24697-view.webp"
+  },
+  {
+    "locations": [
+      "Dunster House"
+    ],
+    "title": "Dunster House common room",
+    "heading": 0,
+    "pitch": 2,
+    "fov": 72,
+    "caption": "Interior photograph of the panelled room, tiled fireplace, chandeliers and window bays.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Dunster House",
+    "stopId": 288253,
+    "original": "https://www.youvisit.com/media/80618/panoramas/193688/4096.jpg",
+    "file": "assets/references/college-panoramas/193688.webp",
+    "thumbnail": "assets/references/college-panoramas/193688-view.webp"
+  },
+  {
+    "locations": [
+      "Lowell House"
+    ],
+    "title": "Lowell House courtyard",
+    "heading": 0,
+    "pitch": 8,
+    "fov": 72,
+    "caption": "Corner tower, brick court wings, pathways and mature planting. The photograph records the tour’s capture period.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Lowell House",
+    "stopId": 288254,
+    "original": "https://www.youvisit.com/media/80618/panoramas/294471/4096.jpg",
+    "file": "assets/references/college-panoramas/294471.webp",
+    "thumbnail": "assets/references/college-panoramas/294471-view.webp"
+  },
+  {
+    "locations": [
+      "Cabot House",
+      "Currier House",
+      "Pforzheimer House"
+    ],
+    "title": "Radcliffe Quad entrance",
+    "heading": 0,
+    "pitch": 4,
+    "fov": 72,
+    "caption": "The brick gate, paved entrance and paths toward the undergraduate Quad residences.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Radcliffe Quad",
+    "stopId": 288255,
+    "original": "https://www.youvisit.com/media/80618/panoramas/320469/4096.jpg",
+    "file": "assets/references/college-panoramas/320469.webp",
+    "thumbnail": "assets/references/college-panoramas/320469-view.webp"
+  },
+  {
+    "locations": [
+      "Malkin Athletic Center"
+    ],
+    "title": "Malkin on Holyoke Street",
+    "heading": 0,
+    "pitch": 8,
+    "fov": 72,
+    "caption": "Front door, stair landing and high upper glazing seen across the street.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Malkin Athletic Center",
+    "stopId": 288256,
+    "original": "https://www.youvisit.com/media/80618/panoramas/294469/4096.jpg",
+    "file": "assets/references/college-panoramas/294469.webp",
+    "thumbnail": "assets/references/college-panoramas/294469-view.webp"
+  },
+  {
+    "locations": [
+      "Smith Campus Center"
+    ],
+    "title": "Smith Campus Center terrace",
+    "heading": 0,
+    "pitch": 3,
+    "fov": 72,
+    "caption": "The open-air covered terrace, dining furniture and greenhouse-like glazing.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Smith Campus Center",
+    "stopId": 288257,
+    "original": "https://www.youvisit.com/media/80618/panoramas/320465/4096.jpg",
+    "file": "assets/references/college-panoramas/320465.webp",
+    "thumbnail": "assets/references/college-panoramas/320465-view.webp"
+  },
+  {
+    "locations": [
+      "Harvard Square KiOSK",
+      "Harvard Square station"
+    ],
+    "title": "Harvard Square plaza",
+    "heading": -65,
+    "pitch": 2,
+    "fov": 72,
+    "caption": "The kiosk and station approaches at the time of photography, before the 2025 reopening.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Harvard Square",
+    "stopId": 288258,
+    "original": "https://www.youvisit.com/media/80618/panoramas/24917/4096.jpg",
+    "file": "assets/references/college-panoramas/24917.webp",
+    "thumbnail": "assets/references/college-panoramas/24917-view.webp"
+  },
+  {
+    "locations": [
+      "Barker Center"
+    ],
+    "title": "Barker Center atrium",
+    "heading": 2,
+    "pitch": 4,
+    "fov": 72,
+    "caption": "Interior photograph of the main staircase and paneled entries.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Barker Center",
+    "stopId": 288259,
+    "original": "https://www.youvisit.com/media/80618/panoramas/19509/4096.jpg",
+    "file": "assets/references/college-panoramas/19509.webp",
+    "thumbnail": "assets/references/college-panoramas/19509-view.webp"
+  },
+  {
+    "locations": [
+      "Harvard Art Museums"
+    ],
+    "title": "Calderwood Courtyard",
+    "heading": -5,
+    "pitch": 8,
+    "fov": 72,
+    "caption": "Interior photograph. The courtyard arcades sit below the glazed museum roof.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Harvard Art Museum",
+    "stopId": 288260,
+    "original": "https://www.youvisit.com/media/80618/panoramas/167057/4096.jpg",
+    "file": "assets/references/college-panoramas/167057.webp",
+    "thumbnail": "assets/references/college-panoramas/167057-view.webp"
+  },
+  {
+    "locations": [
+      "Sever Hall"
+    ],
+    "title": "Sever Hall entrance",
+    "heading": 0,
+    "pitch": 9,
+    "fov": 72,
+    "caption": "Deep brick archivolts frame the entrance. Curved bays flank the central opening.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Sever Hall",
+    "stopId": 288261,
+    "original": "https://www.youvisit.com/media/80618/panoramas/297770/4096.jpg",
+    "file": "assets/references/college-panoramas/297770.webp",
+    "thumbnail": "assets/references/college-panoramas/297770-view.webp"
+  },
+  {
+    "locations": [
+      "Carpenter Center for the Visual Arts"
+    ],
+    "title": "Carpenter Center walkway",
+    "heading": 70,
+    "pitch": 4,
+    "fov": 72,
+    "caption": "Outdoor view of the approach, concrete walkway and adjacent buildings.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Carpenter Center",
+    "stopId": 288262,
+    "original": "https://www.youvisit.com/media/80618/panoramas/322011/4096.jpg",
+    "file": "assets/references/college-panoramas/322011.webp",
+    "thumbnail": "assets/references/college-panoramas/322011-view.webp"
+  },
+  {
+    "locations": [
+      "Farkas Hall"
+    ],
+    "title": "Farkas Hall stage",
+    "heading": 0,
+    "pitch": 3,
+    "fov": 72,
+    "caption": "Interior photograph taken from the stage, with auditorium seating visible on either side.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Farkas Hall",
+    "stopId": 288263,
+    "original": "https://www.youvisit.com/media/80618/panoramas/320466/4096.jpg",
+    "file": "assets/references/college-panoramas/320466.webp",
+    "thumbnail": "assets/references/college-panoramas/320466-view.webp"
+  },
+  {
+    "locations": [
+      "Radcliffe Yard"
+    ],
+    "title": "Radcliffe Yard lawn",
+    "heading": 0,
+    "pitch": 3,
+    "fov": 72,
+    "caption": "Tree-lined Radcliffe Yard and its surrounding brick academic buildings.",
+    "credit": "Harvard College · YouVisit virtual tour",
+    "source": "https://www.youvisit.com/tour/64032",
+    "tourStop": "Radcliffe Yard",
+    "stopId": 288268,
+    "original": "https://www.youvisit.com/media/80618/panoramas/24919/4096.jpg",
+    "file": "assets/references/college-panoramas/24919.webp",
+    "thumbnail": "assets/references/college-panoramas/24919-view.webp"
+  }
+]

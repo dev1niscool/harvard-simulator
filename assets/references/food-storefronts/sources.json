@@ -1,0 +1,92 @@
+[
+  {
+    "names": [
+      "Mr. Bartley’s Burger Cottage"
+    ],
+    "id": "mr-bartleys",
+    "photo": "assets/references/food-storefronts/bu0.webp",
+    "source": "https://www.bu.edu/articles/2026/getting-to-know-your-neighborhood-harvard-square/",
+    "original": "https://www.bu.edu/files/2024/10/Mr.-Bartleys-Burger-Cottage_crop.jpg",
+    "caption": "A close view of the Boston University neighborhood guide’s photographed storefront shows the bowler-hat sign, clover window and granite piers.",
+    "credit": "Sangmin Song, BU Today / Boston University"
+  },
+  {
+    "names": [
+      "Mr. Bartley’s Burger Cottage"
+    ],
+    "id": "mr-bartleys",
+    "photo": "assets/references/food-storefronts/search20.webp",
+    "source": "https://www.timeout.com/boston/restaurants/mr-bartleys-gourmet-burgers",
+    "original": "https://media.timeout.com/images/101631745/image.jpg",
+    "caption": "The separate recessed entrance and the red blade sign beside it, viewed from the adjoining sidewalk. The photographer also captured the outdoor tables.",
+    "credit": "Time Out Boston"
+  },
+  {
+    "names": [
+      "Mr. Bartley’s Burger Cottage"
+    ],
+    "id": "mr-bartleys",
+    "photo": "assets/references/food-storefronts/bartley-full.webp",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/133-53",
+    "original": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0144/IMG_3709_144290.JPG",
+    "caption": "The municipal Hampden Hall photograph places the burger restaurant below the brick upper floors and beside Harvard Book Store.",
+    "credit": "City of Cambridge Assessing Department"
+  },
+  {
+    "names": [
+      "Hong Kong Restaurant"
+    ],
+    "id": "hong-kong",
+    "photo": "assets/references/food-storefronts/hong-full.webp",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/133-52",
+    "original": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/84/71.jpg",
+    "caption": "The property at 1234–1238 Massachusetts Avenue. Three narrow windows per upper floor sit above the gold-on-red fascia and green awning.",
+    "credit": "City of Cambridge Assessing Department"
+  },
+  {
+    "names": [
+      "Hong Kong Restaurant"
+    ],
+    "id": "hong-kong",
+    "photo": "assets/references/food-storefronts/hong-crimson0.webp",
+    "source": "https://www.thecrimson.com/article/2026/10/16/hong-kong-restaurant-legacy/",
+    "original": "https://thumbnails.thecrimson.com/photos/2026/10/14/051709_1388451.jpg.1500x999_q95_crop-smart_upscale.jpg",
+    "caption": "A fall 2026 street view showing Hong Kong’s two-part projecting sign with Bartley’s red sign farther along the same sidewalk.",
+    "credit": "Khang D. Nguyen, The Harvard Crimson"
+  },
+  {
+    "names": [
+      "Hong Kong Restaurant"
+    ],
+    "id": "hong-kong",
+    "photo": "assets/references/food-storefronts/hong-crimson1.webp",
+    "source": "https://www.thecrimson.com/article/2026/10/16/hong-kong-restaurant-legacy/",
+    "original": "https://thumbnails.thecrimson.com/photos/2026/10/14/050902_1388441.jpg.1500x999_q95_crop-smart_upscale.jpg",
+    "caption": "The gold Chinese lettering and the number 1238 above the recessed entrance.",
+    "credit": "Khang D. Nguyen, The Harvard Crimson"
+  },
+  {
+    "names": [
+      "Hong Kong Restaurant"
+    ],
+    "id": "hong-kong",
+    "photo": "assets/references/food-storefronts/hong-crimson4.webp",
+    "source": "https://www.thecrimson.com/article/2026/10/16/hong-kong-restaurant-legacy/",
+    "original": "https://thumbnails.thecrimson.com/photos/2026/10/14/050903_1388442.jpg.1500x999_q95_crop-smart_upscale.jpg",
+    "caption": "The menu cases flank the public restaurant entrance under the interrupted green awning.",
+    "credit": "Khang D. Nguyen, The Harvard Crimson"
+  },
+  {
+    "names": [
+      "Mr. Bartley’s Burger Cottage"
+    ],
+    "id": "mr-bartleys",
+    "photo": "assets/references/tour-views/wm-178860738.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Book_Store_(54941056538).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/de/Harvard_Book_Store_%2854941056538%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "caption": "The long brick elevation above Bartley’s meets the Harvard Book Store corner. The model uses a rectified crop above the granite shopfront.",
+    "credit": "Ajay Suresh, Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]

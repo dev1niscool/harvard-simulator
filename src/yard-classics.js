@@ -36,13 +36,13 @@ function arcPoints(x,y,rx,ry,a=0,b=Math.PI,count=18){
 
 function arched(B,f,u,y,v,w,h,mat,color=white,trim=.12) {
   const rad=w/2,spring=h-rad
-  const points=[[-rad,0],[rad,0],...arcPoints(0,spring,rad,rad)]
   const uv=([x,yy])=>[x/w+.5,yy/h], pos=([x,yy])=>f.p(u+x,y+yy,v)
-  const center=[0,h*.45]
-  for(let k=0;k<points.length;k++){
-    const p=points[k],q=points[(k+1)%points.length]
-    B.tri(mat,0xffffff,pos(center),pos(p),pos(q),uv(center),uv(p),uv(q))
-  }
+  const base=[[-rad,0],[rad,0],[rad,spring],[-rad,spring]]
+  const rectangle=()=>B.quad(mat,0xffffff,...base.map(pos),...base.map(uv))
+  if(f.windowOwner&&mat.endsWith('sash'))B.opening(f.windowOwner,f,u,y,w,spring,'stone',rectangle)
+  else rectangle()
+  const cap=arcPoints(0,spring,rad,rad),center=[0,spring]
+  for(let k=1;k<cap.length;k++)B.tri(mat,0xffffff,pos(center),pos(cap[k-1]),pos(cap[k]),uv(center),uv(cap[k-1]),uv(cap[k]))
   ribbon(B,f,[[-rad,0],[-rad,spring],...arcPoints(0,spring,rad,rad,Math.PI,0),[rad,0],[-rad,0]].map(([x,yy])=>[u+x,y+yy]),trim,v+.015,color)
 }
 
@@ -70,6 +70,7 @@ function harvardHall(B,H){
   const long=frame(-96.58,-436.50,.236,-.972)
   const endW=frame(-114.25,-433.9,-.972,-.235),endE=frame(-82.1,-426.3,.972,.235)
   for(const [f,len,h,central] of [...south,[long,33.3,11.96,false],[endW,12.8,11.96,false],[endE,12.8,11.96,false]]){
+    f.windowOwner='318-14'
     const longBack=f===long, end=f===endW||f===endE
     const count=longBack?9:central||end?3:4
     box(B,f,0,0,.07,len,1.32,.15,0xb4ab96,'stone')
@@ -107,7 +108,7 @@ function boylston(B,H){
   const {box,panel,roofFace}=H
   const faces=[[-34.24,-272.47,.230,-.973,10.8,2],[-22.56,-270.36,.230,-.973,12.9,3],[-11.16,-267.0,.230,-.973,10.8,2],[-27.48,-249.36,-.230,.973,34.5,7],[-41.89,-263.52,-.973,-.229,20.9,4],[-8.28,-255.56,.973,.229,20.9,4]]
   for(const [x,z,nx,nz,length,count] of faces){
-    const f=frame(x,z,nx,nz)
+    const f=frame(x,z,nx,nz);f.windowOwner='318-29'
     for(let s=0;s<count;s++){
       const u=(s+.5-count/2)*length/count,door=count===3&&s===1
       for(const [y,h] of [[1.35,4.64],[7.55,4.2]]){
@@ -178,6 +179,8 @@ function universityHall(B,H){
   const faces=[[-14.18,-386.20,-.974,-.228,44],[1.84,-382.42,.974,.228,44],[-1.16,-405.71,.230,-.973,16.45],[-11.18,-362.90,-.230,.973,16.46]]
   for(const [x,z,nx,nz,len] of faces){
     const f=frame(x,z,nx,nz),long=len>20
+    f.windowOwner='318-16'
+    const sash=(u,y,v,w,h)=>B.opening(f.windowOwner,f,u,y,w,h,'stone',()=>panel(B,f,u,y,v,w,h,'university-sash'))
     for(const [y,h,d] of [[1.19,.17,.26],[5.7,.14,.32],[11.86,.19,.36],[12.45,.28,.62],[12.88,.24,.87]])box(B,f,0,y,.055,len+.12,h,d,cream)
     const n=long?11:4
     for(let j=0;j<n;j++){
@@ -197,14 +200,14 @@ function universityHall(B,H){
           ribbon(B,rail,[[.42,2.10],[2.59,.97]],.079,.0,iron)
         }
       } else{
-        panel(B,f,u,1.45,.108,1.58,3.05,'university-sash')
+        sash(u,1.45,.108,1.58,3.05)
         box(B,f,u,1.35,.11,1.80,.13,.28,granite)
-        panel(B,f,u,.11,.106,1.05,.70,'university-sash')
+        sash(u,.11,.106,1.05,.70)
       }
       if(archedBay)arched(B,f,u,6.58,.112,1.74,4.56,'university-sash',granite,.15)
       else{
-        panel(B,f,u,6.60,.11,1.5,2.55,'university-sash')
-        panel(B,f,u,10.18,.11,1.5,1.14,'university-sash')
+        sash(u,6.60,.11,1.5,2.55)
+        sash(u,10.18,.11,1.5,1.14)
       }
     }
     if(long)balustrade(B,f,13.04,len-.58,-.18,H,.70)

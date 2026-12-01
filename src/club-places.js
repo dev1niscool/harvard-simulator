@@ -38,7 +38,7 @@ export const clubhouses = [
   {
     key: "fly", id: "club-fly", name: "The Fly Club", building: "424-5",
     front: [-75.0, -59.988, -0.904, -0.428, 5.4, 7.7],
-    lat: 42.3715745, lon: -71.1180126, heading: 115, pitch: 10,
+    lat: 42.3716233, lon: -71.1179813, heading: 149, pitch: 12,
     description: "A tall white portico, pediment and four columns project from the brick facade facing Holyoke Place.",
     source: "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
   },
@@ -59,7 +59,7 @@ export const clubhouses = [
   {
     key: "hasty", id: "club-hasty", name: "Hasty Pudding Institute", building: "405-9",
     front: [-203.754, -128.098, 0.921, 0.39, 17.3, 7.7],
-    lat: 42.3721248, lon: -71.1193508, heading: 286, pitch: 13,
+    lat: 42.3722562, lon: -71.1192504, heading: 245, pitch: 11,
     description: "The Hasty Pudding Institute moved into this former Bee clubhouse in 2018. Its street front has dark shutters and a rounded hood above the door.",
     source: "https://www.thecrimson.com/article/2018/9/19/hasty-pudding-clubhouse/",
   },
@@ -73,7 +73,7 @@ export const clubhouses = [
   {
     key: "sab", id: "club-sab", name: "The Sab Club", building: "439-8",
     front: [240.365, 16.847, 0.5, -0.866, 7.4, 8.3],
-    lat: 42.371009, lon: -71.1139793, heading: 203, pitch: 13,
+    lat: 42.3709338, lon: -71.1139071, heading: 235, pitch: 12,
     description: "A 2024 photograph identifies the Sab Club at this address. Dark projecting bays rise through the red-brick rowhouse to a steep mansard roof.",
     source: "https://commons.wikimedia.org/wiki/File:1130-MassAve.jpg",
   },

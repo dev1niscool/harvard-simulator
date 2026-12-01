@@ -8,43 +8,89 @@ import {quadPlaces} from './quad-places.js';
 import {landmarkPlaces} from './landmark-places.js';
 import {clubPlaces} from './club-places.js';
 const places=[...starts,...landmarkPlaces,...corridorPlaces,...squarePlaces,...quadPlaces,...yardPlaces,...firstYearPlaces,...clubPlaces];
-import {drawMap,createMinimap} from './map.js';
+import {createMap,createMinimap} from './map.js';
+import {localPoint} from './navigation.js';
+import {bindTouchControls} from './touch.js';
+import {readProfile,saveProfile,readVisited,saveVisited,readLocation,locationLink} from './preferences.js';
+import {movementPanel,playerPanel} from './game-panels.js';
+import {createRoom} from './room.js';
 const $=s=>document.querySelector(s);
 const panel=$('#panel'),body=$('#panel-body'),walk=$('#walk'),load=$('#load');
-const paths={web:'<path d="M3 21 20 4M4 12l5 3 3 5M7 7l6 3 4 6M12 3l4 3 5 5M4 12l3-5 5-4m0 17 5-4 4-5"/>',book:'<path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/>',play:'<path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/>',map:'<path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/>',pin:'<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',keyboard:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h1m2 0h1m2 0h1m2 0h1m2 0h1M5 12h1m2 0h1m2 0h1m2 0h1m2 0h1m-11 4h8"/>',arrow:'<path d="M4 12h15m-7-7 7 7-7 7"/>',back:'<path d="M20 12H5m7-7-7 7 7 7"/>',x:'<path d="m5 5 14 14M19 5 5 19"/>'};
+const paths={move:'<circle cx="13" cy="4" r="2"/><path d="m9 10 3-3 3 3 4 1m-7-4-2 7 4 2 2 5m-5-8-4 6H4"/>',person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',web:'<path d="M3 21 20 4M4 12l5 3 3 5M7 7l6 3 4 6M12 3l4 3 5 5M4 12l3-5 5-4m0 17 5-4 4-5"/>',book:'<path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/>',play:'<path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/>',map:'<path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/>',pin:'<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',keyboard:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h1m2 0h1m2 0h1m2 0h1m2 0h1M5 12h1m2 0h1m2 0h1m2 0h1m2 0h1m-11 4h8"/>',arrow:'<path d="M4 12h15m-7-7 7 7-7 7"/>',back:'<path d="M20 12H5m7-7-7 7 7 7"/>',x:'<path d="m5 5 14 14M19 5 5 19"/>'};
 function icons(){document.querySelectorAll('i[data-icon]:empty').forEach(i=>{i.setAttribute('aria-hidden','true');i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+paths[i.dataset.icon]+'</svg>'})}
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const streetStarts=new Map();
+let addressPromise;
+function addresses(){
+  return addressPromise??=fetch(new URL('../research/address-viewpoints.json',import.meta.url)).then(async response=>{
+    if(!response.ok)throw Error('Address list unavailable');const rows=await response.json();
+    for(const place of rows)streetStarts.set(place.id,place);return rows;
+  }).catch(error=>{addressPromise=null;throw error});
+}
 const find=id=>places.find(p=>p.id===id)||streetStarts.get(id);
-let worldPromise,enginePromise,engine,minimap,enterToken=0,currentId='yard',modalId='',mapResize;
+let worldPromise,enginePromise,engine,minimap,enterToken=0,currentId='yard',modalId='',activeMap,endPanorama,backToGuide,resetTouch,tipTimer,sharedSpot;
+const profile=readProfile(),visited=readVisited(places),mapped=places.map(p=>[p.id,localPoint(p)]);
+const room=createRoom(()=>engine?.viewState(),()=>profile,peers=>engine?.setPeers(peers));
 const world=()=>worldPromise??=loadAsset(new URL('../assets/world.json',import.meta.url),'json').catch(e=>{worldPromise=null;throw e});
 function close(){if(panel.open)panel.close()}
 function modal(type,title){
-  modalId=type;mapResize?.disconnect();engine?.pause(true);$('#panel-title').textContent=title;
+  endPanorama?.();endPanorama=null;modalId=type;activeMap?.destroy();resetTouch?.();engine?.pause(true);$('#panel-title').textContent=title;
   if(!panel.open)panel.showModal();
 }
 function showHelp(){
   modal('help','Game controls');
-  body.innerHTML='<div class="keyrow">Walk forward, back, or sideways<kbd>W A S D</kbd></div><div class="keyrow">Walk or turn<kbd>Arrow keys</kbd></div><div class="keyrow">Look around<kbd>Click + drag</kbd></div><div class="keyrow">Move faster<kbd>Shift + walk</kbd></div><div class="keyrow">Switch walking / web swinging<kbd>F</kbd></div><div class="keyrow">Attach a web in swing mode<kbd>Hold Space or right mouse</kbd></div><div class="keyrow">Coast through the air<kbd>Release web</kbd></div><div class="keyrow">Campus map<kbd>M</kbd></div><div class="keyrow">Leave walk or close panel<kbd>Esc</kbd></div><p class="note">On a touchscreen, use the four arrows to walk and drag across the scene to look around. Tap the web icon to switch modes, then aim and hold the Web button to swing.</p>';
+  const keys=[['Move','W A S D'],['Turn or walk','Arrow keys'],['Look','Drag'],['Walk / Run / Fly / Web','1 / 2 / 3 / 4'],['Run while walking','Shift'],['Toggle web / fly','F / V'],['Swing','Hold Space or right mouse'],['Fly up / down','E or Space / Q'],['Switch camera','C'],['Hide the interface','P'],['Map / Field guide','M / G'],['Exit or close','Esc']];
+  body.innerHTML=keys.map(([action,key])=>'<div class="keyrow">'+action+'<kbd>'+key+'</kbd></div>').join('')+'<p class="note">Touch and drag anywhere on the left half to move. Use your right thumb to look at the same time. The movement button lets you run, fly, or swing.</p>';
 }
+function applyProfile(persist=true){
+  if(persist)saveProfile(profile);if(!engine)return;
+  engine.setPlayer(profile);engine.setSpeed(profile.speeds[engine.getMode()]);engine.setSensitivity(profile.sensitivity);engine.setFov(profile.fov);
+}
+function switchCamera(){profile.camera=profile.camera==='first'?'third':'first';applyProfile()}
+function photoMode(){close();const hidden=walk.classList.toggle('photo-mode');$('#show-hud').hidden=!hidden}
+function movement(){if(!engine)return;modal('mode','Movement & camera');movementPanel(body,engine,profile,{change:applyProfile,select:mode=>{engine.setMode(mode);close()},camera:switchCamera,photo:photoMode})}
+function player(){modal('player','Player settings');playerPanel(body,profile,applyProfile,groupRoom)}
+function groupRoom(){modal('room','Explore together');room.panel(body,()=>{if(walk.hidden){close();document.querySelector('.play-game').click()}else close()})}
+async function copyLink(link,status){try{await navigator.clipboard.writeText(link);status.textContent='Link copied.'}catch{status.textContent='';const input=document.createElement('input');input.readOnly=true;input.value=link;input.setAttribute('aria-label','Location link');status.append(input);input.select()}}
+function markVisit(x,z){let changed=false;for(const [id,point] of mapped)if(!visited.has(id)&&Math.hypot(x-point[0],z-point[1])<22){visited.add(id);changed=true}if(changed)saveVisited(visited)}
 async function showMap(){
   modal('map','Campus map');
-  const selected=find(currentId);
-  const mapPlaces=selected&&!places.includes(selected)?[...places,selected]:places;
-  const groups=mapPlaces.reduce((groups,p)=>{
-    if(!groups.has(p.group))groups.set(p.group,[]);
-    groups.get(p.group).push(p);return groups;
-  },new Map());
-  const options=[...groups].map(([group,items])=>'<optgroup label="'+escape(group)+'">'+items.map(p=>'<option value="'+escape(p.id)+'">'+escape(p.name)+'</option>').join('')+'</optgroup>').join('');
-  body.innerHTML='<canvas class="map" aria-label="Map of Harvard Yard, the River Houses and the Quad. Choose a destination below."></canvas><div class="map-select"><select aria-label="Starting location">'+options+'</select><button class="primary" id="map-go">Start here <i data-icon="arrow"></i></button></div><p id="map-desc"></p>';
-  const sel=body.querySelector('select');sel.value=currentId;$('#map-go').onclick=()=>enter(sel.value);icons();$('#map-desc').textContent='Loading the campus map…';
+  const selected=find(currentId)||places[0],inWorld=!walk.hidden&&engine&&!walk.classList.contains('booting');
+  const mapPlaces=!places.includes(selected)?[...places,selected]:places;
+  const groups=new Map();
+  for(const place of mapPlaces){if(!groups.has(place.group))groups.set(place.group,[]);groups.get(place.group).push(place)}
+  const options=[...groups].map(([group,items])=>'<optgroup label="'+escape(group)+'">'+items.map(p=>'<option value="'+escape(p.id)+'">'+(visited.has(p.id)?'✓ ':'')+escape(p.name)+'</option>').join('')+'</optgroup>').join('');
+  body.innerHTML='<p class="map-intro">Tap a spot to go there. Drag to pan or pinch to zoom.</p><div class="map-frame"><canvas class="map" tabindex="0" aria-label="Campus map. Tap to travel. Use arrow keys to pan and Enter to travel to the center."></canvas><div class="map-buttons"><button data-map-control="plus" aria-label="Zoom in">+</button><button data-map-control="minus" aria-label="Zoom out">−</button><button data-map-control="locate" aria-label="Center on your location">◎</button><button data-map-control="campus" aria-label="Show whole campus">⛶</button></div><button class="map-cameras" data-map-control="cameras" aria-pressed="false">Street photos</button><button class="map-aerial" data-map-control="aerial" aria-pressed="false">Aerial</button><span class="map-north">↑ N</span></div><label class="map-search"><span>Find a place</span><input type="search" aria-label="Search map destinations" placeholder="Building, shop, or street address…" autocomplete="off"></label><div class="map-select"><select aria-label="Starting location">'+options+'</select><button class="primary" id="map-go">Go here <i data-icon="arrow"></i></button></div><p id="map-desc"></p><div class="map-footer"><span>'+visited.size+' of '+places.length+' places visited</span><button id="copy-spot">Copy location link</button></div><div class="map-feedback" role="status"></div>';
+  const sel=body.querySelector('select'),canvas=body.querySelector('canvas'),feedback=body.querySelector('.map-feedback');sel.value=selected.id;$('#map-go').onclick=()=>enter(sel.value);icons();$('#map-desc').textContent=selected.description;
+  $('#copy-spot').onclick=()=>{let state=inWorld?engine.viewState():null;if(!state){const dest=find(sel.value),[x,z]=localPoint(dest);state={x,z,heading:dest.heading,pitch:dest.pitch??2.3}}copyLink(locationLink(state,profile),feedback)};
   try{
-    const data=await world();if(!panel.open||modalId!=='map')return;
-    const canvas=body.querySelector('canvas');
-    function redraw(){drawMap(canvas,data,mapPlaces,sel.value,!walk.hidden&&engine?engine.position():null,id=>{sel.value=id;redraw()});$('#map-desc').textContent=find(sel.value).description;}
-    sel.onchange=redraw;mapResize=new ResizeObserver(redraw);mapResize.observe(canvas);redraw();
-  }catch{if(modalId==='map')$('#map-desc').textContent='Map data could not load. Reopen the map to retry.'}
+    const data=await world();if(!canvas.isConnected||!panel.open||modalId!=='map')return;
+    const state=inWorld?engine.viewState():null,player=state?[state.x,state.z,state.heading*Math.PI/180]:null;
+    activeMap=createMap(canvas,data,mapPlaces,{selected:sel.value,player,visited,choose:(x,z,heading,tilt)=>{
+      const [west,north,east,south]=data.meta.bounds;
+      if(x<west||x>east||z<north||z>south){feedback.textContent='Choose a point inside the mapped campus.';return}
+      if(inWorld){const point=engine.teleportPoint(x,z,heading,tilt);if(!point){feedback.textContent='Choose a spot closer to open ground.';return}currentId=nearestPlace(...point).id;close()}
+      else enterPoint({x,z,heading:heading??0,pitch:tilt??2.3});
+    }});
+    sel.onchange=()=>{const dest=find(sel.value);if(dest){activeMap.select(dest);$('#map-desc').textContent=dest.description}};
+    const search=body.querySelector('.map-search input');let candidates=mapPlaces;
+    function filter(){
+      const q=search.value.trim().toLowerCase();
+      if(!q){sel.innerHTML=options;sel.value=selected.id}
+      else{
+        const matches=candidates.filter(p=>(p.name+' '+p.group).toLowerCase().includes(q));
+        sel.replaceChildren(...matches.map(p=>new Option(p.name,p.id)));
+      }
+      sel.disabled=!sel.options.length;$('#map-go').disabled=sel.disabled;$('#copy-spot').disabled=!inWorld&&sel.disabled;
+      if(sel.disabled)$('#map-desc').textContent='No matching destination.';else sel.onchange();
+    }
+    search.oninput=filter;
+    addresses().then(rows=>{if(search.isConnected&&modalId==='map'){const shown=new Set(mapPlaces.map(p=>p.id));candidates=[...mapPlaces,...rows.filter(p=>!shown.has(p.id))];if(search.value)filter()}}).catch(()=>{});
+
+  }catch{if(canvas.isConnected)feedback.textContent='Map data could not load. Reopen the map to retry.'}
 }
+function nearestPlace(x,z){let best=places[0],distance=Infinity;for(const [id,point] of mapped){const d=Math.hypot(x-point[0],z-point[1]);if(d<distance){distance=d;best=find(id)}}return best}
+function enterPoint(spot){return enter(nearestPlace(spot.x,spot.z).id,spot)}
 let guideData;
 async function guide(query=''){
   modal('guide','Field guide');
@@ -56,7 +102,7 @@ async function guide(query=''){
   function entry(p){
     const photos=archive[p.name]?.photos||[];
     const small=photos.length?' · '+photos.length+(photos.length===1?' photograph':' photographs'):'';
-    return '<details><summary>'+escape(p.name)+'</summary><small>'+escape(p.category+small)+'</small><p>'+escape(p.description)+'</p>'+
+    return '<details><summary>'+escape(p.name)+'</summary><small>'+escape(p.category+small)+'</small><p>'+escape(p.description||'')+'</p>'+
       (p.limits?'<p class="note">'+escape(p.limits)+'</p>':'')+
       (p.id?'<button class="guide-walk" data-walk="'+escape(p.id)+'">Walk here →</button>':'')+
       '<div class="reference-gallery"></div><div class="reference-links"><a href="'+escape(p.source)+'" target="_blank" rel="noopener">Source record ↗</a></div></details>';
@@ -73,12 +119,27 @@ async function guide(query=''){
         details.dataset.loaded='true';
         const gallery=details.querySelector('.reference-gallery');
         if(record.photos?.length)gallery.innerHTML=record.photos.map(photo=>
-          '<figure><a href="'+escape(photo.file)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+escape(photo.file)+'" alt="'+escape(photo.caption||p.name)+'"></a><figcaption>'+escape(photo.caption||p.name)+' <a href="'+escape(photo.source)+'" target="_blank" rel="noopener">Photo source ↗</a></figcaption></figure>'
+          '<figure><a href="'+escape(photo.file)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+escape(photo.file)+'" alt="'+escape(photo.caption||p.name)+'"></a><figcaption>'+escape(photo.caption||p.name)+' <a href="'+escape(photo.source)+'" target="_blank" rel="noopener">'+(photo.sourceRecord?'Watch frame':'Photo source')+' ↗</a>'+
+          (photo.sourceRecord?' <a href="'+escape(photo.sourceRecord)+'" target="_blank" rel="noopener">Film record ↗</a>':'')+
+          (photo.licenseUrl?' <a href="'+escape(photo.licenseUrl)+'" target="_blank" rel="noopener">License ↗</a>':'')+'</figcaption></figure>'
         ).join('');
         if(record.comparison)gallery.insertAdjacentHTML('beforebegin','<figure class="model-comparison"><a href="'+escape(record.comparison)+'" target="_blank" rel="noopener"><img src="'+escape(record.comparison)+'" alt="Reference photograph and in-game reconstruction of '+escape(p.name)+'"></a></figure>');
+        if(record.spheres?.length){
+          const actions=document.createElement('div');actions.className='sphere-actions';gallery.before(actions);
+          for(const sphere of record.spheres){const button=document.createElement('button');button.textContent='View 360° · '+sphere.title;button.onclick=()=>showPanorama(sphere,p.name);actions.append(button)}
+        }
         if(record.panoramas?.length){
           const links=record.panoramas.map(p=>'<a href="'+escape(p.url)+'" target="_blank" rel="noopener">'+escape(p.label)+' ↗</a>').join('');
           gallery.insertAdjacentHTML('beforebegin','<section class="panorama-list"><h3>Street View panoramas</h3><div>'+links+'</div><p>'+escape(record.panoramaCoverage)+'</p></section>');
+        }
+        if(record.tours?.length){
+          const tours=record.tours.map(t=>'<a href="'+escape(t.url)+'" title="'+escape(t.description)+'" target="_blank" rel="noopener">'+escape(t.title)+' ↗</a>').join('');
+          gallery.insertAdjacentHTML('beforebegin','<section class="panorama-list"><h3>Campus walks and tours</h3><div>'+tours+'</div></section>');
+        }
+        if(record.films?.length){
+          const films=[...record.films].sort((a,b)=>(b.year||0)-(a.year||0)).map(f=>
+            '<a href="'+escape(f.url)+'" title="'+escape(f.publisher)+'" target="_blank" rel="noopener">'+escape(f.title)+' ↗</a>').join('');
+          gallery.insertAdjacentHTML('beforebegin','<details class="panorama-list"><summary>Film catalog · '+record.films.length+' recordings</summary><div>'+films+'</div></details>');
         }
         if(record.osm)details.querySelector('.reference-links').insertAdjacentHTML('beforeend','<a href="'+escape(record.osm)+'" target="_blank" rel="noopener">OpenStreetMap ↗</a><a href="'+escape(record.google)+'" target="_blank" rel="noopener">Google Maps ↗</a>');
       };
@@ -101,14 +162,22 @@ async function guide(query=''){
     for(const place of views){streetStarts.set(place.id,place);byName.set(place.name,place.id)}
     archive=photos;
     for(const street of streets)records.push({...street,id:byName.get(street.name),category:street.category||('Street · '+street.coverage)});
-    for(const [name,r] of Object.entries(archive))if(r.guideOnly)records.push({name,id:byName.get(name),address:r.address,category:r.category,description:r.description,source:r.source});
+    const indexedNames=new Set(records.map(p=>p.name));
+    for(const [name,r] of Object.entries(archive))if(r.guideOnly&&!indexedNames.has(name))records.push({name,id:byName.get(name)||places.find(p=>p.name===r.walkName)?.id,address:r.address,category:r.category,description:r.description,source:r.source});
     for(const p of records)if(archive[p.name]?.category)p.category=archive[p.name].category;
     if(list.isConnected)render();
   }catch{
     if(list.isConnected)list.insertAdjacentHTML('afterend','<p class="note">The photo archive could not load. Reopen the field guide to retry.</p>');
   }
 }
-async function enter(id){
+async function showPanorama(sphere,locationName){
+  modal('panorama',sphere.title);body.innerHTML='<button class="pano-back">← Back to field guide</button><div id="sphere-view"></div>';
+  backToGuide=()=>guide(locationName);body.querySelector('.pano-back').onclick=backToGuide;
+  const target=body.querySelector('#sphere-view');target.textContent='Opening photograph…';
+  try{const {mountPanorama}=await import('./panorama.js');if(target.isConnected&&panel.open){target.textContent='';endPanorama=mountPanorama(target,{...sphere,url:sphere.file})}}
+  catch{if(target.isConnected){target.textContent='The photograph could not open. ';const link=document.createElement('a');link.textContent='Open original';link.href=sphere.source;target.append(link)}}
+}
+async function enter(id,spot=null){
   const p=find(id);if(!p)return;
   close();const token=++enterToken;currentId=id;walk.hidden=false;document.body.style.overflow='hidden';$('#here').textContent=p.name;
   const first=!engine;walk.classList.toggle('booting',first);
@@ -116,22 +185,39 @@ async function enter(id){
   const progress=(msg,value)=>{$('#boot-label').textContent=msg;load.textContent=msg;if(value)$('#boot-bar').value=value};
   load.hidden=first;progress('Loading '+p.name+'…',12);
   try{
-    if(!enginePromise)enginePromise=Promise.all([import('./walk.js'),world()]).then(([m,data])=>{minimap=createMinimap($('#mini-map'),data,places);return m.createWalk($('#viewport'),data,places,(name,compass,x,z,heading)=>{$('#here').textContent=name;$('#compass').textContent=compass;minimap(x,z,heading)},progress)}).catch(e=>{enginePromise=null;throw e});
-    engine=await enginePromise;if(token!==enterToken)return;engine.enter(p);if(panel.open){engine.pause(true);if(!panel.contains(document.activeElement))($('#panel-body input, #panel-body select')||$('#close')).focus({preventScroll:true})}$('#boot-bar').value=100;await new Promise(requestAnimationFrame);if(token!==enterToken)return;walk.classList.remove('booting');load.hidden=true;$('#home').hidden=true;
+    if(!enginePromise)enginePromise=Promise.all([import('./walk.js'),world()]).then(([m,data])=>{minimap=createMinimap($('#mini-map'),data,places);return m.createWalk($('#viewport'),data,places,(name,compass,x,z,heading)=>{$('#here').textContent=name;$('#compass').textContent=compass;minimap(x,z,heading);markVisit(x,z)},progress)}).catch(e=>{enginePromise=null;throw e});
+    engine=await enginePromise;if(token!==enterToken)return;engine.enter(p);if(spot)engine.restoreView(spot);applyProfile(false);
+    if(!resetTouch)resetTouch=bindTouchControls($('#viewport'),$('#joystick'),engine);
+    clearTimeout(tipTimer);const tip=$('#touch-tip');tip.hidden=!first||!matchMedia('(pointer: coarse)').matches;if(!tip.hidden)tipTimer=setTimeout(()=>tip.hidden=true,5200);
+    if(panel.open){engine.pause(true);if(!panel.contains(document.activeElement))($('#panel-body input, #panel-body select')||$('#close')).focus({preventScroll:true})}$('#boot-bar').value=100;await new Promise(requestAnimationFrame);if(token!==enterToken)return;walk.classList.remove('booting');load.hidden=true;$('#home').hidden=true;
   }catch(e){console.error(e);if(token!==enterToken)return;walk.classList.remove('booting');load.hidden=false;load.innerHTML='The 3D scene could not open.<br>Check that WebGL is enabled in your browser.<button data-action="home">Return to title</button>'}
 }
-function home(){++enterToken;engine?.leave();walk.hidden=true;$('#home').hidden=false;$('#boot-progress').hidden=true;$('#start-actions').hidden=false;document.body.style.overflow='';close()}
+function home(){++enterToken;resetTouch?.();room.leave();walk.classList.remove('photo-mode');$('#show-hud').hidden=true;engine?.leave();walk.hidden=true;$('#home').hidden=false;$('#boot-progress').hidden=true;$('#start-actions').hidden=false;document.body.style.overflow='';close()}
 document.addEventListener('click',e=>{
   const button=e.target.closest('button');if(!button)return;
-  if(button.dataset.walk)return enter(button.dataset.walk);
-  switch(button.dataset.action){case 'mode':engine?.toggle();return;case 'map':return showMap();case 'guide':return guide();case 'help':return showHelp();case 'home':return home();case 'explore':home();window.scrollTo({top:0,behavior:'smooth'});}
+  if(button.dataset.quickMode){const next=button.dataset.quickMode;engine?.setMode(engine.getMode()===next?'walk':next);return}
+  if(button.dataset.walk)return button.matches('.play-game')&&sharedSpot?enterPoint(sharedSpot):enter(button.dataset.walk);
+  switch(button.dataset.action){case 'mode':return movement();case 'player':return player();case 'photo':return photoMode();case 'room':return groupRoom();case 'map':return showMap();case 'guide':return guide();case 'help':return showHelp();case 'home':return home();case 'explore':home();window.scrollTo({top:0,behavior:'smooth'});}
 });
 $('#close').onclick=close;
 panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
-panel.onclose=()=>{mapResize?.disconnect();engine?.pause(false);if(!walk.hidden)$('#viewport').focus({preventScroll:true})};
-window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input, select, textarea'))return;if(e.code==='Enter'&&walk.hidden&&!panel.open&&!e.target.closest('button,a')){e.preventDefault();enter(document.querySelector('.play-game').dataset.walk)}else if(e.code==='KeyM'&&!panel.open){e.preventDefault();showMap()}else if(e.code==='KeyG'&&!panel.open){e.preventDefault();guide()}else if(e.key==='Escape'&&!panel.open&&!walk.hidden)home()});
+panel.addEventListener('cancel',event=>{if(modalId==='panorama'){event.preventDefault();backToGuide?.()}});
+panel.onclose=()=>{endPanorama?.();endPanorama=null;activeMap?.destroy();activeMap=null;engine?.pause(false);if(!walk.hidden)$('#viewport').focus({preventScroll:true})};
+window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input, select, textarea'))return;if(e.code==='Enter'&&walk.hidden&&!panel.open&&!e.target.closest('button,a')){e.preventDefault();document.querySelector('.play-game').click()}else if(e.code==='KeyM'&&!panel.open){e.preventDefault();showMap()}else if(e.code==='KeyG'&&!panel.open){e.preventDefault();guide()}else if(!panel.open&&!walk.hidden){if(e.code==='KeyC'){e.preventDefault();switchCamera()}else if(e.code==='KeyP'){e.preventDefault();photoMode()}else if(e.key==='Escape'){if(walk.classList.contains('photo-mode'))photoMode();else home()}}});
+walk.addEventListener('movementmodechange',e=>{const mode=e.detail.mode;for(const b of walk.querySelectorAll('[data-quick-mode]'))b.setAttribute('aria-pressed',String(b.dataset.quickMode===mode));engine?.setSpeed(profile.speeds[mode]);$('#lift-controls').hidden=mode!=='fly';$('#touch-web').hidden=mode!=='web'});
 icons();
 const params=new URLSearchParams(location.search);
-const requested=find(params.get('start'));
+if(['dusk','day'].includes(params.get('light')))profile.dusk=params.get('light')==='dusk';
+if(['first','third'].includes(params.get('camera')))profile.camera=params.get('camera');
+const startId=params.get('start');
+if(startId&&!find(startId))await addresses().catch(()=>{});
+const requested=find(startId);
 if(requested){currentId=requested.id;document.querySelector('.play-game').dataset.walk=requested.id;}
-if(params.get('guide'))guide(params.get('guide'));
+if(params.get('pano')){
+  try{const photos=await (await fetch('assets/references/college-panoramas/sources.json')).json();const sphere=photos.find(s=>String(s.stopId)===params.get('pano'));if(sphere)showPanorama(sphere,sphere.locations[0]);else if(params.get('guide'))guide(params.get('guide'))}catch{guide(params.get('guide')||'Harvard Yard')}
+}else if(params.get('guide'))guide(params.get('guide'));
+
+sharedSpot=readLocation(params.has('spot')?params:new URLSearchParams(location.hash.slice(1)));
+if(sharedSpot){const data=await world();const [w,n,e,s]=data.meta.bounds;if(sharedSpot.x<w||sharedSpot.x>e||sharedSpot.z<n||sharedSpot.z>s)sharedSpot=null}
+if(sharedSpot)document.querySelector('.play-game').title='Play from the shared location';
+if(room.invitation&&!params.get('guide'))groupRoom();

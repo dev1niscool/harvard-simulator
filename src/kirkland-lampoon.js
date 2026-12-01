@@ -1,3 +1,5 @@
+import {lampPatterns,lampPhotoBays,lampWall,lampLowerBay} from './lampoon-bays.js'
+import {lampoonTowerFace} from './lampoon-oculi.js'
 // The Lampoon elevations follow Wheelwright's wedge plan and the 2025 Cambridge
 // Historical Commission submission (case 5370, sheets EX0.0 and A4.1). Kirkland
 // uses the municipal wall planes, including both sides of the courtyard.
@@ -53,53 +55,57 @@ function lampoon(B,H){
   const roofUv=(u,v)=>[u/5.7,v/5]
   for(const s of [-1,1]){
     const face=sideFrame(s,0),end=full*1.003
-    B.quad(wall,white,face.p(0,0),face.p(end,0),face.p(end,roofY),face.p(0,roofY),[0,0],[end/5.8,0],[end/5.8,roofY/5.8],[0,roofY/5.8])
+    const gables=[[4.11,4.44,11.15,true],[9.1,2.55,9.83,false],[13.05,2.55,9.85,false],[17.04,2.55,9.89,false],[22.50,4.68,11.5,true]]
+    const lower=s===1?
+      [...Array.from({length:6},(_,i)=>[8.28+i*1.64,.64,.73,1.90]),[4.35,1.05,1.69,1.85]]:
+      Array.from({length:9},(_,i)=>[3.3+i*2.42,.75,.56,1.83])
+    const cuts=lower.map(([u,y,w,h])=>[u-w/2,u+w/2,y,y+h])
+    const roofCuts=[]
+    for(const [u,,peak,large] of gables){
+      const w=large?2.45:1.72,bottom=large?4.24:6.16
+      cuts.push([u-w/2,u+w/2,bottom,peak])
+      roofCuts.push([u-w/2-.04,u+w/2+.04])
+    }
+    lampWall(B,face,0,end,0,roofY,0,cuts)
     const slope=Math.hypot(ridgeY-roofY,W(full,s))
-    B.quad(clay,white,f.p(0,roofY,W(0,s)+s*.18),f.p(full,roofY,W(full,s)+s*.18),f.p(full,ridgeY,0),f.p(0,ridgeY,0),roofUv(0,0),roofUv(full,0),roofUv(full,slope),roofUv(0,slope))
+    const roofing=[0,...roofCuts.flat(),full]
+    for(let i=1;i<roofing.length;i++){
+      const a=roofing[i-1],b=roofing[i],inset=i%2===0?.72:0
+      const eave=u=>f.p(u,roofY+(ridgeY-roofY)*inset/Math.abs(W(u,s)),W(u,s)+s*(.18-inset))
+      B.quad(clay,white,eave(a),eave(b),f.p(b,ridgeY,0),f.p(a,ridgeY,0),roofUv(a,inset),roofUv(b,inset),roofUv(b,slope),roofUv(a,slope))
+    }
     box(B,face,end/2,3.10,.015,end,.18,.22,stone)
     box(B,face,end/2,4.20,.02,end,.10,.16,stone)
-    box(B,face,end/2,roofY-.18,.05,end,.21,.25,0x634c3d)
+    let corniceStart=0
+    for(const [u,w] of [...gables,[end,0]]){
+      const length=u-w/2-corniceStart
+      if(length>0)box(B,face,corniceStart+length/2,roofY-.18,.05,length,.21,.25,0x634c3d)
+      corniceStart=u+w/2
+    }
     // South and north elevations each have two stepped traceried end gables
     // and three smaller dormers. The narrow intermediate bays are independent roofs.
-    for(const [u,w,peak,large] of [[4.11,4.44,11.15,true],[9.1,2.55,9.83,false],[13.05,2.55,9.85,false],[17.04,2.55,9.89,false],[22.50,4.68,11.5,true]]){
+    for(const [u,w,peak,large] of gables){
       const g=sideFrame(s,u),bottom=large?4.22:6.14,shoulder=peak-2.25
       const outline=[[-w/2,bottom],[w/2,bottom],[w/2,shoulder],[w*.40,shoulder],[w*.40,shoulder+.47],[w*.29,shoulder+.47],[w*.29,shoulder+.94],[w*.17,shoulder+.94],[w*.17,shoulder+1.43],[w*.08,shoulder+1.43],[w*.08,peak],[-w*.08,peak],[-w*.08,shoulder+1.43],[-w*.17,shoulder+1.43],[-w*.17,shoulder+.94],[-w*.29,shoulder+.94],[-w*.29,shoulder+.47],[-w*.40,shoulder+.47],[-w*.40,shoulder],[-w/2,shoulder]]
-      silhouette(B,g,wall,white,outline,[0,bottom+.8],.11)
+      const mw=large?2.45:1.72,mh=large?4.92:2.42
+      const opening=[[-mw/2,mw/2,bottom+.02,bottom+.02+mh]]
+      const steps=[[.5,bottom,shoulder],[.4,shoulder,shoulder+.47],[.29,shoulder+.47,shoulder+.94],[.17,shoulder+.94,shoulder+1.43],[.08,shoulder+1.43,peak]]
+      for(const [width,y0,y1] of steps)lampWall(B,g,-w*width,w*width,y0,y1,.11,opening)
       for(let k=2;k<outline.length-1;k++){
         const a=outline[k],b=outline[k+1]
         B.quad(wall,0xe1ccb1,g.p(...a,.11),g.p(...b,.11),g.p(...b,-.34),g.p(...a,-.34),[0,0],[.16,0],[.16,.1],[0,.1])
       }
       for(const side of [-1,1])B.quad(clay,white,g.p(side*w*.45,shoulder-.12,-.18),g.p(side*w*.45,shoulder-.12,-2.2),g.p(0,peak-.25,-2.2),g.p(0,peak-.25,-.18),[0,0],[.4,0],[.4,.47],[0,.47])
-      const mw=large?2.45:1.72,mh=large?4.92:2.42
-      panel(B,g,0,bottom+.02,.145,mw,mh,large?'lamp-gothic':'lamp-dormer')
+      lampPhotoBays(B,g,0,bottom+.02,.145,mw,mh,large?lampPatterns.lancets:lampPatterns.dormer)
       box(B,g,0,bottom-.05,.14,mw+.18,.11,.21,stone)
     }
-    if(s===1){
-      for(let j=0;j<6;j++){
-        const u=8.28+j*1.64
-        box(B,face,u,.13,.04,.95,2.89,.16,0x362e26)
-        box(B,face,u,.85,.14,.70,1.63,.07,0x42483e)
-        box(B,face,u,2.14,.20,.70,.055,.07,0x786c51)
-        box(B,face,u-.44,.17,.17,.14,2.83,.22,stone)
-        box(B,face,u+.44,.17,.17,.14,2.83,.22,stone)
-        box(B,face,u,.10,.16,1.17,.14,.25,0xb3a183)
-      }
-      for(const x of [4.35,22.6]) {
-        if(x>20)panel(B,face,x,.15,.065,1.05,2.88,'door')
-        else panel(B,face,x,1.05,.065,1.85,1.86,'kirk-window')
-      }
-    } else {
-      for(let i=0;i<9;i++){
-        const u=3.3+i*2.42
-        box(B,face,u,.65,.045,.72,1.96,.12,stone)
-        box(B,face,u,.75,.12,.51,1.76,.07,0x394340)
-      }
-    }
+    for(const [u,y,w,h] of lower)lampLowerBay(B,H,face,u,y,w,h,w>1)
+    if(s===1)panel(B,face,22.6,.15,.065,1.05,2.88,'door')
   }
   // A broad Plympton Street gable and projecting iron balcony terminate the wedge.
-  const endPos=f.p(full,0,0),back=makeFrame(endPos[0],endPos[2],f.nx,f.nz,f.tx,f.tz)
-  box(B,back,0,0,-.18,8.07,roofY,.45,white,wall)
-  panel(B,back,0,.06,.08,8.04,roofY,'lamp-rear')
+  const endPos=f.p(full,0,0),back=makeFrame(endPos[0],endPos[2],-f.nx,-f.nz,f.tx,f.tz)
+  lampWall(B,back,-4.02,4.02,0,.06,.08,[])
+  lampPhotoBays(B,back,0,.06,.08,8.04,roofY,lampPatterns.plympton)
   B.tri(wall,white,back.p(-4.02,roofY),back.p(4.02,roofY),back.p(0,ridgeY),[0,0],[1.4,0],[.7,.75])
   for(const side of [-1,1]){
     box(B,back,side*1.14,6.15,.12,.6,4.43,.65,white,wall)
@@ -110,14 +116,17 @@ function lampoon(B,H){
   for(let j=0;j<43;j++)box(B,back,-3.99+j*.19,3.25,1.05,.041,.86,.05,iron)
   // Two distinct towers: the western rounded "face" carries the copper ibis;
   // the smaller rear lantern rises out of the tile roof near Plympton Street.
-  const west=makeFrame(f.x,f.z,-f.nx,-f.nz,-f.tx,-f.tz)
-  round(B,west,0,0,0,2.77,2.77,8.95,0x9a6c51,48)
-  const faceStart=-Math.PI*.86,faceEnd=Math.PI*.86,rad=2.80
+  const west=makeFrame(f.x,f.z,f.nx,f.nz,-f.tx,-f.tz)
+  const rad=2.80
   const rpoint=(angle,y,r)=>west.p(Math.sin(angle)*r,y,Math.cos(angle)*r)
-  for(let i=0;i<64;i++){
-    const a=faceStart+(faceEnd-faceStart)*i/64,b=faceStart+(faceEnd-faceStart)*(i+1)/64
-    B.quad(wall,white,rpoint(a,0,rad),rpoint(b,0,rad),rpoint(b,8.88,rad),rpoint(a,8.88,rad),[a*.43,0],[b*.43,0],[b*.43,1.53],[a*.43,1.53])
+  const bareTower=(lo,hi,y0,y1,count)=>{
+    for(let i=0;i<count;i++){
+      const a=lo+(hi-lo)*i/count,b=lo+(hi-lo)*(i+1)/count
+      B.quad(wall,white,rpoint(a,y0,rad),rpoint(b,y0,rad),rpoint(b,y1,rad),rpoint(a,y1,rad),[a*.43,y0/5.8],[b*.43,y0/5.8],[b*.43,y1/5.8],[a*.43,y1/5.8])
+    }
   }
+  bareTower(.98,TAU-.98,0,8.95,45)
+  bareTower(-.98,.98,0,1.35,24)
   for(const [y,h,ratio] of [[1.40,.12,1.04],[3.14,.12,1.045],[4.23,.13,1.045],[8.86,.17,1.11]])round(B,west,0,y,0,rad*ratio,rad*ratio,h,y>8?0x604c3c:stone,48)
   for(let i=0;i<8;i++) {
     const y=.17*(i+1),width=3.34,depth=.36
@@ -125,10 +134,7 @@ function lampoon(B,H){
     for(const side of [-1,1])box(B,west,side*1.81,0,2.73+(7-i)*depth,.25,y+.34,depth+.01,white,wall)
   }
   const frontPanel=new URL('../assets/street/lampoon.webp',import.meta.url).href
-  for(let j=0;j<30;j++){
-    const a=-.98+j*1.96/30,b=a+1.96/30
-    B.quad(frontPanel,white,rpoint(a,1.35,rad+.085),rpoint(b,1.35,rad+.085),rpoint(b,8.90,rad+.085),rpoint(a,8.90,rad+.085),[j/30,0],[(j+1)/30,0],[(j+1)/30,1],[j/30,1])
-  }
+  lampoonTowerFace(B,west,frontPanel,rad)
   const profile=[[8.97,3.08],[9.19,3.10],[9.56,3.01],[10.04,2.80],[10.57,2.49],[11.07,1.99],[11.49,1.40],[11.70,.75]]
   for(let k=0;k<profile.length-1;k++)for(let j=0;j<48;j++){
     const a=j*TAU/48,b=(j+1)*TAU/48,[ya,ra]=profile[k],[yb,rb]=profile[k+1]
@@ -246,8 +252,12 @@ function mainPortal(B,H,port){
 }
 function sash(B,H,f,u,y,v,w,h,shutter=false,dark=false){
   const {box,panel}=H
-  box(B,f,u,y-.035,v-.005,w+.085,h+.075,.078,0xb5a795)
-  panel(B,f,u,y,v+.047,w,h,'kirk-window')
+  const flat=()=>{
+    box(B,f,u,y-.035,v-.005,w+.085,h+.075,.078,0xb5a795)
+    panel(B,f,u,y,v+.047,w,h,'kirk-window')
+  }
+  if(f.windowOwner)B.opening(f.windowOwner,f,u,y,w,h,dark?'wood':'sash',flat)
+  else flat()
   box(B,f,u,y-.072,v+.03,w+.12,.072,.16,0xc9bda2)
   if(shutter)for(const side of [-1,1]){
     const sx=u+side*(w*.68+.06),sw=w*.31
@@ -381,6 +391,7 @@ function kirkland(B,H,rows) {
   const {box,panel,roofFace}=H
   for(const row of rows){
     const [id,hole,i,x,z,tx,tz,nx,nz,w,h,tops]=row,f=makeFrame(x,z,tx,tz,nx,nz)
+    f.windowOwner=id
     B.select([x,z])
     if(id==='437-9'){hicksDetails(B,H,f,i,w);continue}
     if(w<3.05)continue

@@ -2,7 +2,7 @@
 <body>
 <main id="home" class="title-screen">
   <div class="title-landscape" aria-hidden="true"></div><div class="title-scrim" aria-hidden="true"></div>
-  <div class="title-corners"><div class="title-location"><img src="assets/mark.svg" alt=""><span>CAMBRIDGE<br><b>MASSACHUSETTS</b></span></div><button class="screen-control" data-action="help" aria-label="Game controls"><i data-icon="keyboard"></i><span>Controls</span></button></div>
+  <div class="title-corners"><div class="title-location"><img src="assets/mark.svg" alt=""><span>CAMBRIDGE<br><b>MASSACHUSETTS</b></span></div><div class="title-options"><button class="screen-control" data-action="player"><i data-icon="person"></i><span>Player</span></button><button class="screen-control" data-action="help" aria-label="Game controls"><i data-icon="keyboard"></i><span>Controls</span></button></div></div>
   <section class="title-menu" aria-labelledby="game-name">
     <h1 id="game-name">Harvard<span>SIMULATOR</span></h1>
     <div id="start-actions"><button class="play-game" data-walk="yard"><i data-icon="play"></i> Play <kbd>↵</kbd></button>
@@ -11,6 +11,17 @@
   </section>
   <div class="title-bottom"><div class="title-credit"><i data-icon="pin"></i><span>Lowell House <b>·</b> Charles River</span></div><nav aria-label="Game information"><button data-action="guide">Field guide</button><a href="credits.html">Credits</a></nav></div>
 </main>
-<section id="walk" aria-label="Walking simulator" hidden><div id="viewport" tabindex="0" aria-label="3D campus, use WASD or arrow keys to walk. Drag to look."></div><div id="hud"><button data-action="home" aria-label="Exit simulator"><i data-icon="back"></i></button><div><small id="mode-label">ON FOOT</small><strong id="here">Harvard Yard</strong></div></div><div class="walk-tools"><button id="mode-toggle" data-action="mode" aria-label="Switch to web swinging" title="Switch movement mode (F)"><i data-icon="web"></i></button><button data-action="guide" aria-label="Field guide"><i data-icon="book"></i></button><button data-action="map" aria-label="Campus map"><i data-icon="map"></i></button><button data-action="help" aria-label="Controls"><i data-icon="keyboard"></i></button></div><button class="mini-wrap" data-action="map" aria-label="Expand the campus minimap"><canvas id="mini-map"></canvas><span>↑ N</span></button><div id="crosshair"></div><button id="touch-web" aria-label="Hold to attach a web" hidden>Hold web</button><div class="walk-status"><span id="compass">N</span><span id="hint">WASD to walk · Drag to look · M for map</span></div><div class="touchpad" aria-label="Walk controls"><button data-move="KeyW" aria-label="Walk forward">↑</button><button data-move="KeyA" aria-label="Step left">←</button><button data-move="KeyS" aria-label="Walk backward">↓</button><button data-move="KeyD" aria-label="Step right">→</button></div><div id="load" role="status" hidden></div></section>
+<section id="walk" aria-label="Campus simulator" hidden>
+  <div id="viewport" tabindex="0" aria-label="3D campus. Move with WASD or the left thumb. Drag with the right thumb to look."></div>
+  <div id="hud"><button data-action="home" aria-label="Exit simulator"><i data-icon="back"></i></button><div><small id="mode-label">WALK</small><strong id="here">Harvard Yard</strong></div></div>
+  <div class="walk-tools"><button id="mode-toggle" data-action="mode" aria-label="Movement and camera" title="Movement and camera"><i data-icon="move"></i></button><button data-action="guide" aria-label="Field guide" title="Field guide (G)"><i data-icon="book"></i></button><button data-action="player" aria-label="Player settings" title="Player settings"><i data-icon="person"></i></button></div>
+  <button class="mini-wrap" data-action="map" aria-label="Expand the campus minimap"><canvas id="mini-map"></canvas><span>↑ N</span></button>
+  <div id="crosshair"></div><div id="joystick" hidden aria-hidden="true"><b></b></div>
+  <div class="quick-modes" aria-label="Movement shortcuts"><button data-quick-mode="run" aria-pressed="false">Run</button><button data-quick-mode="fly" aria-pressed="false">Fly</button><button data-quick-mode="web" aria-pressed="false">Web</button></div>
+  <div class="touch-actions"><button id="touch-web" aria-label="Hold to attach a web" hidden>Hold web</button><div id="lift-controls" hidden><button data-lift="1" aria-label="Fly up">↑</button><button data-lift="-1" aria-label="Fly down">↓</button></div></div>
+  <div class="walk-status"><span id="compass">N</span><span id="hint">WASD to walk · Drag to look · M for map</span></div>
+  <div id="touch-tip" hidden>Left thumb moves · Right thumb looks</div><button id="show-hud" data-action="photo" hidden>Show controls</button>
+  <div id="load" role="status" hidden></div>
+</section>
 <dialog id="panel"><div class="modal-head"><div><div class="eyebrow small-cap"><span></span>HARVARD SIMULATOR</div><h2 id="panel-title"></h2></div><button id="close" aria-label="Close dialog"><i data-icon="x"></i></button></div><div id="panel-body"></div></dialog>
 <script type="module" src="src/app.js"></script></body></html>

@@ -62,7 +62,7 @@ city_id,municipal_name,street_address,area_m2,inclusion,photo_status,source,supp
 333-7,Barker Center,12 Quincy St,2066.8,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/895/barker-center,facade,
 345-1,32-42 Church Street,32 Church St | 36 Church St | 42 Church St,473.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-82,,
 345-10,,1400 Massachusetts Ave,614.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-93,,research/photo-guide.json
-345-12,,17 Brattle St | 19 Brattle St | 21 Brattle St | 25 Brattle St | 27 Brattle St,603.0,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/169-46,,
+345-12,,17 Brattle St | 19 Brattle St | 21 Brattle St | 25 Brattle St | 27 Brattle St,603.0,footprint,Individually matched storefront exterior,https://www.thecrimson.com/article/2025/12/9/best-mexican-restaurants-vignette/,"Felipe’s Taqueria, publicly documented and individually modeled street frontage at 21 Brattle St.",
 345-13,,11 Brattle St | 13 Brattle St | 15 Brattle St,534.6,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/169-98,,
 345-14,,33 Brattle St | 35 Brattle St | 35-A Brattle St | 37 Brattle St,277.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-46,,
 345-15,,29 Brattle St | 31 Brattle St,519.7,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/169-46,,
@@ -123,7 +123,7 @@ city_id,municipal_name,street_address,area_m2,inclusion,photo_status,source,supp
 380-7,,2 Bennett St,251.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/165-57,,
 389-1,,24 Holyoke St,161.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-76,,
 389-10,65 Mount Auburn Street,65 Mt Auburn St,319.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-53,,
-389-11,,67 Mt Auburn St | 67-A Mt Auburn St | 71 Mt Auburn St,264.6,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/160-77,,
+389-11,,67 Mt Auburn St | 67-A Mt Auburn St | 71 Mt Auburn St,264.6,footprint,Individually matched storefront exterior,https://www.thecrimson.com/article/2020/8/27/playa-bowls-opens-harvard-square/,"Playa Bowls, publicly documented and individually modeled street frontage at 71 Mt Auburn St.",
 389-12,,9 Linden St,437.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-55,,research/photo-guide.json
 389-13,Apley Court at Dudley House,16 Holyoke St,313.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-37,,https://harvardplanning.emuseum.com/sites/916/apley-court
 389-14,,20 Holyoke St,97.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-83,,
@@ -144,7 +144,7 @@ city_id,municipal_name,street_address,area_m2,inclusion,photo_status,source,supp
 396-1,,14 Eliot St | 14-A Eliot St,120.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-65,,
 396-10,,57 JFK St | 80 Winthrop St | 84 Winthrop St | 88 Winthrop St | 90 Winthrop St | 92 Winthrop St,1178.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-54,,
 396-11,,20 Eliot St | 22 Eliot St | 24 Eliot St | 28 Eliot St | 59 JFK St | 61 JFK St | 63 JFK St | 65 JFK St,1361.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-66,,
-396-12,,89 Winthrop St | 91 Winthrop St,283.2,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/propertydatabase/12721,,
+396-12,,89 Winthrop St | 91 Winthrop St,283.2,footprint,Individually matched storefront exterior,https://grendelsden.com/,"Grendel’s Den, publicly documented and individually modeled street frontage at 89 Winthrop St.",
 396-2,,16 Eliot St | 18 Eliot St,454.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-26,,
 396-3,,1 Eliot St | 100 Mt Auburn St | 102 Mt Auburn St | 104 Mt Auburn St | 93 Winthrop St | 95 Winthrop St | 97 Winthrop St,1503.5,footprint,Individually matched supplementary exterior,https://www.loopnet.com/Listing/102-104-Mount-Auburn-St-Cambridge-MA/21556874/,facade,
 396-4,,106 Winthrop St | 8 Eliot St | 8-1/2 Eliot St,170.4,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/162-17,,

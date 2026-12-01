@@ -1,0 +1,17 @@
+[
+  {
+    "id": "345-12",
+    "name": "Felipe’s Taqueria",
+    "address": "21 Brattle St"
+  },
+  {
+    "id": "389-11",
+    "name": "Playa Bowls",
+    "address": "71 Mt Auburn St"
+  },
+  {
+    "id": "396-12",
+    "name": "Grendel’s Den",
+    "address": "89 Winthrop St"
+  }
+]

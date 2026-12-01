@@ -20,8 +20,8 @@ export const corridorPlaces = [
   },
   {
     id:'malkin-athletic-center',name:'Malkin Athletic Center',group:'Harvard Square',
-    lat:42.3712776,lon:-71.1189264,heading:265,pitch:19,
-    description:'From Holyoke Street, face the athletic center’s broad steps. A limestone base and cornice frame the tall brick and window bays.',
+    lat:42.3712113,lon:-71.1189833,heading:294,pitch:15,
+    description:'From Holyoke Street, two flights of steps lead to five black doors in pedimented limestone frames. Fan-shaped window muntins follow the arched openings above them.',
     source:'https://recreation.gocrimson.com/sports/2020/5/5/member-services-office-info.aspx',
   },
 ]

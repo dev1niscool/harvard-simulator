@@ -38,6 +38,21 @@ for r in records('assets/references/first-year/sources.json'):
     photo(r['building'], 'assets/references/first-year/'+r['file'], r['photo_record'], r['adaptation']+' '+r['author'])
 for r in records('research/campus-view-photos.json'):
     photo(r['name'], r['photo'], r['source'], r['caption'])
+for r in records('assets/references/food-storefronts/sources.json'):
+    for name in r['names']:
+        photo(name,r['photo'],r['source'],r['caption']+' '+r['credit']+'.')
+for name,slug in [('Mr. Bartley’s Burger Cottage','mr-bartleys'),('Hong Kong Restaurant','hong-kong')]:
+    entries[name]['comparison']='research/food-storefront-comparisons/'+slug+'.webp'
+for r in records('assets/references/square-shops/sources.json'):
+    for name in r['names']:
+        photo(name,r['photo'],r['source'],r['caption']+' '+r['credit']+'.')
+for name,slug in [('Pinocchio’s Pizza & Subs','pinocchios'),('Grendel’s Den','grendels'),('Felipe’s Taqueria','felipes'),('Cardullo’s Gourmet Shoppe','cardullos')]:
+    entries[name]['comparison']='research/square-shop-comparisons/'+slug+'.webp'
+for r in records('assets/references/storefronts/sources.json'):
+    for name in r['names']:
+        photo(name,r['photo'],r['source'],r['caption']+' '+r['credit']+'.')
+for name in ['Playa Bowls','El Jefe’s Taqueria']:
+    entries[name]['comparison']='research/storefront-comparison.webp'
 for r in records('research/street-photo-archive.json'):
     photo(r['address'], r['file'], r['source'], r['address']+' · Cambridge Assessing Department')
 for r in records('research/campus-map-crosscheck.csv'):
@@ -69,7 +84,8 @@ for b in square['buildings']:
     for key in b['photographs']:
         r=pictures[key]
         photo(name,'assets/references/square-landmarks/'+r['file'],r['photo_record'],r['caption']+' '+r['author']+'.')
-for ledger in ['assets/references/corridor-landmarks/sources.json','assets/references/barker-malkin/sources.json']:
+for ledger in ['assets/references/corridor-landmarks/sources.json', 'assets/references/barker-malkin/sources.json',
+               'assets/references/club-exteriors/sources.json', 'assets/references/yard-closeup/sources.json']:
     for r in records(ledger):
         photo(r['name'],r['photo'],r['source'],r['caption']+' '+r['credit'])
 for r in records('research/corridor-extra-photos.json'):
@@ -97,6 +113,12 @@ for name in ['Harvard Art Museums', 'Gund Hall', 'Barker Center', 'Malkin Athlet
     entries[name]['comparison']='research/corridor-landmark-comparison.webp'
 aerial=records('research/corridor-aerial-views.json')
 by_id={r['id']:r['address'] for r in records('research/street-photo-archive.json')+records('research/corridor-extra-photos.json')}
+for match in records('research/storefront-photo-matches.json'):
+    address=match['address'];name=match['name'];by_id[match['id']]=address
+    record=entries[address]
+    record.update(category='Street exterior',guideOnly=True,address=True,source=entries[name]['photos'][0]['source'],description=name+' street frontage at '+address+'.',walkName=name)
+    for p in entries[name]['photos']:
+        photo(address,p['file'],p['source'],p['caption'])
 for r in aerial['views']:
     name=by_id.get(r['id']) or (r['name'] if r['name'] in entries else '') or next(iter(r['addresses']),None) or r['name'] or 'Cambridge building '+r['id']
     record=entries[name]
@@ -110,5 +132,64 @@ photo('Harvard Yard', 'assets/photos/yard.webp', 'https://commons.wikimedia.org/
 if 'Memorial Church' in entries:
     first=next(r for r in entries['Memorial Church']['photos'] if r['file'].endswith('/church-yard.webp'))
     photo('Harvard Yard', first['file'],first['source'],first['caption'])
+tour_archive=records('research/tour-views.json')
+for view in tour_archive['views']:
+    for name in view['places']:
+        if name not in entries:
+            entries[name].update(guideOnly=True,category='Street-level archive',source=view['source'])
+        photo(name,view['file'],view['source'],view['caption'])
+        image=next(p for p in entries[name]['photos'] if p['file']==view['file'])
+        if view.get('licenseUrl'):
+            image['licenseUrl']=view['licenseUrl']
+        if view.get('sourceRecord'):
+            image['sourceRecord']=view['sourceRecord']
+for tour in tour_archive['externalTours']:
+    for name in tour['places']:
+        entries[name].setdefault('tours',[]).append({
+            'title':tour['title'],'url':tour['source'],'description':tour['description']
+        })
+house_films=records('research/house-film-archive.json')
+for frame in house_films['frames']:
+    for name in frame['places']:
+        if name not in entries:
+            entries[name].update(guideOnly=True,category='Street-level archive',source=frame['source'])
+        photo(name,frame['file'],frame['source'],frame['caption'])
+for film in house_films['records']:
+    name=film['location']
+    if name not in entries:
+        entries[name].update(guideOnly=True,category='Film archive',source=house_films['primaryCatalog'])
+    entries[name].setdefault('films',[]).append({
+        'title':film['title'],'url':film['source'],'year':film['year'],'publisher':film['publisher']
+    })
+for film in records('assets/references/college-film/sources.json'):
+    for place in film['places']:
+        record=entries[place]
+        if not record['photos']:
+            record.update(guideOnly=True, category='College films', source=film['source'], description=film['caption'])
+        watch=film['video']+'#t='+str(film['seconds'])
+        photo(place,film['photo'],watch,film['caption']+f" Film frame at {film['seconds']:.2f} s. {film['credit']}.")
+for v in records('research/street-cameras.json'):
+    name=v['street'];entry=entries[name]
+    url=f"https://kartaview.org/details/{v['seq']}/{v['frame']}/track-info"
+    if not entry['photos']:
+        entry.update(guideOnly=True, category='Street photographs', source=url, description='GPS-located exterior camera views along '+name+'.')
+    caption=f"{name} · {v['date']} · {v['h']}°{(' estimated from travel' if v['est'] else ' camera heading')}. {v['credit']} · CC BY-SA 4.0."
+    photo(name,'assets/references/street-cameras/'+v['id']+'.webp',url,caption)
+    entry['photos'][-1]['licenseUrl']='https://creativecommons.org/licenses/by-sa/4.0/'
+for r in records('assets/references/college-panoramas/sources.json'):
+    for name in r['locations']:
+        entry=entries[name]
+        if not entry['photos']:
+            entry.update(guideOnly=True, category='College tour', source=r['source'],description=r['caption'])
+        sphere={k:r[k] for k in ['title','file','source','credit','heading','pitch','fov']}
+        if r['stopId']==288245 and name=='Memorial Church': sphere['heading']=0
+        entry.setdefault('spheres',[]).append(sphere)
+        photo(name,r['thumbnail'],r['source'],r['caption']+' '+r['credit']+'.')
+for club in records('assets/references/club-exteriors/sources.json'):
+    entries[club['name']]['comparison']=f"research/club-comparisons/{club['id']}.webp"
+for name in ['Widener Library','Memorial Church','Houghton Library','Holden Chapel']:
+    entries[name]['comparison']='research/yard-closeup-comparison.webp'
+for name in ['Matthews Hall','Malkin Athletic Center']:
+    entries[name]['comparison']='research/official-tour-exterior-comparison.webp'
 (root/'research/photo-guide.json').write_text(json.dumps(entries,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(entries),'locations;',len({p['file'] for r in entries.values() for p in r['photos']}),'local photographs')

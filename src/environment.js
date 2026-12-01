@@ -1,3 +1,4 @@
+import {addYardRopes} from './yard-lawns.js';
 import {smithCourt,addSmithGarden} from './court-garden.js';
 
 // Surface coordinates, vegetation and furniture use local east/south meters.
@@ -445,6 +446,7 @@ export async function addEnvironment(THREE,scene,world) {
     addSmithGarden(THREE,group,smith);
   }
   addSurfaces(THREE,group,world,texture,geography,landscape);
+  addYardRopes(THREE,group,landscape.lawns);
   addPlanting(THREE,group,world,texture);
   addFurniture(THREE,group,world,geography);
   scene.add(group);

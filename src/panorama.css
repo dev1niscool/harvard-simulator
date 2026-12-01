@@ -1,0 +1,21 @@
+.campus-photo{margin:14px 0 18px;max-width:100%;min-width:0}
+.campus-photo-stage{isolation:isolate;position:relative;overflow:hidden;box-sizing:border-box;width:100%;aspect-ratio:16/9;min-height:185px;max-height:60vh;border:1px solid #555b50;border-radius:5px;background:#272c29}
+.campus-photo-surface,.campus-photo-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.campus-photo-surface{outline:none;touch-action:none;cursor:grab}
+.campus-photo-surface.is-dragging{cursor:grabbing}
+.campus-photo-surface:focus-visible{outline:3px solid #fff1ba;outline-offset:-4px}
+.campus-photo-controls{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:8px;bottom:9px;left:9px;right:9px;pointer-events:none}
+.campus-photo-cluster{display:flex;align-items:center;overflow:hidden;pointer-events:auto;background:rgba(30,33,29,.87);border:1px solid #ffffff6b;border-radius:5px}
+.campus-photo-controls button.campus-photo-button{border:0;margin:0;border-radius:0;background:transparent;color:#fff;width:34px;height:35px;min-height:0;display:grid;place-items:center;padding:0;cursor:pointer}
+.campus-photo-button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.campus-photo-controls button.campus-photo-button:disabled{color:#aaa;cursor:default}
+.campus-photo-controls button.campus-photo-button:hover:enabled,.campus-photo-controls button.campus-photo-button:focus-visible{background:#ffffff30}
+.campus-photo-controls button.campus-photo-button:focus-visible{outline:2px solid #fff1ba;outline-offset:-3px}
+.campus-photo-status{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:max-content;max-width:90%;text-align:center;background:#202722e8;color:white;padding:8px 12px;border-radius:4px;font:500 14px/1.4 var(--sans,Arial,sans-serif)}
+.campus-photo-status[hidden]{display:none}
+.campus-photo-status .campus-photo-retry{padding:2px 4px;font:inherit;text-decoration:underline;color:#fff;background:transparent;border:0;cursor:pointer}
+.campus-photo .campus-photo-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;margin:6px 0 0;padding:0;font:400 12px/1.5 var(--sans,Arial,sans-serif);color:#57584e}
+.campus-photo-credit a{color:inherit;text-underline-offset:2px}
+.campus-photo-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(pointer:coarse){.campus-photo-controls button.campus-photo-button{width:38px;height:40px}}
+@media(max-width:380px){.campus-photo-controls{left:5px;right:5px;bottom:5px;gap:4px}.campus-photo-controls button.campus-photo-button{width:32px}}

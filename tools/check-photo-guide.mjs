@@ -14,6 +14,7 @@ for(const [name,entry] of Object.entries(guide)){
   const required=entry.photos.map(photo=>{
     assert.ok(photo.caption&&/^https?:\/\//.test(photo.source),name);allFiles.add(photo.file);return photo.file;
   });
+  for(const sphere of entry.spheres||[]){assert.match(sphere.source,/^https:\/\//);required.push(sphere.file)}
   if(entry.comparison)required.push(entry.comparison);
   for(const file of required)assert.ok(existsSync(new URL('../'+file,import.meta.url)),name+' lacks '+file);
 }

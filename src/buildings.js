@@ -1,3 +1,4 @@
+import {createWindowDepth} from './window-depth.js'
 import {squareReplacement,squareLandmarkStyle} from './square-landmarks.js'
 import {addYardClassic,addJohnstonGate,isYardClassic,classicSurface} from './yard-classics.js'
 import {addKirklandLampoon,isKirkland} from './kirkland-lampoon.js'
@@ -59,6 +60,8 @@ function look(building) {
 // pregenerated, mipmapped textures as the desktop renderer.
 function makeBuilder(T, scene) {
   const loader = new T.TextureLoader()
+  const windowDepth=createWindowDepth(T,scene)
+  let measuredId=null,windowPanel=null
   const materials = new Map()
   const batches = new Map()
   const colors = new Map()
@@ -76,7 +79,7 @@ function makeBuilder(T, scene) {
       texture.anisotropy = 4
       data.map = texture
     }
-    const material = new T.MeshLambertMaterial(data)
+    const material = windowDepth.material(key,new T.MeshLambertMaterial(data))
     materials.set(key,material)
     return material
   }
@@ -88,6 +91,13 @@ function makeBuilder(T, scene) {
       bucket={position:[],color:[],uv:[],mat}
       batches.set(id,bucket)
     }
+    const vertex=bucket.position.length/3
+    if(measuredId && windowDepth.supports(mat,measuredId)){
+      const runs=bucket.windowRuns??=[],last=runs[runs.length-1]
+      if(last&&last[0]===measuredId&&last[2]===vertex)last[2]+=3
+      else runs.push([measuredId,vertex,vertex+3])
+    }
+    if(windowPanel)windowPanel.backup.push({bucket,off:vertex})
     let rgb=colors.get(color)
     if (!rgb) {rgb=new T.Color(color); colors.set(color,rgb)}
     bucket.position.push(...a,...b,...c)
@@ -107,6 +117,8 @@ function makeBuilder(T, scene) {
       geometry.computeVertexNormals()
       geometry.computeBoundingSphere()
       const mesh=new T.Mesh(geometry,getMaterial(b.mat))
+      b.finalMesh=mesh
+      windowDepth.source(mesh,b.mat,b.windowRuns)
       mesh.name=id
       mesh.castShadow=true
       mesh.receiveShadow=true
@@ -114,10 +126,17 @@ function makeBuilder(T, scene) {
       // Release boxed arrays as soon as the GPU buffer has been prepared.
       b.position=b.color=b.uv=null
     }
+    windowDepth.ready()
     scene.add(group)
     return group
   }
-  return {select,tri,quad,finish}
+  function opening(id,f,u,y,w,h,type,paint){
+    const record={id,f,u,y,w,h,type,backup:[]}
+    windowPanel=record
+    try{paint()}finally{windowPanel=null}
+    windowDepth.explicit.push(record)
+  }
+  return {select,tri,quad,finish,opening,measure:id=>{measuredId=id}}
 }
 
 function frameAt(x,z,tx,tz,nx,nz) {
@@ -330,6 +349,11 @@ function pushMeasured(B,values,s,model,center,bounds) {
     const a=[values[j],values[j+1],values[j+2]]
     const b=[values[j+3],values[j+4],values[j+5]]
     const c=[values[j+6],values[j+7],values[j+8]]
+    // Fly Club's four-column portico is open below its entablature.
+    if(model.id==='424-5' && Math.min(a[1],b[1],c[1])<1 && [a,b,c].every(p=>{
+      const x=p[0]+75,z=p[2]+59.988,u=x*-.428+z*.904,v=x*-.904-z*.428
+      return Math.abs(u)<2.82&&v>=-2.52&&v<=.15
+    }))continue
     // The survey closes Gund Hall's column-supported overhang with two wall faces.
     // Its recessed glass wall, concrete bands and columns are drawn separately.
     if(model.id==='299-6' && [a,b,c].every(p=>Math.abs((p[0]-234.2)*-.98792+(p[2]+547.5)*-.15491-.59)<.17))continue
@@ -470,9 +494,7 @@ function church(B,b) {
   box(B,f,0,12.8,-2.48,width+.95,.42,5.9,0xe2dccc)
   roofFace(B,f,0,13.22,-2.55,width+.95,4.42,5.9,0xd0c9b9)
   B.tri('solid',0xbcb6a7,f.p(-6.85,13.66,.425),f.p(6.85,13.66,.425),f.p(0,17.18,.425))
-  box(B,f,0,level,-4.3,width,10.67,.30,0xc6b6a7,'brick')
-  entry(B,f,0,level,-4.07,1.2,false)
-  for(const x of [-4.4,4.4])panel(B,f,x,level+1.1,-4.11,1.50,3.65,'arched-window')
+  // The surveyed porch's recessed blue door and open window surrounds are built in yard-closeup.js.
   for(const e of outwardEdges(b.ring)){
     if(e.len<12 || Math.abs(e.nz)<.65)continue
     if(Math.abs(e.x-f.x)<2 && Math.abs(e.z-f.z)<2)continue
@@ -698,6 +720,7 @@ export async function addBuildings(THREE,scene,world) {
     const center=[average(b.ring.map(p=>p[0])),average(b.ring.map(p=>p[1]))]
     builder.select(center)
     const s=streetStyle(b,corridorStyle(b,look(b)))
+    if(b.id==='401-10'||b.id==='401-11')s.classic=false
     Object.assign(s,squareLandmarkStyle(b.id))
     if(isKirkland(b.id)){
       const surface=b.id==='437-9'?'kirk-clapboard':'kirk-masonry'
@@ -709,7 +732,9 @@ export async function addBuildings(THREE,scene,world) {
       if(!geometry || drawn.has(i))continue
       drawn.add(i)
       const record=world.meshes[i], values=readMesh(geometry,record)
+      builder.measure(b.id)
       pushMeasured(builder,values,s,b,record.center||center,world.meta.bounds)
+      builder.measure(null)
       if(!main||main.length<values.length)main=values
     }
     if(!main && (!geometry || !b.meshes?.length))simpleWalls(THREE,builder,b,s)

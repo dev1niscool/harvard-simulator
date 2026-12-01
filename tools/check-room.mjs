@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {roomCipher,roomInvitation,randomId,validId} from '../src/room-transport.js';
+
+const host=await roomCipher(null);
+const invite=new URLSearchParams({room:host.invitation,spot:'4,3,2,0'}).toString();
+assert.equal(roomInvitation('#'+invite),host.invitation);
+assert.equal(roomInvitation('#room=expired'),null);
+assert.ok(validId(randomId()));
+const guest=await roomCipher(host.invitation), stranger=await roomCipher(null);
+assert.equal(guest.topic,host.topic);
+assert.ok(!host.topic.includes(host.invitation.split('.')[0]));
+const state={type:'state',guests:[],world:[{tag:'A private guest name',x:27}]};
+const bytes=await host.seal(state);
+assert.ok(!new TextDecoder().decode(bytes).includes(state.world[0].tag));
+assert.deepEqual(await guest.open(bytes),{host:true,value:state});
+assert.deepEqual(await guest.open(await guest.seal(state)),{host:false,value:state});
+assert.notDeepEqual(bytes,await host.seal(state));
+await assert.rejects(()=>stranger.open(bytes));
+const broken=bytes.slice();broken[broken.length-1]^=1;
+await assert.rejects(()=>guest.open(broken));
+assert.equal(await guest.open(new Uint8Array(9000)),null);
+console.log('Room invitations, payload confidentiality, host signatures and invalid packets verified.');

@@ -1,3 +1,7 @@
+import {foodStorefrontPlaces} from './food-storefront-places.js';
+import {squareShopPlaces} from './square-shop-places.js';
+import {storefrontPlaces} from './storefront-places.js';
+
 // Start points follow Cambridge GIS pedestrian centerlines. Headings are clockwise from true north.
 export const places = [
   {
@@ -60,4 +64,7 @@ export const places = [
     description: 'Gore Hall’s limestone columns face the river across the lawn. Standish Hall encloses a second courtyard to the west.',
     source: 'https://winthrop.harvard.edu/courtyards',
   },
+  ...storefrontPlaces,
+  ...squareShopPlaces,
+  ...foodStorefrontPlaces,
 ];

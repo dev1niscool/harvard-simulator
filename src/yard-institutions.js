@@ -112,7 +112,28 @@ export function addYardInstitutionDetails(B,b,mesh) {
     for(const u of [-15.4,-10.3,-5.4,5.4,10.3,15.4])pilaster(B,F,u,.87,9.81,.70,brick);
     stairs(B,F,2.85,4,.14,.22);masonryBands(B,mesh,[.88,10.87,11.31],ivory);
   }else if(name==='houghton'){
-    stairs(B,F,2.52,2,.13,.20);masonryBands(B,mesh,[9.88,10.18],ivory);
+    // The entrance and the two tall sashes follow three separate planes on
+    // the bowed front. Fit each surround to its own wall normal.
+    for(const [imageU,w,door] of [[.525,2.73,true],[.385,2.19,false],[.652,2.07,false]]) {
+      const opening=entranceFrame(walls,b.ring,az,f0+(1-imageU)*(f1-f0),.62);if(!opening)continue;
+      const bottom=1.06,top=7.62;
+      for(const sign of [-1,1]){
+        box(B,opening,sign*w*.49,bottom,.115,.16,top-bottom,.24,trim);
+        box(B,opening,sign*w*.49,bottom,.17,.27,.31,.34,ivory);
+        box(B,opening,sign*w*.49,top-.41,.17,.32,.28,.35,ivory);
+      }
+      frontCornice(B,opening,w+.27,top,.42);
+      if(door){
+        stairs(B,opening,2.63,2,.13,.18);
+        box(B,opening,0,4.99,.16,w-.18,.12,.27,ivory);
+        box(B,opening,0,5.36,.13,1.48,.64,.15,0xc4c4ae);
+      } else {
+        box(B,opening,0,bottom-.11,.16,w+.18,.17,.34,ivory);
+        for(const u of [-.38,0,.38])box(B,opening,u,1.44,.115,.029,5.44,.06,ivory);
+        for(const y of [2.02,3.27,4.53,5.76])box(B,opening,0,y,.127,w-.32,.042,.062,ivory);
+      }
+    }
+    masonryBands(B,mesh,[9.88,10.18],ivory);
   }else if(name==='phillips'){
     stairs(B,F,2.92,3,.14,.23);steppedPediment(B,F,7.42,12.37,2.42);
   }else if(name==='robinson'){

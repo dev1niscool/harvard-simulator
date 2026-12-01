@@ -1,0 +1,5409 @@
+{
+  "method": "2009–2023 Housing Day records originate in the Harvard Undergraduate Data Project’s published catalog. Additional House, campus, dorm and final-club productions were checked against the original video or publisher metadata. The available publisher-platform samples in slots one, two and three were visually reviewed. The video platform does not publish exact times for these automatic samples. A House production can depict a different part of campus. Retained exterior frames are indexed by their visible subject.",
+  "primaryCatalog": "https://www.hodp.org/project/housing-day-videos/",
+  "catalogData": "https://docs.google.com/spreadsheets/d/1p9xBKPXCKMTIzpGa_Ows3BDgcmntt30sYfL13pZAH7I/edit",
+  "videoCount": 221,
+  "videosWithReviewedSamples": 219,
+  "sampledPreviewSlots": 657,
+  "distinctSampleImageBytes": 656,
+  "wholeVideosWatched": 0,
+  "retainedExteriorSamples": 42,
+  "typeCounts": {
+    "Housing Day": 183,
+    "House or dorm tour": 15,
+    "Campus life": 1,
+    "Campus walk": 20,
+    "Final club reporting": 2
+  },
+  "records": [
+    {
+      "id": "P9mA9_2ljCo",
+      "title": "'Gold Coasting' - Adams Housing Day Video 2010",
+      "publisher": "AdamsHoCoNinja",
+      "publisherUrl": "https://www.youtube.com/@AdamsHoCoNinja",
+      "source": "https://www.youtube.com/watch?v=P9mA9_2ljCo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2010,
+      "durationSeconds": 87,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "FJVuwKeQP8M",
+      "title": "The Housing Games - Adams House",
+      "publisher": "Maria Colella",
+      "publisherUrl": "https://www.youtube.com/@AdamsGateProductions",
+      "source": "https://www.youtube.com/watch?v=FJVuwKeQP8M",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2012,
+      "durationSeconds": 303,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Mx2D1cp5Ahw",
+      "title": "Adams Housing Day Video - 2013 \"Gold Digger\"",
+      "publisher": "Maria Colella",
+      "publisherUrl": "https://www.youtube.com/@AdamsGateProductions",
+      "source": "https://www.youtube.com/watch?v=Mx2D1cp5Ahw",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2013,
+      "durationSeconds": 294,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "nxqQHfUu9y4",
+      "title": "Adams Housing Day 2014 - Royals",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=nxqQHfUu9y4",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2014,
+      "durationSeconds": 219,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "LgM5yBWnJQE",
+      "title": "Fifty Shades of Gold | Housing Day 2015",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=LgM5yBWnJQE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2015,
+      "durationSeconds": 209,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "irzwqgcARMc",
+      "title": "Fresh Prince of the Square - Adams Housing Day 2017",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=irzwqgcARMc",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2017,
+      "durationSeconds": 188,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "upwD0X7Thps",
+      "title": "Adams Housing Day Video 2018",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=upwD0X7Thps",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2018,
+      "durationSeconds": 143,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "w0OYaAMvMHY",
+      "title": "Adams Housing Day 2019",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=w0OYaAMvMHY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2019,
+      "durationSeconds": 262,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "0d6jWP8ZCzE",
+      "title": "Adams Housing Day 2020",
+      "publisher": "Harvard College",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollege",
+      "source": "https://www.youtube.com/watch?v=0d6jWP8ZCzE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2020,
+      "durationSeconds": 240,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "RvoaRf24JEE",
+      "title": "Adams Housing Day 2021 - Bank Account",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=RvoaRf24JEE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2021,
+      "durationSeconds": 164,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "EAm85Yt1DIo",
+      "title": "Adams Housing Day 2022",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=EAm85Yt1DIo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2022,
+      "durationSeconds": 262,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "CaRLcsGMTvE",
+      "title": "ADAMS [DOING THE MOST] — Housing Day Video 2023",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=CaRLcsGMTvE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2023,
+      "durationSeconds": 263,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "PCTjZ72K6gY",
+      "title": "Cabot House 2010",
+      "publisher": "CabotHoCo",
+      "publisherUrl": "https://www.youtube.com/@CabotHoCo",
+      "source": "https://www.youtube.com/watch?v=PCTjZ72K6gY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2010,
+      "durationSeconds": 181,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "0KpLTwUmAQU",
+      "title": "CABOT HOUSING DAY 2011",
+      "publisher": "CabotHouse1",
+      "publisherUrl": "https://www.youtube.com/@CabotHouse1",
+      "source": "https://www.youtube.com/watch?v=0KpLTwUmAQU",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2011,
+      "durationSeconds": 194,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "8VlDdvn_kY8",
+      "title": "House Like You (Cabot House 2012)",
+      "publisher": "CabotHouse1",
+      "publisherUrl": "https://www.youtube.com/@CabotHouse1",
+      "source": "https://www.youtube.com/watch?v=8VlDdvn_kY8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2012,
+      "durationSeconds": 123,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "tNl9va9OGlE",
+      "title": "Cabot's Sexy and We Know It (Housing Day 2012)",
+      "publisher": "CabotHouse1",
+      "publisherUrl": "https://www.youtube.com/@CabotHouse1",
+      "source": "https://www.youtube.com/watch?v=tNl9va9OGlE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2012,
+      "durationSeconds": 135,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "DgASbyVkCHk",
+      "title": "Cod Shop (Cabot House 2013)",
+      "publisher": "Cabot HoCo",
+      "publisherUrl": "https://www.youtube.com/@cabothoco5465",
+      "source": "https://www.youtube.com/watch?v=DgASbyVkCHk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2013,
+      "durationSeconds": 225,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "TMHqDdOB6TQ",
+      "title": "Cabot Housing Day Video 2014: Happy",
+      "publisher": "Cabot HoCo",
+      "publisherUrl": "https://www.youtube.com/@cabothoco9883",
+      "source": "https://www.youtube.com/watch?v=TMHqDdOB6TQ",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2014,
+      "durationSeconds": 185,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "b7tJdbufcUI",
+      "title": "Cabot Housing Day Video 2015",
+      "publisher": "Bryan Li",
+      "publisherUrl": "https://www.youtube.com/@bryan_li",
+      "source": "https://www.youtube.com/watch?v=b7tJdbufcUI",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2015,
+      "durationSeconds": 228,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "UJP59FL1Clk",
+      "title": "Hello - Cabot Housing Day 2016",
+      "publisher": "Cabot HoCo",
+      "publisherUrl": "https://www.youtube.com/@cabothoco9883",
+      "source": "https://www.youtube.com/watch?v=UJP59FL1Clk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2016,
+      "durationSeconds": 310,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "3zFU8ZRfuRs",
+      "title": "The Cod in the Quad - Housing Day 2017",
+      "publisher": "Cabot HoCo",
+      "publisherUrl": "https://www.youtube.com/@cabothoco9883",
+      "source": "https://www.youtube.com/watch?v=3zFU8ZRfuRs",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2017,
+      "durationSeconds": 289,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "dHi-fePeakE",
+      "title": "Party in the Quad All Day: Cabot Housing Day 2018",
+      "publisher": "Cabot HoCo",
+      "publisherUrl": "https://www.youtube.com/@cabothoco9883",
+      "source": "https://www.youtube.com/watch?v=dHi-fePeakE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2018,
+      "durationSeconds": 246,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "hChh0G_XP-0",
+      "title": "Cabot Fishes – Cabot Housing Day 2019",
+      "publisher": "Cabot HoCo",
+      "publisherUrl": "https://www.youtube.com/@cabothoco9883",
+      "source": "https://www.youtube.com/watch?v=hChh0G_XP-0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2019,
+      "durationSeconds": 211,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "BdFXlGoSkTk",
+      "title": "ONLY IN CABOT - Cabot Housing Day 2020",
+      "publisher": "Southside Studios",
+      "publisherUrl": "https://www.youtube.com/@SouthsideStudios",
+      "source": "https://www.youtube.com/watch?v=BdFXlGoSkTk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2020,
+      "durationSeconds": 285,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "YPPcOHptJj0",
+      "title": "CABOT GANG - Cabot Housing Day 2021",
+      "publisher": "Southside Studios",
+      "publisherUrl": "https://www.youtube.com/@SouthsideStudios",
+      "source": "https://www.youtube.com/watch?v=YPPcOHptJj0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2021,
+      "durationSeconds": 236,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "YkcETCEJZ_c",
+      "title": "CABOT HOUSING DAY 2022 - Harvard College",
+      "publisher": "Southside Studios",
+      "publisherUrl": "https://www.youtube.com/@SouthsideStudios",
+      "source": "https://www.youtube.com/watch?v=YkcETCEJZ_c",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2022,
+      "durationSeconds": 488,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "o8whltaeA-8",
+      "title": "Cabot Housing Day Video 2023: Caborilla",
+      "publisher": "Cabot HoCo",
+      "publisherUrl": "https://www.youtube.com/@cabothoco9883",
+      "source": "https://www.youtube.com/watch?v=o8whltaeA-8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Cabot House",
+      "year": 2023,
+      "durationSeconds": 369,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "pc1tmIoSC-E",
+      "title": "Currier 2011 Housing Day Video/'Free Currier'",
+      "publisher": "formlessapparatus",
+      "publisherUrl": "https://www.youtube.com/@formlessapparatus",
+      "source": "https://www.youtube.com/watch?v=pc1tmIoSC-E",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2011,
+      "durationSeconds": 456,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "C5vmZ8uefvI",
+      "title": "A Currier House Short Film | Housing Day 2012",
+      "publisher": "Leslie R-N",
+      "publisherUrl": "https://www.youtube.com/@lrnajar",
+      "source": "https://www.youtube.com/watch?v=C5vmZ8uefvI",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2012,
+      "durationSeconds": 354,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "BC3nOM33f3E",
+      "title": "\"Don't Get Rivered\" | Currier Housing Day 2013",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@currierhouse5600",
+      "source": "https://www.youtube.com/watch?v=BC3nOM33f3E",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2013,
+      "durationSeconds": 65,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Otq8WeBIfqo",
+      "title": "\"Are You Coming to the Tree?\" | Currier Housing Day Video 2015",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@currierhouse5600",
+      "source": "https://www.youtube.com/watch?v=Otq8WeBIfqo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2015,
+      "durationSeconds": 181,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "PFrzDln1S_w",
+      "title": "Currier Housing Day 2016",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@CurrierHouseHoCo",
+      "source": "https://www.youtube.com/watch?v=PFrzDln1S_w",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2016,
+      "durationSeconds": 198,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "i8z2oiri9B8",
+      "title": "Wildest Dreams - Currier Housing Day 2017",
+      "publisher": "Samantha Singal",
+      "publisherUrl": "https://www.youtube.com/@samanthasingal1735",
+      "source": "https://www.youtube.com/watch?v=i8z2oiri9B8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2017,
+      "durationSeconds": 278,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "nJmBN4Lgszg",
+      "title": "Woody Gang 2018 Currier Housing Day Video",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@CurrierHouseHoCo",
+      "source": "https://www.youtube.com/watch?v=nJmBN4Lgszg",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2018,
+      "durationSeconds": 130,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "FkuZ9p2AFgY",
+      "title": "Currier Housing Day Video 2019",
+      "publisher": "Juan Carlos Peña",
+      "publisherUrl": "https://www.youtube.com/@changemakers",
+      "source": "https://www.youtube.com/watch?v=FkuZ9p2AFgY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2019,
+      "durationSeconds": 178,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "6dnh3EWbPlM",
+      "title": "Boss Birch - Currier Housing Day 2020",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@CurrierHouseHoCo",
+      "source": "https://www.youtube.com/watch?v=6dnh3EWbPlM",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2020,
+      "durationSeconds": 243,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "aMW2pggpCq0",
+      "title": "Currier House | Harvard Housing Day 2021 | \"Currier Treestyle\"",
+      "publisher": "Ver-Esat",
+      "publisherUrl": "https://www.youtube.com/@ver-esat6835",
+      "source": "https://www.youtube.com/watch?v=aMW2pggpCq0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2021,
+      "durationSeconds": 205,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "a-CQZNUL0cA",
+      "title": "Currier Housing Day 2022 | Whole Lotta Redwood",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@CurrierHouseHoCo",
+      "source": "https://www.youtube.com/watch?v=a-CQZNUL0cA",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2022,
+      "durationSeconds": 380,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "9GP5MxKK-h0",
+      "title": "Harvard Housing Day 2023 | Currier House: Currier vs the World",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@CurrierHouseHoCo",
+      "source": "https://www.youtube.com/watch?v=9GP5MxKK-h0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2023,
+      "durationSeconds": 389,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "puaZ-1_v8Bw",
+      "title": "I'm on a Moose",
+      "publisher": "HarvardDunsterHouse",
+      "publisherUrl": "https://www.youtube.com/@HarvardDunsterHouse",
+      "source": "https://www.youtube.com/watch?v=puaZ-1_v8Bw",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2010,
+      "durationSeconds": 39,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "rImhx5G7FiQ",
+      "title": "The Dunster Network - Housing Day 2011",
+      "publisher": "HarvardDunsterHouse",
+      "publisherUrl": "https://www.youtube.com/@HarvardDunsterHouse",
+      "source": "https://www.youtube.com/watch?v=rImhx5G7FiQ",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2011,
+      "durationSeconds": 96,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "QqffgR8XIuE",
+      "title": "The Moose - Dunster Housing Day 2014",
+      "publisher": "Dunster Hive",
+      "publisherUrl": "https://www.youtube.com/@dunsterhive8594",
+      "source": "https://www.youtube.com/watch?v=QqffgR8XIuE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2014,
+      "durationSeconds": 207,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "zhUTE7sBHRc",
+      "title": "Blank Space: Dunster Housing Day 2015",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@dunsterhouse4000",
+      "source": "https://www.youtube.com/watch?v=zhUTE7sBHRc",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2015,
+      "durationSeconds": 239,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "URGEP5YFoIY",
+      "title": "Dunster Wars: The House Awakens - Housing Day 2016",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@dunsterhouse6730",
+      "source": "https://www.youtube.com/watch?v=URGEP5YFoIY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2016,
+      "durationSeconds": 157,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "HMZRvabwjZ8",
+      "title": "Another Day of Dunster - Housing Day 2017",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=HMZRvabwjZ8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2017,
+      "durationSeconds": 247,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "JwKQXzG-dLM",
+      "title": "Holding Out for Dunster - Housing Day 2018",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=JwKQXzG-dLM",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2018,
+      "durationSeconds": 205,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "nq7y1GkaV30",
+      "title": "Dunster Housing Day 2019 - My Shiny House and Me",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=nq7y1GkaV30",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2019,
+      "durationSeconds": 155,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "4itZalWyH70",
+      "title": "Moose - Dunster Housing Day 2020",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=4itZalWyH70",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2020,
+      "durationSeconds": 201,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "XI3CmnLu1pE",
+      "title": "Inside Harvard’s best dorm during the pandemic | Housing Day 2021",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=XI3CmnLu1pE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2021,
+      "durationSeconds": 766,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "BXEf_chudUg",
+      "title": "Dunsterite - Housing Day 2022",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=BXEf_chudUg",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2022,
+      "durationSeconds": 299,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Hg5DopekBms",
+      "title": "Dunster Housing Day Video 2023 - \"Dunster House\"",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=Hg5DopekBms",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2023,
+      "durationSeconds": 306,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "LmiWZvd0iOE",
+      "title": "(10,000) Days of Eliot",
+      "publisher": "Eliot House Committee",
+      "publisherUrl": "https://www.youtube.com/@EliotHoCo",
+      "source": "https://www.youtube.com/watch?v=LmiWZvd0iOE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2010,
+      "durationSeconds": 259,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "DJa1_X0SBew",
+      "title": "Eliot Housing Day 2011",
+      "publisher": "Eliot House Committee",
+      "publisherUrl": "https://www.youtube.com/@EliotHoCo",
+      "source": "https://www.youtube.com/watch?v=DJa1_X0SBew",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2011,
+      "durationSeconds": 87,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "3_6ljos9rkk",
+      "title": "Eliot Housing Day 2012",
+      "publisher": "Eliotite",
+      "publisherUrl": "https://www.youtube.com/@Eliotite",
+      "source": "https://www.youtube.com/watch?v=3_6ljos9rkk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2012,
+      "durationSeconds": 78,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1,
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "hsBUoHO_g3w",
+      "title": "Eliot Shop - Housing Day 2013",
+      "publisher": "Charles Eliot",
+      "publisherUrl": "https://www.youtube.com/@charleseliot6422",
+      "source": "https://www.youtube.com/watch?v=hsBUoHO_g3w",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2013,
+      "durationSeconds": 231,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "iU2MZ5Gks9k",
+      "title": "Eliot Housing Day 2014 - House of Eliot",
+      "publisher": "Eliot House Committee",
+      "publisherUrl": "https://www.youtube.com/@EliotHoCo",
+      "source": "https://www.youtube.com/watch?v=iU2MZ5Gks9k",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2014,
+      "durationSeconds": 185,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "HL2YkqngVsM",
+      "title": "Eliot Housing Day Video 2015 Outkast Medley",
+      "publisher": "Eliot House",
+      "publisherUrl": "https://www.youtube.com/@eliothouse1931",
+      "source": "https://www.youtube.com/watch?v=HL2YkqngVsM",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2015,
+      "durationSeconds": 310,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "nY-Ms-a0D0M",
+      "title": "Eliot Housing Day 2016",
+      "publisher": "Eliot House Committee",
+      "publisherUrl": "https://www.youtube.com/@EliotHoCo",
+      "source": "https://www.youtube.com/watch?v=nY-Ms-a0D0M",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2016,
+      "durationSeconds": 182,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "_cobj4Gu9bY",
+      "title": "My House - Eliot Housing Day 2017",
+      "publisher": "Eliot House",
+      "publisherUrl": "https://www.youtube.com/@eliothouse1931",
+      "source": "https://www.youtube.com/watch?v=_cobj4Gu9bY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2017,
+      "durationSeconds": 201,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "sWESpkdzi8M",
+      "title": "BODAK ELIOT | Housing Day 2018",
+      "publisher": "Eliot House",
+      "publisherUrl": "https://www.youtube.com/@eliothouse1931",
+      "source": "https://www.youtube.com/watch?v=sWESpkdzi8M",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2018,
+      "durationSeconds": 236,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "de8j4g3A_Y8",
+      "title": "DOMUS! | Eliot Housing Day 2019",
+      "publisher": "Eliot House",
+      "publisherUrl": "https://www.youtube.com/@eliothouse1931",
+      "source": "https://www.youtube.com/watch?v=de8j4g3A_Y8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2019,
+      "durationSeconds": 210,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "cSzNjfTXcvE",
+      "title": "Life is Good | Eliot Housing Day 2020",
+      "publisher": "Eliot House",
+      "publisherUrl": "https://www.youtube.com/@eliothouse1931",
+      "source": "https://www.youtube.com/watch?v=cSzNjfTXcvE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2020,
+      "durationSeconds": 197,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Um8ECrrFXfk",
+      "title": "This That Domus | Eliot Housing Day 2021",
+      "publisher": "Eliot House",
+      "publisherUrl": "https://www.youtube.com/@eliothouse1931",
+      "source": "https://www.youtube.com/watch?v=Um8ECrrFXfk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2021,
+      "durationSeconds": 291,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "xKKr1wq_A3s",
+      "title": "Return of the Domus | Eliot Housing Day 2022",
+      "publisher": "Eliot House",
+      "publisherUrl": "https://www.youtube.com/@eliothouse1931",
+      "source": "https://www.youtube.com/watch?v=xKKr1wq_A3s",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2022,
+      "durationSeconds": 336,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "5IULZSnPIP0",
+      "title": "domus, usa | Eliot Housing Day 2023",
+      "publisher": "Eliot House",
+      "publisherUrl": "https://www.youtube.com/@eliothouse1931",
+      "source": "https://www.youtube.com/watch?v=5IULZSnPIP0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2023,
+      "durationSeconds": 357,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "0GYdOqmLuQ8",
+      "title": "Kirkland House: Fuck Yeah",
+      "publisher": "annexproductionz",
+      "publisherUrl": "https://www.youtube.com/@annexproductionz",
+      "source": "https://www.youtube.com/watch?v=0GYdOqmLuQ8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2011,
+      "durationSeconds": 123,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "DU7iWx11Dx8",
+      "title": "Kirkland Housing Day 2012",
+      "publisher": "hispaniola4",
+      "publisherUrl": "https://www.youtube.com/@hispaniola4",
+      "source": "https://www.youtube.com/watch?v=DU7iWx11Dx8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2012,
+      "durationSeconds": 212,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "Sz7ACJKFxG8",
+      "title": "Kirkland Housing Day 2013",
+      "publisher": "felipeohyeah",
+      "publisherUrl": "https://www.youtube.com/@felipeohyeah",
+      "source": "https://www.youtube.com/watch?v=Sz7ACJKFxG8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2013,
+      "durationSeconds": 32,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "tstWJP7pKD4",
+      "title": "\"We Didn't Start the Kirkland\" - Kirkland Housing Day 2014",
+      "publisher": "Kirkland House",
+      "publisherUrl": "https://www.youtube.com/@kirklandhouse1655",
+      "source": "https://www.youtube.com/watch?v=tstWJP7pKD4",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2014,
+      "durationSeconds": 247,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "6sAIcchKoGE",
+      "title": "\"Make Kirkland Happen\" - Kirkland Housing Day 2015",
+      "publisher": "Kirkland House",
+      "publisherUrl": "https://www.youtube.com/@kirklandhouse1655",
+      "source": "https://www.youtube.com/watch?v=6sAIcchKoGE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2015,
+      "durationSeconds": 46,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "F0l788n9iCQ",
+      "title": "Kirkland: An American Musical (Housing Day 2016)",
+      "publisher": "Zac Bathen",
+      "publisherUrl": "https://www.youtube.com/@Ticodude95",
+      "source": "https://www.youtube.com/watch?v=F0l788n9iCQ",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2016,
+      "durationSeconds": 212,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "mk-XTN74ZAY",
+      "title": "Kirkland Housing Day Video 2017",
+      "publisher": "Kirkland Housing Day 2017",
+      "publisherUrl": "https://www.youtube.com/@KirklandHousingDay-hi7ju",
+      "source": "https://www.youtube.com/watch?v=mk-XTN74ZAY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2017,
+      "durationSeconds": 105,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "BwPdPDpLuvw",
+      "title": "\"Kirkland\" - Kirkland Housing Day 2018",
+      "publisher": "BREW",
+      "publisherUrl": "https://www.youtube.com/@brew3462",
+      "source": "https://www.youtube.com/watch?v=BwPdPDpLuvw",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2018,
+      "durationSeconds": 216,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ZhbnZiaQhGM",
+      "title": "Kirkland I'm in Love",
+      "publisher": "Now That's What I Call Kirkland",
+      "publisherUrl": "https://www.youtube.com/@nowthatswhaticallkirkland5623",
+      "source": "https://www.youtube.com/watch?v=ZhbnZiaQhGM",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2019,
+      "durationSeconds": 194,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "jLK2Cp62teU",
+      "title": "Truth Kirks | Kirkland Housing Day 2020",
+      "publisher": "Katherine Lou",
+      "publisherUrl": "https://www.youtube.com/@katlou3",
+      "source": "https://www.youtube.com/watch?v=jLK2Cp62teU",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2020,
+      "durationSeconds": 299,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "QHdplhtDPp8",
+      "title": "Walk a Puppy (Kirkland 2021 Housing Day Video)",
+      "publisher": "Kirkland HoCo",
+      "publisherUrl": "https://www.youtube.com/@kirklandhoco2687",
+      "source": "https://www.youtube.com/watch?v=QHdplhtDPp8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2021,
+      "durationSeconds": 309,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "FJEZ8Cl7AO8",
+      "title": "Kirkland Housing Day Video 2022",
+      "publisher": "Kirkland HoCo",
+      "publisherUrl": "https://www.youtube.com/@kirklandhoco2687",
+      "source": "https://www.youtube.com/watch?v=FJEZ8Cl7AO8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2022,
+      "durationSeconds": 392,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "hKKW7FJ36Mk",
+      "title": "Kirkland Housing Day Video 2023",
+      "publisher": "Kirkland HoCo",
+      "publisherUrl": "https://www.youtube.com/@kirklandhoco2687",
+      "source": "https://www.youtube.com/watch?v=hKKW7FJ36Mk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2023,
+      "durationSeconds": 451,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "e4_FXQH35eo",
+      "title": "Leverett House 2009",
+      "publisher": "LevSPN",
+      "publisherUrl": "https://www.youtube.com/@LevSPN",
+      "source": "https://www.youtube.com/watch?v=e4_FXQH35eo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2009,
+      "durationSeconds": 463,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "2yP97MWVDrs",
+      "title": "Leverett House: Multiply",
+      "publisher": "LevSPN",
+      "publisherUrl": "https://www.youtube.com/@LevSPN",
+      "source": "https://www.youtube.com/watch?v=2yP97MWVDrs",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2010,
+      "durationSeconds": 306,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "huqiZ7fn7OQ",
+      "title": "Teach Me How To Bunny",
+      "publisher": "LevSPN",
+      "publisherUrl": "https://www.youtube.com/@LevSPN",
+      "source": "https://www.youtube.com/watch?v=huqiZ7fn7OQ",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2011,
+      "durationSeconds": 214,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "4FJ3kBSARic",
+      "title": "Come Ta Lev (Leverett Housing Day 2012)",
+      "publisher": "Vidal Ekechukwu",
+      "publisherUrl": "https://www.youtube.com/@vekechuk",
+      "source": "https://www.youtube.com/watch?v=4FJ3kBSARic",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2012,
+      "durationSeconds": 113,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ISOO6p3vuSI",
+      "title": "The Bunny - Leverett Housing Day 2014",
+      "publisher": "HarvardDJHARM",
+      "publisherUrl": "https://www.youtube.com/@HarvardDJHARM",
+      "source": "https://www.youtube.com/watch?v=ISOO6p3vuSI",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2014,
+      "durationSeconds": 239,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "f_IJqHoJfqw",
+      "title": "If You Got Leverett - Housing Day 2015",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=f_IJqHoJfqw",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2015,
+      "durationSeconds": 182,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "um-oUUX4PGo",
+      "title": "Leverett Housing Day 2016 - Housing Dreamz",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=um-oUUX4PGo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2016,
+      "durationSeconds": 268,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Wo2f5jb-L38",
+      "title": "Leverett Housing Day 2017 - 24 Carrot Magic",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=Wo2f5jb-L38",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2017,
+      "durationSeconds": 233,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "GkDtVMaOpKk",
+      "title": "Leverett Housing Day 2018 - BunnyBack",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=GkDtVMaOpKk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2018,
+      "durationSeconds": 160,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ia09-gZaNwk",
+      "title": "Leverett Housing Day Video 2019 Harvard College – I Like It Cardi B & Bad Bunny",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=ia09-gZaNwk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2019,
+      "durationSeconds": 158,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "9qReuI8hI7I",
+      "title": "Leverett Housing Day 2020 Harvard",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=9qReuI8hI7I",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2020,
+      "durationSeconds": 192,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "67FE1mTF21o",
+      "title": "Leverett Housing Day 2021 Harvard",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=67FE1mTF21o",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2021,
+      "durationSeconds": 234,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "eJ6vEYZzy2g",
+      "title": "Leverett Housing Day 2022 - Official Music Video (Harvard College)",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=eJ6vEYZzy2g",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2022,
+      "durationSeconds": 263,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "TyEjSujEXPs",
+      "title": "106 & Lev | Leverett Housing Day Video 2023",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=TyEjSujEXPs",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2023,
+      "durationSeconds": 410,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "W44NSNfye9s",
+      "title": "Like It's Lowell House",
+      "publisher": "lowellhoco",
+      "publisherUrl": "https://www.youtube.com/@lowellhoco171",
+      "source": "https://www.youtube.com/watch?v=W44NSNfye9s",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2012,
+      "durationSeconds": 162,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "RbaNBSw1efw",
+      "title": "Get Lowell — Housing Day 2013",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=RbaNBSw1efw",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2013,
+      "durationSeconds": 237,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "vKXZYMx8A4Y",
+      "title": "Drunk In Lowell — Housing Day 2014",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=vKXZYMx8A4Y",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2014,
+      "durationSeconds": 232,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Yk26_XMozys",
+      "title": "Lowell Housing Day 2015",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=Yk26_XMozys",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2015,
+      "durationSeconds": 205,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "wYHDHalvMg0",
+      "title": "Lowell Better Have My Letter - Housing Day 2016",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=wYHDHalvMg0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2016,
+      "durationSeconds": 210,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Eo7KKMsfXxY",
+      "title": "Lowell Housing Day 2017",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=Eo7KKMsfXxY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2017,
+      "durationSeconds": 230,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ev7EwYP9x3o",
+      "title": "Lowell Housing Day 2018 - Lowtel Room Service",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=ev7EwYP9x3o",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2018,
+      "durationSeconds": 197,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "rThnHAyE29g",
+      "title": "Renovations (Post MaLowell) – Lowell Housing Day 2019",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=rThnHAyE29g",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2019,
+      "durationSeconds": 277,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "rs53_t_Nt6M",
+      "title": "My House – Lowell Housing Day Video 2020",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=rs53_t_Nt6M",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2020,
+      "durationSeconds": 132,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "2CT5EK8Cptw",
+      "title": "LOWELL — Housing Day 2021",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=2CT5EK8Cptw",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2021,
+      "durationSeconds": 216,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "fKhuUd_JvCg",
+      "title": "Need in Lowell - Lowell Housing Day 2022",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=fKhuUd_JvCg",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2022,
+      "durationSeconds": 235,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "0ZWFJpVT0nQ",
+      "title": "BELLS AND BARS | Lowell House | Harvard Housing Day 2023",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=0ZWFJpVT0nQ",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2023,
+      "durationSeconds": 384,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "TxrJLYNCU4M",
+      "title": "Concrete Seduction",
+      "publisher": "matheruniversity",
+      "publisherUrl": "https://www.youtube.com/@matheruniversity",
+      "source": "https://www.youtube.com/watch?v=TxrJLYNCU4M",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2010,
+      "durationSeconds": 247,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "nT1VJ5-ZtIE",
+      "title": "My Beautiful Dark Concrete Fantasy",
+      "publisher": "MatherTelevision",
+      "publisherUrl": "https://www.youtube.com/@MatherTelevision",
+      "source": "https://www.youtube.com/watch?v=nT1VJ5-ZtIE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2011,
+      "durationSeconds": 202,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "a-dt24CmjY0",
+      "title": "Call Me Mather",
+      "publisher": "Increase Mather",
+      "publisherUrl": "https://www.youtube.com/@MrIncreaseMather",
+      "source": "https://www.youtube.com/watch?v=a-dt24CmjY0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2012,
+      "durationSeconds": 175,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "xj7MdXxkQ6I",
+      "title": "Why I Love Mather House -- Housing Day 2013",
+      "publisher": "Anthony Zonfrelli",
+      "publisherUrl": "https://www.youtube.com/@TAZKB1",
+      "source": "https://www.youtube.com/watch?v=xj7MdXxkQ6I",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2013,
+      "durationSeconds": 201,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "TfaNEsnmxGI",
+      "title": "Mather Housing Day 2015 | 1 Shade Of Grey: 3 Years of Singles",
+      "publisher": "TJ Barber",
+      "publisherUrl": "https://www.youtube.com/@tjbarber3021",
+      "source": "https://www.youtube.com/watch?v=TfaNEsnmxGI",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2015,
+      "durationSeconds": 144,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "fCuhKi96Zgc",
+      "title": "Mather Be (Housing Day 2016)",
+      "publisher": "Silvano D",
+      "publisherUrl": "https://www.youtube.com/@RDF2552",
+      "source": "https://www.youtube.com/watch?v=fCuhKi96Zgc",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2016,
+      "durationSeconds": 278,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "V8n9tEGB-Cg",
+      "title": "No Double | Mather Housing Day 2017",
+      "publisher": "Mather HoCo",
+      "publisherUrl": "https://www.youtube.com/@matherhoco5176",
+      "source": "https://www.youtube.com/watch?v=V8n9tEGB-Cg",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2017,
+      "durationSeconds": 292,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "gkmjOOvwufQ",
+      "title": "Mather Housing Day 2018 - Harvard College",
+      "publisher": "Juan Carlos Peña",
+      "publisherUrl": "https://www.youtube.com/@changemakers",
+      "source": "https://www.youtube.com/watch?v=gkmjOOvwufQ",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2018,
+      "durationSeconds": 197,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "EZ6vmQ24Uu4",
+      "title": "Mather Housing Day Video 2019",
+      "publisher": "Mather HoCo",
+      "publisherUrl": "https://www.youtube.com/@matherhoco5176",
+      "source": "https://www.youtube.com/watch?v=EZ6vmQ24Uu4",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2019,
+      "durationSeconds": 246,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "uOh7YXyKix4",
+      "title": "Welcome to Mather | Housing Day 2020",
+      "publisher": "Mather HoCo",
+      "publisherUrl": "https://www.youtube.com/@matherhoco5176",
+      "source": "https://www.youtube.com/watch?v=uOh7YXyKix4",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2020,
+      "durationSeconds": 189,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ersZdrDyMIE",
+      "title": "OFFICIAL Mather Housing Day 2022 - Harvard College",
+      "publisher": "Amiel Bakshi",
+      "publisherUrl": "https://www.youtube.com/@Amielbakshi",
+      "source": "https://www.youtube.com/watch?v=ersZdrDyMIE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2022,
+      "durationSeconds": 320,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "tcLQmWpd0kk",
+      "title": "Harvard Housing Day Video 2023 - Mather Kings: Mather Forever",
+      "publisher": "Mather HoCo",
+      "publisherUrl": "https://www.youtube.com/@matherhoco5176",
+      "source": "https://www.youtube.com/watch?v=tcLQmWpd0kk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2023,
+      "durationSeconds": 363,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ViEcI5FC5pc",
+      "title": "Hitler Gets His Housing Assignment",
+      "publisher": "Pforzheimer House",
+      "publisherUrl": null,
+      "source": "https://www.youtube.com/watch?v=ViEcI5FC5pc",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2010,
+      "durationSeconds": 229,
+      "publicPreviewSlots": [],
+      "visualSampleCount": 0,
+      "distinctSampleImages": 0,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "QAP1w70fvEk",
+      "title": "Quad Can't Handle Me",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=QAP1w70fvEk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2011,
+      "durationSeconds": 239,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "cLBX3cniOgM",
+      "title": "Quad Me Maybe",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=cLBX3cniOgM",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2012,
+      "durationSeconds": 199,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ok7JYrjp1eo",
+      "title": "Pfo Ho",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=ok7JYrjp1eo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2013,
+      "durationSeconds": 161,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "uKPrkR1wkfA",
+      "title": "Pfrozen - Pfoho Housing Day Video 2014",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=uKPrkR1wkfA",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2014,
+      "durationSeconds": 245,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Ot4blCKpWhY",
+      "title": "Pforzheimer - Housing Day 2015",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=Ot4blCKpWhY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2015,
+      "durationSeconds": 282,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "C-NtdRXpZTo",
+      "title": "The Pforz Awakens - Pfoho Housing Day Video 2016",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=C-NtdRXpZTo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2016,
+      "durationSeconds": 160,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "E8iCMaucC7E",
+      "title": "How Pfar I'll Go (Pfoho Housing Day 2017)",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=E8iCMaucC7E",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2017,
+      "durationSeconds": 185,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "1H_QYswZULU",
+      "title": "Pforzheimer Things - Housing Day 2018",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=1H_QYswZULU",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2018,
+      "durationSeconds": 275,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "bZf3mzsMCsY",
+      "title": "Pforzheimer Housing Day 2019",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=bZf3mzsMCsY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2019,
+      "durationSeconds": 234,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "1x-7CXEuEXs",
+      "title": "Two Pfriends - Big Pfoho Mix vol. 2020",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=1x-7CXEuEXs",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2020,
+      "durationSeconds": 330,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "hrbstZJdElM",
+      "title": "Pfoho Housing Day Video 2021",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=hrbstZJdElM",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2021,
+      "durationSeconds": 171,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "gS_n9c-X1wA",
+      "title": "PFORZHEIMER BABY | Pforzheimer Housing Day Video 2022",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=gS_n9c-X1wA",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2022,
+      "durationSeconds": 252,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Kn332WlwGXw",
+      "title": "We Are Pfoho - Pfoho Housing Day 2023",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=Kn332WlwGXw",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2023,
+      "durationSeconds": 174,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "mH1cYkw4-Hk",
+      "title": "Quincy House: I'll Make A Penguin Out Of You",
+      "publisher": "haroldthebarrel",
+      "publisherUrl": "https://www.youtube.com/@haroldthebarrel",
+      "source": "https://www.youtube.com/watch?v=mH1cYkw4-Hk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2010,
+      "durationSeconds": 233,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "T240kulj7ZQ",
+      "title": "QUINCEPTION",
+      "publisher": "ArdalyanFilms",
+      "publisherUrl": "https://www.youtube.com/@ardalyanfilms9876",
+      "source": "https://www.youtube.com/watch?v=T240kulj7ZQ",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2011,
+      "durationSeconds": 287,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "rDDcb8AI2dk",
+      "title": "This is QuincyHouse. Party",
+      "publisher": "QuincyHoCo",
+      "publisherUrl": "https://www.youtube.com/@QuincyHoCo",
+      "source": "https://www.youtube.com/watch?v=rDDcb8AI2dk",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2012,
+      "durationSeconds": 23,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "EjU3ZLzPjOM",
+      "title": "Quincy Housing Day Video 2014",
+      "publisher": "QuincyHoCo",
+      "publisherUrl": "https://www.youtube.com/@QuincyHoCo",
+      "source": "https://www.youtube.com/watch?v=EjU3ZLzPjOM",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2014,
+      "durationSeconds": 256,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Ep7alkquFmo",
+      "title": "Uptown FunQ! (Quincy Housing Day 2015)",
+      "publisher": "Quincy House",
+      "publisherUrl": "https://www.youtube.com/@quincyhouse7046",
+      "source": "https://www.youtube.com/watch?v=Ep7alkquFmo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2015,
+      "durationSeconds": 270,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "_hSkDCI-uo0",
+      "title": "Man-Penguin 2 — Quincy Housing Day 2016",
+      "publisher": "The Quincy Man-Penguin",
+      "publisherUrl": "https://www.youtube.com/@thequincyman-penguin6565",
+      "source": "https://www.youtube.com/watch?v=_hSkDCI-uo0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2016,
+      "durationSeconds": 188,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "x5QDAf9ilfE",
+      "title": "Quincy Housing Day 2017 \"Be Our Guest\"",
+      "publisher": "Max Moulton",
+      "publisherUrl": "https://www.youtube.com/@maxmoulton8827",
+      "source": "https://www.youtube.com/watch?v=x5QDAf9ilfE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2017,
+      "durationSeconds": 235,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "JRv2wkfDy00",
+      "title": "Quincy Housing Day Video 2018",
+      "publisher": "Quincy House",
+      "publisherUrl": "https://www.youtube.com/@quincyhouse7046",
+      "source": "https://www.youtube.com/watch?v=JRv2wkfDy00",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2018,
+      "durationSeconds": 368,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "c4kn7PyGin0",
+      "title": "Break Up With Your Yard Dorm I Quincy Housing Day 2019",
+      "publisher": "Quincy House",
+      "publisherUrl": "https://www.youtube.com/@quincyhouse7046",
+      "source": "https://www.youtube.com/watch?v=c4kn7PyGin0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2019,
+      "durationSeconds": 189,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "uP2Q6Y9l0XY",
+      "title": "Quincy Housing Day 2020: Old Town Rhodes",
+      "publisher": "Quincy House",
+      "publisherUrl": "https://www.youtube.com/@quincyhouse7046",
+      "source": "https://www.youtube.com/watch?v=uP2Q6Y9l0XY",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2020,
+      "durationSeconds": 163,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "lIVW-Ev3-Xw",
+      "title": "Quincy Housing Day 2021 – POSITIONS",
+      "publisher": "Quincy House",
+      "publisherUrl": "https://www.youtube.com/@quincyhouse7046",
+      "source": "https://www.youtube.com/watch?v=lIVW-Ev3-Xw",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2021,
+      "durationSeconds": 208,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "rx3IhL39ZPs",
+      "title": "QUINCY HOUSING DAY 2022 | Official Music Video",
+      "publisher": "Quincy House",
+      "publisherUrl": "https://www.youtube.com/@quincyhouse7046",
+      "source": "https://www.youtube.com/watch?v=rx3IhL39ZPs",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2022,
+      "durationSeconds": 409,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "a7dLZhl2aD4",
+      "title": "#PENGUINSFOREVER | Quincy Housing Day 2023",
+      "publisher": "Quincy House",
+      "publisherUrl": "https://www.youtube.com/@quincyhouse7046",
+      "source": "https://www.youtube.com/watch?v=a7dLZhl2aD4",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2023,
+      "durationSeconds": 368,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "floDhHnoAxw",
+      "title": "Tik Throp - Winthrop Housing Day Video 2010",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=floDhHnoAxw",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2010,
+      "durationSeconds": 265,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "053Chn1oMx8",
+      "title": "Winthrop Housing Day 2011: Tonight We're Throppin' You",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=053Chn1oMx8",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2011,
+      "durationSeconds": 243,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "P4ySGZ7AhSE",
+      "title": "Throp Gun - Winthrop Housing Day 2012",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=P4ySGZ7AhSE",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2012,
+      "durationSeconds": 111,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "XGa0128uqrI",
+      "title": "Game of Throp Housing Day Video 2013",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=XGa0128uqrI",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2013,
+      "durationSeconds": 140,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "tiT30dMDve0",
+      "title": "Love on Throp - Winthrop Housing Day 2014",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=tiT30dMDve0",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2014,
+      "durationSeconds": 348,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "mqjOi5-1lpo",
+      "title": "Shake It Throp: Winthrop Housing Day 2015",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=mqjOi5-1lpo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2015,
+      "durationSeconds": 299,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ZjLmyN5Q1Xg",
+      "title": "ALL I DO IS WINTHROP (HOUSING DAY 2016)",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=ZjLmyN5Q1Xg",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2016,
+      "durationSeconds": 427,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "E5T3GkVS6SU",
+      "title": "Throp It Like It's Hot | Housing Day 2017",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=E5T3GkVS6SU",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2017,
+      "durationSeconds": 172,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "EkhcWOyh_GI",
+      "title": "Throp's Plan | Housing Day 2018",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=EkhcWOyh_GI",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2018,
+      "durationSeconds": 217,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Y8IaXunWCXA",
+      "title": "Thank U, Throp | Housing Day 2019",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=Y8IaXunWCXA",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2019,
+      "durationSeconds": 257,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "1kNTqkQWyf4",
+      "title": "Winthrop Housing Day 2020 - THROP",
+      "publisher": "Winthrop House",
+      "publisherUrl": null,
+      "source": "https://www.youtube.com/watch?v=1kNTqkQWyf4",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2020,
+      "durationSeconds": 208,
+      "publicPreviewSlots": [],
+      "visualSampleCount": 0,
+      "distinctSampleImages": 0,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Ov36ueADeOo",
+      "title": "Winthrop Housing Day 2021 - WHATS THROPPIN",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=Ov36ueADeOo",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2021,
+      "durationSeconds": 260,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "9tcO6RuA3eI",
+      "title": "Winthrop Housing Day 2022 - Laugh Now Cry Later/We Are Gonna Give You Throp",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=9tcO6RuA3eI",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2022,
+      "durationSeconds": 337,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "JKd8UWxSL9w",
+      "title": "ThropGun Riverick - Winthrop Housing Day 2023",
+      "publisher": "Winthrop House Committee",
+      "publisherUrl": "https://www.youtube.com/@WinthropHoCo",
+      "source": "https://www.youtube.com/watch?v=JKd8UWxSL9w",
+      "catalogSource": "https://www.hodp.org/project/housing-day-videos/",
+      "type": "Housing Day",
+      "location": "Winthrop House",
+      "year": 2023,
+      "durationSeconds": 391,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Lprk-8k3158",
+      "title": "Harvard Housing Day 2025 | The Golden Saga (Adams House)",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=Lprk-8k3158",
+      "catalogSource": "https://www.youtube.com/watch?v=Lprk-8k3158",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "PlT4ZIk3kvo",
+      "title": "ADAMS HOUSING DAY 2026",
+      "publisher": "Adams House Committee",
+      "publisherUrl": "https://www.youtube.com/@johnqadams1636",
+      "source": "https://www.youtube.com/watch?v=PlT4ZIk3kvo",
+      "catalogSource": "https://www.youtube.com/watch?v=PlT4ZIk3kvo",
+      "type": "Housing Day",
+      "location": "Adams House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "fwJRhD6iwPQ",
+      "title": "Celebrating Harvard's Houses - Cabot",
+      "publisher": "Harvard College",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollege",
+      "source": "https://www.youtube.com/watch?v=fwJRhD6iwPQ",
+      "catalogSource": "https://www.youtube.com/watch?v=fwJRhD6iwPQ",
+      "type": "House or dorm tour",
+      "location": "Cabot House",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "AxK4plRcrxY",
+      "title": "Harvard Housing Day 2024 | Currier House: Currier vs. The Universe",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@CurrierHouseHoCo",
+      "source": "https://www.youtube.com/watch?v=AxK4plRcrxY",
+      "catalogSource": "https://www.youtube.com/watch?v=AxK4plRcrxY",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "j-LB8UcMc3Q",
+      "title": "Inside Harvard's Currier Housing Day Video",
+      "publisher": "The Harvard Crimson",
+      "publisherUrl": "https://www.youtube.com/@TheHarvardCrimson",
+      "source": "https://www.youtube.com/watch?v=j-LB8UcMc3Q",
+      "catalogSource": "https://www.youtube.com/watch?v=j-LB8UcMc3Q",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "xs7ZFgf8oak",
+      "title": "Harvard Housing Day 2025 | Currier House: TREEPEAT",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@CurrierHouseHoCo",
+      "source": "https://www.youtube.com/watch?v=xs7ZFgf8oak",
+      "catalogSource": "https://www.youtube.com/watch?v=xs7ZFgf8oak",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "at2WPuzw6Ko",
+      "title": "Harvard Housing Day 2026 | Currier House: THE DECISION",
+      "publisher": "Currier House",
+      "publisherUrl": "https://www.youtube.com/@CurrierHouseHoCo",
+      "source": "https://www.youtube.com/watch?v=at2WPuzw6Ko",
+      "catalogSource": "https://www.youtube.com/watch?v=at2WPuzw6Ko",
+      "type": "Housing Day",
+      "location": "Currier House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "wD17TyGAl7E",
+      "title": "Dunster Eras - Harvard Housing Day 2024",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=wD17TyGAl7E",
+      "catalogSource": "https://www.youtube.com/watch?v=wD17TyGAl7E",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "mW9Qsr0XooI",
+      "title": "DUNSTER HOUSING DAY VIDEO 2025.",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=mW9Qsr0XooI",
+      "catalogSource": "https://www.youtube.com/watch?v=mW9Qsr0XooI",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "8TS8yKJtUkc",
+      "title": "Dunster Housing Day Video 2026",
+      "publisher": "Dunster House",
+      "publisherUrl": "https://www.youtube.com/@rollmoose",
+      "source": "https://www.youtube.com/watch?v=8TS8yKJtUkc",
+      "catalogSource": "https://www.youtube.com/watch?v=8TS8yKJtUkc",
+      "type": "Housing Day",
+      "location": "Dunster House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1,
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "Jfcc8XCoBBY",
+      "title": "Celebrating Harvard's Houses - Eliot",
+      "publisher": "Harvard College",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollege",
+      "source": "https://www.youtube.com/watch?v=Jfcc8XCoBBY",
+      "catalogSource": "https://www.youtube.com/watch?v=Jfcc8XCoBBY",
+      "type": "House or dorm tour",
+      "location": "Eliot House",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "N7t8k64lv0w",
+      "title": "Domus Everywhere | Harvard Housing Day 2026 - Eliot House",
+      "publisher": "Eliot House",
+      "publisherUrl": "https://www.youtube.com/@eliothouse1931",
+      "source": "https://www.youtube.com/watch?v=N7t8k64lv0w",
+      "catalogSource": "https://www.youtube.com/watch?v=N7t8k64lv0w",
+      "type": "Housing Day",
+      "location": "Eliot House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "-e6ZxMBEkB8",
+      "title": "Housing Day at Harvard",
+      "publisher": "Harvard University",
+      "publisherUrl": "https://www.youtube.com/@harvard",
+      "source": "https://www.youtube.com/watch?v=-e6ZxMBEkB8",
+      "catalogSource": "https://www.youtube.com/watch?v=-e6ZxMBEkB8",
+      "type": "Housing Day",
+      "location": "Campus films",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "35vY_c6h23I",
+      "title": "A Day in the Life of a Harvard Student",
+      "publisher": "Sienna Santer",
+      "publisherUrl": "https://www.youtube.com/@siennasanter",
+      "source": "https://www.youtube.com/watch?v=35vY_c6h23I",
+      "catalogSource": "https://www.youtube.com/watch?v=35vY_c6h23I",
+      "type": "Campus life",
+      "location": "Campus films",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "GyZd6tABvto",
+      "title": "Harvard College Campus Tour",
+      "publisher": "Harvard College Admissions & Financial Aid",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollegeAdmissions",
+      "source": "https://www.youtube.com/watch?v=GyZd6tABvto",
+      "catalogSource": "https://www.youtube.com/watch?v=GyZd6tABvto",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "L7uEQEXgQ2o",
+      "title": "Harvard Parties. Also Sexism.",
+      "publisher": "YesReneau",
+      "publisherUrl": "https://www.youtube.com/@yesreneau",
+      "source": "https://www.youtube.com/watch?v=L7uEQEXgQ2o",
+      "catalogSource": "https://www.youtube.com/watch?v=L7uEQEXgQ2o",
+      "type": "Final club reporting",
+      "location": "Campus films",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "RVnWzgvBXQ0",
+      "title": "The Punch: What is a Final Club?",
+      "publisher": "The Harvard Crimson",
+      "publisherUrl": "https://www.youtube.com/@TheHarvardCrimson",
+      "source": "https://www.youtube.com/watch?v=RVnWzgvBXQ0",
+      "catalogSource": "https://www.youtube.com/watch?v=RVnWzgvBXQ0",
+      "type": "Final club reporting",
+      "location": "Campus films",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "n2eOe8J42aI",
+      "title": "HARVARD DORM TOUR | Senior Year",
+      "publisher": "Helen Piltner",
+      "publisherUrl": "https://www.youtube.com/@HelenPiltner",
+      "source": "https://www.youtube.com/watch?v=n2eOe8J42aI",
+      "catalogSource": "https://www.youtube.com/watch?v=n2eOe8J42aI",
+      "type": "House or dorm tour",
+      "location": "Campus films",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "xHQhAxPbSvA",
+      "title": "Exploring Harvard's Freshman Dorms!",
+      "publisher": "EyeOnAiman",
+      "publisherUrl": "https://www.youtube.com/@EyeOnAiman",
+      "source": "https://www.youtube.com/watch?v=xHQhAxPbSvA",
+      "catalogSource": "https://www.youtube.com/watch?v=xHQhAxPbSvA",
+      "type": "House or dorm tour",
+      "location": "Campus films",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "4fQwsCGXvfk",
+      "title": "Harvard Dorm Room Tour // Sophomore Year 2021",
+      "publisher": "Harvard College Admissions & Financial Aid",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollegeAdmissions",
+      "source": "https://www.youtube.com/watch?v=4fQwsCGXvfk",
+      "catalogSource": "https://www.youtube.com/watch?v=4fQwsCGXvfk",
+      "type": "House or dorm tour",
+      "location": "Campus films",
+      "year": 2021,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Mdza9UBC1HI",
+      "title": "Personal Walking Tour of Harvard University with a Student",
+      "publisher": "Jerry Registre",
+      "publisherUrl": "https://www.youtube.com/@JerryRegistre",
+      "source": "https://www.youtube.com/watch?v=Mdza9UBC1HI",
+      "catalogSource": "https://www.youtube.com/watch?v=Mdza9UBC1HI",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2021,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "RK3YSHm2hMg",
+      "title": "Walking in the Rain at Harvard in Boston, MA (Binaural City Sounds) [4K Rain Ambience ASMR]",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=RK3YSHm2hMg",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2021,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "gcT271sGPqw",
+      "title": "Take a walk through the Harvard campus on a winter day",
+      "publisher": "Harvard University",
+      "publisherUrl": "https://www.youtube.com/@harvard",
+      "source": "https://www.youtube.com/watch?v=gcT271sGPqw",
+      "catalogSource": "https://www.youtube.com/watch?v=gcT271sGPqw",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2021,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Fp-AyhO3mnQ",
+      "title": "Walking Harvard University & Harvard Square in November 2022",
+      "publisher": "ActionKid",
+      "publisherUrl": "https://www.youtube.com/@ActionKid",
+      "source": "https://www.youtube.com/watch?v=Fp-AyhO3mnQ",
+      "catalogSource": "https://www.youtube.com/watch?v=Fp-AyhO3mnQ",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2022,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1,
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "QCbgxWcpBP4",
+      "title": "[4K] Walking in the Rain | Historic Harvard University | Binaural Sound | ASMR Ambience",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=QCbgxWcpBP4",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-2022-4/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2022,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "TyLZLZfLWBk",
+      "title": "Midnight Rainy Walk through Cambridge | Binaural Rain | Sounds for Study and Sleep | ASMR",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=TyLZLZfLWBk",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-midnight-2022-2/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2022,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "_Bu-KwGFGv0",
+      "title": "Walking in Light Rain at Harvard in Boston, MA (Binaural City Sounds) [4K Rain Ambience ASMR]",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=_Bu-KwGFGv0",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-2022/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2022,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ceDmGmyWoFk",
+      "title": "[4K] Walking in the Rain | Historic Cambridge | Binaural Sound | ASMR Ambience",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=ceDmGmyWoFk",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-2022-2/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2022,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "kHW1F1wGHbk",
+      "title": "[4K] Walking in the Rain | Cambridge to Harvard | City Binaural Sounds | ASMR Ambience",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=kHW1F1wGHbk",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-2022-3/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2022,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "1cfkf7md3Ko",
+      "title": "4K Walk in the Rain | Harvard Neighborhood | ASMR Walking",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=1cfkf7md3Ko",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-2023-3/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2023,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "4_L9L2s9lTM",
+      "title": "Walking in the Rain at Harvard | Binaural City Sounds [4K Rain Ambience ASMR]",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=4_L9L2s9lTM",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-2023/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2023,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "60Y8K-gK8nk",
+      "title": "4K Rain Walk | Harvard University at Night | Binaural City Sounds ASMR",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=60Y8K-gK8nk",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-night/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2023,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        1
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "IBQJsZ2YzZw",
+      "title": "4K Walking on Rainy Day - Historic Cambridge Neighborhood near Harvard - Binaural ASMR Walk",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=IBQJsZ2YzZw",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-day/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2023,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Yyak7Fl30Hw",
+      "title": "4K Rainy Evening Walk at Harvard University - Cambridge - Binaural ASMR",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=Yyak7Fl30Hw",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-evening/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2023,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "a5KM2UxkaLM",
+      "title": "[4K] Walking at Harvard University - Rainy Day ASMR - Cambridge, MA - Binaural Audio",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=a5KM2UxkaLM",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-day-2023/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2023,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2,
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "hL_MoE236KA",
+      "title": "4K ASMR Walking in the Rain | Cambridge, MA | Binaural Rain for Sleep",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=hL_MoE236KA",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-2023-2/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2023,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "MJqgUaaUfLY",
+      "title": "Harvard Dorm Tour 🔑🏠🎓 || First-Year Harvard College Student (2024)",
+      "publisher": "Harvard College Admissions & Financial Aid",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollegeAdmissions",
+      "source": "https://www.youtube.com/watch?v=MJqgUaaUfLY",
+      "catalogSource": "https://www.youtube.com/watch?v=MJqgUaaUfLY",
+      "type": "House or dorm tour",
+      "location": "Campus films",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "QtwWq4P-ny4",
+      "title": "Harvard Dorm Tour 🔑🏠🎓 || Junior Year Harvard Student (2024)",
+      "publisher": "Harvard College Admissions & Financial Aid",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollegeAdmissions",
+      "source": "https://www.youtube.com/watch?v=QtwWq4P-ny4",
+      "catalogSource": "https://www.youtube.com/watch?v=QtwWq4P-ny4",
+      "type": "House or dorm tour",
+      "location": "Campus films",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "RM3AtCw1cTo",
+      "title": "Walking in the Rain 4K - Harvard University - 3D Binaural Audio - ASMR",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=RM3AtCw1cTo",
+      "catalogSource": "https://fogforest.io/walks/cambridge-rain-2024/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2,
+        3
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "w26sOeS7Xbg",
+      "title": "Housing Day 2024",
+      "publisher": "Harvard College Dean of Students Office",
+      "publisherUrl": "https://www.youtube.com/@harvardcollegedso",
+      "source": "https://www.youtube.com/watch?v=w26sOeS7Xbg",
+      "catalogSource": "https://www.youtube.com/watch?v=w26sOeS7Xbg",
+      "type": "Housing Day",
+      "location": "Campus films",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "OM_za3mMkuE",
+      "title": "One of America's oldest universities | HARVARD 🎓 | 4k Walking tour | Cambridge, MA 2025",
+      "publisher": "OUT 4A WALK",
+      "publisherUrl": "https://www.youtube.com/@OUT4AWALK",
+      "source": "https://www.youtube.com/watch?v=OM_za3mMkuE",
+      "catalogSource": "https://www.youtube.com/watch?v=OM_za3mMkuE",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [
+        2
+      ],
+      "completeViewing": false
+    },
+    {
+      "id": "jfC8o8xQIMY",
+      "title": "Cambridge, Massachusetts – Quiet Midnight Walk • Autumn Night Ambience (4K Binaural)",
+      "publisher": "Fog Forest Ambience",
+      "publisherUrl": "https://www.youtube.com/@fogforestambience",
+      "source": "https://www.youtube.com/watch?v=jfC8o8xQIMY",
+      "catalogSource": "https://fogforest.io/walks/cambridge-night-midnight/",
+      "type": "Campus walk",
+      "location": "Campus films",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "oXWtxxiUZO8",
+      "title": "Celebrating the Harvard Houses - Kirkland",
+      "publisher": "Harvard College",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollege",
+      "source": "https://www.youtube.com/watch?v=oXWtxxiUZO8",
+      "catalogSource": "https://www.youtube.com/watch?v=oXWtxxiUZO8",
+      "type": "House or dorm tour",
+      "location": "Kirkland House",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "LHI9QayQyI8",
+      "title": "Kirkland v. The Harvard Houses - Kirkland Housing Day Video 2025",
+      "publisher": "Kirkland HoCo",
+      "publisherUrl": "https://www.youtube.com/@kirklandhoco2687",
+      "source": "https://www.youtube.com/watch?v=LHI9QayQyI8",
+      "catalogSource": "https://www.youtube.com/watch?v=LHI9QayQyI8",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "9IrkQ5bfQcg",
+      "title": "Dunder Kirklin - Kirkland Housing Day Video 2026 Teaser",
+      "publisher": "Kirkland HoCo",
+      "publisherUrl": "https://www.youtube.com/@kirklandhoco2687",
+      "source": "https://www.youtube.com/watch?v=9IrkQ5bfQcg",
+      "catalogSource": "https://www.youtube.com/watch?v=9IrkQ5bfQcg",
+      "type": "Housing Day",
+      "location": "Kirkland House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "qZ9EIPNMsIo",
+      "title": "Celebrating the Harvard Houses - Leverett",
+      "publisher": "Harvard College",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollege",
+      "source": "https://www.youtube.com/watch?v=qZ9EIPNMsIo",
+      "catalogSource": "https://www.youtube.com/watch?v=qZ9EIPNMsIo",
+      "type": "House or dorm tour",
+      "location": "Leverett House",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 2,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "Q6hJCvTpGj4",
+      "title": "Not. Like. Lev. | Harvard Housing Day 2025 (Leverett House)",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=Q6hJCvTpGj4",
+      "catalogSource": "https://www.youtube.com/watch?v=Q6hJCvTpGj4",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "BAaqw3FQWZQ",
+      "title": "We're Bringing Leverett Back | Leverett Housing Day 2026 Final (Harvard College)",
+      "publisher": "Leverett HoCo",
+      "publisherUrl": "https://www.youtube.com/@leveretthoco1329",
+      "source": "https://www.youtube.com/watch?v=BAaqw3FQWZQ",
+      "catalogSource": "https://www.youtube.com/watch?v=BAaqw3FQWZQ",
+      "type": "Housing Day",
+      "location": "Leverett House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "ZvqScYNt_Xg",
+      "title": "LOWELL MODE | Lowell House | Harvard Housing Day 2024",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=ZvqScYNt_Xg",
+      "catalogSource": "https://www.youtube.com/watch?v=ZvqScYNt_Xg",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "jWLna4zV0zY",
+      "title": "Harvard Housing Day 2025 | Lowell House Best House",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=jWLna4zV0zY",
+      "catalogSource": "https://www.youtube.com/watch?v=jWLna4zV0zY",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "PXDsydgQNhg",
+      "title": "LOWELL PARTY 4 U — Harvard Housing Day 2026",
+      "publisher": "Lowell HoCo",
+      "publisherUrl": "https://www.youtube.com/@LowellHoCo",
+      "source": "https://www.youtube.com/watch?v=PXDsydgQNhg",
+      "catalogSource": "https://www.youtube.com/watch?v=PXDsydgQNhg",
+      "type": "Housing Day",
+      "location": "Lowell House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "7jguP3sC3ig",
+      "title": "Celebrating Harvard's Houses - Mather",
+      "publisher": "Harvard College",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollege",
+      "source": "https://www.youtube.com/watch?v=7jguP3sC3ig",
+      "catalogSource": "https://www.youtube.com/watch?v=7jguP3sC3ig",
+      "type": "House or dorm tour",
+      "location": "Mather House",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "eEw5_s29Kao",
+      "title": "Mather Housing Day Video 2024",
+      "publisher": "Mather HoCo",
+      "publisherUrl": "https://www.youtube.com/@matherhoco5176",
+      "source": "https://www.youtube.com/watch?v=eEw5_s29Kao",
+      "catalogSource": "https://www.youtube.com/watch?v=eEw5_s29Kao",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "JC61l49m5I4",
+      "title": "Mather Housing Day 2025",
+      "publisher": "Mather HoCo",
+      "publisherUrl": "https://www.youtube.com/@matherhoco5176",
+      "source": "https://www.youtube.com/watch?v=JC61l49m5I4",
+      "catalogSource": "https://www.youtube.com/watch?v=JC61l49m5I4",
+      "type": "Housing Day",
+      "location": "Mather House",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "EWgpF1g1trU",
+      "title": "Celebrating Harvard's Houses - Pfoho",
+      "publisher": "Harvard College",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollege",
+      "source": "https://www.youtube.com/watch?v=EWgpF1g1trU",
+      "catalogSource": "https://www.youtube.com/watch?v=EWgpF1g1trU",
+      "type": "House or dorm tour",
+      "location": "Pforzheimer House",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "JlrtN1L-Oro",
+      "title": "Pforzheimer Housing Mode - Pfoho Housing Day 2024",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=JlrtN1L-Oro",
+      "catalogSource": "https://www.youtube.com/watch?v=JlrtN1L-Oro",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "x7mOnxnSg6o",
+      "title": "Harvard Dorm Tour 🏠🔑 // Sophomore Year Harvard College Student (2024)",
+      "publisher": "Harvard College Admissions & Financial Aid",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollegeAdmissions",
+      "source": "https://www.youtube.com/watch?v=x7mOnxnSg6o",
+      "catalogSource": "https://www.youtube.com/watch?v=x7mOnxnSg6o",
+      "type": "House or dorm tour",
+      "location": "Pforzheimer House",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "b8K60kIdDQk",
+      "title": "Pfoho Back On the Map | Harvard Housing Day 2025",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=b8K60kIdDQk",
+      "catalogSource": "https://www.youtube.com/watch?v=b8K60kIdDQk",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2025,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "stJS208T-ro",
+      "title": "Pfoho Back On Top | Harvard Housing Day 2026",
+      "publisher": "PfoHoHoCo",
+      "publisherUrl": "https://www.youtube.com/@PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=stJS208T-ro",
+      "catalogSource": "https://www.youtube.com/watch?v=stJS208T-ro",
+      "type": "Housing Day",
+      "location": "Pforzheimer House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "QhKnkfdVd2k",
+      "title": "Quincy Housing Day 2024 | Official Harvard Music Video",
+      "publisher": "Quincy House",
+      "publisherUrl": "https://www.youtube.com/@quincyhouse7046",
+      "source": "https://www.youtube.com/watch?v=QhKnkfdVd2k",
+      "catalogSource": "https://www.youtube.com/watch?v=QhKnkfdVd2k",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2024,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "WGRDXj0mnSk",
+      "title": "GET IT, QUINCY!  | Quincy Housing Day Video 2026",
+      "publisher": "Quincy House",
+      "publisherUrl": "https://www.youtube.com/@quincyhouse7046",
+      "source": "https://www.youtube.com/watch?v=WGRDXj0mnSk",
+      "catalogSource": "https://www.youtube.com/watch?v=WGRDXj0mnSk",
+      "type": "Housing Day",
+      "location": "Quincy House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "uMzwAyv2Nwo",
+      "title": "Celebrating Harvard's Houses - Quincy",
+      "publisher": "Harvard College",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollege",
+      "source": "https://www.youtube.com/watch?v=uMzwAyv2Nwo",
+      "catalogSource": "https://www.youtube.com/watch?v=uMzwAyv2Nwo",
+      "type": "House or dorm tour",
+      "location": "Quincy House",
+      "year": 2026,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "L9XN0rNtQbY",
+      "title": "Harvard Dorm Tour 🔑🏠🎓 || First-Year Stoughton Hall",
+      "publisher": "Harvard College Admissions & Financial Aid",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollegeAdmissions",
+      "source": "https://www.youtube.com/watch?v=L9XN0rNtQbY",
+      "catalogSource": "https://www.youtube.com/watch?v=L9XN0rNtQbY",
+      "type": "House or dorm tour",
+      "location": "Stoughton Hall",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    },
+    {
+      "id": "YMpdd8Ox49c",
+      "title": "Harvard Dorm Tour 🔑🏠🎓 || First-Year Wigglesworth Hall",
+      "publisher": "Harvard College Admissions & Financial Aid",
+      "publisherUrl": "https://www.youtube.com/@HarvardCollegeAdmissions",
+      "source": "https://www.youtube.com/watch?v=YMpdd8Ox49c",
+      "catalogSource": "https://www.youtube.com/watch?v=YMpdd8Ox49c",
+      "type": "House or dorm tour",
+      "location": "Wigglesworth Hall",
+      "year": null,
+      "durationSeconds": null,
+      "publicPreviewSlots": [
+        1,
+        2,
+        3
+      ],
+      "visualSampleCount": 3,
+      "distinctSampleImages": 3,
+      "retainedSlots": [],
+      "completeViewing": false
+    }
+  ],
+  "frames": [
+    {
+      "videoId": "P9mA9_2ljCo",
+      "slot": 2,
+      "title": "'Gold Coasting' - Adams Housing Day Video 2010",
+      "creator": "AdamsHoCoNinja",
+      "source": "https://www.youtube.com/watch?v=P9mA9_2ljCo",
+      "thumbnailSource": "https://i.ytimg.com/vi/P9mA9_2ljCo/hq2.jpg",
+      "file": "assets/references/housing-films/P9mA9_2ljCo-2.webp",
+      "places": [
+        "Mt Auburn St"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Street crossing with brick collegiate frontages at its edges. The intersection itself is unconfirmed.",
+      "caption": "Street crossing with brick collegiate frontages at its edges. The intersection itself is unconfirmed. AdamsHoCoNinja, 2010, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "irzwqgcARMc",
+      "slot": 3,
+      "title": "Fresh Prince of the Square - Adams Housing Day 2017",
+      "creator": "Adams House Committee",
+      "source": "https://www.youtube.com/watch?v=irzwqgcARMc",
+      "thumbnailSource": "https://i.ytimg.com/vi/irzwqgcARMc/hq3.jpg",
+      "file": "assets/references/housing-films/irzwqgcARMc-3.webp",
+      "places": [
+        "Adams House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Plympton Street entrance steps, a black iron leaf on the left and handrail against the brick wall.",
+      "caption": "Plympton Street entrance steps, a black iron leaf on the left and handrail against the brick wall. Adams House Committee, 2017, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "0d6jWP8ZCzE",
+      "slot": 3,
+      "title": "Adams Housing Day 2020",
+      "creator": "Harvard College",
+      "source": "https://www.youtube.com/watch?v=0d6jWP8ZCzE",
+      "thumbnailSource": "https://i.ytimg.com/vi/0d6jWP8ZCzE/hq3.jpg",
+      "file": "assets/references/housing-films/0d6jWP8ZCzE-3.webp",
+      "places": [
+        "Adams House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Brick court paving meets a paneled entry framed by engaged columns, round side openings and a fanlight.",
+      "caption": "Brick court paving meets a paneled entry framed by engaged columns, round side openings and a fanlight. Harvard College, 2020, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "RvoaRf24JEE",
+      "slot": 2,
+      "title": "Adams Housing Day 2021 - Bank Account",
+      "creator": "Adams House Committee",
+      "source": "https://www.youtube.com/watch?v=RvoaRf24JEE",
+      "thumbnailSource": "https://i.ytimg.com/vi/RvoaRf24JEE/hq2.jpg",
+      "file": "assets/references/housing-films/RvoaRf24JEE-2.webp",
+      "places": [
+        "Adams House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Stone stair parapets and tall windows with contrasting masonry quoins.",
+      "caption": "Stone stair parapets and tall windows with contrasting masonry quoins. Adams House Committee, 2021, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "CaRLcsGMTvE",
+      "slot": 1,
+      "title": "ADAMS [DOING THE MOST] — Housing Day Video 2023",
+      "creator": "Adams House Committee",
+      "source": "https://www.youtube.com/watch?v=CaRLcsGMTvE",
+      "thumbnailSource": "https://i.ytimg.com/vi/CaRLcsGMTvE/hq1.jpg",
+      "file": "assets/references/housing-films/CaRLcsGMTvE-1.webp",
+      "places": [
+        "Adams House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The red double door and triangular Adams House pediment at the back of the 26 Plympton Street passage.",
+      "caption": "The red double door and triangular Adams House pediment at the back of the 26 Plympton Street passage. Adams House Committee, 2023, public video preview 1 of 3. Exact frame time unavailable.",
+      "modelUse": "Adams House passage depth, red double door and triangular inscription pediment at 26 Plympton Street."
+    },
+    {
+      "videoId": "tNl9va9OGlE",
+      "slot": 2,
+      "title": "Cabot's Sexy and We Know It (Housing Day 2012)",
+      "creator": "CabotHouse1",
+      "source": "https://www.youtube.com/watch?v=tNl9va9OGlE",
+      "thumbnailSource": "https://i.ytimg.com/vi/tNl9va9OGlE/hq2.jpg",
+      "file": "assets/references/housing-films/tNl9va9OGlE-2.webp",
+      "places": [
+        "Cabot House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Leafless trees frame the Quad and its long brick residential ranges.",
+      "caption": "Leafless trees frame the Quad and its long brick residential ranges. CabotHouse1, 2012, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "TMHqDdOB6TQ",
+      "slot": 1,
+      "title": "Cabot Housing Day Video 2014: Happy",
+      "creator": "Cabot HoCo",
+      "source": "https://www.youtube.com/watch?v=TMHqDdOB6TQ",
+      "thumbnailSource": "https://i.ytimg.com/vi/TMHqDdOB6TQ/hq1.jpg",
+      "file": "assets/references/housing-films/TMHqDdOB6TQ-1.webp",
+      "places": [
+        "Widener Library"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The snow-covered steps and full-height columns of the library portico.",
+      "caption": "The snow-covered steps and full-height columns of the library portico. Cabot HoCo, 2014, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "dHi-fePeakE",
+      "slot": 1,
+      "title": "Party in the Quad All Day: Cabot Housing Day 2018",
+      "creator": "Cabot HoCo",
+      "source": "https://www.youtube.com/watch?v=dHi-fePeakE",
+      "thumbnailSource": "https://i.ytimg.com/vi/dHi-fePeakE/hq1.jpg",
+      "file": "assets/references/housing-films/dHi-fePeakE-1.webp",
+      "places": [
+        "Cabot House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The central Quad axis looks across the lawn to a pediment with a white cupola above it.",
+      "caption": "The central Quad axis looks across the lawn to a pediment with a white cupola above it. Cabot HoCo, 2018, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "nJmBN4Lgszg",
+      "slot": 2,
+      "title": "Woody Gang 2018 Currier Housing Day Video",
+      "creator": "Currier House",
+      "source": "https://www.youtube.com/watch?v=nJmBN4Lgszg",
+      "thumbnailSource": "https://i.ytimg.com/vi/nJmBN4Lgszg/hq2.jpg",
+      "file": "assets/references/housing-films/nJmBN4Lgszg-2.webp",
+      "places": [
+        "Currier House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Broad timber-and-glass entrance doors, continuous transom and Currier House lettering.",
+      "caption": "Broad timber-and-glass entrance doors, continuous transom and Currier House lettering. Currier House, 2018, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "QqffgR8XIuE",
+      "slot": 1,
+      "title": "The Moose - Dunster Housing Day 2014",
+      "creator": "Dunster Hive",
+      "source": "https://www.youtube.com/watch?v=QqffgR8XIuE",
+      "thumbnailSource": "https://i.ytimg.com/vi/QqffgR8XIuE/hq1.jpg",
+      "file": "assets/references/housing-films/QqffgR8XIuE-1.webp",
+      "places": [
+        "Dunster House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Dunster’s riverside tower and triangular pediments behind the stone balustrade of Weeks Footbridge.",
+      "caption": "Dunster’s riverside tower and triangular pediments behind the stone balustrade of Weeks Footbridge. Dunster Hive, 2014, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "JwKQXzG-dLM",
+      "slot": 2,
+      "title": "Holding Out for Dunster - Housing Day 2018",
+      "creator": "Dunster House",
+      "source": "https://www.youtube.com/watch?v=JwKQXzG-dLM",
+      "thumbnailSource": "https://i.ytimg.com/vi/JwKQXzG-dLM/hq2.jpg",
+      "file": "assets/references/housing-films/JwKQXzG-dLM-2.webp",
+      "places": [
+        "Charles River"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "A low arched bridge and distant House tower across the water.",
+      "caption": "A low arched bridge and distant House tower across the water. Dunster House, 2018, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "3_6ljos9rkk",
+      "slot": 1,
+      "title": "Eliot Housing Day 2012",
+      "creator": "Eliotite",
+      "source": "https://www.youtube.com/watch?v=3_6ljos9rkk",
+      "thumbnailSource": "https://i.ytimg.com/vi/3_6ljos9rkk/hq1.jpg",
+      "file": "assets/references/housing-films/3_6ljos9rkk-1.webp",
+      "places": [
+        "Eliot House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The close elevation shows white giant pilasters between very tall round-headed windows; the lower doorway is offset beneath them.",
+      "caption": "The close elevation shows white giant pilasters between very tall round-headed windows; the lower doorway is offset beneath them. Eliotite, 2012, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "3_6ljos9rkk",
+      "slot": 3,
+      "title": "Eliot Housing Day 2012",
+      "creator": "Eliotite",
+      "source": "https://www.youtube.com/watch?v=3_6ljos9rkk",
+      "thumbnailSource": "https://i.ytimg.com/vi/3_6ljos9rkk/hq3.jpg",
+      "file": "assets/references/housing-films/3_6ljos9rkk-3.webp",
+      "places": [
+        "Eliot House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The row of round-headed courtyard windows beneath Eliot’s brick clock stage, with a low stone balustrade across the terrace.",
+      "caption": "The row of round-headed courtyard windows beneath Eliot’s brick clock stage, with a low stone balustrade across the terrace. Eliotite, 2012, public video preview 3 of 3. Exact frame time unavailable.",
+      "modelUse": "Eliot courtyard stone balustrade under the eight arched openings, cross-checked against the House side view."
+    },
+    {
+      "videoId": "nY-Ms-a0D0M",
+      "slot": 1,
+      "title": "Eliot Housing Day 2016",
+      "creator": "Eliot House Committee",
+      "source": "https://www.youtube.com/watch?v=nY-Ms-a0D0M",
+      "thumbnailSource": "https://i.ytimg.com/vi/nY-Ms-a0D0M/hq1.jpg",
+      "file": "assets/references/housing-films/nY-Ms-a0D0M-1.webp",
+      "places": [
+        "Eliot House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Brick courtyard range with a small white hood above the entrance at ground level.",
+      "caption": "Brick courtyard range with a small white hood above the entrance at ground level. Eliot House Committee, 2016, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "Um8ECrrFXfk",
+      "slot": 1,
+      "title": "This That Domus | Eliot Housing Day 2021",
+      "creator": "Eliot House",
+      "source": "https://www.youtube.com/watch?v=Um8ECrrFXfk",
+      "thumbnailSource": "https://i.ytimg.com/vi/Um8ECrrFXfk/hq1.jpg",
+      "file": "assets/references/housing-films/Um8ECrrFXfk-1.webp",
+      "places": [
+        "Eliot House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Close view of a pale, deeply jointed gate pier next to dark ironwork and a red brick wall.",
+      "caption": "Close view of a pale, deeply jointed gate pier next to dark ironwork and a red brick wall. Eliot House, 2021, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "0GYdOqmLuQ8",
+      "slot": 1,
+      "title": "Kirkland House: Fuck Yeah",
+      "creator": "annexproductionz",
+      "source": "https://www.youtube.com/watch?v=0GYdOqmLuQ8",
+      "thumbnailSource": "https://i.ytimg.com/vi/0GYdOqmLuQ8/hq1.jpg",
+      "file": "assets/references/housing-films/0GYdOqmLuQ8-1.webp",
+      "places": [
+        "Kirkland House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The semicircular brick passage mouth, pendant light and doors at the far end.",
+      "caption": "The semicircular brick passage mouth, pendant light and doors at the far end. annexproductionz, 2011, public video preview 1 of 3. Exact frame time unavailable.",
+      "modelUse": "Compared the Kirkland street passage arch with opposite threshold sample DU7iWx11Dx8."
+    },
+    {
+      "videoId": "DU7iWx11Dx8",
+      "slot": 3,
+      "title": "Kirkland Housing Day 2012",
+      "creator": "hispaniola4",
+      "source": "https://www.youtube.com/watch?v=DU7iWx11Dx8",
+      "thumbnailSource": "https://i.ytimg.com/vi/DU7iWx11Dx8/hq3.jpg",
+      "file": "assets/references/housing-films/DU7iWx11Dx8-3.webp",
+      "places": [
+        "Kirkland House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Looking outward through the passage with the iron gate leaves at the far threshold.",
+      "caption": "Looking outward through the passage with the iron gate leaves at the far threshold. hispaniola4, 2012, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "mk-XTN74ZAY",
+      "slot": 1,
+      "title": "Kirkland Housing Day Video 2017",
+      "creator": "Kirkland Housing Day 2017",
+      "source": "https://www.youtube.com/watch?v=mk-XTN74ZAY",
+      "thumbnailSource": "https://i.ytimg.com/vi/mk-XTN74ZAY/hq1.jpg",
+      "file": "assets/references/housing-films/mk-XTN74ZAY-1.webp",
+      "places": [
+        "Kirkland House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Courtyard planter in front of a brick wing with white door hoods.",
+      "caption": "Courtyard planter in front of a brick wing with white door hoods. Kirkland Housing Day 2017, 2017, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "ISOO6p3vuSI",
+      "slot": 2,
+      "title": "The Bunny - Leverett Housing Day 2014",
+      "creator": "HarvardDJHARM",
+      "source": "https://www.youtube.com/watch?v=ISOO6p3vuSI",
+      "thumbnailSource": "https://i.ytimg.com/vi/ISOO6p3vuSI/hq2.jpg",
+      "file": "assets/references/housing-films/ISOO6p3vuSI-2.webp",
+      "places": [
+        "Leverett House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The pale structural grid of the modern residential blocks is visible above the courtyard.",
+      "caption": "The pale structural grid of the modern residential blocks is visible above the courtyard. HarvardDJHARM, 2014, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "Yk26_XMozys",
+      "slot": 3,
+      "title": "Lowell Housing Day 2015",
+      "creator": "Lowell HoCo",
+      "source": "https://www.youtube.com/watch?v=Yk26_XMozys",
+      "thumbnailSource": "https://i.ytimg.com/vi/Yk26_XMozys/hq3.jpg",
+      "file": "assets/references/housing-films/Yk26_XMozys-3.webp",
+      "places": [
+        "Lowell House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Snow piled across the courtyard in front of white dormers and entrance surrounds.",
+      "caption": "Snow piled across the courtyard in front of white dormers and entrance surrounds. Lowell HoCo, 2015, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "fKhuUd_JvCg",
+      "slot": 1,
+      "title": "Need in Lowell - Lowell Housing Day 2022",
+      "creator": "Lowell HoCo",
+      "source": "https://www.youtube.com/watch?v=fKhuUd_JvCg",
+      "thumbnailSource": "https://i.ytimg.com/vi/fKhuUd_JvCg/hq1.jpg",
+      "file": "assets/references/housing-films/fKhuUd_JvCg-1.webp",
+      "places": [
+        "Lowell House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Adjoining courtyard wings with round-headed dining windows and a pendant wall lamp.",
+      "caption": "Adjoining courtyard wings with round-headed dining windows and a pendant wall lamp. Lowell HoCo, 2022, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "fCuhKi96Zgc",
+      "slot": 2,
+      "title": "Mather Be (Housing Day 2016)",
+      "creator": "Silvano D",
+      "source": "https://www.youtube.com/watch?v=fCuhKi96Zgc",
+      "thumbnailSource": "https://i.ytimg.com/vi/fCuhKi96Zgc/hq2.jpg",
+      "file": "assets/references/housing-films/fCuhKi96Zgc-2.webp",
+      "places": [
+        "Weeks Footbridge"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Crest of the pedestrian bridge with its stone balustrade and paired lamps.",
+      "caption": "Crest of the pedestrian bridge with its stone balustrade and paired lamps. Silvano D, 2016, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "hrbstZJdElM",
+      "slot": 1,
+      "title": "Pfoho Housing Day Video 2021",
+      "creator": "PfoHoHoCo",
+      "source": "https://www.youtube.com/watch?v=hrbstZJdElM",
+      "thumbnailSource": "https://i.ytimg.com/vi/hrbstZJdElM/hq1.jpg",
+      "file": "assets/references/housing-films/hrbstZJdElM-1.webp",
+      "places": [
+        "Pforzheimer House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Wide view across the Radcliffe Quadrangle. The central frontage and the side wing enclose three sides of the lawn.",
+      "caption": "Wide view across the Radcliffe Quadrangle. The central frontage and the side wing enclose three sides of the lawn. PfoHoHoCo, 2021, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "x5QDAf9ilfE",
+      "slot": 3,
+      "title": "Quincy Housing Day 2017 \"Be Our Guest\"",
+      "creator": "Max Moulton",
+      "source": "https://www.youtube.com/watch?v=x5QDAf9ilfE",
+      "thumbnailSource": "https://i.ytimg.com/vi/x5QDAf9ilfE/hq3.jpg",
+      "file": "assets/references/housing-films/x5QDAf9ilfE-3.webp",
+      "places": [
+        "Quincy House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Old Quincy’s lawn-facing brick elevation, contrasting door surround and lower-level openings.",
+      "caption": "Old Quincy’s lawn-facing brick elevation, contrasting door surround and lower-level openings. Max Moulton, 2017, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "E5T3GkVS6SU",
+      "slot": 1,
+      "title": "Throp It Like It's Hot | Housing Day 2017",
+      "creator": "Winthrop House Committee",
+      "source": "https://www.youtube.com/watch?v=E5T3GkVS6SU",
+      "thumbnailSource": "https://i.ytimg.com/vi/E5T3GkVS6SU/hq1.jpg",
+      "file": "assets/references/housing-films/E5T3GkVS6SU-1.webp",
+      "places": [
+        "Winthrop House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "House shield and lettering on an entrance’s glazed panel, with black handrails and a carved stone surround.",
+      "caption": "House shield and lettering on an entrance’s glazed panel, with black handrails and a carved stone surround. Winthrop House Committee, 2017, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "Ov36ueADeOo",
+      "slot": 3,
+      "title": "Winthrop Housing Day 2021 - WHATS THROPPIN",
+      "creator": "Winthrop House Committee",
+      "source": "https://www.youtube.com/watch?v=Ov36ueADeOo",
+      "thumbnailSource": "https://i.ytimg.com/vi/Ov36ueADeOo/hq3.jpg",
+      "file": "assets/references/housing-films/Ov36ueADeOo-3.webp",
+      "places": [
+        "Winthrop House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Iron gate silhouette with stone caps against a snowy background. The exact gate is unconfirmed.",
+      "caption": "Iron gate silhouette with stone caps against a snowy background. The exact gate is unconfirmed. Winthrop House Committee, 2021, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "wD17TyGAl7E",
+      "slot": 2,
+      "title": "Dunster Eras - Harvard Housing Day 2024",
+      "creator": "Dunster House",
+      "source": "https://www.youtube.com/watch?v=wD17TyGAl7E",
+      "thumbnailSource": "https://i.ytimg.com/vi/wD17TyGAl7E/hq2.jpg",
+      "file": "assets/references/housing-films/wD17TyGAl7E-2.webp",
+      "places": [
+        "Dunster House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Ground-level paved court, accessible route, stone entry surround and small tables.",
+      "caption": "Ground-level paved court, accessible route, stone entry surround and small tables. Dunster House, 2024, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "8TS8yKJtUkc",
+      "slot": 1,
+      "title": "Dunster Housing Day Video 2026",
+      "creator": "Dunster House",
+      "source": "https://www.youtube.com/watch?v=8TS8yKJtUkc",
+      "thumbnailSource": "https://i.ytimg.com/vi/8TS8yKJtUkc/hq1.jpg",
+      "file": "assets/references/housing-films/8TS8yKJtUkc-1.webp",
+      "places": [
+        "Dunster House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Red brick elevation with a pale belt course and balustraded terrace.",
+      "caption": "Red brick elevation with a pale belt course and balustraded terrace. Dunster House, 2026, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "8TS8yKJtUkc",
+      "slot": 3,
+      "title": "Dunster Housing Day Video 2026",
+      "creator": "Dunster House",
+      "source": "https://www.youtube.com/watch?v=8TS8yKJtUkc",
+      "thumbnailSource": "https://i.ytimg.com/vi/8TS8yKJtUkc/hq3.jpg",
+      "file": "assets/references/housing-films/8TS8yKJtUkc-3.webp",
+      "places": [
+        "Dunster House"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Round-headed courtyard windows above a pale stone first floor.",
+      "caption": "Round-headed courtyard windows above a pale stone first floor. Dunster House, 2026, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "xHQhAxPbSvA",
+      "slot": 2,
+      "title": "Exploring Harvard's Freshman Dorms!",
+      "creator": "EyeOnAiman",
+      "source": "https://www.youtube.com/watch?v=xHQhAxPbSvA",
+      "thumbnailSource": "https://i.ytimg.com/vi/xHQhAxPbSvA/hq2.jpg",
+      "file": "assets/references/housing-films/xHQhAxPbSvA-2.webp",
+      "places": [
+        "Lionel Hall"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The film identifies Lionel Hall. Its central entrance, brick front and dormer row are visible.",
+      "caption": "The film identifies Lionel Hall. Its central entrance, brick front and dormer row are visible. EyeOnAiman, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "Mdza9UBC1HI",
+      "slot": 1,
+      "title": "Personal Walking Tour of Harvard University with a Student",
+      "creator": "Jerry Registre",
+      "source": "https://www.youtube.com/watch?v=Mdza9UBC1HI",
+      "thumbnailSource": "https://i.ytimg.com/vi/Mdza9UBC1HI/hq1.jpg",
+      "file": "assets/references/housing-films/Mdza9UBC1HI-1.webp",
+      "places": [
+        "University Hall"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The John Harvard statue sits before the ashlar façade, below two tall multi-pane sash windows.",
+      "caption": "The John Harvard statue sits before the ashlar façade, below two tall multi-pane sash windows. Jerry Registre, 2021, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "RK3YSHm2hMg",
+      "slot": 2,
+      "title": "Walking in the Rain at Harvard in Boston, MA (Binaural City Sounds) [4K Rain Ambience ASMR]",
+      "creator": "Fog Forest Ambience",
+      "source": "https://www.youtube.com/watch?v=RK3YSHm2hMg",
+      "thumbnailSource": "https://i.ytimg.com/vi/RK3YSHm2hMg/hq2.jpg",
+      "file": "assets/references/housing-films/RK3YSHm2hMg-2.webp",
+      "places": [
+        "Harvard Square station"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Wet brick sidewalk and the granite stair surround of a subway entrance.",
+      "caption": "Wet brick sidewalk and the granite stair surround of a subway entrance. Fog Forest Ambience, 2021, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "Fp-AyhO3mnQ",
+      "slot": 1,
+      "title": "Walking Harvard University & Harvard Square in November 2022",
+      "creator": "ActionKid",
+      "source": "https://www.youtube.com/watch?v=Fp-AyhO3mnQ",
+      "thumbnailSource": "https://i.ytimg.com/vi/Fp-AyhO3mnQ/hq1.jpg",
+      "file": "assets/references/housing-films/Fp-AyhO3mnQ-1.webp",
+      "places": [
+        "Harvard Square storefronts"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "A street-level view into the open display window of Pokéworks on an autumn Square walk.",
+      "caption": "A street-level view into the open display window of Pokéworks on an autumn Square walk. ActionKid, 2022, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "Fp-AyhO3mnQ",
+      "slot": 2,
+      "title": "Walking Harvard University & Harvard Square in November 2022",
+      "creator": "ActionKid",
+      "source": "https://www.youtube.com/watch?v=Fp-AyhO3mnQ",
+      "thumbnailSource": "https://i.ytimg.com/vi/Fp-AyhO3mnQ/hq2.jpg",
+      "file": "assets/references/housing-films/Fp-AyhO3mnQ-2.webp",
+      "places": [
+        "Harvard Square storefronts"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Bikeshare docks on the brick sidewalk and the facing row of shopfronts.",
+      "caption": "Bikeshare docks on the brick sidewalk and the facing row of shopfronts. ActionKid, 2022, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "QCbgxWcpBP4",
+      "slot": 3,
+      "title": "[4K] Walking in the Rain | Historic Harvard University | Binaural Sound | ASMR Ambience",
+      "creator": "Fog Forest Ambience",
+      "source": "https://www.youtube.com/watch?v=QCbgxWcpBP4",
+      "thumbnailSource": "https://i.ytimg.com/vi/QCbgxWcpBP4/hq3.jpg",
+      "file": "assets/references/housing-films/QCbgxWcpBP4-3.webp",
+      "places": [
+        "Charles River"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Low stone arches, balustrade and shore planting viewed from the riverbank.",
+      "caption": "Low stone arches, balustrade and shore planting viewed from the riverbank. Fog Forest Ambience, 2022, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "4_L9L2s9lTM",
+      "slot": 1,
+      "title": "Walking in the Rain at Harvard | Binaural City Sounds [4K Rain Ambience ASMR]",
+      "creator": "Fog Forest Ambience",
+      "source": "https://www.youtube.com/watch?v=4_L9L2s9lTM",
+      "thumbnailSource": "https://i.ytimg.com/vi/4_L9L2s9lTM/hq1.jpg",
+      "file": "assets/references/housing-films/4_L9L2s9lTM-1.webp",
+      "places": [
+        "Harvard Square storefronts"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "A wet brick shop passage at night, lit by the adjacent display windows. Exact passage unconfirmed.",
+      "caption": "A wet brick shop passage at night, lit by the adjacent display windows. Exact passage unconfirmed. Fog Forest Ambience, 2023, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "60Y8K-gK8nk",
+      "slot": 1,
+      "title": "4K Rain Walk | Harvard University at Night | Binaural City Sounds ASMR",
+      "creator": "Fog Forest Ambience",
+      "source": "https://www.youtube.com/watch?v=60Y8K-gK8nk",
+      "thumbnailSource": "https://i.ytimg.com/vi/60Y8K-gK8nk/hq1.jpg",
+      "file": "assets/references/housing-films/60Y8K-gK8nk-1.webp",
+      "places": [
+        "Eliot St"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "Charlie’s Kitchen’s window neon and projecting bar sign on Eliot Street.",
+      "caption": "Charlie’s Kitchen’s window neon and projecting bar sign on Eliot Street. Fog Forest Ambience, 2023, public video preview 1 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "a5KM2UxkaLM",
+      "slot": 2,
+      "title": "[4K] Walking at Harvard University - Rainy Day ASMR - Cambridge, MA - Binaural Audio",
+      "creator": "Fog Forest Ambience",
+      "source": "https://www.youtube.com/watch?v=a5KM2UxkaLM",
+      "thumbnailSource": "https://i.ytimg.com/vi/a5KM2UxkaLM/hq2.jpg",
+      "file": "assets/references/housing-films/a5KM2UxkaLM-2.webp",
+      "places": [
+        "Harvard Yard"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "An open brick-and-iron gateway beside the paved approach to the Yard.",
+      "caption": "An open brick-and-iron gateway beside the paved approach to the Yard. Fog Forest Ambience, 2023, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "a5KM2UxkaLM",
+      "slot": 3,
+      "title": "[4K] Walking at Harvard University - Rainy Day ASMR - Cambridge, MA - Binaural Audio",
+      "creator": "Fog Forest Ambience",
+      "source": "https://www.youtube.com/watch?v=a5KM2UxkaLM",
+      "thumbnailSource": "https://i.ytimg.com/vi/a5KM2UxkaLM/hq3.jpg",
+      "file": "assets/references/housing-films/a5KM2UxkaLM-3.webp",
+      "places": [
+        "Harvard Square storefronts"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The continuous brick row above varied shopfronts across a wet intersection.",
+      "caption": "The continuous brick row above varied shopfronts across a wet intersection. Fog Forest Ambience, 2023, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "RM3AtCw1cTo",
+      "slot": 2,
+      "title": "Walking in the Rain 4K - Harvard University - 3D Binaural Audio - ASMR",
+      "creator": "Fog Forest Ambience",
+      "source": "https://www.youtube.com/watch?v=RM3AtCw1cTo",
+      "thumbnailSource": "https://i.ytimg.com/vi/RM3AtCw1cTo/hq2.jpg",
+      "file": "assets/references/housing-films/RM3AtCw1cTo-2.webp",
+      "places": [
+        "University Hall"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "An axial view of the stair flight, ashlar façade, recessed green double door and amber fanlight.",
+      "caption": "An axial view of the stair flight, ashlar façade, recessed green double door and amber fanlight. Fog Forest Ambience, 2024, public video preview 2 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "RM3AtCw1cTo",
+      "slot": 3,
+      "title": "Walking in the Rain 4K - Harvard University - 3D Binaural Audio - ASMR",
+      "creator": "Fog Forest Ambience",
+      "source": "https://www.youtube.com/watch?v=RM3AtCw1cTo",
+      "thumbnailSource": "https://i.ytimg.com/vi/RM3AtCw1cTo/hq3.jpg",
+      "file": "assets/references/housing-films/RM3AtCw1cTo-3.webp",
+      "places": [
+        "Harvard Yard"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The illuminated round-headed windows and gray masonry at the base of a Yard building.",
+      "caption": "The illuminated round-headed windows and gray masonry at the base of a Yard building. Fog Forest Ambience, 2024, public video preview 3 of 3. Exact frame time unavailable."
+    },
+    {
+      "videoId": "OM_za3mMkuE",
+      "slot": 2,
+      "title": "One of America's oldest universities | HARVARD 🎓 | 4k Walking tour | Cambridge, MA 2025",
+      "creator": "OUT 4A WALK",
+      "source": "https://www.youtube.com/watch?v=OM_za3mMkuE",
+      "thumbnailSource": "https://i.ytimg.com/vi/OM_za3mMkuE/hq2.jpg",
+      "file": "assets/references/housing-films/OM_za3mMkuE-2.webp",
+      "places": [
+        "Cambridge Common"
+      ],
+      "timeSeconds": null,
+      "headingDegrees": null,
+      "observation": "The Soldiers and Sailors Monument on the Common, viewed from a level path.",
+      "caption": "The Soldiers and Sailors Monument on the Common, viewed from a level path. OUT 4A WALK, 2025, public video preview 2 of 3. Exact frame time unavailable."
+    }
+  ]
+}

@@ -100,10 +100,10 @@ export const yardPlaces = [
   },
   {
     id: "matthews-hall", name: "Matthews Hall", group: "Yard",
-    lat: 42.3739717, lon: -71.1177436, heading: 287,
-    description: "Red Victorian Gothic brick with stone bands, projecting bays, tall steep gables and pale ribs outlining pointed entrance porches. Multiple gray stone entry stairs face the lawn.",
-    source: "https://www.thecrimson.com/article/2020/5/27/commencement-2020-freshmen/",
-    limits: "Frontage and porches; the rear is outside the frame.",
+    lat: 42.3741195, lon: -71.1184415, heading: 103, pitch: 13,
+    description: "From the lawn between Straus and Matthews, two pointed brick porches flank a pair of pierced terrace walls. Projecting window bays and steep twin gables rise above them.",
+    source: "https://www.youvisit.com/media/80618/panoramas/294472/4096.jpg",
+    limits: "The Harvard College panorama shows the west courtyard elevation.",
   },
   {
     id: "memorial-church", name: "Memorial Church", group: "Yard",

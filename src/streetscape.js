@@ -1,3 +1,6 @@
+import {addFoodStorefronts} from './food-storefronts.js';
+import {addSquareShops} from './square-shops.js';
+import {addStorefronts} from './storefronts.js';
 // Meters east and south of the scene origin. Facade endpoints follow the
 // municipal footprints; texture attributions are in assets/street/credits.json.
 const asset = name => new URL('../assets/street/' + name, import.meta.url).href;
@@ -94,6 +97,9 @@ export async function addStreetscape(T, scene, world) {
     mesh.name=name+' photograph facade';
     group.add(mesh);
   }
+  addStorefronts(T,group);
+  addSquareShops(T,group);
+  addFoodStorefronts(T,group,world);
   streetSigns(T,group,material('signs',T.FrontSide));
   await addPaint(T,group);
   return group;

@@ -2,30 +2,37 @@
 
 [Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/)
 
-Explore Harvard Yard, the nine River Houses, Harvard Square, and the three Quad Houses on a continuous 3D map of Cambridge. Select **Play** to start opposite Memorial Church, or choose a destination. Open the field guide to compare buildings with their reference photographs.
+Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church, or choose a destination on the map.
 
 ## Controls
 
 | Action | Desktop |
 | --- | --- |
-| Walk and strafe | W, A, S, D |
+| Move and strafe | W, A, S, D |
 | Turn or walk | Arrow keys |
 | Look around | Click and drag |
-| Run | Hold Shift while walking |
-| Switch between walking and web swinging | F |
-| Shoot a web at a building | Hold Space or the right mouse button |
-| Release the web and coast | Let go |
-| Open the map or field guide | M or G |
-| Return to the title | Esc |
+| Walk, run, fly, web swing | 1, 2, 3, 4 |
+| Run while walking | Hold Shift |
+| Toggle flight or swinging | V or F |
+| Fly up and down | E or Space, Q or Ctrl |
+| Attach a web, then coast | Hold Space or right mouse, then release |
+| First or third person | C |
+| Hide or show controls | P |
+| Map or field guide | M or G |
+| Close a panel or return to title | Esc |
 
-On a touchscreen, drag to look around and use the directional pad to move. Tap the web icon to switch modes and hold the Web button to swing.
+On a touchscreen, put your left thumb anywhere on the left half of the scene and drag to move. Use your right thumb to look. Open **Movement & camera** to select a mode, adjust its speed, switch camera, or change between daylight and dusk. Flight and web swinging have separate touch buttons.
 
-## Campus data
+The minimap opens the full map. Tap open ground to teleport, drag to pan, or pinch to zoom. A building tap looks for a clear landing nearby. **Aerial** displays the 2025 MassGIS photograph. **Street photos** shows geolocated camera points. Open a photograph, browse the street, and select **Stand here** to face the recorded direction. **Copy location link** shares your position and viewing angle.
 
-The local scene uses Cambridge roof surveys, street and path polygons, MassGIS aerial imagery, mapped lawn panels and an inventory of tree locations. Exterior reconstructions combine photographs, custom geometry and architectural drawings. The extent of photographic coverage varies by elevation. The [field guide](https://dev1niscool.github.io/harvard-simulator/?guide=Harvard%20Lampoon%20Castle), [architectural records](research/) and [credits](https://dev1niscool.github.io/harvard-simulator/credits.html) identify the sources. Coordinate checks cover all 12 undergraduate Houses and 17 first-year residences. The corridor audit includes 235 individually matched address photographs and 358 registered aerial roof views. The field guide links verified Street View cameras for Kirkland and the Lampoon.
+**Player settings** saves your tag, outfit, field of view and sensitivity on this device. **Explore together** creates an invite-only room for the host and up to six guests. Players explicitly join before sharing their pose and outfit. Room data is encrypted, the invitation key stays in the link fragment, and the host keeps the session open while playing. PeerJS supports a direct connection and the public Eclipse Mosquitto relay supports networks that restrict it. The relay is a best-effort community service. [PeerJS](https://peerjs.com/) · [Eclipse Mosquitto](https://test.mosquitto.org/)
+
+## Campus data and photographs
+
+Cambridge roof surveys, measured footprints, street polygons, MassGIS imagery, OpenStreetMap lawn geometry and the city tree inventory provide the spatial layout. Recessed sashes, porticoes, bays and storefronts use photographs and architectural records. Furnishings and room illumination behind the glass are illustrative. Nearby window geometry streams in as the player approaches.
+
+The field guide covers 17 first-year dorms, 12 undergraduate Houses, and the verified clubhouses. Open a building to compare its reference photos with the modeled exterior. Harvard College's 360° photographs can be examined from inside the guide. The street audit records verified photo matches and the remaining gaps for 358 corridor footprints. Sources include city assessing photographs, GPS-recorded KartaView sequences, Harvard College film, archival footage and the College’s official virtual tour. Captures span several dates. [Field guide](https://dev1niscool.github.io/harvard-simulator/?guide=Matthews%20Hall) · [Photo audit](research/corridor-photo-audit.csv) · [Credits](https://dev1niscool.github.io/harvard-simulator/credits.html)
 
 ## Run locally
 
-Serve the repository with a static HTTP server such as `python3 -m http.server 8000`. Open `http://localhost:8000/` in a WebGL 2 browser. The 3D map works without external API keys. Run `npm test` to verify the dataset, authored starting points and pedestrian routes.
-
-GitHub Pages publishes the site from this repository on pushes to main.
+Serve this repository with a static HTTP server, for example `python3 -m http.server 8765`, and open `http://localhost:8765/` in a WebGL 2 browser. Run `npm test` to check the world, walking routes, camera and map controls, collision geometry, room invitations and photo references. A push to `main` publishes this repository to its own GitHub Pages project site.

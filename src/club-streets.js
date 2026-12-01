@@ -1,4 +1,5 @@
 import {clubhouses} from './club-places.js';
+import {addClubRelief} from './club-relief.js';
 
 // Elevations are registered against the actual vertical triangles in Cambridge's
 // city model. Directions face out from the walls, and horizontal offsets run
@@ -72,10 +73,9 @@ export function addClubhouses(T,scene) {
     pediment(f,u,y,v+.05,width,.41,.46,tint);
   }
   for(const {key,front:f} of clubhouses){
-    const w=f[4],h=f[5],v=.22;
+    const w=f[4],h=f[5];
     if(key==='fly'){
       photo(f,-5.51,3.36,-2.08,5.55,6.72,'fly-left');photo(f,10.62,3.38,-2.1,15.82,6.76,'fly-right');
-      photo(f,0,h*.5,v,w,h,'fly-portico');
       stairs(f,0,w+.22,.07,5,.69);
       for(const u of [-2.39,-.92,.98,2.39])classicalColumn(f,u,.66,.54,6.00,.255,ivory);
       band(f,0,6.96,.29,w+.37,.58,1.04,ivory);dentils(f,0,7.25,.81,w+.40,.30,shade);
@@ -83,15 +83,14 @@ export function addClubhouses(T,scene) {
       band(f,-5.51,6.73,-1.91,5.68,.20,.56,ivory);band(f,10.62,6.77,-1.94,15.95,.20,.56,ivory);
       continue;
     }
-    photo(f,0,h*.5,v,w,h,key);
     if(key==='owl'){
-      for(const u of [-2.34,-1.79,1.49,2.04])classicalColumn(f,u,.26,.58,3.87,.235,ivory);
-      stairs(f,-.15,4.9,.10,2,.28);band(f,-.15,4.40,.41,5.26,.36,1.26,ivory);
+      for(const u of [-2.34,-1.79,1.49,2.04])classicalColumn(f,u,.26,1.01,3.87,.235,ivory);
+      stairs(f,-.15,4.9,.10,2,.28);band(f,-.15,4.40,.68,5.26,.36,1.47,ivory);
       pediment(f,-.53,h-.07,-.10,5.26,1.44,.82,ivory);
       band(f,0,h-.04,.13,w+.23,.25,.61,ivory);dentils(f,0,h-.23,.40,w,.45,shade);
     } else if(key==='fox'){
       for(const u of [-w*.47,-w*.292,w*.26,w*.474])block(f,u,h*.49,.16,.39,h*.98,.40,ivory);
-      hood(f,w*.112,4.35,.33,3.42);band(f,0,h-.01,.17,w+.31,.22,.62,ivory);dentils(f,0,h-.22,.47,w,.42,shade);
+      hood(f,w*.033,3.95,.50,3.20);band(f,0,h-.01,.17,w+.31,.22,.62,ivory);dentils(f,0,h-.22,.47,w,.42,shade);
       for(const u of [-w*.18,w*.045,w*.23])dormer(f,u,h+.05,-.64,1.42,1.03);
     } else if(key==='delphic'){
       // Two brick end pavilions and a separate classical entrance with a railed balcony.
@@ -115,7 +114,7 @@ export function addClubhouses(T,scene) {
     } else if(key==='porcellian'){
       for(const y of [h*.333,h*.94,h*.984])band(f,0,y,.17,w+.17,.16,.47,limestone);
       dentils(f,0,h*.91,.34,w,.29,dark);
-      const door=w*.395;
+      const door=w*.425;
       for(const sign of [-1,1])block(f,door+sign*.73,1.56,.25,.13,3.12,.30,limestone);
       band(f,door,3.13,.24,1.82,.15,.37,limestone);
       band(f,-w*.104,4.59,.32,w*.72,.17,.52,ivory);
@@ -126,7 +125,7 @@ export function addClubhouses(T,scene) {
       stairs(f,centers[0],2.8,.15,3,.46);band(f,centers[0],3.84,.36,2.77,.19,.69,ivory);
       band(f,0,h,.21,w+.26,.22,.68,shade);dentils(f,0,h-.24,.43,w,.38,shade);
     } else if(key==='spee'){
-      for(const u of [-w*.106,w*.135])hood(f,u,h*.39,.33,1.91);
+      for(const u of [-w*.127,w*.084])hood(f,u,3.19,.52,1.90);
       stairs(f,.30,6.4,.12,3,.44);rail(f,-1.5,.46,.86,2,.55);rail(f,2.28,.46,.86,1.83,.55);
       for(const y of [h*.442,h*.83,h-.05])band(f,0,y,.17,w+.20,.13,.44,limestone);
       for(const u of [-.36,-.13,.13,.37])block(f,u*w,h*.93,.25,.67,.34,.12,ivory);
@@ -135,11 +134,10 @@ export function addClubhouses(T,scene) {
       const side=[sx,sz,f[3],-f[2]];
       photo(side,0,3.83,.29,sideWidth,7.66,'hasty-side');
       put(side,gable,0,7.6,-.02,sideWidth,4.60,.36,brick);
-      const door=-w*.105;
+      const door=-w*.008;
       for(const side of [-1,1])block(f,door+side*.92,1.79,.25,.20,3.58,.40,ivory);
       stairs(f,door,2.17,.18,2,.28);band(f,door,3.60,.33,2.29,.19,.57,ivory);
       band(f,0,h-.02,.20,w+.18,.26,.61,shade);dentils(f,0,h-.21,.47,w,.44,shade);
-      for(const frac of [-.36,-.15,.06,.28])dormer(f,frac*w,h+.04,-.64,1.37,1.42);
     } else if(key==='bee'){
       const attic=3.18;
       put(f,gable,0,h,.08,w,attic,.44,0x823e41);
@@ -175,5 +173,6 @@ export function addClubhouses(T,scene) {
     for(let i=0;i<m.length;i++){instanced.setMatrixAt(i,m[i]);instanced.setColorAt(i,c[i]);}
     instanced.castShadow=true;instanced.receiveShadow=true;instanced.computeBoundingSphere();root.add(instanced);
   }
+  addClubRelief(T,root);
   scene.add(root);return root;
 }

@@ -1,0 +1,152 @@
+[
+  {
+    "places": [
+      "Widener Library"
+    ],
+    "photo": "assets/references/college-film/film-0-63.webp",
+    "source": "https://college.harvard.edu/",
+    "video": "https://college.harvard.edu/sites/default/files/2024-03/Webpage%20Landing%20Cut%20%28Homepage%20-%20Curiosity%29_v2.mp4",
+    "seconds": 0.63,
+    "credit": "Harvard College Admissions",
+    "caption": "Students ascend the stepped stone approach toward the columns."
+  },
+  {
+    "places": [
+      "Weeks Footbridge"
+    ],
+    "photo": "assets/references/college-film/film-3-63.webp",
+    "source": "https://college.harvard.edu/",
+    "video": "https://college.harvard.edu/sites/default/files/2024-03/Webpage%20Landing%20Cut%20%28Homepage%20-%20New%20Territory%29_v1.mp4",
+    "seconds": 0.63,
+    "credit": "Harvard College Admissions",
+    "caption": "The curving footbridge approach, cast posts and globe lamps as seen above the Charles."
+  },
+  {
+    "places": [
+      "Memorial Church",
+      "Harvard Yard"
+    ],
+    "photo": "assets/references/college-film/film-4-63.webp",
+    "source": "https://college.harvard.edu/",
+    "video": "https://college.harvard.edu/sites/default/files/2024-03/Webpage%20Landing%20Cut%20%28Homepage%20-%20Affordable%29_v1.mp4",
+    "seconds": 0.63,
+    "credit": "Harvard College Admissions",
+    "caption": "The church steeple rises above the Yard canopy."
+  },
+  {
+    "places": [
+      "Memorial Hall",
+      "Memorial Church"
+    ],
+    "photo": "assets/references/college-film/film-5-54.webp",
+    "source": "https://college.harvard.edu/admissions",
+    "video": "https://college.harvard.edu/sites/default/files/2024-04/Webpage%20Landing%20Cut%20%28Admissions%20Overview%29_v2.mp4",
+    "seconds": 0.54,
+    "credit": "Harvard College Admissions",
+    "caption": "An aerial frame aligns the striped Memorial Hall tower and the distant church steeple."
+  },
+  {
+    "places": [
+      "Lowell House"
+    ],
+    "photo": "assets/references/college-film/film-5-1344.webp",
+    "source": "https://college.harvard.edu/admissions",
+    "video": "https://college.harvard.edu/sites/default/files/2024-04/Webpage%20Landing%20Cut%20%28Admissions%20Overview%29_v2.mp4",
+    "seconds": 13.44,
+    "credit": "Harvard College Admissions",
+    "caption": "From above the courtyard, the bell tower sits at a wing junction with the rooftops of Cambridge beyond."
+  },
+  {
+    "places": [
+      "Lowell House"
+    ],
+    "photo": "assets/references/college-film/film-8-268.webp",
+    "source": "https://college.harvard.edu/admissions/why-harvard",
+    "video": "https://college.harvard.edu/sites/default/files/2024-04/Webpage%20Landing%20Cut%20%28Why%20Harvard%29_v3.mp4",
+    "seconds": 2.68,
+    "credit": "Harvard College Admissions",
+    "caption": "Close aerial view of the blue bell tower dome, white arcade and surrounding courtyard roofs."
+  },
+  {
+    "places": [
+      "Eliot House"
+    ],
+    "photo": "assets/references/college-film/film-9-63.webp",
+    "source": "https://college.harvard.edu/life-at-harvard/residential-life",
+    "video": "https://college.harvard.edu/sites/default/files/2024-04/Webpage%20Landing%20Cut%20%28Residential%20Life%29_v2.mp4",
+    "seconds": 0.63,
+    "credit": "Harvard College Admissions",
+    "caption": "The Eliot clock tower, chimneys and layered roofs against the river."
+  },
+  {
+    "places": [
+      "Pforzheimer House"
+    ],
+    "photo": "assets/references/college-film/film-10-58.webp",
+    "source": "https://college.harvard.edu/admissions/why-harvard/residential-life",
+    "video": "https://college.harvard.edu/sites/default/files/2025-07/reslifevideo_0.mp4",
+    "seconds": 0.58,
+    "credit": "Harvard College Admissions",
+    "caption": "The official residential tour identifies Pforzheimer House on screen, with the full front elevation, clock tower and trees visible from the Quad."
+  },
+  {
+    "places": [
+      "Annenberg Hall",
+      "Memorial Hall"
+    ],
+    "photo": "assets/references/college-film/film-11-746.webp",
+    "source": "https://college.harvard.edu/admissions/why-harvard/residential-life",
+    "video": "https://college.harvard.edu/sites/default/files/2021-02/community_001.mp4",
+    "seconds": 7.46,
+    "credit": "Harvard College Admissions",
+    "caption": "The camera moves beneath the timber roof and clustered hanging lamps in the dining hall."
+  },
+  {
+    "places": [
+      "Widener Library"
+    ],
+    "photo": "assets/references/college-film/film-16-269.webp",
+    "source": "https://college.harvard.edu/academics",
+    "video": "https://college.harvard.edu/sites/default/files/2024-04/Webpage%20Landing%20Cut%20%28Academics%29_v1.mp4",
+    "seconds": 2.69,
+    "credit": "Harvard College Admissions",
+    "caption": "Oblique ground-level view of the flight of steps and the main portico."
+  },
+  {
+    "places": [
+      "Widener Library"
+    ],
+    "photo": "assets/references/college-film/film-19-912.webp",
+    "source": "https://college.harvard.edu/about",
+    "video": "https://college.harvard.edu/sites/default/files/2024-04/Webpage%20Landing%20Cut%20%28About%20Overview%29_v2.mp4",
+    "seconds": 9.12,
+    "credit": "Harvard College Admissions",
+    "caption": "The upper aerial camera shows column spacing, stair joints, flanking cheeks and paving from above."
+  },
+  {
+    "places": [
+      "Pforzheimer House",
+      "Cabot House",
+      "Currier House"
+    ],
+    "photo": "assets/references/college-film/film-20-823.webp",
+    "source": "https://college.harvard.edu/about",
+    "video": "https://college.harvard.edu/sites/default/files/2021-06/environment_001.mp4",
+    "seconds": 8.23,
+    "credit": "Harvard College Admissions",
+    "caption": "A moving ground-level panorama of the Quad lawn and the houses along its edge."
+  },
+  {
+    "places": [
+      "Pforzheimer House",
+      "Cabot House",
+      "Currier House"
+    ],
+    "photo": "assets/references/college-film/film-20-4483.webp",
+    "source": "https://college.harvard.edu/about",
+    "video": "https://college.harvard.edu/sites/default/files/2021-06/environment_001.mp4",
+    "seconds": 44.83,
+    "credit": "Harvard College Admissions",
+    "caption": "The continuation of the Quad pan shows the opposite end of the lawn and the turn in the residential wings."
+  }
+]

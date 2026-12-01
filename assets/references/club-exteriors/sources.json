@@ -1,0 +1,198 @@
+[
+  {
+    "id": "club-owl",
+    "name": "The Owl Club",
+    "photo": "assets/references/club-exteriors/owl-gallery.webp",
+    "source": "https://www.thecrimson.com/article/2022/11/10/final-club-origins/",
+    "original": "https://thumbnails.thecrimson.com/photos/2022/11/02/003827_1359142.JPG.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Marina Qu / The Harvard Crimson",
+    "caption": "Holyoke Street. Paired porch columns stand below the Palladian window. The oblique view shows the projecting cornice, rusticated vertical brick strips and keyed window heads.",
+    "architectural_use": "Used to rectify the main facade and align the porch, window jambs and brickwork."
+  },
+  {
+    "id": "club-fox",
+    "name": "The Fox Club",
+    "photo": "assets/references/club-exteriors/fox-gallery.webp",
+    "source": "https://www.thecrimson.com/article/2022/11/10/final-club-origins/",
+    "original": "https://thumbnails.thecrimson.com/photos/2022/11/02/003912_1359143.JPG.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Marina Qu / The Harvard Crimson",
+    "caption": "A leafed street tree partly covers the pale JFK Street facade. The dark louvered shutters and white pedimented entry remain visible.",
+    "architectural_use": "Window casing depths, shutter rails and door surround."
+  },
+  {
+    "id": "club-delphic",
+    "name": "The Delphic Club",
+    "photo": "assets/references/club-exteriors/delphic-press0.webp",
+    "source": "https://www.thecrimson.com/article/2017/4/19/delphic-club-punch-event/",
+    "original": "https://thumbnails.thecrimson.com/photos/2016/05/25/233537_1316010.jpg.2000x1333_q95_crop-smart_upscale.jpg",
+    "credit": "Thomas W. Franck / The Harvard Crimson",
+    "caption": "Linden Street entrance. Paired limestone shafts carry the balcony, which returns to the wall at each end. Brick pavilions flank the narrow entrance.",
+    "architectural_use": "Pavilion projection and end reveals, railed balcony returns and layered stone bands."
+  },
+  {
+    "id": "club-delphic",
+    "name": "The Delphic Club",
+    "photo": "assets/references/club-exteriors/delphic-press2.webp",
+    "source": "https://www.thecrimson.com/article/2011/2/3/snow-staff-line-shoes/",
+    "original": "https://media.thecrimson.com/photos/2011/02/02/231308_1245162.jpg",
+    "credit": "Gregory B. Johnston / The Harvard Crimson",
+    "caption": "A snowy winter view of the central portico and the pavilion beside it.",
+    "architectural_use": "Checks the projection of the columned entrance from the opposite approach."
+  },
+  {
+    "id": "club-ad",
+    "name": "The A.D. Club",
+    "photo": "assets/references/club-exteriors/ad-gallery.webp",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "original": "https://thumbnails.thecrimson.com/photos/2020/02/05/210950_1342291.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Andrew W.D. Aoyama / The Harvard Crimson",
+    "caption": "The A.D. Club at twilight, seen around the Massachusetts Avenue and Plympton Street corner.",
+    "architectural_use": "Registers the street-level rustication and division between bank windows and side entrance."
+  },
+  {
+    "id": "club-ad",
+    "name": "The A.D. Club",
+    "photo": "assets/references/club-exteriors/ad-galleryold.webp",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "original": "https://thumbnails.thecrimson.com/photos/2020/02/04/220235_1342254.jpg.1050x1500_q95_crop-smart_upscale.jpg",
+    "credit": "Courtesy of the Cambridge Historical Commission Archives",
+    "caption": "The Cambridge Historical Commission’s 1968 corner photograph shows the rusticated base, carved bay, deep cornice and side of the building.",
+    "architectural_use": "Checks projection and upper-floor spacing across dates."
+  },
+  {
+    "id": "club-porcellian",
+    "name": "The Porcellian Club",
+    "photo": "assets/references/club-exteriors/por-cons-000.webp",
+    "source": "https://abbotbuilding.com/wp-content/uploads/2022/04/Abbot-Porcellian-Club.pdf",
+    "original": "https://abbotbuilding.com/wp-content/uploads/2022/04/Abbot-Porcellian-Club.pdf",
+    "credit": "Abbot Building Restoration Company",
+    "caption": "The masonry contractor’s photograph shows the Massachusetts Avenue shopfront and separate club portal after its 2021 work.",
+    "architectural_use": "Documents the wood, brick, slate and metal exterior and the doorway beneath the narrow end bay.",
+    "walking_tour": "https://voicemap.me/tour/cambridge-massachusetts/the-harvard-university-tour-leaders-legacies-and-landmarks/sites/porcellian-gate"
+  },
+  {
+    "id": "club-fly",
+    "name": "The Fly Club",
+    "photo": "assets/references/club-exteriors/fly-gallery.webp",
+    "source": "https://www.thecrimson.com/article/2022/11/10/final-club-origins/",
+    "original": "https://thumbnails.thecrimson.com/photos/2022/11/02/003703_1359141.JPG.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Marina Qu / The Harvard Crimson",
+    "caption": "Holyoke Place. Four free-standing columns cast shadows on the inset door wall. The stair rail turns across the landing.",
+    "architectural_use": "Evidence for opening the municipal portico mass, positioning its roof soffit, landing and return rails."
+  },
+  {
+    "id": "club-fly",
+    "name": "The Fly Club",
+    "photo": "assets/references/club-exteriors/fly-press0.webp",
+    "source": "https://www.thecrimson.com/flyby/article/2013/10/2/final-club-demographics/",
+    "original": "https://thumbnails.thecrimson.com/photos/2013/09/29/195431_1289730.jpg.2000x1328_q95_crop-smart_upscale.jpg",
+    "credit": "The Harvard Crimson",
+    "caption": "A straight-on view across Holyoke Place separates the four shafts from the doorway and upper light behind them.",
+    "architectural_use": "Photograph sampled for the recessed rear door wall of the reconstructed portico."
+  },
+  {
+    "id": "club-phoenix",
+    "name": "The Phoenix S.K. Club",
+    "photo": "assets/references/club-exteriors/phoenix-press1.webp",
+    "source": "https://www.thecrimson.com/article/2018/9/25/cultural-frats-sanctions-unaffected/",
+    "original": "https://thumbnails.thecrimson.com/photos/2017/10/17/225438_1325049.jpg.2000x1333_q95_crop-smart_upscale.jpg",
+    "credit": "Lu Shao / The Harvard Crimson",
+    "caption": "Mount Auburn Street. Four round-headed windows, three projecting balcony rails, tall end chimneys and four roof dormers line the street facade.",
+    "architectural_use": "Rectified main frontage, curved window reveals, balcony ends, door crest and roof chimneys."
+  },
+  {
+    "id": "club-phoenix",
+    "name": "The Phoenix S.K. Club",
+    "photo": "assets/references/club-exteriors/phoenix-press0.webp",
+    "source": "https://www.thecrimson.com/image/2018/5/11/-the-p-s-k-club/",
+    "original": "https://thumbnails.thecrimson.com/photos/2018/05/10/210901_1330769.jpg.2000x1331_q95_crop-smart_upscale.jpg",
+    "credit": "The Harvard Crimson",
+    "caption": "A darker close view of the entrance and neighboring arched balcony windows.",
+    "architectural_use": "Checks the dark central ornament in the broken scroll-shaped doorway crest."
+  },
+  {
+    "id": "club-spee",
+    "name": "The Spee Club",
+    "photo": "assets/references/club-exteriors/spee-gallery.webp",
+    "source": "https://www.thecrimson.com/article/2022/11/10/final-club-origins/",
+    "original": "https://thumbnails.thecrimson.com/photos/2022/11/02/004029_1359144.JPG.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Marina Qu / The Harvard Crimson",
+    "caption": "The Spee’s upper rectangular windows and small pale roundels sit above two separate pedimented entries and arched ground-floor brickwork.",
+    "architectural_use": "Door depth, paired tympana, parapet and iron stair returns."
+  },
+  {
+    "id": "club-spee",
+    "name": "The Spee Club",
+    "photo": "assets/references/club-exteriors/spee-press2.webp",
+    "source": "https://www.thecrimson.com/article/2017/12/6/sanctions-explainer-v2/",
+    "original": "https://thumbnails.thecrimson.com/photos/2017/10/17/225622_1325050.jpg.2000x1333_q95_crop-smart_upscale.jpg",
+    "credit": "Lu Shao / The Harvard Crimson",
+    "caption": "A frontal view distinguishes the two entrances, upper lintels and contrasting parapet blocks.",
+    "architectural_use": "Checks doorway spacing and stone-disc placement."
+  },
+  {
+    "id": "club-hasty",
+    "name": "Hasty Pudding Institute",
+    "photo": "assets/references/club-exteriors/hasty-move.webp",
+    "source": "https://www.thecrimson.com/article/2018/9/19/hasty-pudding-clubhouse/",
+    "original": "https://thumbnails.thecrimson.com/photos/2018/09/18/220410_1332159.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Chloe I. Yu / The Harvard Crimson",
+    "caption": "45 Dunster Street after the Hasty Pudding Institute moved in. Five slate dormers, a curved door hood and maroon shop awnings are visible from the corner.",
+    "architectural_use": "Registers each roof dormer to its measured survey position and the awnings to two elevations."
+  },
+  {
+    "id": "club-hasty",
+    "name": "Hasty Pudding Institute",
+    "photo": "assets/references/club-exteriors/hasty-press.webp",
+    "source": "https://www.thecrimson.com/image/2017/1/25/oak-club/",
+    "original": "https://thumbnails.thecrimson.com/photos/2017/01/24/232827_1319876.jpg.1500x997_q95_crop-smart_upscale.jpg",
+    "credit": "The Harvard Crimson",
+    "caption": "Street-level detail at 45 Dunster, photographed when the Bee occupied the building. The curved hood projects above fluted door jambs.",
+    "architectural_use": "Independent close-up of the molded arch, recessed door and brackets."
+  },
+  {
+    "id": "club-bee",
+    "name": "The Bee Club",
+    "photo": "assets/references/club-exteriors/bee-news0.webp",
+    "source": "https://www.thecrimson.com/article/2021/9/24/bee-purchases-cafe-pamplona/",
+    "original": "https://thumbnails.thecrimson.com/photos/2021/09/24/014458_1351579.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Aiyana G. White / The Harvard Crimson",
+    "caption": "The 12 Bow Street building in 2021. White shutters, a gabled red clapboard front, the raised doorway and a basement window identify the former Café Pamplona.",
+    "architectural_use": "Registers paired shutters, projecting door cornice, gable trim and the side returns of the entry stair rails."
+  },
+  {
+    "id": "club-sab",
+    "name": "The Sab Club",
+    "photo": "assets/references/club-exteriors/sab-press0.webp",
+    "source": "https://www.thecrimson.com/article/2026/7/24/kong-mountain-tea-harvard-square/",
+    "original": "https://thumbnails.thecrimson.com/photos/2026/07/09/235129_1387179.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+    "credit": "Lena M. Aloise / The Harvard Crimson",
+    "caption": "An oblique view of the Massachusetts Avenue row, looking past the tea storefront at 1132 toward the adjoining brownstone at 1130. The foreground bay belongs to 1132.",
+    "architectural_use": "Confirms the continuous row’s angled timber bays, paneled aprons and descending stair railings. The separate 1130 photograph establishes the clubhouse itself.",
+    "address_check": "https://www.kongmountaintea.com/tea-space"
+  },
+  {
+    "id": "club-sab",
+    "name": "The Sab Club",
+    "photo": "assets/references/clubs/sab-additional.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1130-MassAve.jpg",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/1130-MassAve.jpg/250px-1130-MassAve.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "credit": "ANYC12",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "The 2024 view locates the Sab Club at 1130 Massachusetts Avenue.",
+    "architectural_use": "Checks the specific projecting bay and carved timber surrounds within the continuous terrace."
+  },
+  {
+    "id": "club-porcellian",
+    "name": "The Porcellian Club",
+    "photo": "assets/references/clubs/porcellian-additional.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1324_Massachusetts_Ave_Cambridge_MA.jpg",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/1324_Massachusetts_Ave_Cambridge_MA.jpg/250px-1324_Massachusetts_Ave_Cambridge_MA.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20090514012302",
+    "credit": "Tim Pierce",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "caption": "The separate club doorway at 1324 Massachusetts Avenue.",
+    "architectural_use": "A detail crop of the entrance keystone is used in the model."
+  }
+]

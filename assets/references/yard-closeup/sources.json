@@ -1,0 +1,51 @@
+[
+  {
+    "id": "widener-library",
+    "name": "Widener Library",
+    "photo": "assets/references/yard-closeup/widener-landing.webp",
+    "source": "https://library.harvard.edu/libraries/widener/about",
+    "original": "https://library.harvard.edu/sites/default/files/styles/media_embed_center_1170/public/6_12_24_libraries_scott_murry-4_0.jpeg?itok=SYd65izO",
+    "caption": "The top landing meets twelve pale shafts with carved capitals beneath the full-width inscription.",
+    "credit": "Scott Murry / Harvard Library"
+  },
+  {
+    "id": "memorial-church",
+    "name": "Memorial Church",
+    "photo": "assets/references/yard-closeup/church-entry.webp",
+    "source": "https://www.faainc.com/project/harvard-memorial-church",
+    "original": "https://cdn.prod.website-files.com/5db85faa1251c46219e9721a/5e8e421d522c850fd26dbd44_DSC_1877.jpg",
+    "caption": "The blue double doors and semicircular fanlight sit behind four columns. Arched window openings flank the doors.",
+    "credit": "Finegold Alexander Architects"
+  },
+  {
+    "id": "memorial-church",
+    "name": "Memorial Church",
+    "photo": "assets/references/yard-closeup/church-door.webp",
+    "source": "https://memorialchurch.harvard.edu/visit",
+    "original": "https://memorialchurch.harvard.edu/sites/g/files/omnuum7126/files/styles/hwp_1_1__800x800/public/thememorialchurch/files/banner_visit.png?itok=RK5PIyjv",
+    "caption": "Raised panels, brass door hardware and a radial fanlight are visible between the portico columns.",
+    "credit": "The Memorial Church, Harvard University"
+  },
+  {
+    "id": "memorial-church",
+    "name": "Memorial Church",
+    "photo": "assets/references/yard-closeup/church-daylight-door.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Memorial_Church_door,_Harvard_Yard,_Cambridge,_Massachusetts,_US_(PPL3-Altered)_julesvernex2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Memorial_Church_door%2C_Harvard_Yard%2C_Cambridge%2C_Massachusetts%2C_US_%28PPL3-Altered%29_julesvernex2.jpg",
+    "caption": "The daylight view shows recessed blue door panels, a reflected fanlight and the rounded, stepped stone hood with a central carved keystone.",
+    "credit": "Jules Verne Times Two / CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Downsampled, converted to WebP. Crops and rectification used for the matching 3D architectural materials, under the same license."
+  },
+  {
+    "id": "widener-library",
+    "name": "Widener Library",
+    "photo": "assets/references/yard-closeup/widener-granite-cheek.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Widener_Library_steps,_Harvard_Yard,_Cambridge,_Massachusetts,_US_(PPL3-Altered)_julesvernex2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/31/Widener_Library_steps%2C_Harvard_Yard%2C_Cambridge%2C_Massachusetts%2C_US_%28PPL3-Altered%29_julesvernex2.jpg",
+    "caption": "The broad entrance stair runs alongside a solid sloping stone wall with a projecting coping and horizontal limestone courses.",
+    "credit": "Jules Verne Times Two / CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Downsampled, converted to WebP. Crops and rectification used for the matching 3D architectural materials, under the same license."
+  }
+]

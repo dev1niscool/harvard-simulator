@@ -12,7 +12,7 @@ const profiles = {
   '349-1': ['hurlbut', 16.2, 3.25, 'hurlbut', [[21,.54],[201,.50]]],
   '318-11': ['lionel', 7.25, 2.93, 'pilaster', [[103,.19],[103,.78]]],
   '318-18': ['massachusetts', 9.9, 2.66, 'pilaster', [[13,.23],[13,.75],[193,.24],[193,.75]]],
-  '318-21': ['matthews', 16.2, 3.18, 'gothic', [[103,.22],[103,.79],[283,.5]]],
+  '318-21': ['matthews', 16.2, 3.18, 'gothic', [[103,.22],[103,.79]]],
   '318-5': ['mower', 8.8, 3.12, 'pediment', [[104,.21],[104,.78]]],
   '349-2': ['pennypacker', 14.3, 2.62, 'pennypacker', [[200,.5]]],
   '318-7': ['stoughton', 12.6, 2.72, 'pilaster', [[103,.22],[103,.51],[103,.80]]],
@@ -31,7 +31,8 @@ export function dormWallProfile(building) {
   const p=profiles[building.id];
   if (!p) return null;
   const spans=new Map();
-  return {material:'../dorms/'+p[0], height:p[1], uv(point, tx, tz) {
+  const courtyard=building.id==='318-21'?matthewsCourtyardWall(building.ring):null;
+  return {material:'../dorms/'+p[0], height:p[1], courtyard, uv(point, tx, tz) {
     const key=Math.round(Math.atan2(tz,tx)*90);
     let range=spans.get(key);
     if (!range) {
@@ -60,14 +61,14 @@ function groundWalls(values) {
   return walls;
 }
 
-function entranceFrame(walls,ring,angle,fraction) {
+function entranceFrame(walls,ring,angle,fraction,minimumAlignment=.90) {
   const heading=angle*Math.PI/180;
   const vx=Math.sin(heading),vz=-Math.cos(heading),ux=Math.cos(heading),uz=Math.sin(heading);
   const along=ring.map(([x,z])=>x*ux+z*uz);
   const u=Math.min(...along)+(Math.max(...along)-Math.min(...along))*fraction;
   let best;
   for(const wall of walls) {
-    const dot=wall.nx*vx+wall.nz*vz;if(dot<.90)continue;
+    const dot=wall.nx*vx+wall.nz*vz;if(dot<minimumAlignment)continue;
     const us=wall.corners.map(p=>p[0]*ux+p[2]*uz);
     if(u<Math.min(...us)-.05||u>Math.max(...us)+.05)continue;
     const a=wall.corners[0];
@@ -104,13 +105,23 @@ function drawPolygon(builder,material,color,points,uv) {
 
 // A survey triangle can run from the slab to the ridge. Split at the eaves
 // so the stories stay level and the brick gable above them remains separate.
+function matthewsCourtyardWall(ring) {
+  const a=283*Math.PI/180, ux=Math.cos(a),uz=Math.sin(a), nx=Math.sin(a),nz=-Math.cos(a);
+  const sizes=ring.map(([x,z])=>x*ux+z*uz),low=Math.min(...sizes),span=Math.max(...sizes)-low;
+  return {material:'../dorms/matthews-courtyard',uv:p=>[1-(p[0]*ux+p[2]*uz-low)/span,p[1]/16.2],faces([a,b,c]){
+    const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],ex=c[0]-a[0],ey=c[1]-a[1],ez=c[2]-a[2];
+    const x=dy*ez-dz*ey,z=dx*ey-dy*ex;
+    return x*nx+z*nz>Math.hypot(x,z)*.94;
+  }};
+}
 export function drawDormWall(builder,profile,points,tx,tz) {
-  const uv=p=>profile.uv(p,tx,tz);
+  const wall=profile.courtyard?.faces(points)?profile.courtyard:profile;
+  const uv=p=>wall.uv(p,tx,tz);
   if(Math.max(...points.map(p=>p[1]))<=profile.height+.025){
-    drawPolygon(builder,profile.material,0xffffff,points,uv);
+    drawPolygon(builder,wall.material,0xffffff,points,uv);
     return;
   }
-  drawPolygon(builder,profile.material,0xffffff,clipHeight(points,profile.height,false),uv);
+  drawPolygon(builder,wall.material,0xffffff,clipHeight(points,profile.height,false),uv);
   drawPolygon(builder,'brick',0xb48e7d,clipHeight(points,profile.height,true),p=>[(p[0]*tx+p[2]*tz)/9,p[1]/7]);
 }
 
@@ -287,10 +298,82 @@ function masonryBands(B,mesh,heights,color) {
     }
   }
 }
+// The tour faces east across the lawn between Straus and Matthews, toward
+// two Gothic porches flanking separate pierced-brick terrace walls.
+function matthewsCourt(B,building,walls) {
+  const F=entranceFrame(walls,building.ring,283,.5);if(!F)return;
+  for(const sign of [-1,1]) {
+    const door=entranceFrame(walls,building.ring,283,.5+sign*.242);
+    if(door){
+      const y=.80,spring=3.50,depth=2.38;
+      box(B,door,0,.02,1.2,3.9,y,2.40,C.stone);
+      stairs(B,door,4.15,6,.134,depth);
+      paneledDoor(B,door,0,y,.16,1.72,2.58,C.dark);
+      for(const side of [-1,1]){
+        for(const v of [.46,2.10]){
+          box(B,door,side*1.50,y,v,.44,spring-y,.50,C.red);
+          for(const yy of [.88,1.63,2.63,3.32])box(B,door,side*1.50,yy,v,.49,.15,.55,C.shade);
+        }
+        const sideFrame=(u,h,v)=>door(side*(1.5+v),h,1.29+u);
+        archBand(B,sideFrame,0,spring,.23,.57,.78,.18,.38,C.stone,true);
+        gable(B,sideFrame,0,spring+.76,.05,1.96,.69,.43,C.red);
+      }
+      archBand(B,door,0,spring,depth,1.31,1.49,.27,.26,C.stone,true);
+      for(const s of [-1,1]){
+        const roof=(x,v)=>door(s*x,6.08-1.15*x,v);
+        const springEdge=(x,v)=>{
+          const t=Math.min(1,x/1.58),arc=(1-t)*.42+Math.sqrt(1-t*t)*.58;
+          return door(s*x,spring+1.76*arc,v);
+        };
+        for(let k=0;k<12;k++){
+          const x=1.86*k/12,xx=1.86*(k+1)/12;
+          B.quad('solid',C.red,roof(x,depth-.055),roof(xx,depth-.055),springEdge(xx,depth-.055),springEdge(x,depth-.055));
+        }
+        B.quad('solid',0x756e61,roof(0,depth+.03),roof(1.93,depth+.03),roof(1.93,.06),roof(0,.06));
+        moulding(B,door,s*1.93,3.86,0,6.08,depth+.046,.17,C.shade);
+        box(B,door,s*1.78,.25,3.75,.18,.28,.79,C.shade);
+        box(B,door,s*1.77,.44,4.09,.05,.47,.05,C.iron);
+        box(B,door,s*1.77,1.04,2.39,.05,.61,.05,C.iron);
+        const p=door(s*1.77,.91,4.10),q=door(s*1.77,1.65,2.41);
+        B.quad('solid',C.iron,p,q,[q[0],q[1]+.047,q[2]],[p[0],p[1]+.047,p[2]]);
+      }
+      box(B,door,0,6.05,depth-.2,.24,.30,.28,C.shade);
+    }
+    const center=sign*6.89,width=9.10,depth=2.42;
+    box(B,F,center,.03,1.31,width, .82,2.60,C.red);
+    box(B,F,center,.62,depth,width,.15,.47,C.shade);
+    box(B,F,center,.84,depth,width,.14,.42,C.stone);
+    for(let j=0;j<=16;j++){
+      const u=center-width*.5+.15+j*(width-.30)/16;
+      box(B,F,u,.96,depth,.185,.43,.33,C.red);
+      box(B,F,u,1.29,depth,.30,.13,.33,C.red);
+    }
+    box(B,F,center,1.43,depth,width+.10,.16,.47,C.shade);
+    for(const tip of [-1,1])box(B,F,center+tip*width/2,.02,depth,.36,1.55,.47,C.red);
+    const bay=entranceFrame(walls,building.ring,283,.5+sign*.114);
+    if(bay){
+      gableDetails(B,bay,'matthews');
+      for(const y of [8.32,12.04]){
+        box(B,bay,0,y,.40,3.64,.26,.90,C.shade);
+        for(let k=0;k<=10;k++)box(B,bay,-1.68+k*.336,y+.25,.81,.046,.55,.052,C.iron);
+        box(B,bay,0,y+.79,.81,3.47,.045,.061,C.iron);
+      }
+    }
+  }
+  // Three pale, thin steel chairs sit on the lawn in the official tour view.
+  for(const [u,v,angle] of [[1.21,7.56,-.46],[-.16,7.1,.02],[-1.52,7.56,.49]]){
+    const frame=(x,y,z)=>F(u+x*Math.cos(angle)-z*Math.sin(angle),y,v+x*Math.sin(angle)+z*Math.cos(angle));
+    const paint=0xc1c6a4;
+    for(const x of [-.22,.22])for(const z of [-.19,.19])box(B,frame,x,.0,z,.024,z<0?.89:.44,.028,paint);
+    box(B,frame,0,.43,0,.50,.048,.41,paint);
+    for(const y of [.68,.80])box(B,frame,0,y,-.194,.48,.080,.036,paint);
+  }
+}
 function details(B,building,mesh) {
   const profile=profiles[building.id];if(!profile||!mesh)return;
   const [name, , ,kind,doors]=profile,walls=groundWalls(mesh);
   if(name==='matthews'||name==='weld'){
+    if(name==='matthews')matthewsCourt(B,building,walls);
     masonryBands(B,mesh,name==='matthews'?[.60,3.82,7.75,11.67,15.45]:[.80,3.82,7.72,11.57,15.22],0xba9d83);
     for(const frac of name==='matthews'?[.37,.59]:[.25,.70]){
       const F=entranceFrame(walls,building.ring,103,frac);if(F)gableDetails(B,F,name);
