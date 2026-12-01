@@ -27,10 +27,13 @@ jobs:
           cp -R index.html credits.html style.css game.css walks.css src assets vendor research _site/
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
       - name: Publish
         id: publish
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify the published release
         env:
           SITE_URL: ${{ steps.publish.outputs.page_url }}

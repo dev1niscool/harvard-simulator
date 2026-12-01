@@ -12,9 +12,33 @@ async function checkControls() {
     const page = await browser.newPage({
       isMobile: true, hasTouch: true, viewport: {width: 400, height: 720}
     });
-    await page.goto(process.env.TEST_URL || 'http://127.0.0.1:8765/');
-    await page.locator('.play-game').tap();
-    await page.waitForFunction(() => document.querySelector('#home').hidden, null, {timeout: 120000});
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => {if (message.type() === 'error') errors.push(message.text())});
+    page.on('requestfailed', request => errors.push(`${request.url()} ${request.failure()?.errorText}`));
+    page.on('response', response => {if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`)});
+    let releaseModule;
+    const delayedModule = new Promise(resolve => {releaseModule = resolve});
+    await page.route('**/src/app.js', async route => {await delayedModule; await route.continue()});
+    await page.goto(process.env.TEST_URL || 'http://127.0.0.1:8765/', {waitUntil: 'commit'});
+    try {
+      await page.locator('.play-game').tap();
+      await page.locator('#boot-progress').waitFor({state: 'visible', timeout: 5000});
+    } finally {
+      releaseModule();
+    }
+    try {
+      await page.waitForFunction(() => document.querySelector('#home').hidden, null, {timeout: 120000});
+    } catch (error) {
+      const status = await page.evaluate(() => ({
+        walkHidden: document.querySelector('#walk').hidden,
+        booting: document.querySelector('#walk').classList.contains('booting'),
+        progress: document.querySelector('#boot-bar').value,
+        label: document.querySelector('#boot-label').textContent,
+        scene: document.querySelector('#load').textContent
+      }));
+      throw Error(`The first tap did not reach the campus. ${JSON.stringify(status)}\n${errors.slice(-15).join('\n')}\n${error.message}`);
+    }
     await page.locator('#mode-toggle').tap();
     // Both events occur in one frame, before the browser queues a native close event.
     const result = await page.evaluate(() => {
@@ -29,7 +53,7 @@ async function checkControls() {
     await page.locator('[data-lift="1"]').waitFor({state: 'visible'});
     const pressed = await page.locator('[data-quick-mode=fly]').getAttribute('aria-pressed');
     assert.equal(pressed, 'true');
-    console.log('Verified immediate movement input after a dialog and the one-tap mobile flight control.');
+    console.log('Verified a first tap during module loading, immediate movement input after a dialog and the one-tap mobile flight control.');
   } finally {
     await browser.close();
   }

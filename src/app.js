@@ -284,6 +284,15 @@ else if(params.has('walk'))tours.show(params.get('walk'));
 
 sharedSpot=readLocation(params.has('spot')?params:new URLSearchParams(location.hash.slice(1)));
 if(sharedSpot){const data=await world();const [w,n,e,s]=data.meta.bounds;if(sharedSpot.x<w||sharedSpot.x>e||sharedSpot.z<n||sharedSpot.z>s)sharedSpot=null}
-if(sharedSpot)document.querySelector('.play-game').title='Play from the shared location';
+const playButton=$('.play-game');
+if(sharedSpot)playButton.title='Play from the shared location';
+const pendingPlay=playButton.dataset.pendingPlay==='true';
+const autoPlay=params.get('play')==='1'&&(requested||sharedSpot);
+playButton.onclick=null;
+if(pendingPlay){
+  delete playButton.dataset.pendingPlay;
+  $('#start-actions').hidden=false;
+  $('#boot-progress').hidden=true;
+}
 if(room.invitation&&!params.get('guide'))groupRoom();
-else if(params.get('play')==='1'&&(requested||sharedSpot)&&!panel.open)$('.play-game').click();
+else if((pendingPlay||autoPlay)&&!panel.open)playButton.click();
