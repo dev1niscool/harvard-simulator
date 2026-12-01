@@ -61,6 +61,7 @@ async function select(){
     }
     const view=views.find(v=>v.id===id)||views.find(v=>v.id===spec.first);
     collectionMenu.value=key;selector.value=view.id;
+    el('lidar-study').href='lidar.html'+(key==='campus'?'#'+view.id:'');
     el('place').textContent=view.place;el('subject').textContent=view.title;el('detail').textContent=view.caption;
     const photo=new URL(view.photo,new URL('../',location.href)),model=spec.images+'/'+view.id+'.webp';
     showImage('photo',photo,view.title+', reference photograph',token);el('original-image').href=photo;

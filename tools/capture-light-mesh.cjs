@@ -3,6 +3,7 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs');
 const output=process.argv[2];
+const roofs=process.argv.includes('--roofs');
 if(!output)throw Error('Supply an output .bin path');
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',
@@ -15,6 +16,13 @@ if(!output)throw Error('Supply an output .bin path');
     await page.route('**/src/campus-scene.js',route=>route.fulfill({
       contentType:'text/javascript', body:"export {createWalk} from './walk.js';"
     }));
+    if(roofs){
+      for(const [name,binding] of [['lidar-ridge-data','lidarRidges'],['lidar-tower-offsets','towerPhotoOffsets']]){
+        await page.route('**/src/'+name+'.js',route=>route.fulfill({
+          contentType:'text/javascript',body:'export const '+binding+'={};'
+        }));
+      }
+    }
     await page.route('**/src/walk.js',async route=>{
       const r=await route.fetch();
       const original=await r.text();
@@ -25,7 +33,7 @@ if(!output)throw Error('Supply an output .bin path');
     await page.goto(process.env.TEST_URL||'http://127.0.0.1:8765/');
     await page.locator('.play-game').click();
     await page.waitForFunction(()=>!!window.bakeScene,null,{timeout:120000});
-    const n=await page.evaluate(async()=>{
+    const n=await page.evaluate(async roofs=>{
       const {T,scene}=window.bakeScene,point=new T.Vector3();
       scene.updateMatrixWorld(true);
       let buffer=[],triangles=0;
@@ -36,9 +44,9 @@ if(!output)throw Error('Supply an output .bin path');
         await window.writeLightMesh(btoa(binary));buffer=[];
       }
       for(const root of scene.children){
-        if(!root.userData.webAnchor)continue;
+        if(!root.userData.webAnchor||(roofs&&root.name==='USGS measured roof surfaces'))continue;
         const meshes=[];
-        root.traverseVisible(mesh=>{if(mesh.isMesh&&!mesh.material.transparent)meshes.push(mesh)});
+        root.traverseVisible(mesh=>{if(mesh.isMesh&&(roofs||!mesh.material.transparent))meshes.push(mesh)});
         for(const mesh of meshes){
           const g=mesh.geometry,p=g.getAttribute('position'),idx=g.getIndex();
           if(!p)continue;
@@ -53,7 +61,10 @@ if(!output)throw Error('Supply an output .bin path');
                 point.fromBufferAttribute(p,idx?idx.getX(i+k):i+k).applyMatrix4(model);
                 tri.push(point.x,point.y,point.z);
               }
-              if(Math.max(tri[0],tri[3],tri[6]) < -608 || Math.min(tri[0],tri[3],tri[6])>504 ||
+              if(roofs){
+                const area=(tri[3]-tri[0])*(tri[8]-tri[2])-(tri[5]-tri[2])*(tri[6]-tri[0]);
+                if(Math.max(tri[1],tri[4],tri[7])<3||Math.abs(area)<.0001)continue;
+              }else if(Math.max(tri[0],tri[3],tri[6]) < -608 || Math.min(tri[0],tri[3],tri[6])>504 ||
                  Math.max(tri[2],tri[5],tri[8]) < -812 || Math.min(tri[2],tri[5],tri[8])>540)continue;
               buffer.push(...tri);triangles++;
               if(buffer.length>=100000)await flush();
@@ -63,7 +74,7 @@ if(!output)throw Error('Supply an output .bin path');
       }
       if(buffer.length)await flush();
       return triangles;
-    });
+    },roofs);
     console.log('Exported '+n+' static architecture triangles.');
   }finally{fs.closeSync(handle);await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

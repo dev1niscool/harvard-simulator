@@ -1,3 +1,4 @@
+import {measuredRoofVertices} from './lidar-ridges.js'
 import {makeYardBatch,createYardDetailDistance} from './yard-detail-distance.js'
 import {iconYardFace} from './yard-icon-refinements.js'
 import {westernYardFace} from './yard-west-refinements.js'
@@ -6,6 +7,7 @@ import {prepareYardWalls} from './yard-survey-walls.js'
 import {isBlythPorchWall} from './house-west-refinements.js'
 import {yardPaneKey,configureStreetPane} from './street-glass.js'
 import {roofPhotograph} from './architectural-roofs.js'
+import {widenerRoofRemainder} from './widener-roof.js'
 import {johnHarvardMesh} from './john-harvard-statue.js'
 import {createWindowDepth} from './window-depth.js'
 import {squareReplacement,squareLandmarkStyle} from './square-landmarks.js'
@@ -412,6 +414,16 @@ function pushMeasured(B,values,s,model,center,bounds) {
     const a=[values[j],values[j+1],values[j+2]]
     const b=[values[j+3],values[j+4],values[j+5]]
     const c=[values[j+6],values[j+7],values[j+8]]
+    if(model.id==='318-24'){
+      const remainder=widenerRoofRemainder(a,b,c)
+      if(remainder){
+        for(const triangle of remainder){
+          const photo=roofPhotograph(model,...triangle)
+          B.tri(photo.material,0xffffff,...triangle,...photo.uv)
+        }
+        continue
+      }
+    }
     // Fly Club's four-column portico is open below its entablature.
     if(model.id==='424-5' && Math.min(a[1],b[1],c[1])<1 && [a,b,c].every(p=>{
       const x=p[0]+75,z=p[2]+59.988,u=x*-.428+z*.904,v=x*-.904-z*.428
@@ -811,7 +823,7 @@ export async function addBuildings(THREE,scene,world) {
     for(const i of b.meshes||[]){
       if(!geometry || drawn.has(i))continue
       drawn.add(i)
-      const record=world.meshes[i], values=readMesh(geometry,record)
+      const record=world.meshes[i], values=measuredRoofVertices(b.id,readMesh(geometry,record))
       builder.measure(b.id)
       pushMeasured(builder,values,s,b,record.center||center,world.meta.bounds)
       builder.measure(null)

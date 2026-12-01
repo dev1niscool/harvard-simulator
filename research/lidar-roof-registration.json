@@ -1,0 +1,708 @@
+{
+  "source": "USGS MA CentralEastern 2021 B21 building returns and spring 2025 MassGIS orthophotography",
+  "method": "Translations are measured east and south from the archived crop. An offset tells which source pixel to sample at the true model XY. Calibration and validation use alternating 6 m blocks of city roof edges supported by at least one airborne building return within 0.58 m horizontally and 0.52 m vertically. Edge distances are image discrepancies in metres at roof scale.",
+  "buildings": [
+    {
+      "id": "318-10",
+      "photoOffsetM": [
+        -0.72,
+        -3.06
+      ],
+      "independentOffsetM": [
+        -0.9,
+        -3.06
+      ],
+      "training": 359,
+      "holdout": 380,
+      "brightnessEdgeGain": 0.805,
+      "before": 0.681,
+      "after": 0.472
+    },
+    {
+      "referenceHeightM": 14.467,
+      "atHeightOffsetM": [
+        2.16,
+        -1.62
+      ],
+      "afterWithRelief": 0.502,
+      "id": "318-12",
+      "photoOffsetM": [
+        2.16,
+        -1.62
+      ],
+      "independentOffsetM": [
+        2.34,
+        -2.16
+      ],
+      "training": 197,
+      "holdout": 304,
+      "brightnessEdgeGain": 0.854,
+      "before": 0.871,
+      "after": 0.551
+    },
+    {
+      "id": "318-14",
+      "photoOffsetM": [
+        2.16,
+        -1.62
+      ],
+      "independentOffsetM": [
+        2.16,
+        -1.62
+      ],
+      "training": 282,
+      "holdout": 294,
+      "brightnessEdgeGain": 1.008,
+      "before": 0.877,
+      "after": 0.471
+    },
+    {
+      "id": "318-15",
+      "photoOffsetM": [
+        -0.36,
+        -3.06
+      ],
+      "independentOffsetM": [
+        -0.18,
+        -3.06
+      ],
+      "training": 255,
+      "holdout": 220,
+      "brightnessEdgeGain": 0.507,
+      "before": 1.014,
+      "after": 0.523
+    },
+    {
+      "id": "318-16",
+      "photoOffsetM": [
+        -1.62,
+        -2.52
+      ],
+      "independentOffsetM": [
+        -1.44,
+        -2.52
+      ],
+      "training": 428,
+      "holdout": 325,
+      "brightnessEdgeGain": 1.233,
+      "before": 0.898,
+      "after": 0.513
+    },
+    {
+      "referenceHeightM": 19.414,
+      "atHeightOffsetM": [
+        -0.72,
+        -3.24
+      ],
+      "afterWithRelief": 0.496,
+      "id": "318-17",
+      "photoOffsetM": [
+        -0.36,
+        -2.88
+      ],
+      "independentOffsetM": [
+        -0.54,
+        -3.06
+      ],
+      "training": 571,
+      "holdout": 587,
+      "brightnessEdgeGain": 1.257,
+      "before": 1.069,
+      "after": 0.602
+    },
+    {
+      "referenceHeightM": 18.762,
+      "atHeightOffsetM": [
+        -1.44,
+        -3.6
+      ],
+      "afterWithRelief": 0.479,
+      "id": "318-2",
+      "photoOffsetM": [
+        -1.08,
+        -3.6
+      ],
+      "independentOffsetM": [
+        -1.26,
+        -3.06
+      ],
+      "training": 515,
+      "holdout": 599,
+      "brightnessEdgeGain": 0.575,
+      "before": 0.781,
+      "after": 0.557
+    },
+    {
+      "id": "318-20",
+      "photoOffsetM": [
+        0.72,
+        -1.98
+      ],
+      "independentOffsetM": [
+        0.72,
+        -2.16
+      ],
+      "training": 364,
+      "holdout": 297,
+      "brightnessEdgeGain": 0.395,
+      "before": 0.609,
+      "after": 0.505
+    },
+    {
+      "id": "318-21",
+      "photoOffsetM": [
+        0.9,
+        -3.42
+      ],
+      "independentOffsetM": [
+        1.26,
+        -3.42
+      ],
+      "training": 543,
+      "holdout": 536,
+      "brightnessEdgeGain": 0.525,
+      "before": 0.756,
+      "after": 0.573
+    },
+    {
+      "referenceHeightM": 18.678,
+      "atHeightOffsetM": [
+        -0.9,
+        -2.88
+      ],
+      "afterWithRelief": 0.456,
+      "id": "318-23",
+      "photoOffsetM": [
+        -1.08,
+        -2.88
+      ],
+      "independentOffsetM": [
+        -1.26,
+        -2.88
+      ],
+      "training": 412,
+      "holdout": 385,
+      "brightnessEdgeGain": 1.725,
+      "before": 1.096,
+      "after": 0.517
+    },
+    {
+      "referenceHeightM": 22.926,
+      "atHeightOffsetM": [
+        -1.44,
+        -3.24
+      ],
+      "afterWithRelief": 0.469,
+      "id": "318-24",
+      "photoOffsetM": [
+        -1.44,
+        -3.42
+      ],
+      "independentOffsetM": [
+        -1.26,
+        -3.42
+      ],
+      "training": 1978,
+      "holdout": 2162,
+      "brightnessEdgeGain": 1.342,
+      "before": 0.977,
+      "after": 0.502
+    },
+    {
+      "id": "318-25",
+      "photoOffsetM": [
+        0.72,
+        -2.16
+      ],
+      "independentOffsetM": [
+        0.72,
+        -2.16
+      ],
+      "training": 334,
+      "holdout": 331,
+      "brightnessEdgeGain": 2.004,
+      "before": 0.947,
+      "after": 0.411
+    },
+    {
+      "id": "318-26",
+      "photoOffsetM": [
+        1.44,
+        -2.34
+      ],
+      "independentOffsetM": [
+        1.44,
+        -2.16
+      ],
+      "training": 385,
+      "holdout": 427,
+      "brightnessEdgeGain": 1.321,
+      "before": 0.802,
+      "after": 0.549
+    },
+    {
+      "id": "318-27",
+      "photoOffsetM": [
+        -0.18,
+        -1.44
+      ],
+      "independentOffsetM": [
+        -0.36,
+        -1.44
+      ],
+      "training": 260,
+      "holdout": 323,
+      "brightnessEdgeGain": 0.745,
+      "before": 0.698,
+      "after": 0.534
+    },
+    {
+      "id": "318-28",
+      "photoOffsetM": [
+        0.72,
+        -0.54
+      ],
+      "independentOffsetM": [
+        0.72,
+        -0.54
+      ],
+      "training": 494,
+      "holdout": 572,
+      "brightnessEdgeGain": 0.879,
+      "before": 0.649,
+      "after": 0.493
+    },
+    {
+      "id": "318-29",
+      "photoOffsetM": [
+        -1.8,
+        -2.7
+      ],
+      "independentOffsetM": [
+        -1.98,
+        -2.88
+      ],
+      "training": 293,
+      "holdout": 270,
+      "brightnessEdgeGain": 1.437,
+      "before": 0.902,
+      "after": 0.457
+    },
+    {
+      "id": "318-30",
+      "photoOffsetM": [
+        -0.54,
+        -1.8
+      ],
+      "independentOffsetM": [
+        -0.54,
+        -1.8
+      ],
+      "training": 373,
+      "holdout": 351,
+      "brightnessEdgeGain": 0.965,
+      "before": 0.694,
+      "after": 0.511
+    },
+    {
+      "id": "318-32",
+      "photoOffsetM": [
+        -0.72,
+        -0.9
+      ],
+      "independentOffsetM": [
+        -0.72,
+        -0.72
+      ],
+      "training": 851,
+      "holdout": 803,
+      "brightnessEdgeGain": 0.283,
+      "before": 0.661,
+      "after": 0.506
+    },
+    {
+      "referenceHeightM": 14.077,
+      "atHeightOffsetM": [
+        -0.72,
+        -1.44
+      ],
+      "afterWithRelief": 0.341,
+      "id": "318-35",
+      "photoOffsetM": [
+        -0.72,
+        -1.44
+      ],
+      "independentOffsetM": [
+        -0.72,
+        -1.44
+      ],
+      "training": 453,
+      "holdout": 416,
+      "brightnessEdgeGain": 1.701,
+      "before": 0.787,
+      "after": 0.37
+    },
+    {
+      "id": "318-36",
+      "photoOffsetM": [
+        -0.54,
+        -0.9
+      ],
+      "independentOffsetM": [
+        -0.54,
+        -0.9
+      ],
+      "training": 596,
+      "holdout": 628,
+      "brightnessEdgeGain": 0.562,
+      "before": 0.577,
+      "after": 0.393
+    },
+    {
+      "referenceHeightM": 15.792,
+      "atHeightOffsetM": [
+        2.16,
+        -2.16
+      ],
+      "afterWithRelief": 0.383,
+      "id": "318-4",
+      "photoOffsetM": [
+        2.52,
+        -2.34
+      ],
+      "independentOffsetM": [
+        2.34,
+        -2.16
+      ],
+      "training": 211,
+      "holdout": 214,
+      "brightnessEdgeGain": 1.193,
+      "before": 0.76,
+      "after": 0.434
+    },
+    {
+      "referenceHeightM": 11.337,
+      "atHeightOffsetM": [
+        1.8,
+        -0.9
+      ],
+      "afterWithRelief": 0.425,
+      "id": "318-5",
+      "photoOffsetM": [
+        1.8,
+        -0.72
+      ],
+      "independentOffsetM": [
+        1.98,
+        -1.08
+      ],
+      "training": 164,
+      "holdout": 212,
+      "brightnessEdgeGain": 0.774,
+      "before": 0.722,
+      "after": 0.467
+    },
+    {
+      "referenceHeightM": 14.039,
+      "atHeightOffsetM": [
+        2.34,
+        -1.8
+      ],
+      "afterWithRelief": 0.463,
+      "id": "318-6",
+      "photoOffsetM": [
+        2.52,
+        -2.16
+      ],
+      "independentOffsetM": [
+        2.88,
+        -2.16
+      ],
+      "training": 159,
+      "holdout": 207,
+      "brightnessEdgeGain": 0.689,
+      "before": 1.223,
+      "after": 0.49
+    },
+    {
+      "referenceHeightM": 14.278,
+      "atHeightOffsetM": [
+        2.16,
+        -1.98
+      ],
+      "afterWithRelief": 0.478,
+      "id": "318-7",
+      "photoOffsetM": [
+        1.98,
+        -1.98
+      ],
+      "independentOffsetM": [
+        2.34,
+        -1.8
+      ],
+      "training": 233,
+      "holdout": 256,
+      "brightnessEdgeGain": 0.579,
+      "before": 0.939,
+      "after": 0.524
+    },
+    {
+      "id": "389-15",
+      "photoOffsetM": [
+        1.26,
+        -1.44
+      ],
+      "independentOffsetM": [
+        1.26,
+        -1.44
+      ],
+      "training": 252,
+      "holdout": 251,
+      "brightnessEdgeGain": 2.596,
+      "before": 0.861,
+      "after": 0.593
+    },
+    {
+      "id": "395-3",
+      "photoOffsetM": [
+        -1.44,
+        -1.26
+      ],
+      "independentOffsetM": [
+        -1.26,
+        -1.26
+      ],
+      "training": 661,
+      "holdout": 618,
+      "brightnessEdgeGain": 0.717,
+      "before": 0.638,
+      "after": 0.479
+    },
+    {
+      "referenceHeightM": 10.553,
+      "atHeightOffsetM": [
+        -0.9,
+        -0.9
+      ],
+      "afterWithRelief": 0.496,
+      "id": "395-5",
+      "photoOffsetM": [
+        -1.08,
+        -0.9
+      ],
+      "independentOffsetM": [
+        -0.9,
+        -0.54
+      ],
+      "training": 142,
+      "holdout": 134,
+      "brightnessEdgeGain": 0.151,
+      "before": 0.646,
+      "after": 0.537
+    },
+    {
+      "referenceHeightM": 9.112,
+      "atHeightOffsetM": [
+        -0.54,
+        -0.54
+      ],
+      "afterWithRelief": 0.494,
+      "id": "401-10",
+      "photoOffsetM": [
+        -0.72,
+        -0.9
+      ],
+      "independentOffsetM": [
+        -0.9,
+        -1.08
+      ],
+      "training": 909,
+      "holdout": 850,
+      "brightnessEdgeGain": 0.388,
+      "before": 0.628,
+      "after": 0.52
+    },
+    {
+      "id": "424-3",
+      "photoOffsetM": [
+        0.54,
+        -0.54
+      ],
+      "independentOffsetM": [
+        0.54,
+        -0.54
+      ],
+      "training": 3626,
+      "holdout": 3822,
+      "brightnessEdgeGain": 0.367,
+      "before": 0.569,
+      "after": 0.463
+    },
+    {
+      "id": "437-1",
+      "photoOffsetM": [
+        -0.36,
+        -0.54
+      ],
+      "independentOffsetM": [
+        -0.18,
+        -0.54
+      ],
+      "training": 2219,
+      "holdout": 2352,
+      "brightnessEdgeGain": 0.311,
+      "before": 0.53,
+      "after": 0.447
+    },
+    {
+      "id": "437-10",
+      "photoOffsetM": [
+        0.9,
+        -0.18
+      ],
+      "independentOffsetM": [
+        0.9,
+        -0.18
+      ],
+      "training": 1272,
+      "holdout": 1277,
+      "brightnessEdgeGain": 0.986,
+      "before": 0.557,
+      "after": 0.372
+    },
+    {
+      "referenceHeightM": 10.998,
+      "atHeightOffsetM": [
+        -0.72,
+        -0.54
+      ],
+      "afterWithRelief": 0.462,
+      "id": "438-1",
+      "photoOffsetM": [
+        -1.44,
+        -0.9
+      ],
+      "independentOffsetM": [
+        -1.44,
+        -0.9
+      ],
+      "training": 1268,
+      "holdout": 1141,
+      "brightnessEdgeGain": 0.381,
+      "before": 0.652,
+      "after": 0.51
+    },
+    {
+      "id": "438-10",
+      "photoOffsetM": [
+        1.08,
+        0.0
+      ],
+      "independentOffsetM": [
+        1.08,
+        0.0
+      ],
+      "training": 523,
+      "holdout": 485,
+      "brightnessEdgeGain": 0.405,
+      "before": 0.578,
+      "after": 0.489
+    },
+    {
+      "id": "438-2",
+      "photoOffsetM": [
+        0.72,
+        0.0
+      ],
+      "independentOffsetM": [
+        0.72,
+        0.0
+      ],
+      "training": 1341,
+      "holdout": 1179,
+      "brightnessEdgeGain": 0.434,
+      "before": 0.528,
+      "after": 0.405
+    },
+    {
+      "id": "438-6",
+      "photoOffsetM": [
+        0.72,
+        -0.18
+      ],
+      "independentOffsetM": [
+        0.72,
+        -0.18
+      ],
+      "training": 1219,
+      "holdout": 1296,
+      "brightnessEdgeGain": 0.268,
+      "before": 0.529,
+      "after": 0.429
+    },
+    {
+      "id": "498-2",
+      "photoOffsetM": [
+        0.18,
+        0.9
+      ],
+      "independentOffsetM": [
+        0.18,
+        0.9
+      ],
+      "training": 133,
+      "holdout": 115,
+      "brightnessEdgeGain": 3.253,
+      "before": 0.71,
+      "after": 0.328
+    },
+    {
+      "id": "498-6",
+      "photoOffsetM": [
+        0.18,
+        0.72
+      ],
+      "independentOffsetM": [
+        0.18,
+        0.72
+      ],
+      "training": 82,
+      "holdout": 78,
+      "brightnessEdgeGain": 1.125,
+      "before": 0.52,
+      "after": 0.313
+    },
+    {
+      "id": "513-2",
+      "photoOffsetM": [
+        -0.54,
+        0.54
+      ],
+      "independentOffsetM": [
+        -0.54,
+        0.54
+      ],
+      "training": 200,
+      "holdout": 178,
+      "brightnessEdgeGain": 0.634,
+      "before": 0.566,
+      "after": 0.421
+    },
+    {
+      "id": "513-3",
+      "photoOffsetM": [
+        -0.72,
+        0.72
+      ],
+      "independentOffsetM": [
+        -0.72,
+        0.72
+      ],
+      "training": 1771,
+      "holdout": 1614,
+      "brightnessEdgeGain": 0.953,
+      "before": 0.677,
+      "after": 0.445
+    }
+  ]
+}

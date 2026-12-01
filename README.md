@@ -1,8 +1,14 @@
 # Harvard Simulator
 
+A browser-based 3D walkthrough of Harvard Yard, Harvard Square, and all 12 undergraduate Houses, built from Cambridge surveys, USGS LiDAR, and more than 2,100 reference photographs.
+
 [Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/) · [Watch the 28-second trailer](https://dev1niscool.github.io/harvard-simulator/assets/trailer/harvard-simulator.mp4)
 
 Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church. The arrows on the title screen switch between five photographed or modeled starting views. The map lets you pick any destination.
+
+The 2021 airborne survey helped align 39 rooftop photographs and recover the two light courts hidden inside Widener Library’s original city model. In the roof viewer, move the section across Widener to see the original and repaired surfaces beside the laser measurements. [See Widener before and after the repair](https://dev1niscool.github.io/harvard-simulator/research/widener-lidar-comparison.webp)
+
+[Inspect the laser survey roof by roof](https://dev1niscool.github.io/harvard-simulator/research/lidar.html) · [Download the editable Blender study](https://dev1niscool.github.io/harvard-simulator/research/harvard-lidar.blend)
 
 [Walk the Bryan Hall side of Smith Halls](https://dev1niscool.github.io/harvard-simulator/?spot=-296.261,-26.851,211.77,-19.61,1.76,walk&light=day&camera=first&play=1) · [Visit the faculty deans’ end of the garden](https://dev1niscool.github.io/harvard-simulator/?spot=-266.355,-8.954,211.77,28.25,1.76,walk&light=day&camera=first&play=1)
 
@@ -44,7 +50,7 @@ The minimap opens the full map. Tap open ground to teleport, drag to pan, or pin
 
 ## Campus data and photographs
 
-Cambridge roof surveys, measured footprints, street polygons, MassGIS imagery, OpenStreetMap lawn geometry and the city tree inventory provide the spatial layout. Recessed sashes, porticoes, bays and storefronts use photographs and architectural records. Furnishings and room illumination behind the glass are illustrative. Nearby window geometry streams in as the player approaches.
+Cambridge roof surveys, measured footprints, street polygons, MassGIS imagery, OpenStreetMap lawn geometry and the city tree inventory provide the spatial layout. Roof cross-sections pair Cambridge’s building surfaces with USGS airborne laser measurements. The 2025 aerial photographs and street-level records document roof finishes, entrances and later changes. Recessed sashes, porticoes, bays and storefronts use photographs and architectural records. Furnishings and room illumination behind the glass are illustrative. Nearby window geometry streams in as the player approaches. [Measurement methods](research/lidar-roofs.md) · [Blender project guide](research/harvard-lidar-blender.md) · [Yard exterior comparisons](research/yard-architecture-details.md) · [River House exterior comparisons](research/river-house-ornaments.md)
 
 The field guide covers 17 first-year dorms, 12 undergraduate Houses, and the verified clubhouses. Open a building to compare its reference photos with the modeled exterior. Harvard College's 360° photographs can be examined from inside the guide. The street audit records verified photo matches and the remaining gaps for 358 corridor footprints. Sources include city assessing photographs, GPS-recorded KartaView sequences, Harvard College film, archival footage and the College’s official virtual tour. Captures span several dates. [Field guide](https://dev1niscool.github.io/harvard-simulator/?guide=Matthews%20Hall) · [Photo audit](research/corridor-photo-audit.csv) · [Credits](https://dev1niscool.github.io/harvard-simulator/credits.html)
 

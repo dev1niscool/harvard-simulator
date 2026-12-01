@@ -1,0 +1,22 @@
+[
+  {
+    "id": "206-10",
+    "vertex": [
+      -647.24,
+      18.11,
+      -1242.04
+    ],
+    "photo": "assets/ground.jpg",
+    "observation": "Long straight ridge from the west cross wing toward the tower. Both complete roof pitches are visible."
+  },
+  {
+    "id": "318-28",
+    "vertex": [
+      -94.0,
+      8.45,
+      -264.79
+    ],
+    "photo": "assets/references/roof-survey/318-28.webp",
+    "observation": "The central pitched roof ends at two intersecting wings. The two pitches meet at the measured line."
+  }
+]

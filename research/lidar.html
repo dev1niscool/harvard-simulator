@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee"><title>Campus roof survey · Harvard Simulator</title>
+  <link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="lidar.css">
+</head>
+<body><main>
+  <nav><a href="../">← Harvard Simulator</a><a href="architecture.html">Architectural field studies</a></nav>
+  <header><h1>Campus roof survey</h1><p>Cut a section through a Harvard roof. Each gold dot is an airborne laser measurement from March 20, 2021. Its blue counterpart shows the Cambridge roof at that position after aligning the surveys.</p></header>
+  <div class="controls"><label>Location<select id="site"></select></label><label id="part-label">Surveyed building<select id="part"></select></label></div>
+  <p id="status" role="status">Reading survey records…</p>
+  <section id="inspector" hidden>
+    <div class="plots">
+      <figure><figcaption>Roof plan <span>Tap to move the section</span></figcaption><canvas id="plan" aria-label="Roof seen from above. The highlighted strip marks the cross-section."></canvas></figure>
+      <figure><figcaption>Cross-section <span>Metres above NAVD88</span></figcaption><canvas id="section" aria-label="Laser return and city roof elevations along the selected strip"></canvas></figure>
+    </div>
+    <div class="section-controls"><label>Section direction<select id="direction"><option value="east">West to east</option><option value="south">North to south</option></select></label>
+      <label>Section position<input id="cut" type="range" min="0" max="1000" value="500"></label>
+      <label class="aerial-toggle"><input id="aerial" type="checkbox"> 2025 aerial photo</label>
+      <div class="legend"><span><i></i>USGS laser</span><span><i></i>Cambridge roof</span><span id="repair-key" hidden><i></i>Repaired roof</span></div></div>
+    <p id="summary" aria-live="polite"></p><p id="coverage"></p><p id="repair-link" hidden><a href="widener-lidar-comparison.webp">See Widener before and after the roof repair →</a></p>
+  </section>
+  <div class="links"><a id="fly" href="../" hidden>Fly above this roof →</a><a id="photo" href="architecture.html">Compare the exterior photograph →</a><a id="play" href="../">Visit the gallery viewpoint →</a></div>
+  <details><summary>Sever Hall’s chimney and the vents on Leverett F Tower</summary>
+    <figure class="source-view roof-study"><a href="lidar-roof-comparison.webp"><img loading="lazy" src="lidar-roof-comparison.webp" alt="MassGIS photographs beside matched game views of the Sever chimney and the Leverett rooftop vents, before and after correction"></a>
+    <figcaption>The aerial photograph displaced Sever’s chimney across its roof. The laser scan fixed its position and the height of its cap. At Leverett, the vents now line up with the photographed deck.</figcaption></figure>
+    <div class="links"><a href="../?spot=140,-393,242.8,-43.8,39,fly&amp;camera=first&amp;light=day&amp;play=1">Fly to Sever’s chimney →</a><a href="../?spot=44,143,158.2,-26.3,42,fly&amp;camera=first&amp;light=day&amp;play=1">Fly to Leverett F Tower →</a><a href="https://github.com/dev1niscool/harvard-simulator/blob/main/research/lidar-roof-reconstruction.md">Roof modeling notes →</a></div>
+  </details>
+  <details><summary>Harvard in the original survey report</summary>
+    <figure class="source-view"><a href="https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/metadata/MA_CentralEastern_2021_B21/MA_CentralEastern_2_2021/reports/Central_East_MA_NIR_lidar_Report_Final_Signed.pdf#page=5"><img src="lidar-sections/usgs-harvard-2021.jpg" width="1202" height="740" loading="lazy" alt="Looking south across Harvard toward the Charles River, rendered with airborne laser returns"></a>
+    <figcaption>NV5 Geospatial for USGS, Central Eastern Massachusetts Lidar Project, January 2022. The contractor combined bare-earth elevations with the above-ground point cloud.</figcaption></figure>
+  </details>
+  <footer><p>The plan shows a spatially thinned sample of first laser returns classified as buildings and at least 2.25 m above the registered building base. The section compares elevations in the North American Vertical Datum of 1988 (NAVD88). A slope can produce several elevations inside the same strip. The Cambridge roof is the survey mesh used as the game's starting point. At Widener, the magenta profile shows where the overlapping roof was removed. The optional image is a north-up spring 2025 MassGIS orthophotograph. Tall structures can lean in the image. Trees, surface materials and later construction can affect what either survey describes.</p>
+  <a href="https://www.mass.gov/info-details/massgis-data-lidar-terrain-data">Government survey</a> · <a href="https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00">MassGIS imagery</a> · <a href="https://github.com/dev1niscool/harvard-simulator/blob/main/research/lidar-roofs.md">Survey methods</a> · <a href="harvard-lidar-blender.webp">Blender comparison views</a> · <a href="harvard-lidar.blend" download>Download the Blender scene</a></footer>
+</main><script type="module" src="lidar.js"></script></body></html>

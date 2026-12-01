@@ -1,0 +1,3272 @@
+{
+  "source": "USGS MA CentralEastern 2021 B21",
+  "cityModel": "https://tiles.arcgis.com/tiles/WnzC35krSYGuYov4/arcgis/rest/services/3D_Active/SceneServer/layers/0/",
+  "coordinateUnits": "metres",
+  "cityVertical": "EGM96 (EPSG:5773)",
+  "lidarVertical": "NAVD88 (EPSG:5703)",
+  "geoidGrids": {
+    "us_nga_egm96_15.tif": {
+      "url": "https://cdn.proj.org/us_nga_egm96_15.tif",
+      "sha256": "db493027562c9b004d7220fa881f5603adada4e1c5029b933fa7de4547b0e78d"
+    },
+    "us_noaa_g2018u0.tif": {
+      "url": "https://cdn.proj.org/us_noaa_g2018u0.tif",
+      "sha256": "fa9a407ac7ee3f5a3694008e4bcd09ce9cc250452f0c3b11700a4960340abce2"
+    }
+  },
+  "method": "Topmost above-ground surveyed surface at each first-return building-class observation above 2.25 m relative to the mesh base, within the city footprint inset by one metre. One median observation per 1 m square. Holdout results compare the identical building-and-cell cohort in alternate 8 m blocks that supplied no fit data.",
+  "baselineHoldout": {
+    "cells": 31949,
+    "medianSignedM": 0.714,
+    "medianAbsM": 0.762,
+    "p90AbsM": 1.691
+  },
+  "coverageRule": "Distributed means at least 20 paired held-out 1 m cells and occupied cells equivalent to at least 20% of the inset footprint area; sparse hits do not verify a complete exterior.",
+  "registration": {
+    "method": "Global Huber-like soft-L1 fit of vertical and two horizontal translations to roof-plane slopes in calibration blocks, followed by an exact triangle intersection at aligned XY. Held-out blocks are assigned in original laser coordinates. This fits the scan to the local game model and does not establish a new geodetic datum.",
+    "fittedOnCells": 33491,
+    "verticalAddToModelM": 0.672,
+    "xAddToScanM": -0.305,
+    "zAddToScanM": -0.912,
+    "registeredHoldout": {
+      "cells": 31949,
+      "medianSignedM": 0.01,
+      "medianAbsM": 0.138,
+      "p90AbsM": 0.425
+    }
+  },
+  "underground": {
+    "place": "Pusey Library",
+    "reason": "Underground stacks have no aerial roof surface. The separate open lightwell can return laser hits.",
+    "insideClasses": {
+      "1": 518,
+      "3": 14
+    },
+    "outsideGroundReturns": 2354,
+    "nearbyGradeNavd88M": 12.3,
+    "lowSurfaceSingleReturns": 20,
+    "lowSurfaceCells": 7,
+    "lowSurfaceSpanM": [
+      6.291,
+      1.305
+    ],
+    "floorFit": "Too few independently occupied floor cells."
+  },
+  "widenerRepair": {
+    "building": "318-24",
+    "mesh": 188,
+    "method": "First building returns over portions of the source roof lowered by more than 0.10 m. Original and rendered models are compared to identical occupied squares. These block assignments are independent of the survey registration fit; the correction was identified by inspecting the survey.",
+    "changedSurfaceReturns": 7132,
+    "cityRoof": {
+      "cells": 362,
+      "medianSignedM": -3.169,
+      "medianAbsM": 3.169,
+      "p90AbsM": 5.738
+    },
+    "renderedRoof": {
+      "cells": 362,
+      "medianSignedM": -0.061,
+      "medianAbsM": 0.081,
+      "p90AbsM": 0.604
+    }
+  },
+  "buildings": {
+    "206-1": {
+      "locations": [
+        "Pforzheimer House"
+      ],
+      "name": "Pforzheimer Hall Masters Residence",
+      "meshes": [
+        {
+          "mesh": 222,
+          "cityBaseM": 8.21,
+          "formalNavd88BaseM": 7.418,
+          "registeredBaseM": 8.09
+        }
+      ],
+      "buildingClassReturns": 2114,
+      "roofReturns": 1901,
+      "interiorFootprintM2": 149.1,
+      "occupiedInteriorCells": 168,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 1390,
+      "holdout": {
+        "cells": 81,
+        "medianSignedM": -0.137,
+        "medianAbsM": 0.222,
+        "p90AbsM": 0.317
+      },
+      "calibration": {
+        "cells": 83,
+        "medianSignedM": -0.227,
+        "medianAbsM": 0.247,
+        "p90AbsM": 0.295
+      },
+      "availableRegisteredHoldoutCells": 85,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 81,
+        "medianSignedM": 0.669,
+        "medianAbsM": 0.679,
+        "p90AbsM": 2.986
+      }
+    },
+    "206-10": {
+      "locations": [
+        "Pforzheimer House"
+      ],
+      "name": "Moors Halll, Pforzheimer House",
+      "meshes": [
+        {
+          "mesh": 77,
+          "cityBaseM": 6.77,
+          "formalNavd88BaseM": 5.979,
+          "registeredBaseM": 6.651
+        },
+        {
+          "mesh": 223,
+          "cityBaseM": 6.12,
+          "formalNavd88BaseM": 5.329,
+          "registeredBaseM": 6.001
+        }
+      ],
+      "buildingClassReturns": 18048,
+      "roofReturns": 17097,
+      "interiorFootprintM2": 2133.9,
+      "occupiedInteriorCells": 1511,
+      "interiorSampledFraction": 0.708,
+      "interiorRoofReturns": 14396,
+      "holdout": {
+        "cells": 776,
+        "medianSignedM": 0.095,
+        "medianAbsM": 0.189,
+        "p90AbsM": 0.861
+      },
+      "calibration": {
+        "cells": 715,
+        "medianSignedM": 0.097,
+        "medianAbsM": 0.203,
+        "p90AbsM": 0.876
+      },
+      "availableRegisteredHoldoutCells": 796,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 776,
+        "medianSignedM": 0.977,
+        "medianAbsM": 1.1,
+        "p90AbsM": 3.842
+      }
+    },
+    "206-11": {
+      "locations": [
+        "Currier House"
+      ],
+      "name": "Daniels Hall, Currier House",
+      "meshes": [
+        {
+          "mesh": 81,
+          "cityBaseM": 7.6,
+          "formalNavd88BaseM": 6.809,
+          "registeredBaseM": 7.481
+        }
+      ],
+      "buildingClassReturns": 5535,
+      "roofReturns": 5012,
+      "interiorFootprintM2": 484.3,
+      "occupiedInteriorCells": 534,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3644,
+      "holdout": {
+        "cells": 272,
+        "medianSignedM": -0.234,
+        "medianAbsM": 0.242,
+        "p90AbsM": 0.291
+      },
+      "calibration": {
+        "cells": 245,
+        "medianSignedM": -0.232,
+        "medianAbsM": 0.242,
+        "p90AbsM": 0.282
+      },
+      "availableRegisteredHoldoutCells": 289,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 272,
+        "medianSignedM": 0.43,
+        "medianAbsM": 0.44,
+        "p90AbsM": 2.018
+      }
+    },
+    "206-12": {
+      "locations": [
+        "Cabot House"
+      ],
+      "name": "Cabot Hall, Cabot House",
+      "meshes": [
+        {
+          "mesh": 251,
+          "cityBaseM": 6.47,
+          "formalNavd88BaseM": 5.679,
+          "registeredBaseM": 6.351
+        }
+      ],
+      "buildingClassReturns": 11914,
+      "roofReturns": 11118,
+      "interiorFootprintM2": 979.5,
+      "occupiedInteriorCells": 1054,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 8907,
+      "holdout": {
+        "cells": 498,
+        "medianSignedM": 0.131,
+        "medianAbsM": 0.142,
+        "p90AbsM": 0.247
+      },
+      "calibration": {
+        "cells": 536,
+        "medianSignedM": 0.131,
+        "medianAbsM": 0.141,
+        "p90AbsM": 0.275
+      },
+      "availableRegisteredHoldoutCells": 518,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 498,
+        "medianSignedM": 0.813,
+        "medianAbsM": 0.813,
+        "p90AbsM": 1.12
+      }
+    },
+    "206-13": {
+      "locations": [
+        "Currier House"
+      ],
+      "name": "Daniels Hall, Currier House",
+      "meshes": [
+        {
+          "mesh": 245,
+          "cityBaseM": 7.48,
+          "formalNavd88BaseM": 6.689,
+          "registeredBaseM": 7.361
+        },
+        {
+          "mesh": 247,
+          "cityBaseM": 6.15,
+          "formalNavd88BaseM": 5.359,
+          "registeredBaseM": 6.031
+        }
+      ],
+      "buildingClassReturns": 5307,
+      "roofReturns": 4905,
+      "interiorFootprintM2": 494.7,
+      "occupiedInteriorCells": 531,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3781,
+      "holdout": {
+        "cells": 238,
+        "medianSignedM": 0.097,
+        "medianAbsM": 0.097,
+        "p90AbsM": 0.193
+      },
+      "calibration": {
+        "cells": 279,
+        "medianSignedM": 0.054,
+        "medianAbsM": 0.059,
+        "p90AbsM": 0.203
+      },
+      "availableRegisteredHoldoutCells": 252,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 238,
+        "medianSignedM": 0.729,
+        "medianAbsM": 0.729,
+        "p90AbsM": 0.865
+      }
+    },
+    "206-14": {
+      "locations": [
+        "Cabot House"
+      ],
+      "name": "Barnard Hall, Cabot House",
+      "meshes": [
+        {
+          "mesh": 248,
+          "cityBaseM": 6.59,
+          "formalNavd88BaseM": 5.799,
+          "registeredBaseM": 6.471
+        }
+      ],
+      "buildingClassReturns": 4547,
+      "roofReturns": 4399,
+      "interiorFootprintM2": 398.8,
+      "occupiedInteriorCells": 434,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3526,
+      "holdout": {
+        "cells": 219,
+        "medianSignedM": 0.2,
+        "medianAbsM": 0.205,
+        "p90AbsM": 0.245
+      },
+      "calibration": {
+        "cells": 208,
+        "medianSignedM": 0.18,
+        "medianAbsM": 0.18,
+        "p90AbsM": 0.25
+      },
+      "availableRegisteredHoldoutCells": 226,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 219,
+        "medianSignedM": 0.877,
+        "medianAbsM": 0.877,
+        "p90AbsM": 0.927
+      }
+    },
+    "206-15": {
+      "locations": [
+        "Currier House"
+      ],
+      "name": "Daniels Hall, Currier House",
+      "meshes": [
+        {
+          "mesh": 83,
+          "cityBaseM": 5.4,
+          "formalNavd88BaseM": 4.609,
+          "registeredBaseM": 5.281
+        }
+      ],
+      "buildingClassReturns": 5579,
+      "roofReturns": 4849,
+      "interiorFootprintM2": 439.4,
+      "occupiedInteriorCells": 481,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3673,
+      "holdout": {
+        "cells": 232,
+        "medianSignedM": -0.132,
+        "medianAbsM": 0.134,
+        "p90AbsM": 0.172
+      },
+      "calibration": {
+        "cells": 233,
+        "medianSignedM": -0.127,
+        "medianAbsM": 0.137,
+        "p90AbsM": 0.177
+      },
+      "availableRegisteredHoldoutCells": 248,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 232,
+        "medianSignedM": 0.535,
+        "medianAbsM": 0.54,
+        "p90AbsM": 0.861
+      }
+    },
+    "206-17": {
+      "locations": [
+        "Cabot House"
+      ],
+      "name": "Eliot hall, Cabot House",
+      "meshes": [
+        {
+          "mesh": 78,
+          "cityBaseM": 6.33,
+          "formalNavd88BaseM": 5.539,
+          "registeredBaseM": 6.211
+        },
+        {
+          "mesh": 79,
+          "cityBaseM": 6.48,
+          "formalNavd88BaseM": 5.689,
+          "registeredBaseM": 6.361
+        }
+      ],
+      "buildingClassReturns": 4877,
+      "roofReturns": 4636,
+      "interiorFootprintM2": 358.7,
+      "occupiedInteriorCells": 398,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3567,
+      "holdout": {
+        "cells": 195,
+        "medianSignedM": 0.112,
+        "medianAbsM": 0.134,
+        "p90AbsM": 0.408
+      },
+      "calibration": {
+        "cells": 188,
+        "medianSignedM": 0.086,
+        "medianAbsM": 0.114,
+        "p90AbsM": 0.39
+      },
+      "availableRegisteredHoldoutCells": 210,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 195,
+        "medianSignedM": 1.055,
+        "medianAbsM": 1.06,
+        "p90AbsM": 1.626
+      }
+    },
+    "206-18": {
+      "locations": [
+        "Cabot House"
+      ],
+      "name": "Bertram Hall, Cabot House",
+      "meshes": [
+        {
+          "mesh": 80,
+          "cityBaseM": 6.39,
+          "formalNavd88BaseM": 5.599,
+          "registeredBaseM": 6.271
+        }
+      ],
+      "buildingClassReturns": 4797,
+      "roofReturns": 4554,
+      "interiorFootprintM2": 344.7,
+      "occupiedInteriorCells": 384,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3433,
+      "holdout": {
+        "cells": 201,
+        "medianSignedM": 0.06,
+        "medianAbsM": 0.093,
+        "p90AbsM": 0.326
+      },
+      "calibration": {
+        "cells": 175,
+        "medianSignedM": 0.034,
+        "medianAbsM": 0.077,
+        "p90AbsM": 0.322
+      },
+      "availableRegisteredHoldoutCells": 209,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 201,
+        "medianSignedM": 0.978,
+        "medianAbsM": 0.983,
+        "p90AbsM": 1.494
+      }
+    },
+    "206-2": {
+      "locations": [
+        "Pforzheimer House"
+      ],
+      "name": "Comstock Hall, Pforzheimer House",
+      "meshes": [
+        {
+          "mesh": 224,
+          "cityBaseM": 7.79,
+          "formalNavd88BaseM": 6.998,
+          "registeredBaseM": 7.671
+        }
+      ],
+      "buildingClassReturns": 6162,
+      "roofReturns": 5786,
+      "interiorFootprintM2": 453.4,
+      "occupiedInteriorCells": 505,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 4525,
+      "holdout": {
+        "cells": 240,
+        "medianSignedM": -0.032,
+        "medianAbsM": 0.042,
+        "p90AbsM": 0.114
+      },
+      "calibration": {
+        "cells": 258,
+        "medianSignedM": -0.038,
+        "medianAbsM": 0.043,
+        "p90AbsM": 0.114
+      },
+      "availableRegisteredHoldoutCells": 247,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 240,
+        "medianSignedM": 0.671,
+        "medianAbsM": 0.673,
+        "p90AbsM": 0.786
+      }
+    },
+    "206-3": {
+      "locations": [
+        "Currier House"
+      ],
+      "name": "Daniels Hall, Currier House",
+      "meshes": [
+        {
+          "mesh": 244,
+          "cityBaseM": 5.21,
+          "formalNavd88BaseM": 4.419,
+          "registeredBaseM": 5.091
+        }
+      ],
+      "buildingClassReturns": 6362,
+      "roofReturns": 5786,
+      "interiorFootprintM2": 626.7,
+      "occupiedInteriorCells": 681,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 4334,
+      "holdout": {
+        "cells": 303,
+        "medianSignedM": -0.212,
+        "medianAbsM": 0.212,
+        "p90AbsM": 0.268
+      },
+      "calibration": {
+        "cells": 355,
+        "medianSignedM": -0.212,
+        "medianAbsM": 0.212,
+        "p90AbsM": 0.262
+      },
+      "availableRegisteredHoldoutCells": 326,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 303,
+        "medianSignedM": 0.465,
+        "medianAbsM": 0.465,
+        "p90AbsM": 0.692
+      }
+    },
+    "206-4": {
+      "locations": [
+        "Pforzheimer House"
+      ],
+      "name": "Holmes Hall, Pforzheimer House",
+      "meshes": [
+        {
+          "mesh": 221,
+          "cityBaseM": 7.89,
+          "formalNavd88BaseM": 7.099,
+          "registeredBaseM": 7.771
+        }
+      ],
+      "buildingClassReturns": 8406,
+      "roofReturns": 8054,
+      "interiorFootprintM2": 620.7,
+      "occupiedInteriorCells": 683,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 6386,
+      "holdout": {
+        "cells": 313,
+        "medianSignedM": 0.086,
+        "medianAbsM": 0.095,
+        "p90AbsM": 0.275
+      },
+      "calibration": {
+        "cells": 351,
+        "medianSignedM": 0.137,
+        "medianAbsM": 0.137,
+        "p90AbsM": 0.272
+      },
+      "availableRegisteredHoldoutCells": 332,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 313,
+        "medianSignedM": 0.848,
+        "medianAbsM": 0.85,
+        "p90AbsM": 1.501
+      }
+    },
+    "206-5": {
+      "locations": [
+        "Pforzheimer House"
+      ],
+      "name": "Faculty Row, Pforzheimer House",
+      "meshes": [
+        {
+          "mesh": 76,
+          "cityBaseM": 8.06,
+          "formalNavd88BaseM": 7.268,
+          "registeredBaseM": 7.941
+        }
+      ],
+      "buildingClassReturns": 6178,
+      "roofReturns": 5178,
+      "interiorFootprintM2": 444.6,
+      "occupiedInteriorCells": 472,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3902,
+      "holdout": {
+        "cells": 224,
+        "medianSignedM": -0.142,
+        "medianAbsM": 0.17,
+        "p90AbsM": 0.268
+      },
+      "calibration": {
+        "cells": 231,
+        "medianSignedM": -0.196,
+        "medianAbsM": 0.201,
+        "p90AbsM": 1.059
+      },
+      "availableRegisteredHoldoutCells": 241,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 224,
+        "medianSignedM": 0.554,
+        "medianAbsM": 0.572,
+        "p90AbsM": 2.955
+      }
+    },
+    "206-6": {
+      "locations": [
+        "Cabot House"
+      ],
+      "name": "Whitman Hall, Cabot House",
+      "meshes": [
+        {
+          "mesh": 250,
+          "cityBaseM": 6.31,
+          "formalNavd88BaseM": 5.519,
+          "registeredBaseM": 6.191
+        }
+      ],
+      "buildingClassReturns": 4663,
+      "roofReturns": 4472,
+      "interiorFootprintM2": 390.4,
+      "occupiedInteriorCells": 427,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3192,
+      "holdout": {
+        "cells": 206,
+        "medianSignedM": 0.439,
+        "medianAbsM": 0.439,
+        "p90AbsM": 0.509
+      },
+      "calibration": {
+        "cells": 206,
+        "medianSignedM": 0.434,
+        "medianAbsM": 0.437,
+        "p90AbsM": 0.517
+      },
+      "availableRegisteredHoldoutCells": 221,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 206,
+        "medianSignedM": 1.112,
+        "medianAbsM": 1.117,
+        "p90AbsM": 1.182
+      }
+    },
+    "206-7": {
+      "locations": [
+        "Currier House"
+      ],
+      "name": "Daniels Hall, Currier House",
+      "meshes": [
+        {
+          "mesh": 246,
+          "cityBaseM": 5.83,
+          "formalNavd88BaseM": 5.039,
+          "registeredBaseM": 5.711
+        }
+      ],
+      "buildingClassReturns": 7561,
+      "roofReturns": 6753,
+      "interiorFootprintM2": 734.6,
+      "occupiedInteriorCells": 717,
+      "interiorSampledFraction": 0.976,
+      "interiorRoofReturns": 5515,
+      "holdout": {
+        "cells": 349,
+        "medianSignedM": -0.195,
+        "medianAbsM": 0.205,
+        "p90AbsM": 0.255
+      },
+      "calibration": {
+        "cells": 351,
+        "medianSignedM": -0.095,
+        "medianAbsM": 0.165,
+        "p90AbsM": 0.235
+      },
+      "availableRegisteredHoldoutCells": 366,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 349,
+        "medianSignedM": 0.477,
+        "medianAbsM": 0.477,
+        "p90AbsM": 3.511
+      }
+    },
+    "206-8": {
+      "locations": [
+        "Cabot House"
+      ],
+      "name": "Briggs Hall, Cabot House",
+      "meshes": [
+        {
+          "mesh": 249,
+          "cityBaseM": 6.58,
+          "formalNavd88BaseM": 5.789,
+          "registeredBaseM": 6.461
+        }
+      ],
+      "buildingClassReturns": 9241,
+      "roofReturns": 8838,
+      "interiorFootprintM2": 732.0,
+      "occupiedInteriorCells": 786,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 7206,
+      "holdout": {
+        "cells": 377,
+        "medianSignedM": 0.104,
+        "medianAbsM": 0.193,
+        "p90AbsM": 0.381
+      },
+      "calibration": {
+        "cells": 393,
+        "medianSignedM": 0.108,
+        "medianAbsM": 0.164,
+        "p90AbsM": 0.325
+      },
+      "availableRegisteredHoldoutCells": 393,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 377,
+        "medianSignedM": 0.777,
+        "medianAbsM": 0.781,
+        "p90AbsM": 1.896
+      }
+    },
+    "206-9": {
+      "locations": [
+        "Pforzheimer House"
+      ],
+      "name": "Wolbach Hall, Pforzheimer House",
+      "meshes": [
+        {
+          "mesh": 220,
+          "cityBaseM": 7.37,
+          "formalNavd88BaseM": 6.578,
+          "registeredBaseM": 7.251
+        }
+      ],
+      "buildingClassReturns": 4776,
+      "roofReturns": 4438,
+      "interiorFootprintM2": 466.0,
+      "occupiedInteriorCells": 491,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3553,
+      "holdout": {
+        "cells": 218,
+        "medianSignedM": -0.085,
+        "medianAbsM": 0.107,
+        "p90AbsM": 0.512
+      },
+      "calibration": {
+        "cells": 251,
+        "medianSignedM": -0.132,
+        "medianAbsM": 0.142,
+        "p90AbsM": 0.237
+      },
+      "availableRegisteredHoldoutCells": 240,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 218,
+        "medianSignedM": 0.576,
+        "medianAbsM": 0.578,
+        "p90AbsM": 1.447
+      }
+    },
+    "318-1": {
+      "locations": [
+        "Canaday Hall"
+      ],
+      "name": "Canaday Hall",
+      "meshes": [
+        {
+          "mesh": 190,
+          "cityBaseM": 5.87,
+          "formalNavd88BaseM": 5.081,
+          "registeredBaseM": 5.753
+        }
+      ],
+      "buildingClassReturns": 4932,
+      "roofReturns": 4762,
+      "interiorFootprintM2": 376.7,
+      "occupiedInteriorCells": 400,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 2728,
+      "holdout": {
+        "cells": 190,
+        "medianSignedM": 0.03,
+        "medianAbsM": 0.12,
+        "p90AbsM": 0.486
+      },
+      "calibration": {
+        "cells": 185,
+        "medianSignedM": -0.046,
+        "medianAbsM": 0.119,
+        "p90AbsM": 0.447
+      },
+      "availableRegisteredHoldoutCells": 215,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 190,
+        "medianSignedM": 1.046,
+        "medianAbsM": 1.067,
+        "p90AbsM": 1.732
+      }
+    },
+    "318-10": {
+      "locations": [
+        "Canaday Hall"
+      ],
+      "name": "Canaday Hall",
+      "meshes": [
+        {
+          "mesh": 168,
+          "cityBaseM": 6.52,
+          "formalNavd88BaseM": 5.731,
+          "registeredBaseM": 6.403
+        }
+      ],
+      "buildingClassReturns": 4399,
+      "roofReturns": 4239,
+      "interiorFootprintM2": 250.7,
+      "occupiedInteriorCells": 272,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 1942,
+      "holdout": {
+        "cells": 111,
+        "medianSignedM": -0.085,
+        "medianAbsM": 0.099,
+        "p90AbsM": 0.27
+      },
+      "calibration": {
+        "cells": 149,
+        "medianSignedM": -0.093,
+        "medianAbsM": 0.093,
+        "p90AbsM": 0.267
+      },
+      "availableRegisteredHoldoutCells": 123,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 111,
+        "medianSignedM": 0.788,
+        "medianAbsM": 0.838,
+        "p90AbsM": 1.511
+      }
+    },
+    "318-11": {
+      "locations": [
+        "Lionel Hall"
+      ],
+      "name": "Lionel Hall",
+      "meshes": [
+        {
+          "mesh": 131,
+          "cityBaseM": 9.0,
+          "formalNavd88BaseM": 8.211,
+          "registeredBaseM": 8.883
+        }
+      ],
+      "buildingClassReturns": 4405,
+      "roofReturns": 3775,
+      "interiorFootprintM2": 195.5,
+      "occupiedInteriorCells": 223,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 2305,
+      "holdout": {
+        "cells": 119,
+        "medianSignedM": 0.108,
+        "medianAbsM": 0.109,
+        "p90AbsM": 0.168
+      },
+      "calibration": {
+        "cells": 92,
+        "medianSignedM": 0.096,
+        "medianAbsM": 0.101,
+        "p90AbsM": 0.2
+      },
+      "availableRegisteredHoldoutCells": 131,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 119,
+        "medianSignedM": 0.991,
+        "medianAbsM": 1.022,
+        "p90AbsM": 1.552
+      }
+    },
+    "318-12": {
+      "locations": [
+        "Hollis Hall"
+      ],
+      "name": "Hollis Hall",
+      "meshes": [
+        {
+          "mesh": 185,
+          "cityBaseM": 9.04,
+          "formalNavd88BaseM": 8.251,
+          "registeredBaseM": 8.923
+        }
+      ],
+      "buildingClassReturns": 11361,
+      "roofReturns": 10112,
+      "interiorFootprintM2": 396.6,
+      "occupiedInteriorCells": 441,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 7614,
+      "holdout": {
+        "cells": 217,
+        "medianSignedM": -0.096,
+        "medianAbsM": 0.096,
+        "p90AbsM": 0.186
+      },
+      "calibration": {
+        "cells": 208,
+        "medianSignedM": -0.097,
+        "medianAbsM": 0.097,
+        "p90AbsM": 0.207
+      },
+      "availableRegisteredHoldoutCells": 233,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 217,
+        "medianSignedM": 0.598,
+        "medianAbsM": 0.794,
+        "p90AbsM": 1.11
+      }
+    },
+    "318-13": {
+      "locations": [
+        "Memorial Church"
+      ],
+      "name": "Memorial Church",
+      "meshes": [
+        {
+          "mesh": 167,
+          "cityBaseM": 7.41,
+          "formalNavd88BaseM": 6.621,
+          "registeredBaseM": 7.293
+        }
+      ],
+      "buildingClassReturns": 18839,
+      "roofReturns": 17915,
+      "interiorFootprintM2": 1394.6,
+      "occupiedInteriorCells": 1446,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 15719,
+      "holdout": {
+        "cells": 698,
+        "medianSignedM": 0.024,
+        "medianAbsM": 0.035,
+        "p90AbsM": 0.17
+      },
+      "calibration": {
+        "cells": 714,
+        "medianSignedM": 0.033,
+        "medianAbsM": 0.052,
+        "p90AbsM": 0.196
+      },
+      "availableRegisteredHoldoutCells": 732,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 698,
+        "medianSignedM": 0.928,
+        "medianAbsM": 0.955,
+        "p90AbsM": 1.269
+      }
+    },
+    "318-14": {
+      "locations": [
+        "Harvard Hall"
+      ],
+      "name": "Harvard Hall",
+      "meshes": [
+        {
+          "mesh": 189,
+          "cityBaseM": 9.09,
+          "formalNavd88BaseM": 8.301,
+          "registeredBaseM": 8.973
+        }
+      ],
+      "buildingClassReturns": 11554,
+      "roofReturns": 10867,
+      "interiorFootprintM2": 475.7,
+      "occupiedInteriorCells": 491,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 8005,
+      "holdout": {
+        "cells": 227,
+        "medianSignedM": -0.064,
+        "medianAbsM": 0.082,
+        "p90AbsM": 0.387
+      },
+      "calibration": {
+        "cells": 241,
+        "medianSignedM": -0.067,
+        "medianAbsM": 0.084,
+        "p90AbsM": 0.205
+      },
+      "availableRegisteredHoldoutCells": 250,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 227,
+        "medianSignedM": 0.742,
+        "medianAbsM": 0.824,
+        "p90AbsM": 3.534
+      }
+    },
+    "318-15": {
+      "locations": [
+        "Robinson Hall"
+      ],
+      "name": "Robinson Hall",
+      "meshes": [
+        {
+          "mesh": 160,
+          "cityBaseM": 7.34,
+          "formalNavd88BaseM": 6.551,
+          "registeredBaseM": 7.223
+        }
+      ],
+      "buildingClassReturns": 11709,
+      "roofReturns": 11457,
+      "interiorFootprintM2": 1000.2,
+      "occupiedInteriorCells": 1021,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 10396,
+      "holdout": {
+        "cells": 481,
+        "medianSignedM": -0.043,
+        "medianAbsM": 0.058,
+        "p90AbsM": 0.111
+      },
+      "calibration": {
+        "cells": 516,
+        "medianSignedM": -0.061,
+        "medianAbsM": 0.066,
+        "p90AbsM": 0.112
+      },
+      "availableRegisteredHoldoutCells": 505,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 481,
+        "medianSignedM": 0.813,
+        "medianAbsM": 0.813,
+        "p90AbsM": 0.968
+      }
+    },
+    "318-16": {
+      "locations": [
+        "University Hall"
+      ],
+      "name": "University Hall",
+      "meshes": [
+        {
+          "mesh": 165,
+          "cityBaseM": 7.86,
+          "formalNavd88BaseM": 7.071,
+          "registeredBaseM": 7.743
+        }
+      ],
+      "buildingClassReturns": 16815,
+      "roofReturns": 15901,
+      "interiorFootprintM2": 620.3,
+      "occupiedInteriorCells": 677,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 12387,
+      "holdout": {
+        "cells": 314,
+        "medianSignedM": -0.084,
+        "medianAbsM": 0.085,
+        "p90AbsM": 0.175
+      },
+      "calibration": {
+        "cells": 342,
+        "medianSignedM": -0.086,
+        "medianAbsM": 0.087,
+        "p90AbsM": 0.195
+      },
+      "availableRegisteredHoldoutCells": 335,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 314,
+        "medianSignedM": 0.604,
+        "medianAbsM": 0.624,
+        "p90AbsM": 0.974
+      }
+    },
+    "318-17": {
+      "locations": [
+        "Sever Hall"
+      ],
+      "name": "Sever Hall",
+      "meshes": [
+        {
+          "mesh": 161,
+          "cityBaseM": 8.78,
+          "formalNavd88BaseM": 7.991,
+          "registeredBaseM": 8.663
+        }
+      ],
+      "buildingClassReturns": 16520,
+      "roofReturns": 15726,
+      "interiorFootprintM2": 1151.8,
+      "occupiedInteriorCells": 1221,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 12965,
+      "holdout": {
+        "cells": 611,
+        "medianSignedM": -0.341,
+        "medianAbsM": 0.341,
+        "p90AbsM": 0.495
+      },
+      "calibration": {
+        "cells": 581,
+        "medianSignedM": -0.32,
+        "medianAbsM": 0.32,
+        "p90AbsM": 0.484
+      },
+      "availableRegisteredHoldoutCells": 640,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 611,
+        "medianSignedM": 0.736,
+        "medianAbsM": 0.756,
+        "p90AbsM": 1.125
+      }
+    },
+    "318-18": {
+      "locations": [
+        "Massachusetts Hall"
+      ],
+      "name": "Massachusetts Hall",
+      "meshes": [
+        {
+          "mesh": 132,
+          "cityBaseM": 8.37,
+          "formalNavd88BaseM": 7.581,
+          "registeredBaseM": 8.254
+        }
+      ],
+      "buildingClassReturns": 8587,
+      "roofReturns": 7900,
+      "interiorFootprintM2": 324.0,
+      "occupiedInteriorCells": 360,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 5899,
+      "holdout": {
+        "cells": 156,
+        "medianSignedM": -0.049,
+        "medianAbsM": 0.061,
+        "p90AbsM": 0.145
+      },
+      "calibration": {
+        "cells": 190,
+        "medianSignedM": -0.048,
+        "medianAbsM": 0.071,
+        "p90AbsM": 0.247
+      },
+      "availableRegisteredHoldoutCells": 170,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 156,
+        "medianSignedM": 0.937,
+        "medianAbsM": 0.938,
+        "p90AbsM": 2.012
+      }
+    },
+    "318-2": {
+      "locations": [
+        "Thayer Hall"
+      ],
+      "name": "Thayer Hall",
+      "meshes": [
+        {
+          "mesh": 166,
+          "cityBaseM": 8.31,
+          "formalNavd88BaseM": 7.521,
+          "registeredBaseM": 8.193
+        }
+      ],
+      "buildingClassReturns": 25050,
+      "roofReturns": 23588,
+      "interiorFootprintM2": 833.6,
+      "occupiedInteriorCells": 906,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 17109,
+      "holdout": {
+        "cells": 440,
+        "medianSignedM": -0.024,
+        "medianAbsM": 0.054,
+        "p90AbsM": 0.178
+      },
+      "calibration": {
+        "cells": 447,
+        "medianSignedM": -0.01,
+        "medianAbsM": 0.057,
+        "p90AbsM": 0.164
+      },
+      "availableRegisteredHoldoutCells": 459,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 440,
+        "medianSignedM": 0.663,
+        "medianAbsM": 0.835,
+        "p90AbsM": 2.279
+      }
+    },
+    "318-20": {
+      "locations": [
+        "Straus Hall"
+      ],
+      "name": "Straus Hall",
+      "meshes": [
+        {
+          "mesh": 133,
+          "cityBaseM": 7.43,
+          "formalNavd88BaseM": 6.642,
+          "registeredBaseM": 7.314
+        }
+      ],
+      "buildingClassReturns": 12556,
+      "roofReturns": 10514,
+      "interiorFootprintM2": 447.5,
+      "occupiedInteriorCells": 483,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 6831,
+      "holdout": {
+        "cells": 225,
+        "medianSignedM": 0.016,
+        "medianAbsM": 0.052,
+        "p90AbsM": 0.265
+      },
+      "calibration": {
+        "cells": 238,
+        "medianSignedM": 0.018,
+        "medianAbsM": 0.054,
+        "p90AbsM": 0.438
+      },
+      "availableRegisteredHoldoutCells": 245,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 225,
+        "medianSignedM": 0.765,
+        "medianAbsM": 0.812,
+        "p90AbsM": 1.428
+      }
+    },
+    "318-21": {
+      "locations": [
+        "Matthews Hall"
+      ],
+      "name": "Matthews Hall",
+      "meshes": [
+        {
+          "mesh": 127,
+          "cityBaseM": 7.72,
+          "formalNavd88BaseM": 6.932,
+          "registeredBaseM": 7.604
+        }
+      ],
+      "buildingClassReturns": 19460,
+      "roofReturns": 17764,
+      "interiorFootprintM2": 708.1,
+      "occupiedInteriorCells": 765,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 12731,
+      "holdout": {
+        "cells": 360,
+        "medianSignedM": 0.123,
+        "medianAbsM": 0.253,
+        "p90AbsM": 0.934
+      },
+      "calibration": {
+        "cells": 390,
+        "medianSignedM": 0.046,
+        "medianAbsM": 0.303,
+        "p90AbsM": 0.829
+      },
+      "availableRegisteredHoldoutCells": 375,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 360,
+        "medianSignedM": 0.913,
+        "medianAbsM": 0.951,
+        "p90AbsM": 2.307
+      }
+    },
+    "318-22": {
+      "locations": [
+        "Weld Hall"
+      ],
+      "name": "Weld Hall",
+      "meshes": [
+        {
+          "mesh": 163,
+          "cityBaseM": 7.91,
+          "formalNavd88BaseM": 7.121,
+          "registeredBaseM": 7.794
+        }
+      ],
+      "buildingClassReturns": 14699,
+      "roofReturns": 13606,
+      "interiorFootprintM2": 586.1,
+      "occupiedInteriorCells": 635,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 8990,
+      "holdout": {
+        "cells": 303,
+        "medianSignedM": 0.096,
+        "medianAbsM": 0.162,
+        "p90AbsM": 0.4
+      },
+      "calibration": {
+        "cells": 315,
+        "medianSignedM": -0.022,
+        "medianAbsM": 0.184,
+        "p90AbsM": 0.56
+      },
+      "availableRegisteredHoldoutCells": 320,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 303,
+        "medianSignedM": 0.874,
+        "medianAbsM": 0.898,
+        "p90AbsM": 2.179
+      }
+    },
+    "318-23": {
+      "locations": [
+        "Emerson Hall"
+      ],
+      "name": "Emerson Hall",
+      "meshes": [
+        {
+          "mesh": 159,
+          "cityBaseM": 9.34,
+          "formalNavd88BaseM": 8.551,
+          "registeredBaseM": 9.223
+        }
+      ],
+      "buildingClassReturns": 12323,
+      "roofReturns": 11809,
+      "interiorFootprintM2": 1006.3,
+      "occupiedInteriorCells": 1032,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 10951,
+      "holdout": {
+        "cells": 496,
+        "medianSignedM": 0.044,
+        "medianAbsM": 0.087,
+        "p90AbsM": 0.198
+      },
+      "calibration": {
+        "cells": 515,
+        "medianSignedM": 0.033,
+        "medianAbsM": 0.078,
+        "p90AbsM": 0.199
+      },
+      "availableRegisteredHoldoutCells": 517,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 496,
+        "medianSignedM": 0.586,
+        "medianAbsM": 0.689,
+        "p90AbsM": 1.21
+      }
+    },
+    "318-24": {
+      "locations": [
+        "Widener Library"
+      ],
+      "name": "Widener Library",
+      "meshes": [
+        {
+          "mesh": 188,
+          "cityBaseM": 8.94,
+          "formalNavd88BaseM": 8.152,
+          "registeredBaseM": 8.824
+        }
+      ],
+      "buildingClassReturns": 60261,
+      "roofReturns": 58344,
+      "interiorFootprintM2": 4657.1,
+      "occupiedInteriorCells": 4605,
+      "interiorSampledFraction": 0.989,
+      "interiorRoofReturns": 53872,
+      "holdout": {
+        "cells": 2267,
+        "medianSignedM": -0.19,
+        "medianAbsM": 0.212,
+        "p90AbsM": 3.163
+      },
+      "calibration": {
+        "cells": 2299,
+        "medianSignedM": -0.188,
+        "medianAbsM": 0.209,
+        "p90AbsM": 3.299
+      },
+      "availableRegisteredHoldoutCells": 2306,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 2267,
+        "medianSignedM": 0.405,
+        "medianAbsM": 0.582,
+        "p90AbsM": 2.913
+      }
+    },
+    "318-25": {
+      "locations": [
+        "Lehman Hall"
+      ],
+      "name": "Lehman Hall, Dudley House",
+      "meshes": [
+        {
+          "mesh": 134,
+          "cityBaseM": 7.13,
+          "formalNavd88BaseM": 6.342,
+          "registeredBaseM": 7.014
+        }
+      ],
+      "buildingClassReturns": 16708,
+      "roofReturns": 15847,
+      "interiorFootprintM2": 607.6,
+      "occupiedInteriorCells": 664,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 12087,
+      "holdout": {
+        "cells": 324,
+        "medianSignedM": 0.001,
+        "medianAbsM": 0.041,
+        "p90AbsM": 0.095
+      },
+      "calibration": {
+        "cells": 321,
+        "medianSignedM": 0.016,
+        "medianAbsM": 0.038,
+        "p90AbsM": 0.107
+      },
+      "availableRegisteredHoldoutCells": 343,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 324,
+        "medianSignedM": 0.598,
+        "medianAbsM": 0.618,
+        "p90AbsM": 1.199
+      }
+    },
+    "318-26": {
+      "locations": [
+        "Grays Hall"
+      ],
+      "name": "Grays Hall",
+      "meshes": [
+        {
+          "mesh": 164,
+          "cityBaseM": 7.53,
+          "formalNavd88BaseM": 6.742,
+          "registeredBaseM": 7.414
+        }
+      ],
+      "buildingClassReturns": 13268,
+      "roofReturns": 12684,
+      "interiorFootprintM2": 517.0,
+      "occupiedInteriorCells": 569,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 10122,
+      "holdout": {
+        "cells": 263,
+        "medianSignedM": 0.147,
+        "medianAbsM": 0.17,
+        "p90AbsM": 0.337
+      },
+      "calibration": {
+        "cells": 283,
+        "medianSignedM": 0.147,
+        "medianAbsM": 0.16,
+        "p90AbsM": 0.355
+      },
+      "availableRegisteredHoldoutCells": 286,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 263,
+        "medianSignedM": 0.839,
+        "medianAbsM": 0.839,
+        "p90AbsM": 1.217
+      }
+    },
+    "318-27": {
+      "locations": [
+        "Loeb House"
+      ],
+      "name": "Loeb House",
+      "meshes": [
+        {
+          "mesh": 158,
+          "cityBaseM": 9.45,
+          "formalNavd88BaseM": 8.661,
+          "registeredBaseM": 9.333
+        }
+      ],
+      "buildingClassReturns": 6108,
+      "roofReturns": 5723,
+      "interiorFootprintM2": 497.4,
+      "occupiedInteriorCells": 519,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 4531,
+      "holdout": {
+        "cells": 234,
+        "medianSignedM": -0.124,
+        "medianAbsM": 0.126,
+        "p90AbsM": 0.215
+      },
+      "calibration": {
+        "cells": 270,
+        "medianSignedM": -0.128,
+        "medianAbsM": 0.131,
+        "p90AbsM": 0.219
+      },
+      "availableRegisteredHoldoutCells": 249,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 234,
+        "medianSignedM": 0.65,
+        "medianAbsM": 0.682,
+        "p90AbsM": 0.968
+      }
+    },
+    "318-28": {
+      "locations": [
+        "Wadsworth House"
+      ],
+      "name": "Wadsworth House",
+      "meshes": [
+        {
+          "mesh": 126,
+          "cityBaseM": 7.4,
+          "formalNavd88BaseM": 6.612,
+          "registeredBaseM": 7.284
+        }
+      ],
+      "buildingClassReturns": 12103,
+      "roofReturns": 11150,
+      "interiorFootprintM2": 527.0,
+      "occupiedInteriorCells": 552,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 8623,
+      "holdout": {
+        "cells": 228,
+        "medianSignedM": 0.098,
+        "medianAbsM": 0.211,
+        "p90AbsM": 0.453
+      },
+      "calibration": {
+        "cells": 301,
+        "medianSignedM": 0.013,
+        "medianAbsM": 0.226,
+        "p90AbsM": 0.503
+      },
+      "availableRegisteredHoldoutCells": 251,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 228,
+        "medianSignedM": 0.833,
+        "medianAbsM": 0.859,
+        "p90AbsM": 1.779
+      }
+    },
+    "318-29": {
+      "locations": [
+        "Boylston Hall"
+      ],
+      "name": "Boylston Hall",
+      "meshes": [
+        {
+          "mesh": 162,
+          "cityBaseM": 6.79,
+          "formalNavd88BaseM": 6.002,
+          "registeredBaseM": 6.674
+        }
+      ],
+      "buildingClassReturns": 9480,
+      "roofReturns": 9278,
+      "interiorFootprintM2": 735.4,
+      "occupiedInteriorCells": 712,
+      "interiorSampledFraction": 0.968,
+      "interiorRoofReturns": 8492,
+      "holdout": {
+        "cells": 348,
+        "medianSignedM": -0.136,
+        "medianAbsM": 0.14,
+        "p90AbsM": 0.214
+      },
+      "calibration": {
+        "cells": 346,
+        "medianSignedM": -0.132,
+        "medianAbsM": 0.138,
+        "p90AbsM": 0.25
+      },
+      "availableRegisteredHoldoutCells": 366,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 348,
+        "medianSignedM": 0.675,
+        "medianAbsM": 0.688,
+        "p90AbsM": 0.919
+      }
+    },
+    "318-3": {
+      "locations": [
+        "Holden Chapel"
+      ],
+      "name": "Holden Chapel",
+      "meshes": [
+        {
+          "mesh": 130,
+          "cityBaseM": 9.18,
+          "formalNavd88BaseM": 8.391,
+          "registeredBaseM": 9.063
+        }
+      ],
+      "buildingClassReturns": 1970,
+      "roofReturns": 1756,
+      "interiorFootprintM2": 131.3,
+      "occupiedInteriorCells": 148,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 938,
+      "holdout": {
+        "cells": 66,
+        "medianSignedM": 0.055,
+        "medianAbsM": 0.077,
+        "p90AbsM": 0.117
+      },
+      "calibration": {
+        "cells": 73,
+        "medianSignedM": -0.004,
+        "medianAbsM": 0.096,
+        "p90AbsM": 0.152
+      },
+      "availableRegisteredHoldoutCells": 75,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 66,
+        "medianSignedM": 1.271,
+        "medianAbsM": 1.271,
+        "p90AbsM": 1.335
+      }
+    },
+    "318-30": {
+      "locations": [
+        "Houghton Library"
+      ],
+      "name": "Houghton Library",
+      "meshes": [
+        {
+          "mesh": 157,
+          "cityBaseM": 10.07,
+          "formalNavd88BaseM": 9.282,
+          "registeredBaseM": 9.954
+        }
+      ],
+      "buildingClassReturns": 5588,
+      "roofReturns": 5395,
+      "interiorFootprintM2": 612.6,
+      "occupiedInteriorCells": 619,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 4813,
+      "holdout": {
+        "cells": 299,
+        "medianSignedM": -0.194,
+        "medianAbsM": 0.196,
+        "p90AbsM": 0.278
+      },
+      "calibration": {
+        "cells": 300,
+        "medianSignedM": -0.224,
+        "medianAbsM": 0.224,
+        "p90AbsM": 0.308
+      },
+      "availableRegisteredHoldoutCells": 319,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 299,
+        "medianSignedM": 0.484,
+        "medianAbsM": 0.555,
+        "p90AbsM": 0.935
+      }
+    },
+    "318-32": {
+      "locations": [
+        "Wigglesworth Hall"
+      ],
+      "name": "Wigglesworth Hall",
+      "meshes": [
+        {
+          "mesh": 125,
+          "cityBaseM": 7.07,
+          "formalNavd88BaseM": 6.282,
+          "registeredBaseM": 6.954
+        }
+      ],
+      "buildingClassReturns": 12490,
+      "roofReturns": 11969,
+      "interiorFootprintM2": 585.1,
+      "occupiedInteriorCells": 666,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 9155,
+      "holdout": {
+        "cells": 303,
+        "medianSignedM": 0.307,
+        "medianAbsM": 0.307,
+        "p90AbsM": 0.517
+      },
+      "calibration": {
+        "cells": 326,
+        "medianSignedM": 0.263,
+        "medianAbsM": 0.274,
+        "p90AbsM": 0.514
+      },
+      "availableRegisteredHoldoutCells": 340,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 303,
+        "medianSignedM": 1.173,
+        "medianAbsM": 1.179,
+        "p90AbsM": 1.784
+      }
+    },
+    "318-35": {
+      "locations": [
+        "Lamont Library"
+      ],
+      "name": "Lamont Library",
+      "meshes": [
+        {
+          "mesh": 150,
+          "cityBaseM": 9.28,
+          "formalNavd88BaseM": 8.492,
+          "registeredBaseM": 9.164
+        }
+      ],
+      "buildingClassReturns": 21026,
+      "roofReturns": 20156,
+      "interiorFootprintM2": 1580.8,
+      "occupiedInteriorCells": 1658,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 17213,
+      "holdout": {
+        "cells": 802,
+        "medianSignedM": -0.271,
+        "medianAbsM": 0.271,
+        "p90AbsM": 0.361
+      },
+      "calibration": {
+        "cells": 828,
+        "medianSignedM": -0.263,
+        "medianAbsM": 0.271,
+        "p90AbsM": 0.341
+      },
+      "availableRegisteredHoldoutCells": 830,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 802,
+        "medianSignedM": 0.401,
+        "medianAbsM": 0.401,
+        "p90AbsM": 0.489
+      }
+    },
+    "318-36": {
+      "locations": [
+        "Wigglesworth Hall"
+      ],
+      "name": "Wigglesworth Hall C",
+      "meshes": [
+        {
+          "mesh": 124,
+          "cityBaseM": 8.42,
+          "formalNavd88BaseM": 7.632,
+          "registeredBaseM": 8.304
+        }
+      ],
+      "buildingClassReturns": 6742,
+      "roofReturns": 6396,
+      "interiorFootprintM2": 453.7,
+      "occupiedInteriorCells": 499,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 4804,
+      "holdout": {
+        "cells": 227,
+        "medianSignedM": 0.338,
+        "medianAbsM": 0.338,
+        "p90AbsM": 0.545
+      },
+      "calibration": {
+        "cells": 255,
+        "medianSignedM": 0.333,
+        "medianAbsM": 0.385,
+        "p90AbsM": 0.578
+      },
+      "availableRegisteredHoldoutCells": 244,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 227,
+        "medianSignedM": 1.128,
+        "medianAbsM": 1.131,
+        "p90AbsM": 1.793
+      }
+    },
+    "318-4": {
+      "locations": [
+        "Phillips Brooks House"
+      ],
+      "name": "Phillips Brooks House",
+      "meshes": [
+        {
+          "mesh": 128,
+          "cityBaseM": 7.5,
+          "formalNavd88BaseM": 6.711,
+          "registeredBaseM": 7.383
+        }
+      ],
+      "buildingClassReturns": 5496,
+      "roofReturns": 5177,
+      "interiorFootprintM2": 267.8,
+      "occupiedInteriorCells": 303,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3286,
+      "holdout": {
+        "cells": 122,
+        "medianSignedM": -0.06,
+        "medianAbsM": 0.06,
+        "p90AbsM": 0.142
+      },
+      "calibration": {
+        "cells": 160,
+        "medianSignedM": -0.078,
+        "medianAbsM": 0.082,
+        "p90AbsM": 0.152
+      },
+      "availableRegisteredHoldoutCells": 143,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 122,
+        "medianSignedM": 1.028,
+        "medianAbsM": 1.036,
+        "p90AbsM": 1.153
+      }
+    },
+    "318-5": {
+      "locations": [
+        "Mower Hall"
+      ],
+      "name": "Mower Hall",
+      "meshes": [
+        {
+          "mesh": 129,
+          "cityBaseM": 7.57,
+          "formalNavd88BaseM": 6.781,
+          "registeredBaseM": 7.453
+        }
+      ],
+      "buildingClassReturns": 4578,
+      "roofReturns": 4089,
+      "interiorFootprintM2": 195.6,
+      "occupiedInteriorCells": 222,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 2373,
+      "holdout": {
+        "cells": 110,
+        "medianSignedM": -0.034,
+        "medianAbsM": 0.057,
+        "p90AbsM": 0.111
+      },
+      "calibration": {
+        "cells": 104,
+        "medianSignedM": 0.005,
+        "medianAbsM": 0.053,
+        "p90AbsM": 0.158
+      },
+      "availableRegisteredHoldoutCells": 118,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 110,
+        "medianSignedM": 0.883,
+        "medianAbsM": 0.883,
+        "p90AbsM": 1.378
+      }
+    },
+    "318-6": {
+      "locations": [
+        "Holworthy Hall"
+      ],
+      "name": "Holworthy Hall",
+      "meshes": [
+        {
+          "mesh": 170,
+          "cityBaseM": 8.02,
+          "formalNavd88BaseM": 7.231,
+          "registeredBaseM": 7.903
+        }
+      ],
+      "buildingClassReturns": 9646,
+      "roofReturns": 9357,
+      "interiorFootprintM2": 395.8,
+      "occupiedInteriorCells": 444,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 7006,
+      "holdout": {
+        "cells": 205,
+        "medianSignedM": 0.051,
+        "medianAbsM": 0.064,
+        "p90AbsM": 0.25
+      },
+      "calibration": {
+        "cells": 220,
+        "medianSignedM": 0.05,
+        "medianAbsM": 0.079,
+        "p90AbsM": 0.2
+      },
+      "availableRegisteredHoldoutCells": 224,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 205,
+        "medianSignedM": 1.021,
+        "medianAbsM": 1.026,
+        "p90AbsM": 1.256
+      }
+    },
+    "318-7": {
+      "locations": [
+        "Stoughton Hall"
+      ],
+      "name": "Stoughton Hall",
+      "meshes": [
+        {
+          "mesh": 184,
+          "cityBaseM": 8.83,
+          "formalNavd88BaseM": 8.041,
+          "registeredBaseM": 8.713
+        }
+      ],
+      "buildingClassReturns": 11082,
+      "roofReturns": 10329,
+      "interiorFootprintM2": 399.4,
+      "occupiedInteriorCells": 443,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 7673,
+      "holdout": {
+        "cells": 212,
+        "medianSignedM": -0.06,
+        "medianAbsM": 0.077,
+        "p90AbsM": 0.134
+      },
+      "calibration": {
+        "cells": 214,
+        "medianSignedM": -0.053,
+        "medianAbsM": 0.066,
+        "p90AbsM": 0.145
+      },
+      "availableRegisteredHoldoutCells": 229,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 212,
+        "medianSignedM": 0.518,
+        "medianAbsM": 0.527,
+        "p90AbsM": 1.056
+      }
+    },
+    "318-9": {
+      "locations": [
+        "Canaday Hall"
+      ],
+      "name": "Canaday Hall",
+      "meshes": [
+        {
+          "mesh": 169,
+          "cityBaseM": 3.31,
+          "formalNavd88BaseM": 2.521,
+          "registeredBaseM": 3.193
+        }
+      ],
+      "buildingClassReturns": 3295,
+      "roofReturns": 3184,
+      "interiorFootprintM2": 255.4,
+      "occupiedInteriorCells": 270,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 1922,
+      "holdout": {
+        "cells": 115,
+        "medianSignedM": 0.016,
+        "medianAbsM": 0.076,
+        "p90AbsM": 0.207
+      },
+      "calibration": {
+        "cells": 139,
+        "medianSignedM": -0.003,
+        "medianAbsM": 0.083,
+        "p90AbsM": 0.196
+      },
+      "availableRegisteredHoldoutCells": 131,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 115,
+        "medianSignedM": 1.242,
+        "medianAbsM": 1.314,
+        "p90AbsM": 2.278
+      }
+    },
+    "389-15": {
+      "locations": [
+        "Adams House"
+      ],
+      "name": "Claverly Hall",
+      "meshes": [
+        {
+          "mesh": 117,
+          "cityBaseM": 4.12,
+          "formalNavd88BaseM": 3.332,
+          "registeredBaseM": 4.005
+        },
+        {
+          "mesh": 118,
+          "cityBaseM": 5.79,
+          "formalNavd88BaseM": 5.002,
+          "registeredBaseM": 5.675
+        }
+      ],
+      "buildingClassReturns": 25491,
+      "roofReturns": 23462,
+      "interiorFootprintM2": 939.0,
+      "occupiedInteriorCells": 1021,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 19005,
+      "holdout": {
+        "cells": 491,
+        "medianSignedM": 0.174,
+        "medianAbsM": 0.264,
+        "p90AbsM": 3.249
+      },
+      "calibration": {
+        "cells": 506,
+        "medianSignedM": 0.224,
+        "medianAbsM": 0.289,
+        "p90AbsM": 2.899
+      },
+      "availableRegisteredHoldoutCells": 515,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 491,
+        "medianSignedM": 0.841,
+        "medianAbsM": 0.906,
+        "p90AbsM": 3.641
+      }
+    },
+    "395-3": {
+      "locations": [
+        "Adams House"
+      ],
+      "name": "Randolph Hall, Adams House",
+      "meshes": [
+        {
+          "mesh": 122,
+          "cityBaseM": 4.7,
+          "formalNavd88BaseM": 3.912,
+          "registeredBaseM": 4.585
+        }
+      ],
+      "buildingClassReturns": 26682,
+      "roofReturns": 25567,
+      "interiorFootprintM2": 877.4,
+      "occupiedInteriorCells": 989,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 15581,
+      "holdout": {
+        "cells": 454,
+        "medianSignedM": 0.141,
+        "medianAbsM": 0.142,
+        "p90AbsM": 0.316
+      },
+      "calibration": {
+        "cells": 482,
+        "medianSignedM": 0.133,
+        "medianAbsM": 0.138,
+        "p90AbsM": 0.393
+      },
+      "availableRegisteredHoldoutCells": 507,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 454,
+        "medianSignedM": 1.07,
+        "medianAbsM": 1.15,
+        "p90AbsM": 1.534
+      }
+    },
+    "395-5": {
+      "locations": [
+        "Adams House"
+      ],
+      "name": "Apthorp, Adams House",
+      "meshes": [
+        {
+          "mesh": 123,
+          "cityBaseM": 7.02,
+          "formalNavd88BaseM": 6.232,
+          "registeredBaseM": 6.904
+        }
+      ],
+      "buildingClassReturns": 5414,
+      "roofReturns": 5061,
+      "interiorFootprintM2": 298.1,
+      "occupiedInteriorCells": 293,
+      "interiorSampledFraction": 0.983,
+      "interiorRoofReturns": 4376,
+      "holdout": {
+        "cells": 139,
+        "medianSignedM": 0.216,
+        "medianAbsM": 0.225,
+        "p90AbsM": 1.104
+      },
+      "calibration": {
+        "cells": 146,
+        "medianSignedM": 0.249,
+        "medianAbsM": 0.249,
+        "p90AbsM": 4.461
+      },
+      "availableRegisteredHoldoutCells": 147,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 139,
+        "medianSignedM": 1.097,
+        "medianAbsM": 1.116,
+        "p90AbsM": 3.038
+      }
+    },
+    "401-10": {
+      "locations": [
+        "Adams House"
+      ],
+      "name": "Westmorely Court, Adams House",
+      "meshes": [
+        {
+          "mesh": 259,
+          "cityBaseM": 4.9,
+          "formalNavd88BaseM": 4.112,
+          "registeredBaseM": 4.785
+        }
+      ],
+      "buildingClassReturns": 20477,
+      "roofReturns": 19761,
+      "interiorFootprintM2": 1930.9,
+      "occupiedInteriorCells": 1756,
+      "interiorSampledFraction": 0.909,
+      "interiorRoofReturns": 16361,
+      "holdout": {
+        "cells": 798,
+        "medianSignedM": -0.178,
+        "medianAbsM": 0.285,
+        "p90AbsM": 0.48
+      },
+      "calibration": {
+        "cells": 917,
+        "medianSignedM": -0.115,
+        "medianAbsM": 0.275,
+        "p90AbsM": 0.529
+      },
+      "availableRegisteredHoldoutCells": 839,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 798,
+        "medianSignedM": 0.474,
+        "medianAbsM": 0.509,
+        "p90AbsM": 1.778
+      }
+    },
+    "401-11": {
+      "locations": [
+        "Adams House"
+      ],
+      "name": "Russell Hall, Adams House",
+      "meshes": [
+        {
+          "mesh": 258,
+          "cityBaseM": 4.7,
+          "formalNavd88BaseM": 3.913,
+          "registeredBaseM": 4.585
+        }
+      ],
+      "buildingClassReturns": 10506,
+      "roofReturns": 9811,
+      "interiorFootprintM2": 403.8,
+      "occupiedInteriorCells": 439,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 6868,
+      "holdout": {
+        "cells": 197,
+        "medianSignedM": -0.01,
+        "medianAbsM": 0.112,
+        "p90AbsM": 0.443
+      },
+      "calibration": {
+        "cells": 223,
+        "medianSignedM": -0.031,
+        "medianAbsM": 0.078,
+        "p90AbsM": 1.19
+      },
+      "availableRegisteredHoldoutCells": 216,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 197,
+        "medianSignedM": 1.055,
+        "medianAbsM": 1.219,
+        "p90AbsM": 2.288
+      }
+    },
+    "424-3": {
+      "locations": [
+        "Lowell House"
+      ],
+      "name": "Lowell House",
+      "meshes": [
+        {
+          "mesh": 365,
+          "cityBaseM": 2.9,
+          "formalNavd88BaseM": 2.113,
+          "registeredBaseM": 2.785
+        }
+      ],
+      "buildingClassReturns": 62343,
+      "roofReturns": 57776,
+      "interiorFootprintM2": 3564.1,
+      "occupiedInteriorCells": 3807,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 42487,
+      "holdout": {
+        "cells": 1797,
+        "medianSignedM": 0.147,
+        "medianAbsM": 0.174,
+        "p90AbsM": 0.394
+      },
+      "calibration": {
+        "cells": 1879,
+        "medianSignedM": 0.142,
+        "medianAbsM": 0.184,
+        "p90AbsM": 0.765
+      },
+      "availableRegisteredHoldoutCells": 1928,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 1797,
+        "medianSignedM": 1.005,
+        "medianAbsM": 1.055,
+        "p90AbsM": 2.055
+      }
+    },
+    "424-9": {
+      "locations": [
+        "Lowell House"
+      ],
+      "name": "Lowell Masters House",
+      "meshes": [
+        {
+          "mesh": 364,
+          "cityBaseM": 3.31,
+          "formalNavd88BaseM": 2.523,
+          "registeredBaseM": 3.195
+        }
+      ],
+      "buildingClassReturns": 5760,
+      "roofReturns": 5380,
+      "interiorFootprintM2": 242.9,
+      "occupiedInteriorCells": 275,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 3341,
+      "holdout": {
+        "cells": 118,
+        "medianSignedM": 0.116,
+        "medianAbsM": 0.121,
+        "p90AbsM": 0.333
+      },
+      "calibration": {
+        "cells": 152,
+        "medianSignedM": 0.094,
+        "medianAbsM": 0.152,
+        "p90AbsM": 2.651
+      },
+      "availableRegisteredHoldoutCells": 123,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 118,
+        "medianSignedM": 0.963,
+        "medianAbsM": 1.008,
+        "p90AbsM": 1.759
+      }
+    },
+    "437-1": {
+      "locations": [
+        "Kirkland House"
+      ],
+      "name": "Smith Hall, Kirkland House",
+      "meshes": [
+        {
+          "mesh": 367,
+          "cityBaseM": 2.5,
+          "formalNavd88BaseM": 1.713,
+          "registeredBaseM": 2.386
+        }
+      ],
+      "buildingClassReturns": 57802,
+      "roofReturns": 53165,
+      "interiorFootprintM2": 2447.2,
+      "occupiedInteriorCells": 2608,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 44044,
+      "holdout": {
+        "cells": 1229,
+        "medianSignedM": -0.033,
+        "medianAbsM": 0.066,
+        "p90AbsM": 0.256
+      },
+      "calibration": {
+        "cells": 1304,
+        "medianSignedM": -0.037,
+        "medianAbsM": 0.068,
+        "p90AbsM": 0.332
+      },
+      "availableRegisteredHoldoutCells": 1304,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 1229,
+        "medianSignedM": 0.826,
+        "medianAbsM": 0.911,
+        "p90AbsM": 1.552
+      }
+    },
+    "437-10": {
+      "locations": [
+        "Winthrop House"
+      ],
+      "name": "Gore Hall, Winthrop House",
+      "meshes": [
+        {
+          "mesh": 292,
+          "cityBaseM": 2.65,
+          "formalNavd88BaseM": 1.864,
+          "registeredBaseM": 2.536
+        }
+      ],
+      "buildingClassReturns": 48320,
+      "roofReturns": 44259,
+      "interiorFootprintM2": 1835.4,
+      "occupiedInteriorCells": 2028,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 31628,
+      "holdout": {
+        "cells": 966,
+        "medianSignedM": -0.023,
+        "medianAbsM": 0.089,
+        "p90AbsM": 0.389
+      },
+      "calibration": {
+        "cells": 1002,
+        "medianSignedM": -0.002,
+        "medianAbsM": 0.099,
+        "p90AbsM": 0.589
+      },
+      "availableRegisteredHoldoutCells": 1026,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 966,
+        "medianSignedM": 0.866,
+        "medianAbsM": 0.881,
+        "p90AbsM": 1.466
+      }
+    },
+    "437-12": {
+      "locations": [
+        "Kirkland House",
+        "Eliot House"
+      ],
+      "name": "Eliot Kirkland Link",
+      "meshes": [
+        {
+          "mesh": 370,
+          "cityBaseM": 1.82,
+          "formalNavd88BaseM": 1.034,
+          "registeredBaseM": 1.706
+        }
+      ],
+      "buildingClassReturns": 4242,
+      "roofReturns": 3515,
+      "interiorFootprintM2": 281.0,
+      "occupiedInteriorCells": 292,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 2720,
+      "holdout": {
+        "cells": 150,
+        "medianSignedM": -0.739,
+        "medianAbsM": 0.744,
+        "p90AbsM": 0.841
+      },
+      "calibration": {
+        "cells": 122,
+        "medianSignedM": -0.344,
+        "medianAbsM": 0.361,
+        "p90AbsM": 0.815
+      },
+      "availableRegisteredHoldoutCells": 170,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 150,
+        "medianSignedM": -0.084,
+        "medianAbsM": 0.164,
+        "p90AbsM": 0.406
+      }
+    },
+    "437-13": {
+      "locations": [
+        "Eliot House"
+      ],
+      "name": "Eliot House",
+      "meshes": [
+        {
+          "mesh": 371,
+          "cityBaseM": 1.39,
+          "formalNavd88BaseM": 0.604,
+          "registeredBaseM": 1.276
+        }
+      ],
+      "buildingClassReturns": 54566,
+      "roofReturns": 50689,
+      "interiorFootprintM2": 2858.8,
+      "occupiedInteriorCells": 3072,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 37076,
+      "holdout": {
+        "cells": 1446,
+        "medianSignedM": 0.055,
+        "medianAbsM": 0.095,
+        "p90AbsM": 0.295
+      },
+      "calibration": {
+        "cells": 1543,
+        "medianSignedM": 0.067,
+        "medianAbsM": 0.098,
+        "p90AbsM": 0.306
+      },
+      "availableRegisteredHoldoutCells": 1529,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 1446,
+        "medianSignedM": 0.791,
+        "medianAbsM": 0.838,
+        "p90AbsM": 1.828
+      }
+    },
+    "437-2": {
+      "locations": [
+        "Eliot House"
+      ],
+      "name": "Eliot House Masters Residence",
+      "meshes": [
+        {
+          "mesh": 369,
+          "cityBaseM": 2.82,
+          "formalNavd88BaseM": 2.034,
+          "registeredBaseM": 2.706
+        }
+      ],
+      "buildingClassReturns": 9352,
+      "roofReturns": 8008,
+      "interiorFootprintM2": 444.8,
+      "occupiedInteriorCells": 477,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 5786,
+      "holdout": {
+        "cells": 230,
+        "medianSignedM": 0.036,
+        "medianAbsM": 0.063,
+        "p90AbsM": 0.208
+      },
+      "calibration": {
+        "cells": 236,
+        "medianSignedM": 0.046,
+        "medianAbsM": 0.082,
+        "p90AbsM": 0.255
+      },
+      "availableRegisteredHoldoutCells": 241,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 230,
+        "medianSignedM": 0.709,
+        "medianAbsM": 0.711,
+        "p90AbsM": 1.324
+      }
+    },
+    "437-3": {
+      "locations": [
+        "Kirkland House"
+      ],
+      "name": "Bryan Hall, Kirkland House",
+      "meshes": [
+        {
+          "mesh": 366,
+          "cityBaseM": 3.79,
+          "formalNavd88BaseM": 3.003,
+          "registeredBaseM": 3.675
+        }
+      ],
+      "buildingClassReturns": 15916,
+      "roofReturns": 14976,
+      "interiorFootprintM2": 609.0,
+      "occupiedInteriorCells": 686,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 11186,
+      "holdout": {
+        "cells": 325,
+        "medianSignedM": 0.021,
+        "medianAbsM": 0.101,
+        "p90AbsM": 0.218
+      },
+      "calibration": {
+        "cells": 336,
+        "medianSignedM": -0.038,
+        "medianAbsM": 0.086,
+        "p90AbsM": 0.268
+      },
+      "availableRegisteredHoldoutCells": 350,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 325,
+        "medianSignedM": 0.846,
+        "medianAbsM": 0.974,
+        "p90AbsM": 1.667
+      }
+    },
+    "437-5": {
+      "locations": [
+        "Winthrop House"
+      ],
+      "name": "Standish Hall, Winthrop House",
+      "meshes": [
+        {
+          "mesh": 372,
+          "cityBaseM": 2.6,
+          "formalNavd88BaseM": 1.814,
+          "registeredBaseM": 2.486
+        }
+      ],
+      "buildingClassReturns": 32987,
+      "roofReturns": 30552,
+      "interiorFootprintM2": 1321.6,
+      "occupiedInteriorCells": 1445,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 22639,
+      "holdout": {
+        "cells": 677,
+        "medianSignedM": 0.046,
+        "medianAbsM": 0.076,
+        "p90AbsM": 0.241
+      },
+      "calibration": {
+        "cells": 728,
+        "medianSignedM": 0.035,
+        "medianAbsM": 0.076,
+        "p90AbsM": 0.216
+      },
+      "availableRegisteredHoldoutCells": 717,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 677,
+        "medianSignedM": 0.767,
+        "medianAbsM": 0.787,
+        "p90AbsM": 1.448
+      }
+    },
+    "437-7": {
+      "locations": [
+        "Winthrop House"
+      ],
+      "name": "Blyth House",
+      "meshes": [
+        {
+          "mesh": 2673,
+          "cityBaseM": 2.8,
+          "formalNavd88BaseM": 2.014,
+          "registeredBaseM": 2.686
+        }
+      ],
+      "buildingClassReturns": 2875,
+      "roofReturns": 2650,
+      "interiorFootprintM2": 86.5,
+      "occupiedInteriorCells": 104,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 1536,
+      "holdout": {
+        "cells": 50,
+        "medianSignedM": 0.023,
+        "medianAbsM": 0.07,
+        "p90AbsM": 0.179
+      },
+      "calibration": {
+        "cells": 46,
+        "medianSignedM": 0.072,
+        "medianAbsM": 0.088,
+        "p90AbsM": 0.259
+      },
+      "availableRegisteredHoldoutCells": 58,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 50,
+        "medianSignedM": 1.094,
+        "medianAbsM": 1.094,
+        "p90AbsM": 1.496
+      }
+    },
+    "437-8": {
+      "locations": [
+        "Winthrop House"
+      ],
+      "name": "101 Plympton Street",
+      "meshes": [
+        {
+          "mesh": 290,
+          "cityBaseM": 2.8,
+          "formalNavd88BaseM": 2.014,
+          "registeredBaseM": 2.686
+        }
+      ],
+      "buildingClassReturns": 1671,
+      "roofReturns": 1579,
+      "interiorFootprintM2": 42.5,
+      "occupiedInteriorCells": 58,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 802,
+      "holdout": {
+        "cells": 12,
+        "medianSignedM": 0.948,
+        "medianAbsM": 0.948,
+        "p90AbsM": 1.061
+      },
+      "calibration": {
+        "cells": 44,
+        "medianSignedM": 0.771,
+        "medianAbsM": 0.782,
+        "p90AbsM": 1.262
+      },
+      "availableRegisteredHoldoutCells": 14,
+      "coverage": "sparse",
+      "nominalHoldout": {
+        "cells": 12,
+        "medianSignedM": 1.302,
+        "medianAbsM": 1.302,
+        "p90AbsM": 1.991
+      }
+    },
+    "437-9": {
+      "locations": [
+        "Kirkland House"
+      ],
+      "name": "Hicks House, Kirkland House",
+      "meshes": [
+        {
+          "mesh": 368,
+          "cityBaseM": 3.24,
+          "formalNavd88BaseM": 2.453,
+          "registeredBaseM": 3.125
+        }
+      ],
+      "buildingClassReturns": 2711,
+      "roofReturns": 2544,
+      "interiorFootprintM2": 103.6,
+      "occupiedInteriorCells": 127,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 1640,
+      "holdout": {
+        "cells": 55,
+        "medianSignedM": 0.008,
+        "medianAbsM": 0.15,
+        "p90AbsM": 0.266
+      },
+      "calibration": {
+        "cells": 59,
+        "medianSignedM": 0.148,
+        "medianAbsM": 0.162,
+        "p90AbsM": 0.364
+      },
+      "availableRegisteredHoldoutCells": 68,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 55,
+        "medianSignedM": 0.747,
+        "medianAbsM": 0.747,
+        "p90AbsM": 2.203
+      }
+    },
+    "438-1": {
+      "locations": [
+        "Quincy House"
+      ],
+      "name": "Mather Hall, Quincy House",
+      "meshes": [
+        {
+          "mesh": 373,
+          "cityBaseM": 3.22,
+          "formalNavd88BaseM": 2.433,
+          "registeredBaseM": 3.105
+        }
+      ],
+      "buildingClassReturns": 47908,
+      "roofReturns": 43937,
+      "interiorFootprintM2": 1879.5,
+      "occupiedInteriorCells": 2028,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 33369,
+      "holdout": {
+        "cells": 955,
+        "medianSignedM": 0.03,
+        "medianAbsM": 0.223,
+        "p90AbsM": 0.314
+      },
+      "calibration": {
+        "cells": 1021,
+        "medianSignedM": 0.01,
+        "medianAbsM": 0.243,
+        "p90AbsM": 0.319
+      },
+      "availableRegisteredHoldoutCells": 1007,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 955,
+        "medianSignedM": 0.702,
+        "medianAbsM": 0.758,
+        "p90AbsM": 2.388
+      }
+    },
+    "438-10": {
+      "locations": [
+        "Leverett House"
+      ],
+      "name": "Leverett Masters House",
+      "meshes": [
+        {
+          "mesh": 398,
+          "cityBaseM": 2.58,
+          "formalNavd88BaseM": 1.794,
+          "registeredBaseM": 2.466
+        }
+      ],
+      "buildingClassReturns": 14561,
+      "roofReturns": 13969,
+      "interiorFootprintM2": 708.6,
+      "occupiedInteriorCells": 752,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 12194,
+      "holdout": {
+        "cells": 357,
+        "medianSignedM": 0.187,
+        "medianAbsM": 0.243,
+        "p90AbsM": 0.849
+      },
+      "calibration": {
+        "cells": 372,
+        "medianSignedM": 0.16,
+        "medianAbsM": 0.191,
+        "p90AbsM": 0.647
+      },
+      "availableRegisteredHoldoutCells": 380,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 357,
+        "medianSignedM": 0.829,
+        "medianAbsM": 0.849,
+        "p90AbsM": 1.638
+      }
+    },
+    "438-2": {
+      "locations": [
+        "Leverett House"
+      ],
+      "name": "McKinlock Hall, Leverett House",
+      "meshes": [
+        {
+          "mesh": 283,
+          "cityBaseM": 2.76,
+          "formalNavd88BaseM": 1.974,
+          "registeredBaseM": 2.646
+        }
+      ],
+      "buildingClassReturns": 30985,
+      "roofReturns": 28065,
+      "interiorFootprintM2": 1269.6,
+      "occupiedInteriorCells": 1392,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 21929,
+      "holdout": {
+        "cells": 647,
+        "medianSignedM": 0.02,
+        "medianAbsM": 0.067,
+        "p90AbsM": 0.16
+      },
+      "calibration": {
+        "cells": 713,
+        "medianSignedM": 0.029,
+        "medianAbsM": 0.089,
+        "p90AbsM": 0.71
+      },
+      "availableRegisteredHoldoutCells": 679,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 647,
+        "medianSignedM": 0.809,
+        "medianAbsM": 0.902,
+        "p90AbsM": 1.428
+      }
+    },
+    "438-6": {
+      "locations": [
+        "Quincy House"
+      ],
+      "name": "Quincy House Stone Hall",
+      "meshes": [
+        {
+          "mesh": 284,
+          "cityBaseM": 2.98,
+          "formalNavd88BaseM": 2.193,
+          "registeredBaseM": 2.865
+        }
+      ],
+      "buildingClassReturns": 24215,
+      "roofReturns": 20826,
+      "interiorFootprintM2": 967.5,
+      "occupiedInteriorCells": 1074,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 15392,
+      "holdout": {
+        "cells": 495,
+        "medianSignedM": -0.118,
+        "medianAbsM": 0.131,
+        "p90AbsM": 0.254
+      },
+      "calibration": {
+        "cells": 519,
+        "medianSignedM": -0.129,
+        "medianAbsM": 0.139,
+        "p90AbsM": 0.354
+      },
+      "availableRegisteredHoldoutCells": 555,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 495,
+        "medianSignedM": 0.747,
+        "medianAbsM": 0.792,
+        "p90AbsM": 1.768
+      }
+    },
+    "438-8": {
+      "locations": [
+        "Quincy House"
+      ],
+      "name": "Mather Hall, Quincy House",
+      "meshes": [
+        {
+          "mesh": 396,
+          "cityBaseM": 3.21,
+          "formalNavd88BaseM": 2.423,
+          "registeredBaseM": 3.095
+        }
+      ],
+      "buildingClassReturns": 3073,
+      "roofReturns": 3042,
+      "interiorFootprintM2": 101.5,
+      "occupiedInteriorCells": 120,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 1876,
+      "holdout": {
+        "cells": 47,
+        "medianSignedM": 0.425,
+        "medianAbsM": 0.425,
+        "p90AbsM": 0.474
+      },
+      "calibration": {
+        "cells": 63,
+        "medianSignedM": 0.455,
+        "medianAbsM": 0.455,
+        "p90AbsM": 0.489
+      },
+      "availableRegisteredHoldoutCells": 57,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 47,
+        "medianSignedM": 1.097,
+        "medianAbsM": 1.097,
+        "p90AbsM": 1.152
+      }
+    },
+    "457-13": {
+      "locations": [
+        "Dunster House"
+      ],
+      "name": "DeWolfe Street Housing",
+      "meshes": [
+        {
+          "mesh": 316,
+          "cityBaseM": 3.03,
+          "formalNavd88BaseM": 2.243,
+          "registeredBaseM": 2.915
+        }
+      ],
+      "buildingClassReturns": 12218,
+      "roofReturns": 11506,
+      "interiorFootprintM2": 680.3,
+      "occupiedInteriorCells": 697,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 9245,
+      "holdout": {
+        "cells": 322,
+        "medianSignedM": 0.135,
+        "medianAbsM": 0.154,
+        "p90AbsM": 0.38
+      },
+      "calibration": {
+        "cells": 354,
+        "medianSignedM": 0.134,
+        "medianAbsM": 0.174,
+        "p90AbsM": 0.421
+      },
+      "availableRegisteredHoldoutCells": 343,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 322,
+        "medianSignedM": 0.836,
+        "medianAbsM": 0.843,
+        "p90AbsM": 2.034
+      }
+    },
+    "457-7": {
+      "locations": [
+        "Mather House"
+      ],
+      "name": "DeWolfe Street Housing",
+      "meshes": [
+        {
+          "mesh": 317,
+          "cityBaseM": 3.6,
+          "formalNavd88BaseM": 2.813,
+          "registeredBaseM": 3.485
+        },
+        {
+          "mesh": 318,
+          "cityBaseM": 3.9,
+          "formalNavd88BaseM": 3.113,
+          "registeredBaseM": 3.785
+        }
+      ],
+      "buildingClassReturns": 8876,
+      "roofReturns": 8467,
+      "interiorFootprintM2": 666.5,
+      "occupiedInteriorCells": 698,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 6737,
+      "holdout": {
+        "cells": 325,
+        "medianSignedM": 0.214,
+        "medianAbsM": 0.242,
+        "p90AbsM": 0.378
+      },
+      "calibration": {
+        "cells": 354,
+        "medianSignedM": 0.157,
+        "medianAbsM": 0.183,
+        "p90AbsM": 0.353
+      },
+      "availableRegisteredHoldoutCells": 344,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 325,
+        "medianSignedM": 0.954,
+        "medianAbsM": 0.959,
+        "p90AbsM": 1.918
+      }
+    },
+    "498-2": {
+      "locations": [
+        "Leverett House"
+      ],
+      "name": "Leverett Tower F",
+      "meshes": [
+        {
+          "mesh": 312,
+          "cityBaseM": 2.07,
+          "formalNavd88BaseM": 1.284,
+          "registeredBaseM": 1.956
+        }
+      ],
+      "buildingClassReturns": 9230,
+      "roofReturns": 7477,
+      "interiorFootprintM2": 344.9,
+      "occupiedInteriorCells": 384,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 4520,
+      "holdout": {
+        "cells": 198,
+        "medianSignedM": -0.02,
+        "medianAbsM": 0.03,
+        "p90AbsM": 1.312
+      },
+      "calibration": {
+        "cells": 173,
+        "medianSignedM": -0.02,
+        "medianAbsM": 0.038,
+        "p90AbsM": 2.602
+      },
+      "availableRegisteredHoldoutCells": 211,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 198,
+        "medianSignedM": 0.652,
+        "medianAbsM": 0.666,
+        "p90AbsM": 2.209
+      }
+    },
+    "498-3": {
+      "locations": [
+        "Leverett House"
+      ],
+      "name": "Leverett Library Building",
+      "meshes": [
+        {
+          "mesh": 304,
+          "cityBaseM": 2.11,
+          "formalNavd88BaseM": 1.324,
+          "registeredBaseM": 1.996
+        }
+      ],
+      "buildingClassReturns": 6545,
+      "roofReturns": 5987,
+      "interiorFootprintM2": 248.3,
+      "occupiedInteriorCells": 277,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 4528,
+      "holdout": {
+        "cells": 131,
+        "medianSignedM": 0.098,
+        "medianAbsM": 0.098,
+        "p90AbsM": 0.198
+      },
+      "calibration": {
+        "cells": 136,
+        "medianSignedM": 0.088,
+        "medianAbsM": 0.088,
+        "p90AbsM": 0.125
+      },
+      "availableRegisteredHoldoutCells": 141,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 131,
+        "medianSignedM": 0.77,
+        "medianAbsM": 0.77,
+        "p90AbsM": 1.02
+      }
+    },
+    "498-6": {
+      "locations": [
+        "Leverett House"
+      ],
+      "name": "Leverett Tower G",
+      "meshes": [
+        {
+          "mesh": 305,
+          "cityBaseM": 1.79,
+          "formalNavd88BaseM": 1.004,
+          "registeredBaseM": 1.676
+        }
+      ],
+      "buildingClassReturns": 6215,
+      "roofReturns": 4716,
+      "interiorFootprintM2": 341.6,
+      "occupiedInteriorCells": 344,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 2859,
+      "holdout": {
+        "cells": 151,
+        "medianSignedM": -0.181,
+        "medianAbsM": 0.181,
+        "p90AbsM": 3.061
+      },
+      "calibration": {
+        "cells": 182,
+        "medianSignedM": -0.139,
+        "medianAbsM": 0.139,
+        "p90AbsM": 2.79
+      },
+      "availableRegisteredHoldoutCells": 162,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 151,
+        "medianSignedM": 0.492,
+        "medianAbsM": 0.553,
+        "p90AbsM": 2.178
+      }
+    },
+    "513-1": {
+      "locations": [
+        "Dunster House"
+      ],
+      "name": "Dunster House",
+      "meshes": [
+        {
+          "mesh": 4,
+          "cityBaseM": 2.96,
+          "formalNavd88BaseM": 2.174,
+          "registeredBaseM": 2.846
+        },
+        {
+          "mesh": 362,
+          "cityBaseM": 2.14,
+          "formalNavd88BaseM": 1.354,
+          "registeredBaseM": 2.026
+        }
+      ],
+      "buildingClassReturns": 50923,
+      "roofReturns": 47796,
+      "interiorFootprintM2": 3005.0,
+      "occupiedInteriorCells": 3184,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 36433,
+      "holdout": {
+        "cells": 1488,
+        "medianSignedM": 0.15,
+        "medianAbsM": 0.154,
+        "p90AbsM": 0.315
+      },
+      "calibration": {
+        "cells": 1610,
+        "medianSignedM": 0.158,
+        "medianAbsM": 0.164,
+        "p90AbsM": 0.328
+      },
+      "availableRegisteredHoldoutCells": 1574,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 1488,
+        "medianSignedM": 0.851,
+        "medianAbsM": 0.884,
+        "p90AbsM": 1.992
+      }
+    },
+    "513-2": {
+      "locations": [
+        "Dunster House"
+      ],
+      "name": "Dunster House",
+      "meshes": [
+        {
+          "mesh": 363,
+          "cityBaseM": 2.8,
+          "formalNavd88BaseM": 2.014,
+          "registeredBaseM": 2.686
+        }
+      ],
+      "buildingClassReturns": 2388,
+      "roofReturns": 2296,
+      "interiorFootprintM2": 184.1,
+      "occupiedInteriorCells": 188,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 1777,
+      "holdout": {
+        "cells": 83,
+        "medianSignedM": 0.105,
+        "medianAbsM": 0.106,
+        "p90AbsM": 0.144
+      },
+      "calibration": {
+        "cells": 102,
+        "medianSignedM": 0.093,
+        "medianAbsM": 0.096,
+        "p90AbsM": 0.14
+      },
+      "availableRegisteredHoldoutCells": 86,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 83,
+        "medianSignedM": 0.808,
+        "medianAbsM": 0.827,
+        "p90AbsM": 1.61
+      }
+    },
+    "513-3": {
+      "locations": [
+        "Mather House"
+      ],
+      "name": "Mather House",
+      "meshes": [
+        {
+          "mesh": 361,
+          "cityBaseM": 1.71,
+          "formalNavd88BaseM": 0.924,
+          "registeredBaseM": 1.596
+        }
+      ],
+      "buildingClassReturns": 38913,
+      "roofReturns": 37276,
+      "interiorFootprintM2": 2985.8,
+      "occupiedInteriorCells": 3179,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 29831,
+      "holdout": {
+        "cells": 1474,
+        "medianSignedM": 0.036,
+        "medianAbsM": 0.066,
+        "p90AbsM": 0.215
+      },
+      "calibration": {
+        "cells": 1617,
+        "medianSignedM": 0.035,
+        "medianAbsM": 0.075,
+        "p90AbsM": 0.256
+      },
+      "availableRegisteredHoldoutCells": 1562,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 1474,
+        "medianSignedM": 0.707,
+        "medianAbsM": 0.708,
+        "p90AbsM": 1.183
+      }
+    },
+    "513-4": {
+      "locations": [
+        "Mather House"
+      ],
+      "name": "Mather House",
+      "meshes": [
+        {
+          "mesh": 334,
+          "cityBaseM": 3.05,
+          "formalNavd88BaseM": 2.264,
+          "registeredBaseM": 2.936
+        }
+      ],
+      "buildingClassReturns": 4414,
+      "roofReturns": 4156,
+      "interiorFootprintM2": 234.1,
+      "occupiedInteriorCells": 263,
+      "interiorSampledFraction": 1.0,
+      "interiorRoofReturns": 2752,
+      "holdout": {
+        "cells": 127,
+        "medianSignedM": -0.232,
+        "medianAbsM": 0.232,
+        "p90AbsM": 3.174
+      },
+      "calibration": {
+        "cells": 125,
+        "medianSignedM": -0.212,
+        "medianAbsM": 0.212,
+        "p90AbsM": 0.81
+      },
+      "availableRegisteredHoldoutCells": 138,
+      "coverage": "distributed",
+      "nominalHoldout": {
+        "cells": 127,
+        "medianSignedM": 0.44,
+        "medianAbsM": 0.47,
+        "p90AbsM": 4.148
+      }
+    }
+  }
+}

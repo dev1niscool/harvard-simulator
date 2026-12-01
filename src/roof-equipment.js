@@ -1,3 +1,5 @@
+import {towerPhotoOffsets} from './lidar-tower-offsets.js';
+import {addLidarRoofForms} from './lidar-roof-forms.js';
 import {roofPhotograph} from './architectural-roofs.js';
 
 // Measured upper deck heights (metres). Horizontal offsets below come from
@@ -14,6 +16,7 @@ const white = 0xffffff;
 // The upper faces use the same geographically registered texture and material
 // as the supporting roofs. Sidewalls and collars provide the missing parallax.
 function rooftop(T, root, deck, photoMaterial, sideMaterial) {
+  const [photoX,photoZ]=towerPhotoOffsets[deck.id]||[0,0];
   const batches = new Map();
   const palette = new Map();
   function triangle(kind, color, a, b, c) {
@@ -34,7 +37,7 @@ function rooftop(T, root, deck, photoMaterial, sideMaterial) {
   }
   function point(u,v,y) {
     const [ex,ez] = deck.axis;
-    return [deck.origin[0]+ex*u-ez*v,deck.height+y,deck.origin[1]+ez*u+ex*v];
+    return [deck.origin[0]+ex*u-ez*v-photoX,deck.height+y,deck.origin[1]+ez*u+ex*v-photoZ];
   }
   function box(u,v,width,depth,bottom,height,side=zinc,top=white) {
     const corners = [[-.5,-.5],[-.5,.5],[.5,.5],[.5,-.5]];
@@ -135,5 +138,6 @@ export function addRoofEquipment(THREE, scene, world) {
     geometry.finish();
   }
   scene.add(root);
+  addLidarRoofForms(THREE,scene,world);
   return root;
 }

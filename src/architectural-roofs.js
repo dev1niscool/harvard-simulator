@@ -1,3 +1,4 @@
+import {measuredSeamY} from './lidar-ridges.js';
 import {roofRegistration} from './roof-registration.js';
 
 // Both UVs on a triangle come from its Cambridge coordinates; neighbouring faces
@@ -17,7 +18,7 @@ export async function addRoofCaps(T,scene) {
   if(!response.ok)throw Error('The surveyed roof ridges could not load');
   const sections=await response.json(),vertices=[],colors=[];
   for(const [ax,ay,az,bx,by,bz,tint] of sections){
-    const a=new T.Vector3(ax,ay,az),b=new T.Vector3(bx,by,bz);
+    const a=new T.Vector3(ax,measuredSeamY(ax,ay,az),az),b=new T.Vector3(bx,measuredSeamY(bx,by,bz),bz);
     const along=b.clone().sub(a).normalize();
     const side=new T.Vector3(along.z,0,-along.x).normalize();
     const up=new T.Vector3().crossVectors(along,side).normalize();
