@@ -38,19 +38,19 @@ async function showMap(){
 }
 async function guide(){
   modal('guide','Field guide');
-  body.innerHTML='<p>Look up a building or street to compare its exterior with the photographs used to reconstruct it.</p><label class="guide-search">Find a location<input type="search" placeholder="Search buildings and streets…" autocomplete="off"></label><div class="guide-list"></div><h3>Maps and photographs</h3><p class="note">Cambridge surveys establish the building forms, street surfaces, and tree positions. Façades, foliage, and street furniture are visual reconstructions.</p><p class="note"><a href="research/yard.csv">Yard photo inventory</a> · <a href="research/river-houses.csv">House references</a> · <a href="research/streets.csv">Street references</a> · <a href="credits.html">Photography and data credits</a></p>';
+  body.innerHTML='<p>Look up a building or street to compare its exterior with the photographs used to reconstruct it.</p><label class="guide-search">Find a location<input type="search" placeholder="Search buildings, streets, or addresses…" autocomplete="off"></label><div class="guide-list"></div><h3>Maps and photographs</h3><p class="note">Cambridge surveys establish the building forms, street surfaces, and tree positions. Façades, foliage, and street furniture are visual reconstructions.</p><p class="note"><a href="research/yard.csv">Yard photo inventory</a> · <a href="research/river-houses.csv">House references</a> · <a href="research/streets.csv">Street references</a> · <a href="research/corridor-buildings.csv">Building exteriors by address</a> · <a href="credits.html">Photography and data credits</a></p>';
   const input=body.querySelector('input'),list=body.querySelector('.guide-list');
   const records=places.map(p=>({...p,category:p.group==='River Houses'?'River House':'Harvard Yard'}));
   function render(){
     const q=input.value.trim().toLowerCase();
-    const visible=records.filter(p=>(p.name+' '+p.category).toLowerCase().includes(q));
+    const visible=records.filter(p=>(q||!p.address)&&(p.name+' '+p.category).toLowerCase().includes(q));
     list.innerHTML=visible.length?visible.map(p=>'<details><summary>'+escape(p.name)+'</summary><small>'+escape(p.category)+'</small><p>'+escape(p.description)+'</p>'+(p.limits?'<p class="note">'+escape(p.limits)+'</p>':'')+'<a href="'+escape(p.source)+'" target="_blank" rel="noopener">View reference ↗</a>'+(p.id?' · <button class="guide-walk" data-walk="'+p.id+'">Walk here →</button>':'')+'</details>').join(''):'<p>No matching location.</p>';
   }
   input.oninput=render;render();
   try{
     const response=await fetch('research/street-guide.json');
     if(!response.ok)return;
-    for(const street of await response.json())records.push({...street,category:'Street · '+street.coverage});
+    for(const street of await response.json())records.push({...street,category:street.category||('Street · '+street.coverage)});
     if(list.isConnected)render();
   }catch{ /* Building entries and the downloadable street inventory remain usable. */ }
 }

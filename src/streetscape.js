@@ -3,9 +3,9 @@
 const asset = name => new URL('../assets/street/' + name, import.meta.url).href;
 
 const facades = [
-  ['book', [60.1,-172.9], [48.6,-176.6], 4.8, .38],
-  ['crimson', [37.8,-135.5], [32.7,-120.6], 8.6, .55],
-  ['coop', [-196.1,-286.6], [-191.7,-296.6], 13.5, .55],
+  ['book', [59.0,-173.8], [48.5,-177.3], 4.8, .14],
+  ['crimson', [37.4,-136.4], [32.4,-121.7], 8.6, .4],
+  ['coop', [-196.4,-287.5], [-191.1,-299.3], 13.5, .2],
   ['garage-south', [-246.3,-176.3], [-194.3,-149.1], 15.9, .48],
   ['garage-east', [-194.3,-149.1], [-178.6,-186.8], 15.9, .4],
 ];
@@ -57,7 +57,7 @@ function streetSigns(T, group, material) {
 
 function lampoon(T,group,photo) {
   // The rounded west end is visible in both the footprint and street images.
-  const x=-28.7, z=-68.66, front=-2.74, radius=3.03;
+  const x=-29.11, z=-69.59, front=-2.74, radius=2.77;
   const brick=new T.MeshLambertMaterial({color:0x9c5435});
   const stone=new T.MeshLambertMaterial({color:0xc3ac85});
   const tile=new T.MeshLambertMaterial({color:0x944c2c});
@@ -70,6 +70,11 @@ function lampoon(T,group,photo) {
     group.add(mesh);
   }
   solid(new T.CylinderGeometry(radius,radius,7.6,32),brick,5.25);
+  for (let i=0;i<7;i++) {
+    const stepRadius=radius+.92-i*.13;
+    const step=new T.Mesh(new T.CylinderGeometry(stepRadius,stepRadius,.21,32),stone);
+    step.position.set(x,(i+.5)*.21,z); group.add(step);
+  }
   solid(new T.CylinderGeometry(radius+.11,radius+.11,.14,32),stone,8.98);
   const pos=[],uv=[],idx=[];
   for(let i=0;i<=24;i++) {
