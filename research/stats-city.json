@@ -1,0 +1,211 @@
+{
+  "sections": [
+    {
+      "id": "cambridge-3d",
+      "title": "Cambridge’s 3D building model",
+      "description": "The City of Cambridge GIS publishes the 3D Active scene layer. CyberCity 3D measured roofs from overlapping aerial photographs taken on flyovers between 2010 and 2023. Cambridge staff edited and supplemented some models. The city describes roof features larger than one metre and a photogrammetric precision of about ten centimetres. These figures describe the city’s source survey.",
+      "rows": [
+        {
+          "name": "3D model components used by the scene",
+          "value": 2637,
+          "unit": "meshes",
+          "note": "Distinct city meshes whose vertex coordinates the game reads to construct campus architecture. A single building can have several components.",
+          "url": "https://www.cambridgema.gov/gis/3d/3ddata/scenelayerpackage",
+          "id": "building-meshes"
+        },
+        {
+          "name": "City geometry in the download",
+          "value": 2739,
+          "unit": "meshes",
+          "note": "The simulator imports the city’s ArcGIS scene, converts the coordinates to local metres and removes superimposed duplicates.",
+          "url": "https://www.arcgis.com/home/item.html?id=ee1756ebea674f2596aeb52d5f80a927",
+          "id": "imported-meshes"
+        },
+        {
+          "name": "Components matched to building footprints",
+          "value": 2644,
+          "unit": "meshes",
+          "note": "95 imported components have no active footprint link. The scene skips 7 linked shells where it uses custom architecture or keeps space open.",
+          "url": "assets/world.json"
+        },
+        {
+          "name": "Source triangles read by the scene",
+          "value": 310897,
+          "unit": "triangles",
+          "note": "The full city extract holds 317,321 triangles. The renderer cuts doors, passages and light courts into this geometry and adds details.",
+          "url": "assets/structures.bin"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-basemap",
+      "title": "Cambridge streets, footprints and ground",
+      "description": "Cambridge GIS publishes these layers in its public data repository. The footprint dictionary credits WSP with photogrammetric basemap work using the April 12 and 22, 2018 flyovers. The simulator clips features at its boundary. Its 5,651 ground polygons come from seven city layers.",
+      "rows": [
+        {
+          "name": "Building outlines on the map",
+          "value": 2766,
+          "unit": "footprint parts",
+          "note": "The city records building outlines, base elevations, eaves and top heights. Several parts can belong to one building.",
+          "url": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_buildings",
+          "id": "active-footprints"
+        },
+        {
+          "name": "Older outlines retained for comparison",
+          "value": 2,
+          "unit": "footprint parts",
+          "note": "Of 2,768 footprint parts, two older outbuildings are documented on the lawn by Memorial Church. Aerial photographs guided their omission from the walk.",
+          "url": "research/tercentenary-lawn.webp"
+        },
+        {
+          "name": "Street centrelines",
+          "value": 533,
+          "unit": "segments",
+          "note": "Named and unnamed road segments clipped to the map boundary.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Trans/Street_Centerlines"
+        },
+        {
+          "name": "Sidewalk centrelines",
+          "value": 4760,
+          "unit": "segments",
+          "note": "The pedestrian network includes junctions and paths. The count is the number of line segments.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Trans/Sidewalk_Centerlines"
+        },
+        {
+          "name": "Road surfaces",
+          "value": 31,
+          "unit": "polygons",
+          "note": "Includes large joined roadway polygons and traffic islands.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Roads"
+        },
+        {
+          "name": "Sidewalk surfaces",
+          "value": 2862,
+          "unit": "polygons",
+          "note": "Includes tree wells, ramps, and brick, concrete and asphalt sidewalks.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Sidewalks"
+        },
+        {
+          "name": "Private walkways",
+          "value": 2293,
+          "unit": "polygons",
+          "note": "Routes on private property, including campus paths.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Private_Walkways"
+        },
+        {
+          "name": "Public footpaths",
+          "value": 198,
+          "unit": "polygons",
+          "note": "Paved and unpaved public paths.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Public_Footpaths"
+        },
+        {
+          "name": "Parking lots",
+          "value": 240,
+          "unit": "polygons",
+          "note": "Paved and unpaved parking surfaces.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Parking_Lots"
+        },
+        {
+          "name": "Plazas",
+          "value": 24,
+          "unit": "polygons",
+          "note": "Paved gathering spaces and plaza edges.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Plazas"
+        },
+        {
+          "name": "Bridge features",
+          "value": 3,
+          "unit": "polygons",
+          "note": "Includes a tunnel feature stored in the map layer. The outdoor renderer skips the tunnel surface.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Bridges"
+        },
+        {
+          "name": "Open space",
+          "value": 43,
+          "unit": "polygons",
+          "note": "City open-space boundaries supply the green areas on the map.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Recreation/Open_Space"
+        },
+        {
+          "name": "Water bodies",
+          "value": 1,
+          "unit": "polygon",
+          "note": "The Charles River’s mapped shoreline supplies the water surface inside the playable bounds.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Hydro/Water_Bodies"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-trees",
+      "title": "Trunks and tree crowns",
+      "description": "Cambridge Public Works and the city arborist maintain the tree inventory. It includes Harvard trees as well as city, state and privately maintained trees. Cambridge’s separate 2024 canopy survey estimates crown height and radius from LiDAR. The game pairs a crown with a nearby inventoried trunk.",
+      "rows": [
+        {
+          "name": "Trees in the walkthrough",
+          "value": 8210,
+          "unit": "trees",
+          "note": "Counts every retained planting position once. Nearby branches and distant tree images represent the same tree.",
+          "url": "https://www.cambridgema.gov/gis/gisdatadictionary/environmental/environmental_streettrees",
+          "id": "trees"
+        },
+        {
+          "name": "Tree positions from the inventory",
+          "value": 8212,
+          "unit": "records",
+          "note": "The import selects active tree sites. The game omits 2 older dogwood records where photographs show the new Memorial Church ramp.",
+          "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Environmental/Trees"
+        },
+        {
+          "name": "Mapped crowns matched to a rendered tree",
+          "value": 4225,
+          "unit": "trees",
+          "note": "The 2024 canopy layer supplies each matched tree’s estimated height and crown radius. Neighboring crowns can overlap.",
+          "url": "https://www.cambridgema.gov/gis/gisdatadictionary/environmental/environmental_treecanopy2024"
+        },
+        {
+          "name": "Crowns sized by the simulator",
+          "value": 3985,
+          "unit": "trees",
+          "note": "Where a tree lacks a crown match, its inventory label and available trunk diameter guide a height and width estimate.",
+          "url": "https://github.com/dev1niscool/harvard-simulator/blob/main/research/canopy.md"
+        },
+        {
+          "name": "Recorded trunk diameters",
+          "value": 3397,
+          "unit": "trees",
+          "note": "The inventory records diameter in inches, usually measured 4.5 feet above ground.",
+          "url": "https://www.cambridgema.gov/gis/gisdatadictionary/environmental/environmental_streettrees"
+        },
+        {
+          "name": "Different inventory names",
+          "value": 188,
+          "unit": "labels",
+          "note": "Distinct nonempty common-name or species labels among rendered trees. Some labels identify a genus or a cultivar.",
+          "url": "https://www.cambridgema.gov/gis/gisdatadictionary/environmental/environmental_streettrees"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-boundary",
+      "title": "Harvard Yard’s perimeter",
+      "description": "Cambridge fence and wall surveys fix the bends and returns of the boundary. Harvard planning records, photographs and OpenStreetMap crossings locate individual gate openings.",
+      "rows": [
+        {
+          "name": "Yard boundary from fence and wall lines",
+          "value": 1169,
+          "unit": "metres",
+          "note": "Total traced length, including gate openings, inset forecourts and bowed sections.",
+          "url": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_fences"
+        },
+        {
+          "name": "Traced sections of the boundary",
+          "value": 18,
+          "unit": "sections",
+          "note": "The city wall lines locate masonry features such as the Canaday semicircle and Lamont terrace. Each section follows its measured alignment.",
+          "url": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_walls"
+        }
+      ]
+    }
+  ]
+}

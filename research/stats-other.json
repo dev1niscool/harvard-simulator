@@ -1,0 +1,924 @@
+{
+  "sections": [
+    {
+      "id": "map-sources",
+      "title": "Street maps and camera positions",
+      "description": "Mapped objects give the lawns their edges, identify residences and put a visitor at a documented street viewpoint.",
+      "rows": [
+        {
+          "name": "OpenStreetMap lawn outlines",
+          "value": 477,
+          "unit": "mapped lawns",
+          "note": "Closed grass polygons inside the game boundary. Each outline retains its original OpenStreetMap way ID.",
+          "url": "assets/environment/lawns.json",
+          "sources": [
+            {
+              "label": "OpenStreetMap contributors · ODbL",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ]
+        },
+        {
+          "name": "OpenStreetMap · Tercentenary Theatre",
+          "value": 1,
+          "unit": "paved area",
+          "note": "Subtracting the mapped grass leaves 27 interior cutouts in the walking surface.",
+          "url": "assets/environment/lawns.json"
+        },
+        {
+          "name": "OpenStreetMap · Johnston Gate to the Quad",
+          "value": 39,
+          "unit": "contributing ways",
+          "note": "The 1,164 m route follows 91 coordinates along Garden and Shepard streets. Distance uses the game's local metre grid.",
+          "url": "research/quad-walk.geojson",
+          "sources": [
+            {
+              "label": "Source on OpenStreetMap",
+              "url": "https://www.openstreetmap.org/node/8699773897"
+            }
+          ]
+        },
+        {
+          "name": "OpenStreetMap residence records",
+          "value": 29,
+          "unit": "linked features",
+          "note": "The residence ledger connects first-year dorms and Houses to the mapped features and Cambridge building IDs.",
+          "url": "research/campus-map-crosscheck.csv"
+        },
+        {
+          "name": "Google Maps residence pins",
+          "value": 29,
+          "unit": "place records",
+          "note": "27 pins fall inside the matching city footprint. The ledger gives the measured distance for each pin just outside.",
+          "url": "research/campus-map-crosscheck.csv"
+        },
+        {
+          "name": "Google Street View · Kirkland and the Lampoon",
+          "value": 11,
+          "unit": "camera positions",
+          "note": "The location and viewing direction were checked at 7 Kirkland and 4 Lampoon cameras. The game links to the public viewer.",
+          "url": "research/landmark-panoramas.json"
+        },
+        {
+          "name": "KartaView street sequences",
+          "value": 436,
+          "unit": "camera locations",
+          "note": "The interactive map uses 15 sequences across 25 named streets from 4 credited contributors. Camera records can also have a local photo.",
+          "url": "research/street-cameras.json",
+          "sources": [
+            {
+              "label": "KartaView contributor 3020 · 57 camera positions",
+              "url": "https://kartaview.org/details/1311601/742/track-info"
+            },
+            {
+              "label": "KartaView contributor 46049 · 245 camera positions",
+              "url": "https://kartaview.org/details/8568425/134/track-info"
+            },
+            {
+              "label": "KartaView contributor 465 · 93 camera positions",
+              "url": "https://kartaview.org/details/1275327/718/track-info"
+            },
+            {
+              "label": "KartaView contributor 809 · 41 camera positions",
+              "url": "https://kartaview.org/details/593749/2129/track-info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "films-archives",
+      "title": "Films, panoramas and archives",
+      "description": "Video titles, reviewed previews and retained files describe successive stages of research. A retained frame or archived image can also appear in the photo inventory.",
+      "rows": [
+        {
+          "name": "Harvard Undergraduate Data Project",
+          "value": 157,
+          "unit": "catalog entries",
+          "note": "The project's 2009–2023 Housing Day inventory supplied these video records to the larger film catalog.",
+          "url": "https://www.hodp.org/project/housing-day-videos/",
+          "sources": [
+            {
+              "label": "Original catalog spreadsheet",
+              "url": "https://docs.google.com/spreadsheets/d/1p9xBKPXCKMTIzpGa_Ows3BDgcmntt30sYfL13pZAH7I/edit"
+            }
+          ]
+        },
+        {
+          "name": "House and campus video publishers",
+          "value": 221,
+          "unit": "cataloged titles",
+          "note": "Across 68 publishers, previews were visually reviewed for 219 videos. The catalog records 0 complete viewings.",
+          "url": "research/house-film-archive.json",
+          "sources": [
+            {
+              "label": "ActionKid · 1",
+              "url": "https://www.youtube.com/@ActionKid"
+            },
+            {
+              "label": "Adams House Committee · 10",
+              "url": "https://www.youtube.com/@johnqadams1636"
+            },
+            {
+              "label": "AdamsHoCoNinja · 1",
+              "url": "https://www.youtube.com/@AdamsHoCoNinja"
+            },
+            {
+              "label": "Amiel Bakshi · 1",
+              "url": "https://www.youtube.com/@Amielbakshi"
+            },
+            {
+              "label": "Anthony Zonfrelli · 1",
+              "url": "https://www.youtube.com/@TAZKB1"
+            },
+            {
+              "label": "ArdalyanFilms · 1",
+              "url": "https://www.youtube.com/@ardalyanfilms9876"
+            },
+            {
+              "label": "BREW · 1",
+              "url": "https://www.youtube.com/@brew3462"
+            },
+            {
+              "label": "Bryan Li · 1",
+              "url": "https://www.youtube.com/@bryan_li"
+            },
+            {
+              "label": "Cabot HoCo · 1",
+              "url": "https://www.youtube.com/@cabothoco5465"
+            },
+            {
+              "label": "Cabot HoCo · 6",
+              "url": "https://www.youtube.com/@cabothoco9883"
+            },
+            {
+              "label": "CabotHoCo · 1",
+              "url": "https://www.youtube.com/@CabotHoCo"
+            },
+            {
+              "label": "CabotHouse1 · 3",
+              "url": "https://www.youtube.com/@CabotHouse1"
+            },
+            {
+              "label": "Charles Eliot · 1",
+              "url": "https://www.youtube.com/@charleseliot6422"
+            },
+            {
+              "label": "Currier House · 8",
+              "url": "https://www.youtube.com/@CurrierHouseHoCo"
+            },
+            {
+              "label": "Currier House · 2",
+              "url": "https://www.youtube.com/@currierhouse5600"
+            },
+            {
+              "label": "Dunster Hive · 1",
+              "url": "https://www.youtube.com/@dunsterhive8594"
+            },
+            {
+              "label": "Dunster House · 1",
+              "url": "https://www.youtube.com/@dunsterhouse4000"
+            },
+            {
+              "label": "Dunster House · 1",
+              "url": "https://www.youtube.com/@dunsterhouse6730"
+            },
+            {
+              "label": "Dunster House · 10",
+              "url": "https://www.youtube.com/@rollmoose"
+            },
+            {
+              "label": "Eliot House · 9",
+              "url": "https://www.youtube.com/@eliothouse1931"
+            },
+            {
+              "label": "Eliot House Committee · 4",
+              "url": "https://www.youtube.com/@EliotHoCo"
+            },
+            {
+              "label": "Eliotite · 1",
+              "url": "https://www.youtube.com/@Eliotite"
+            },
+            {
+              "label": "EyeOnAiman · 1",
+              "url": "https://www.youtube.com/@EyeOnAiman"
+            },
+            {
+              "label": "Fog Forest Ambience · 15",
+              "url": "https://www.youtube.com/@fogforestambience"
+            },
+            {
+              "label": "Harvard College · 8",
+              "url": "https://www.youtube.com/@HarvardCollege"
+            },
+            {
+              "label": "Harvard College Admissions & Financial Aid · 7",
+              "url": "https://www.youtube.com/@HarvardCollegeAdmissions"
+            },
+            {
+              "label": "Harvard College Dean of Students Office · 1",
+              "url": "https://www.youtube.com/@harvardcollegedso"
+            },
+            {
+              "label": "Harvard University · 2",
+              "url": "https://www.youtube.com/@harvard"
+            },
+            {
+              "label": "HarvardDJHARM · 1",
+              "url": "https://www.youtube.com/@HarvardDJHARM"
+            },
+            {
+              "label": "HarvardDunsterHouse · 2",
+              "url": "https://www.youtube.com/@HarvardDunsterHouse"
+            },
+            {
+              "label": "Helen Piltner · 1",
+              "url": "https://www.youtube.com/@HelenPiltner"
+            },
+            {
+              "label": "Increase Mather · 1",
+              "url": "https://www.youtube.com/@MrIncreaseMather"
+            },
+            {
+              "label": "Jerry Registre · 1",
+              "url": "https://www.youtube.com/@JerryRegistre"
+            },
+            {
+              "label": "Juan Carlos Peña · 2",
+              "url": "https://www.youtube.com/@changemakers"
+            },
+            {
+              "label": "Katherine Lou · 1",
+              "url": "https://www.youtube.com/@katlou3"
+            },
+            {
+              "label": "Kirkland HoCo · 5",
+              "url": "https://www.youtube.com/@kirklandhoco2687"
+            },
+            {
+              "label": "Kirkland House · 2",
+              "url": "https://www.youtube.com/@kirklandhouse1655"
+            },
+            {
+              "label": "Kirkland Housing Day 2017 · 1",
+              "url": "https://www.youtube.com/@KirklandHousingDay-hi7ju"
+            },
+            {
+              "label": "Leslie R-N · 1",
+              "url": "https://www.youtube.com/@lrnajar"
+            },
+            {
+              "label": "LevSPN · 3",
+              "url": "https://www.youtube.com/@LevSPN"
+            },
+            {
+              "label": "Leverett HoCo · 11",
+              "url": "https://www.youtube.com/@leveretthoco1329"
+            },
+            {
+              "label": "Lowell HoCo · 14",
+              "url": "https://www.youtube.com/@LowellHoCo"
+            },
+            {
+              "label": "Maria Colella · 2",
+              "url": "https://www.youtube.com/@AdamsGateProductions"
+            },
+            {
+              "label": "Mather HoCo · 6",
+              "url": "https://www.youtube.com/@matherhoco5176"
+            },
+            {
+              "label": "MatherTelevision · 1",
+              "url": "https://www.youtube.com/@MatherTelevision"
+            },
+            {
+              "label": "Max Moulton · 1",
+              "url": "https://www.youtube.com/@maxmoulton8827"
+            },
+            {
+              "label": "Now That's What I Call Kirkland · 1",
+              "url": "https://www.youtube.com/@nowthatswhaticallkirkland5623"
+            },
+            {
+              "label": "OUT 4A WALK · 1",
+              "url": "https://www.youtube.com/@OUT4AWALK"
+            },
+            {
+              "label": "PfoHoHoCo · 16",
+              "url": "https://www.youtube.com/@PfoHoHoCo"
+            },
+            {
+              "label": "Pforzheimer House · 1",
+              "url": "https://www.youtube.com/watch?v=ViEcI5FC5pc"
+            },
+            {
+              "label": "Quincy House · 9",
+              "url": "https://www.youtube.com/@quincyhouse7046"
+            },
+            {
+              "label": "QuincyHoCo · 2",
+              "url": "https://www.youtube.com/@QuincyHoCo"
+            },
+            {
+              "label": "Samantha Singal · 1",
+              "url": "https://www.youtube.com/@samanthasingal1735"
+            },
+            {
+              "label": "Sienna Santer · 1",
+              "url": "https://www.youtube.com/@siennasanter"
+            },
+            {
+              "label": "Silvano D · 1",
+              "url": "https://www.youtube.com/@RDF2552"
+            },
+            {
+              "label": "Southside Studios · 3",
+              "url": "https://www.youtube.com/@SouthsideStudios"
+            },
+            {
+              "label": "TJ Barber · 1",
+              "url": "https://www.youtube.com/@tjbarber3021"
+            },
+            {
+              "label": "The Harvard Crimson · 2",
+              "url": "https://www.youtube.com/@TheHarvardCrimson"
+            },
+            {
+              "label": "The Quincy Man-Penguin · 1",
+              "url": "https://www.youtube.com/@thequincyman-penguin6565"
+            },
+            {
+              "label": "Ver-Esat · 1",
+              "url": "https://www.youtube.com/@ver-esat6835"
+            },
+            {
+              "label": "Vidal Ekechukwu · 1",
+              "url": "https://www.youtube.com/@vekechuk"
+            },
+            {
+              "label": "Winthrop House · 1",
+              "url": "https://www.youtube.com/watch?v=1kNTqkQWyf4"
+            },
+            {
+              "label": "Winthrop House Committee · 13",
+              "url": "https://www.youtube.com/@WinthropHoCo"
+            },
+            {
+              "label": "YesReneau · 1",
+              "url": "https://www.youtube.com/@yesreneau"
+            },
+            {
+              "label": "Zac Bathen · 1",
+              "url": "https://www.youtube.com/@Ticodude95"
+            },
+            {
+              "label": "annexproductionz · 1",
+              "url": "https://www.youtube.com/@annexproductionz"
+            },
+            {
+              "label": "felipeohyeah · 1",
+              "url": "https://www.youtube.com/@felipeohyeah"
+            },
+            {
+              "label": "formlessapparatus · 1",
+              "url": "https://www.youtube.com/@formlessapparatus"
+            },
+            {
+              "label": "haroldthebarrel · 1",
+              "url": "https://www.youtube.com/@haroldthebarrel"
+            },
+            {
+              "label": "hispaniola4 · 1",
+              "url": "https://www.youtube.com/@hispaniola4"
+            },
+            {
+              "label": "lowellhoco · 1",
+              "url": "https://www.youtube.com/@lowellhoco171"
+            },
+            {
+              "label": "matheruniversity · 1",
+              "url": "https://www.youtube.com/@matheruniversity"
+            }
+          ]
+        },
+        {
+          "name": "YouTube publisher previews",
+          "value": 657,
+          "unit": "reviewed preview slots",
+          "note": "The archive identifies 656 distinct preview images and retains 42 exterior samples. The platform supplies no exact time for these automatic previews.",
+          "url": "research/house-film-archive.json"
+        },
+        {
+          "name": "Harvard College Admissions films",
+          "value": 11,
+          "unit": "source videos",
+          "note": "The field guide preserves 13 time-coded frames. The ledger links the college's original videos and names the visible buildings.",
+          "url": "assets/references/college-film/sources.json"
+        },
+        {
+          "name": "Harvard College and YouVisit",
+          "value": 23,
+          "unit": "360° tour photographs",
+          "note": "These spheres can be explored in the guide. Radcliffe Yard also supplies the photographed daytime sky.",
+          "url": "assets/references/college-panoramas/sources.json",
+          "sources": [
+            {
+              "label": "Official virtual tour",
+              "url": "https://www.youvisit.com/tour/64032"
+            }
+          ]
+        },
+        {
+          "name": "Internet Archive documentary footage",
+          "value": 5,
+          "unit": "source clips",
+          "note": "These Harvard Square clips supplied 17 timestamped exterior frames. The ledger credits each film and links its exact time.",
+          "url": "research/tour-views.json"
+        },
+        {
+          "name": "Linked campus and House tours",
+          "value": 18,
+          "unit": "tour listings",
+          "note": "The tour directory names the original publisher, the destination and whether a frame was retained. An external listing alone supplies no image to the game.",
+          "url": "research/tour-views.json"
+        },
+        {
+          "name": "Campus walk photographs",
+          "value": 3,
+          "unit": "authored walks",
+          "note": "The routes use 13 photo-led stops. 7 stops include a historical comparison.",
+          "url": "src/campus-walks.json"
+        },
+        {
+          "name": "Boston Public Library",
+          "value": 60,
+          "unit": "walk reference images",
+          "note": "Historical views in the campus walk reference collection, including the individual catalog records and rights statements.",
+          "url": "assets/references/archive-walks/sources.json",
+          "sources": [
+            {
+              "label": "Example collection record",
+              "url": "https://www.digitalcommonwealth.org/search/commonwealth:rv045g61h"
+            }
+          ]
+        },
+        {
+          "name": "Cambridge Public Library",
+          "value": 1,
+          "unit": "walk reference image",
+          "note": "Historical views in the campus walk reference collection, including the individual catalog records and rights statements.",
+          "url": "assets/references/archive-walks/sources.json",
+          "sources": [
+            {
+              "label": "Example collection record",
+              "url": "https://www.digitalcommonwealth.org/search/commonwealth:4f16fn46r"
+            }
+          ]
+        },
+        {
+          "name": "Library of Congress",
+          "value": 54,
+          "unit": "walk reference images",
+          "note": "Historical views in the campus walk reference collection, including the individual catalog records and rights statements.",
+          "url": "assets/references/archive-walks/sources.json",
+          "sources": [
+            {
+              "label": "Example collection record",
+              "url": "https://www.loc.gov/pictures/item/2016808392/"
+            }
+          ]
+        },
+        {
+          "name": "Phillips Library at the Peabody Essex Museum",
+          "value": 22,
+          "unit": "walk reference images",
+          "note": "Historical views in the campus walk reference collection, including the individual catalog records and rights statements.",
+          "url": "assets/references/archive-walks/sources.json",
+          "sources": [
+            {
+              "label": "Example collection record",
+              "url": "https://www.digitalcommonwealth.org/search/commonwealth:f1884d47h"
+            }
+          ]
+        },
+        {
+          "name": "Wikimedia Commons",
+          "value": 61,
+          "unit": "walk reference images",
+          "note": "Contemporary comparison views in the campus walk reference collection.",
+          "url": "assets/references/archive-walks/sources.json",
+          "sources": [
+            {
+              "label": "Example collection record",
+              "url": "https://commons.wikimedia.org/wiki/File:Adams_House_sign_-_Housing_Day.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawings-sculpture",
+      "title": "Drawings, site records and sculpture",
+      "description": "Original plans and conservation records identify entrances, relief, dimensions and features hidden from an overhead camera.",
+      "rows": [
+        {
+          "name": "Harvard Planning and the illustrated Yard gate plan",
+          "value": 26,
+          "unit": "named gate positions",
+          "note": "The plan identifies the gates around the Yard. City fence surveys, OpenStreetMap junctions and exterior photographs establish their alignment and ironwork.",
+          "url": "https://harvardplanning.emuseum.com/objects/80418/location-of-yard-gates",
+          "sources": [
+            {
+              "label": "Illustrated plan, page 3",
+              "url": "https://static1.squarespace.com/static/663155d33730196d96438a13/t/665478e91adfd810579b2d3c/1716812010125/cn_2016_May.pdf#page=3"
+            },
+            {
+              "label": "Gate modeling notes",
+              "url": "https://github.com/dev1niscool/harvard-simulator/blob/main/research/yard-perimeter.md"
+            }
+          ]
+        },
+        {
+          "name": "Harvard Common Spaces · Old Yard chairs",
+          "value": 42,
+          "unit": "modeled seats",
+          "note": "The Gazette, Crimson and Jacqueline Park document the two frame styles. The game places 29 side chairs and 13 low armchairs in a summer arrangement.",
+          "url": "https://github.com/dev1niscool/harvard-simulator/blob/main/research/yard-arrival.md",
+          "sources": [
+            {
+              "label": "Harvard Gazette",
+              "url": "https://news.harvard.edu/gazette/story/2011/04/how-inviting/"
+            },
+            {
+              "label": "The Harvard Crimson",
+              "url": "https://www.thecrimson.com/flyby/article/2020/5/13/flyby-investigates-yard-chairs/"
+            },
+            {
+              "label": "Jacqueline Park",
+              "url": "https://jacquelinehpark.com/vox"
+            }
+          ]
+        },
+        {
+          "name": "Memorial Church accessibility map",
+          "value": 1,
+          "unit": "mapped entrance approach",
+          "note": "The church map and two 2025 street photographs locate the switchback ramp on the western side of the south portico. Ramp dimensions are estimated.",
+          "url": "https://memorialchurch.harvard.edu/accessibility",
+          "sources": [
+            {
+              "label": "Entrance references",
+              "url": "assets/references/yard-arrival/sources.json"
+            }
+          ]
+        },
+        {
+          "name": "ART Architects · Lampoon restoration filing",
+          "value": 4,
+          "unit": "cited PDF pages",
+          "note": "Restoration photographs, original Wheelwright sketches, an aerial and the Mount Auburn elevation establish the castle's shape.",
+          "url": "assets/references/lampoon/sources.csv",
+          "sources": [
+            {
+              "label": "2025 photographs by Peter Aaron",
+              "url": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case5370_app.pdf#page=2"
+            },
+            {
+              "label": "1909 Wheelwright sketches",
+              "url": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case5370_app.pdf#page=3"
+            },
+            {
+              "label": "Freedom Square aerial photograph",
+              "url": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case5370_app.pdf#page=4"
+            },
+            {
+              "label": "Mount Auburn Street elevation",
+              "url": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case5370_app.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "name": "Bruner/Cott and Trinity · The Garage",
+          "value": 7,
+          "unit": "cited PDF pages",
+          "note": "The existing-condition photographs and two street elevations locate arcade openings, stonework, windows and signs.",
+          "url": "https://www.cambridgema.gov/-/media/Files/CDD/ZoningDevel/specialpermitsadvisory/sp386/sp386_appgraphics_20211220.pdf",
+          "sources": [
+            {
+              "label": "Mount Auburn elevation, page 40",
+              "url": "https://www.cambridgema.gov/-/media/Files/CDD/ZoningDevel/specialpermitsadvisory/sp386/sp386_appgraphics_20211220.pdf#page=40"
+            },
+            {
+              "label": "Dunster elevation, page 43",
+              "url": "https://www.cambridgema.gov/-/media/Files/CDD/ZoningDevel/specialpermitsadvisory/sp386/sp386_appgraphics_20211220.pdf#page=43"
+            }
+          ]
+        },
+        {
+          "name": "KPMB Architects · The Harvard Crimson",
+          "value": 1,
+          "unit": "elevation sheet",
+          "note": "Sheet A3.000 in the February 2025 Cambridge filing supplies the gable windows, stacks, steps and entrance proportions.",
+          "url": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case5263_plans.pdf#page=15"
+        },
+        {
+          "name": "Architectural Record · Pusey Library",
+          "value": 1,
+          "unit": "1976 plan",
+          "note": "The first-floor plan, reproduced by the Cambridge Historical Commission, locates the sunken court beside Houghton Library.",
+          "url": "https://cambridgehistoricalcommission.blog/2019/06/10/modern-monday-pusey-library-at-harvard-university/",
+          "sources": [
+            {
+              "label": "Published plan",
+              "url": "https://cambridgehistoricalcommission.blog/wp-content/uploads/2019/06/first-floorplan-of-pusey-library_arch-record-09-1976.jpg"
+            }
+          ]
+        },
+        {
+          "name": "Architecture magazine · Eliot House",
+          "value": 1,
+          "unit": "1931 gate drawing",
+          "note": "Constantin A. Pertzoff's drawing documents the curved stone pediment, cartouche, niches and railings on Memorial Drive.",
+          "url": "https://www.usmodernist.org/AM/AM-1931-10.pdf#page=53"
+        },
+        {
+          "name": "Smithsonian American Art Museum · John Harvard",
+          "value": 8500,
+          "unit": "triangles in the modeled bronze",
+          "note": "The Smithsonian inventory supplies the inscription transcription. 7 source photographs document the seated figure and pedestal.",
+          "url": "https://www.si.edu/object/john-harvard-sculpture%3Asiris_ari_10495",
+          "sources": [
+            {
+              "label": "Sculpture ledger",
+              "url": "assets/sculpture/sources.json"
+            }
+          ]
+        },
+        {
+          "name": "Henry Moore · Large Four Piece Reclining Figure",
+          "value": 1,
+          "unit": "site-specific sculpture",
+          "note": "The modeled bronze follows Daderot's contours, an OpenStreetMap position and the published edition length. The bronze artwork is credited to the Henry Moore Foundation.",
+          "url": "assets/sculpture/lamont-bronze.json",
+          "sources": [
+            {
+              "label": "Museum of Fine Arts site record",
+              "url": "https://www.mfa.org/article/2024/finding-henry-moore-around-boston"
+            },
+            {
+              "label": "Published dimensions",
+              "url": "https://www.christies.com/lot/lot-henry-moore-large-four-piece-reclining-figu-6073969/"
+            },
+            {
+              "label": "OpenStreetMap position",
+              "url": "https://www.openstreetmap.org/node/688404522"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials-sound",
+      "title": "Materials, light and sound",
+      "description": "The game uses field recordings, scanned surfaces and original effects based on published observations.",
+      "rows": [
+        {
+          "name": "Poly Haven",
+          "value": 4,
+          "unit": "scanned assets",
+          "note": "Three bark textures and one fir-branch scan supply tree surfaces. The foliage notes credit Rob Tuytel, Charlotte Baglioni, Dimitrios Savva and Rico Cilliers.",
+          "url": "https://polyhaven.com/license",
+          "sources": [
+            {
+              "label": "Brown bark",
+              "url": "https://polyhaven.com/a/bark_brown_02"
+            },
+            {
+              "label": "Oak bark",
+              "url": "https://polyhaven.com/a/jolcham_oak_bark_01"
+            },
+            {
+              "label": "Plane bark",
+              "url": "https://polyhaven.com/a/bark_platanus"
+            },
+            {
+              "label": "Fir branches",
+              "url": "https://polyhaven.com/a/fir_tree_01"
+            }
+          ]
+        },
+        {
+          "name": "Harvard College · Radcliffe Yard sky",
+          "value": 1,
+          "unit": "panorama",
+          "note": "Clouds come from the upper sky in the Radcliffe Yard lawn sphere. The horizon under the photographed treetops is reconstructed.",
+          "url": "https://www.youvisit.com/media/80618/panoramas/24919/4096.jpg"
+        },
+        {
+          "name": "NOAA solar calculations",
+          "value": 1,
+          "unit": "solar-position model",
+          "note": "Cambridge local time uses the date and campus coordinates to calculate sunlight direction and altitude in the browser.",
+          "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+        },
+        {
+          "name": "Freesound · themfish",
+          "value": 86,
+          "unit": "seconds of street audio",
+          "note": "A loop adapted from the 2007 recording of Harvard Square plays near the recordist's pin.",
+          "url": "https://freesound.org/people/themfish/sounds/33544/"
+        },
+        {
+          "name": "iNaturalist · American robin",
+          "value": 10.1,
+          "unit": "seconds of field audio",
+          "note": "Recording by Peter Kisner. The observation record provides the location and credits.",
+          "url": "https://www.inaturalist.org/observations/202583342",
+          "sources": [
+            {
+              "label": "Yard observation by Khaleem Ali",
+              "url": "https://www.inaturalist.org/observations/272303945"
+            }
+          ]
+        },
+        {
+          "name": "iNaturalist · Snowy tree cricket",
+          "value": 7.8,
+          "unit": "seconds of field audio",
+          "note": "Recording by Jonathan Layman. The observation record provides the location and credits.",
+          "url": "https://www.inaturalist.org/observations/30834526",
+          "sources": [
+            {
+              "label": "Lowell observation",
+              "url": "https://www.inaturalist.org/observations/315704753"
+            }
+          ]
+        },
+        {
+          "name": "iNaturalist · Blue jay",
+          "value": 6.1,
+          "unit": "seconds of field audio",
+          "note": "Field recording by Ms. Borrelli and her students. The observation record provides the location and credits.",
+          "url": "https://www.inaturalist.org/observations/206655870"
+        },
+        {
+          "name": "iNaturalist · Killdeer",
+          "value": 5.8,
+          "unit": "seconds of field audio",
+          "note": "Field recording by Connor McInerney. The observation record provides the location and credits.",
+          "url": "https://www.inaturalist.org/observations/173349473"
+        },
+        {
+          "name": "Memorial Church and Lowell House",
+          "value": 2,
+          "unit": "synthesized bell tracks",
+          "note": "Published bell histories, recordings and schedules informed two original reconstructions.",
+          "url": "https://github.com/dev1niscool/harvard-simulator/blob/main/research/campus-sound.md",
+          "sources": [
+            {
+              "label": "Memorial Church bell",
+              "url": "https://news.harvard.edu/gazette/story/2014/06/sound-technique/"
+            },
+            {
+              "label": "Lowell bells",
+              "url": "https://lowell.harvard.edu/lowell-house-bells"
+            }
+          ]
+        },
+        {
+          "name": "Original ambient effects and footsteps",
+          "value": 6,
+          "unit": "synthesized tracks",
+          "note": "Road traffic, water and four footstep surfaces complete the soundscape. Soundwalk reports document the audible conditions along the Charles.",
+          "url": "https://github.com/dev1niscool/harvard-simulator/blob/main/tools/render-campus-audio.py",
+          "sources": [
+            {
+              "label": "WBUR soundwalk",
+              "url": "https://www.wbur.org/news/2026/04/15/walking-festival-of-sound"
+            },
+            {
+              "label": "Harvard Design Magazine",
+              "url": "https://www.harvarddesignmagazine.org/articles/jacek-smolicki-designers-and-soundwalk-loeb-fellow-2/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "production-tools",
+      "title": "Production and design references",
+      "description": "These tools and examples influenced the walkthrough, its rendering or its optional online features.",
+      "rows": [
+        {
+          "name": "Three.js",
+          "value": 2,
+          "unit": "runtime modules",
+          "note": "The bundled library renders the campus, camera, materials and lighting.",
+          "url": "https://threejs.org/"
+        },
+        {
+          "name": "Blender",
+          "value": 1,
+          "unit": "editable scene",
+          "note": "The downloadable project layers measured building shells, a sample of laser returns and reconstructed architectural details.",
+          "url": "research/harvard-lidar.blend",
+          "sources": [
+            {
+              "label": "Blender project notes",
+              "url": "https://github.com/dev1niscool/harvard-simulator/blob/main/research/harvard-lidar-blender.md"
+            },
+            {
+              "label": "Blender",
+              "url": "https://www.blender.org/"
+            }
+          ]
+        },
+        {
+          "name": "Google Fonts",
+          "value": 3,
+          "unit": "locally hosted font files",
+          "note": "DM Sans and the roman and italic styles of Instrument Serif supply the interface typography.",
+          "url": "credits.html#software",
+          "sources": [
+            {
+              "label": "DM Sans license",
+              "url": "https://github.com/google/fonts/blob/main/ofl/dmsans/OFL.txt"
+            },
+            {
+              "label": "Instrument Serif license",
+              "url": "https://github.com/google/fonts/blob/main/ofl/instrumentserif/OFL.txt"
+            }
+          ]
+        },
+        {
+          "name": "PeerJS",
+          "value": 1,
+          "unit": "optional client library",
+          "note": "Invite-only group walks can connect participants over WebRTC.",
+          "url": "https://peerjs.com/"
+        },
+        {
+          "name": "Eclipse Mosquitto",
+          "value": 1,
+          "unit": "optional relay endpoint",
+          "note": "The public MQTT broker carries encrypted room messages when players use the relay.",
+          "url": "https://test.mosquitto.org/"
+        },
+        {
+          "name": "Campus simulator creators",
+          "value": 8,
+          "unit": "reference games",
+          "note": "The comparison notes document title screens, maps, touch navigation, discoveries and movement controls.",
+          "url": "https://github.com/dev1niscool/harvard-simulator/blob/main/research/simulators.md",
+          "sources": [
+            {
+              "label": "Berkeley Simulator",
+              "url": "https://berkeley-simulator.pages.dev/"
+            },
+            {
+              "label": "Yale Simulator",
+              "url": "https://yale-walk-flow.base44.app/"
+            },
+            {
+              "label": "Find the Owl",
+              "url": "https://www.findtheowl.dev/"
+            },
+            {
+              "label": "Vanderbilt Simulator",
+              "url": "https://vanderbiltsimulator.com/"
+            },
+            {
+              "label": "UT Dallas Simulator",
+              "url": "https://utdsimulator.vercel.app/"
+            },
+            {
+              "label": "Stanford Simulator",
+              "url": "https://stanfordsimulator.com/"
+            },
+            {
+              "label": "Wisconsin–Madison Simulator",
+              "url": "https://uwmadisonsimulator.com/"
+            },
+            {
+              "label": "Yashvir's Harvard Simulator",
+              "url": "https://harvard.yashvir.me/"
+            }
+          ]
+        },
+        {
+          "name": "CityBLD and WorldBLD",
+          "value": 1,
+          "unit": "architectural design study",
+          "note": "The review examined the tool's public demonstrations, documentation and street renders for façade depth, ground-floor transitions and weathering.",
+          "url": "https://github.com/dev1niscool/harvard-simulator/blob/main/research/city-world-bld.md",
+          "sources": [
+            {
+              "label": "WorldBLD studio",
+              "url": "https://worldbld.com/tools"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Verify building data and walking routes
         run: npm test
+      - name: Verify the source statistics against the release inputs
+        run: python3 tools/stats-page.py --check
       - uses: actions/configure-pages@v5
       - name: Assemble static site
         run: npm run build:pages
@@ -58,7 +60,7 @@ jobs:
             curl -fsS --retry 4 --retry-all-errors --max-time 45 "$base/$bundle?release=$GITHUB_SHA" -o "$RUNNER_TEMP/bundle.js"
             echo "$expected  $RUNNER_TEMP/bundle.js" | sha256sum -c -
           done
-          for path in index.html src/app.js src/campus-walks.json src/passages.js src/crimson-front.js src/smith-inscriptions.js src/yard-survey-walls.js src/yard-perimeter-data.js assets/environment/yard-window-surroundings.webp src/street-opening-data.js assets/environment/street-window-surroundings.webp research/street-facade-depth.html research/campus-elevations.json research/lidar.html research/lidar-sections/index.json research/lidar-roofs.json research/lidar-building-nodes.json research/harvard-lidar.blend research/harvard-lidar-blender.webp research/widener-lidar-comparison.webp research/architecture.html research/architecture.js research/kirkland-annex.html research/photo-guide.json; do
+          for path in index.html stats.html research/stats.css research/stats.js research/stats-photos.json research/stats-references.json src/app.js src/campus-walks.json src/passages.js src/crimson-front.js src/smith-inscriptions.js src/yard-survey-walls.js src/yard-perimeter-data.js assets/environment/yard-window-surroundings.webp src/street-opening-data.js assets/environment/street-window-surroundings.webp research/street-facade-depth.html research/campus-elevations.json research/lidar.html research/lidar-sections/index.json research/lidar-roofs.json research/lidar-building-nodes.json research/harvard-lidar.blend research/harvard-lidar-blender.webp research/widener-lidar-comparison.webp research/architecture.html research/architecture.js research/kirkland-annex.html research/photo-guide.json; do
             served="$RUNNER_TEMP/served-file"
             for attempt in {1..12}; do
               if curl --silent --show-error --fail --max-time 30 "$base/$path?release=$GITHUB_SHA" -o "$served" && cmp -s "$path" "$served"; then
@@ -75,6 +77,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/harvard-qa" --no-save --no-audit --no-fund playwright@1.58.2
           export CHROMIUM_PATH="$(command -v google-chrome)"
           export NODE_PATH="$RUNNER_TEMP/harvard-qa/node_modules"
+          node tools/check-live-stats.cjs
           node tools/check-live-controls.cjs
           node tools/check-live-house-passages.cjs
           node tools/check-live-campus-elevations.cjs

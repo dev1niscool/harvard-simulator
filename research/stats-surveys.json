@@ -1,0 +1,161 @@
+{
+  "sections": [
+    {
+      "id": "lidar",
+      "title": "USGS airborne LiDAR",
+      "description": "NV5 Geospatial flew the Central and Eastern Massachusetts project for the USGS 3D Elevation Program. Each laser return measures a surface. The steps below follow the same survey from its government archive to the model.",
+      "rows": [
+        {
+          "id": "lidar-files",
+          "name": "USGS point-cloud archive",
+          "value": 229,
+          "unit": "LAZ files",
+          "note": "The selected files contain 8,835,435 returns before clipping and total 52,769,895 compressed bytes. They cover all 134 intersecting cells at the finest level.",
+          "url": "research/lidar-building-nodes.json"
+        },
+        {
+          "id": "lidar-returns",
+          "name": "Laser returns inside the map",
+          "value": 8291039,
+          "unit": "returns",
+          "note": "The selected files cover the audited footprints and nearby ground. The retained GPS timestamps date the local flight to 2021-03-20 UTC.",
+          "url": "https://www.fisheries.noaa.gov/inport/item/69417"
+        },
+        {
+          "id": "lidar-building-returns",
+          "name": "Buildings in the extract",
+          "value": 2140826,
+          "unit": "returns",
+          "note": "Class 6 includes nearby structures in the selected cells. The roof comparison applies a further building-footprint and first-return filter.",
+          "url": "research/survey-acquisition-receipt.json"
+        },
+        {
+          "id": "lidar-ground-returns",
+          "name": "Bare earth in the extract",
+          "value": 3443739,
+          "unit": "returns",
+          "note": "Class 2 records ground. These are a subset of the map-clipped total, alongside trees, buildings and other classified surfaces.",
+          "url": "research/survey-acquisition-receipt.json"
+        },
+        {
+          "id": "lidar-tested-roofs",
+          "name": "Laser returns matched to city roofs",
+          "value": 1076816,
+          "unit": "first returns",
+          "note": "The comparison covers 79 municipal records and 85 city mesh components. The open court at underground Pusey Library was checked separately.",
+          "url": "research/lidar-roofs.json"
+        },
+        {
+          "id": "lidar-cross-validation",
+          "name": "Independent roof-height checks",
+          "value": 31949,
+          "unit": "one-metre squares",
+          "note": "After aligning the two surveys, their median absolute height difference was 0.138 m in the reserved squares. Individual buildings vary.",
+          "url": "research/lidar-roofs.json"
+        },
+        {
+          "id": "lidar-visible-browser",
+          "name": "Laser samples in the web viewer",
+          "value": 125679,
+          "unit": "laser and roof pairs",
+          "note": "Each displayed laser point has a Cambridge roof height at the same position. The web viewer selects a spatially distributed sample.",
+          "url": "research/lidar.html"
+        },
+        {
+          "id": "lidar-visible-blender",
+          "name": "Laser points in the Blender file",
+          "value": 109014,
+          "unit": "points",
+          "note": "The editable scene displays one actual point per occupied 0.85 m cell per building, selected from 1,156,696 comparable building-class returns.",
+          "url": "research/harvard-lidar.blend"
+        }
+      ]
+    },
+    {
+      "id": "aerial",
+      "title": "Massachusetts aerial photography",
+      "description": "MassGIS supplied the spring 2025 color imagery at 15 cm native resolution over Cambridge. Multiple crops can come from one image tile. Two earlier surveys helped check the Yard lawn.",
+      "rows": [
+        {
+          "id": "imagery-ground-tiles",
+          "name": "Ground and map imagery",
+          "value": 315,
+          "unit": "map tiles",
+          "note": "The zoom-18 tiles make a 3,449 × 5,122 pixel mosaic, about 0.44 m per pixel. The game derives the summer ground texture from it.",
+          "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00"
+        },
+        {
+          "id": "imagery-roof-tiles",
+          "name": "High-resolution roof imagery",
+          "value": 343,
+          "unit": "map tiles",
+          "note": "Separate zoom-20 tiles supply 61 north-up building studies and the photographed roof surfaces. The atlas samples the mosaic at 18 cm per pixel.",
+          "url": "assets/references/roof-survey/sources.json"
+        },
+        {
+          "id": "imagery-corridor",
+          "name": "Overhead views of street buildings",
+          "value": 358,
+          "unit": "footprint crops",
+          "note": "Each view comes from the same map mosaic and identifies an individual building. These saved crops also appear in the photograph inventory.",
+          "url": "research/corridor-aerial-views.json"
+        },
+        {
+          "id": "imagery-registered",
+          "name": "Roof photographs aligned to the laser survey",
+          "value": 39,
+          "unit": "building records",
+          "note": "13 use a height-dependent correction. These are among the archived roof views above.",
+          "url": "research/lidar-roof-registration.json"
+        },
+        {
+          "id": "imagery-yard-2021",
+          "name": "2021 spring imagery of Tercentenary Theatre",
+          "value": 2,
+          "unit": "footprints checked",
+          "note": "Together with the other spring aerials, this view shows open lawn at two survey footprints. Both records are retained in the source data.",
+          "url": "https://www.mass.gov/info-details/massgis-data-2021-aerial-imagery"
+        },
+        {
+          "id": "imagery-yard-2023",
+          "name": "2023 spring imagery of Tercentenary Theatre",
+          "value": 2,
+          "unit": "footprints checked",
+          "note": "Together with the other spring aerials, this view shows open lawn at two survey footprints. Both records are retained in the source data.",
+          "url": "https://www.mass.gov/info-details/massgis-data-2023-aerial-imagery"
+        }
+      ]
+    },
+    {
+      "id": "elevations",
+      "title": "Terrain and elevation references",
+      "description": "The state terrain raster measures the ground. Two federal reference grids put the city and federal roof heights on a common vertical scale.",
+      "rows": [
+        {
+          "id": "terrain-samples",
+          "name": "MassGIS bare-earth elevation grid",
+          "value": 4225,
+          "unit": "elevations",
+          "note": "The 65 × 65 NAVD88 grid supplies ground context in the Blender study. The browser uses a flat photographic ground plane with local modeled slopes and steps.",
+          "url": "https://www.arcgis.com/home/item.html?id=8bba74ddf38e4254aa08b83847e2501d"
+        },
+        {
+          "id": "nga-geoid",
+          "name": "NGA EGM96 vertical reference",
+          "value": 1,
+          "unit": "geoid grid",
+          "note": "Cambridge stores its city surfaces relative to EGM96. This grid supplies one side of the coordinate conversion used in the laser audit.",
+          "url": "https://cdn.proj.org/us_nga_egm96_15.tif"
+        },
+        {
+          "id": "noaa-geoid",
+          "name": "NOAA GEOID18 vertical reference",
+          "value": 1,
+          "unit": "geoid grid",
+          "note": "The second grid converts to the NAVD88 height system used by USGS. The two grids allow the same roof to be compared across surveys.",
+          "url": "https://cdn.proj.org/us_noaa_g2018u0.tif"
+        }
+      ]
+    }
+  ]
+}

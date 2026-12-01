@@ -2,7 +2,7 @@
 
 A browser-based 3D walkthrough of Harvard Yard, Harvard Square, and all 12 undergraduate Houses, built from Cambridge surveys, USGS LiDAR, and more than 2,100 reference photographs.
 
-[Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/) · [Watch the 28-second trailer](https://dev1niscool.github.io/harvard-simulator/assets/trailer/harvard-simulator.mp4)
+[Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/) · [Explore source statistics](https://dev1niscool.github.io/harvard-simulator/stats.html) · [Watch the 28-second trailer](https://dev1niscool.github.io/harvard-simulator/assets/trailer/harvard-simulator.mp4)
 
 Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church. The arrows on the title screen switch between five photographed or modeled starting views. The map lets you pick any destination.
 

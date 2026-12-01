@@ -94,16 +94,15 @@ def relief_photo(patch,ground,scale,origin,size,triangles,record,original_shift)
             color[repair]=color[jj[repair],ii[repair]]
     return color
 
-def build():
+def roof_image_plan():
+    """Return source tile coordinates and roof extents without downloading or rendering."""
     world=json.loads((ROOT/'assets/world.json').read_text())
     coords=np.fromfile(ROOT/'assets/structures.bin','<f4').reshape(-1,3)
-    refs=ROOT/'assets/references/roof-survey';refs.mkdir(exist_ok=True)
-    output=ROOT/'assets/roofs';output.mkdir(exist_ok=True)
     buildings=[b for b in world['buildings'] if b['id'] in HOUSE or b['id'] in OTHER or b['id'].startswith('318-') and b['name']]
     registration=json.loads((ROOT/'research/lidar-roof-registration.json').read_text())
     fits={row['id']:row for row in registration['buildings']}
     roof_shift={bid:row['photoOffsetM'] for bid,row in fits.items()}
-    sites=[];tiles=set();CACHE.mkdir(parents=True,exist_ok=True)
+    sites=[];tiles=set()
     for b in buildings:
         polys=[];roof_triangles=[]
         for n in b.get('meshes',[]):
@@ -132,6 +131,13 @@ def build():
         keys=[(i,j) for j in range(int(to)//256,int(bo)//256+1) for i in range(int(le)//256,int(ri)//256+1)]
         sites.append((b,polys,(x,z,w,h),(l,t,r,bottom),(px,py,right,south),keys,roof_triangles))
         tiles.update(keys)
+    return sites,tiles,fits
+
+def build():
+    refs=ROOT/'assets/references/roof-survey';refs.mkdir(exist_ok=True)
+    output=ROOT/'assets/roofs';output.mkdir(exist_ok=True)
+    CACHE.mkdir(parents=True,exist_ok=True)
+    sites,tiles,fits=roof_image_plan()
     with ThreadPoolExecutor(max_workers=12) as pool:photographs=dict(pool.map(tile,sorted(tiles)))
     ledger=[];rects={};atlas=None;page=-1;xpos=ypos=band=0
     def save_page():

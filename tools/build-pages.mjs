@@ -10,7 +10,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const site=join(root,'_site');
 await rm(site,{recursive:true,force:true});
 await mkdir(site);
-const files=['.nojekyll','index.html','credits.html','style.css','game.css','walks.css','src','assets','vendor','research'];
+const files=['.nojekyll','index.html','credits.html','stats.html','style.css','game.css','walks.css','src','assets','vendor','research'];
 await Promise.all(files.map(file=>cp(join(root,file),join(site,file),{recursive:true})));
 
 const entries={'campus-menu':'src/app-dependencies.js','campus-scene':'src/walk.js'};
