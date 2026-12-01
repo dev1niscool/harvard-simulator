@@ -8,6 +8,13 @@ const {chromium}=require('playwright');
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']});
   try{
     const page=await browser.newPage({viewport:{width:720,height:450},ignoreHTTPSErrors:true});
+    const imageResponses=new Map();
+    page.on('response',response=>{
+      if(response.request().resourceType()==='image')imageResponses.set(response.url(),'HTTP '+response.status());
+    });
+    page.on('requestfailed',request=>{
+      if(request.resourceType()==='image')imageResponses.set(request.url(),request.failure()?.errorText||'request failed');
+    });
     page.setDefaultTimeout(180000);
     await page.goto(entry.href+'#campus/university-hall');
     await page.waitForFunction(()=>document.querySelector('#location').value==='university-hall');
@@ -15,9 +22,34 @@ const {chromium}=require('playwright');
     assert.equal(await page.locator('#location option').count(),41);
     const links=[];
     for(const view of records){
+      const expected={
+        photo:new URL('../'+view.photo,entry).href,
+        model:new URL('campus-elevations/'+view.id+'.webp',entry).href
+      };
       await page.locator('#location').selectOption(view.id);
-      await page.waitForFunction(id=>location.hash==='#campus/'+id&&document.querySelector('#model').src.endsWith('/'+id+'.webp'),view.id);
-      await page.locator('#photo,#model').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+      try{
+        await page.waitForFunction(({id,expected})=>location.hash==='#campus/'+id&&
+          Object.entries(expected).every(([key,url])=>{
+            const image=document.getElementById(key);
+            return image.src===url&&image.complete;
+          }),{id:view.id,expected},{timeout:30000});
+      }catch(error){
+        const status=Object.entries(expected).map(([key,url])=>`${key} ${url} (${imageResponses.get(url)||'no image response'})`);
+        throw Error(`${view.place} (${view.id}) did not load the selected images: ${status.join(', ')}. ${error.message}`);
+      }
+      const failures=await page.evaluate(async expected=>{
+        const results=await Promise.all(Object.entries(expected).map(async ([key,url])=>{
+          const image=document.getElementById(key);
+          try{
+            await image.decode();
+            if(image.currentSrc!==url||!image.naturalWidth)throw Error('Unexpected decoded image '+image.currentSrc);
+          }catch(error){return {key,url,reason:error.name+': '+error.message}}
+        }));
+        return results.filter(Boolean);
+      },expected);
+      for(const {key,url,reason} of failures){
+        assert.fail(`${view.place} (${view.id}), ${key} image ${url}: ${reason} (${imageResponses.get(url)||'no image response'})`);
+      }
       const href=await page.locator('#play').getAttribute('href');
       const target=new URL(href,entry);
       const values=target.searchParams.get('spot').split(',');

@@ -246,6 +246,7 @@ bronze=records('assets/sculpture/lamont-bronze.json')
 photo('Lamont Library',bronze['photo'],bronze['source'],'Four separate bronze forms on the low plinth opposite Lamont. Photograph by Daderot. Sculpture by Henry Moore.')
 for study in records('research/campus-elevations.json'):
     entries[study['place']]['exteriorStudy']='research/architecture.html#campus/'+study['id']
+    photo(study['place'],study['photo'],study['source'],study['caption']+' '+study['credit']+'.')
 for name,view in [('The Harvard Crimson','crimson'),('Harvard Book Store','book-store'),
                   ('The Harvard Coop','coop'),('The Garage','garage-dunster'),('Harvard Art Museums','fogg')]:
     entries[name]['exteriorStudy']='research/street-facade-depth.html#'+view

@@ -527,7 +527,7 @@
     "group": "River Houses",
     "title": "Apthorp House’s garden front",
     "caption": "Five shuttered bays face the garden. Four square pilasters carry a shallow pediment above the iron-railed entrance steps. The photograph gives an oblique view of the same house.",
-    "photo": "https://harvardplanning.emuseum.com/internal/media/dispatcher/146973/preview",
+    "photo": "assets/references/campus-elevations/apthorp-house.jpg",
     "source": "https://harvardplanning.emuseum.com/sites/details/910A/adams-house--apthorp-house",
     "credit": "Harvard University Planning and Project Management",
     "pose": [
@@ -537,7 +537,8 @@
       9.768594,
       1.76
     ],
-    "light": "day"
+    "light": "day",
+    "originalPhoto": "https://harvardplanning.emuseum.com/internal/media/dispatcher/146973/preview"
   },
   {
     "id": "dunster",
@@ -564,7 +565,7 @@
     "group": "River Houses",
     "title": "The faculty residence on Memorial Drive",
     "caption": "Five sash bays face the river and three turn the corner to the side garden. Four individually hooded dormers rise above the cornice.",
-    "photo": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182912/preview",
+    "photo": "assets/references/campus-elevations/eliot-faculty-dean-residence.jpg",
     "source": "https://harvardplanning.emuseum.com/sites/details/922A/eliot-house-faculty-dean-residence",
     "credit": "Harvard University Planning and Project Management",
     "pose": [
@@ -574,7 +575,8 @@
       14,
       1.76
     ],
-    "light": "day"
+    "light": "day",
+    "originalPhoto": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182912/preview"
   },
   {
     "id": "kirkland",
@@ -656,9 +658,9 @@
     "group": "River Houses",
     "title": "The Qube on its columns",
     "caption": "The brick common room rises above an open ground level on concrete columns. An elevated terrace and return stair connect the room to the courtyard.",
-    "photo": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Quincy_01.jpg",
+    "photo": "assets/references/campus-elevations/quincy-courtyard.jpg",
     "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
-    "credit": "Harvard Gazette",
+    "credit": "Rose Lincoln / Harvard Staff Photographer, Harvard Gazette",
     "pose": [
       -14,
       81,
@@ -666,7 +668,8 @@
       6.654762,
       1.76
     ],
-    "light": "day"
+    "light": "day",
+    "originalPhoto": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Quincy_01.jpg"
   },
   {
     "id": "winthrop",
@@ -674,7 +677,7 @@
     "group": "River Houses",
     "title": "The Blyth Building",
     "caption": "The clapboard house has curved bays, two roof dormers and an open porch with a railed balcony. The photograph also shows the neighboring modern addition.",
-    "photo": "https://harvardplanning.emuseum.com/internal/media/dispatcher/190989/preview",
+    "photo": "assets/references/campus-elevations/blyth-house.jpg",
     "source": "https://harvardplanning.emuseum.com/sites/details/960B/winthrop-house--blyth-house",
     "credit": "Harvard University Planning and Project Management",
     "pose": [
@@ -684,7 +687,8 @@
       16,
       1.76
     ],
-    "light": "day"
+    "light": "day",
+    "originalPhoto": "https://harvardplanning.emuseum.com/internal/media/dispatcher/190989/preview"
   },
   {
     "id": "cabot",
