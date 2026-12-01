@@ -4,6 +4,8 @@
 
 Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church. The arrows on the title screen switch between five photographed or modeled starting views. The map lets you pick any destination.
 
+[Visit The Harvard Crimson](https://dev1niscool.github.io/harvard-simulator/?start=harvard-crimson&play=1) · [Compare the modeled street fronts with their original photographs](https://dev1niscool.github.io/harvard-simulator/research/street-facade-depth.html#crimson)
+
 [Compare Harvard’s photographed elevations and stand on the same walkway](https://dev1niscool.github.io/harvard-simulator/research/architecture.html) · [Walk through Smith Court](https://dev1niscool.github.io/harvard-simulator/?start=kirkland)
 
 ## Campus walks

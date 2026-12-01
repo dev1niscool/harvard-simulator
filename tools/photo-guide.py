@@ -231,5 +231,15 @@ for view in records('research/architecture-views.json'):
     entries[view['place']]['exteriorStudy']='research/architecture.html#'+view['id']
 for view in records('assets/references/river-east-fronts/views.json'):
     photo(view['house'],view['photo'],view['source'],view['observations']+' '+view['credit']+'.')
+for item in records('assets/references/street-fronts/sources.json'):
+    caption=f"{item['caption']} {item['credit']}. {item['license']}."
+    # Show the larger study in place of a tour thumbnail of the same exposure.
+    gallery=entries[item['place']]['photos']
+    gallery[:]=[existing for existing in gallery if existing['source']!=item['source']]
+    record=photo(item['place'],item['file'],item['source'],caption)
+    record['licenseUrl']=item['licenseUrl']
+for name,view in [('The Harvard Crimson','crimson'),('Harvard Book Store','book-store'),
+                  ('The Harvard Coop','coop'),('The Garage','garage-dunster'),('Harvard Art Museums','fogg')]:
+    entries[name]['exteriorStudy']='research/street-facade-depth.html#'+view
 (root/'research/photo-guide.json').write_text(json.dumps(entries,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(entries),'locations;',len({p['file'] for r in entries.values() for p in r['photos']}),'local photographs')

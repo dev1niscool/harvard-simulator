@@ -1,6 +1,7 @@
 import {addBarkerMalkin} from './barker-malkin.js'
 import {elevationFrame as frame,createElevationBatch} from './house-upgrades.js'
 import {loadAsset} from './load-asset.js'
+import {addFoggWest,isFoggWestWall} from './fogg-front.js'
 import {gundColonnade} from './gund-arcade.js'
 
 const materialRoot=new URL('../assets/corridor-landmarks/',import.meta.url)
@@ -23,6 +24,7 @@ function measuredSurfaces(B,raw,record,isGund){
   const f=isGund?gund:fogg
   for(let i=3*record.start;i<3*(record.start+record.count);i+=9){
     const p=[[raw[i],raw[i+1],raw[i+2]],[raw[i+3],raw[i+4],raw[i+5]],[raw[i+6],raw[i+7],raw[i+8]]]
+    if(!isGund && isFoggWestWall(p))continue
     const [a,b,c]=p,ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2]
     let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx
     const length=Math.hypot(nx,ny,nz)
@@ -39,6 +41,17 @@ function measuredSurfaces(B,raw,record,isGund){
     }else if(ny>.16 && high>22 && d < -10 && d > -44){
       B.tri('fogg-roof',0xffffff,pts,coord.map(([u,depth])=>[u/5.15,depth/3.95]))
     }else if(Math.abs(ny)<.15 && high-low>1){
+      // The short returns joining the two projecting west pavilions are brick.
+      // Carry the balustrade around their upper corners on the measured planes.
+      if(d>-.40 && d<2.65 && low>14.49 && high<16.40){
+        const along=point=>point[0]*nz-point[2]*nx
+        B.tri('fogg-parapet',0xffffff,pts,p.map(point=>[along(point)/38,(point[1]-14.507)/1.875]))
+        continue
+      }
+      if(d>0 && d<2.65 && low<.01 && Math.abs(nx*f.nx+nz*f.nz)<.08){
+        B.tri('fogg-flemish-brick',0xffffff,pts,coord.map(([,depth],i)=>[depth/5.26,y[i]/1.94]))
+        continue
+      }
       const modern=d < -32
       if(d < -55.8 && high < 20.1)continue
       if(!modern && (d < -21 || low > 17))continue
@@ -51,16 +64,12 @@ function measuredSurfaces(B,raw,record,isGund){
 }
 
 function foggExterior(B){
-  // Eight pedimented windows flank the original Quincy Street doors, four to each side.
-  B.panel(fogg,'solid',-.91,.02,.80,36.64,2.49,0xb4ada0)
-  B.panel(fogg,'fogg-west',-.91,2.43,.78,36.61,12.09)
-  B.panel(fogg,'fogg-parapet',-.98,14.54,.36,37.45,1.91)
+  addFoggWest(B,fogg)
   for(const [u,w] of [[-12.5,13.68],[11.61,12.63]]){
     B.panel(fogg,'fogg-hedge',u,.14,1.82,w,2.32,0xffffff,[Math.max(3,w/2.5),1])
     B.quad('fogg-hedge',0xffffff,fogg.at(u-w/2,2.46,.80),fogg.at(u+w/2,2.46,.80),
       fogg.at(u+w/2,2.46,1.82),fogg.at(u-w/2,2.46,1.82),[w/2.5,1])
   }
-  B.panel(fogg,'fogg-door',-.43,2.52,.89,6.14,9.16)
   B.block(fogg,0,2.36,.84,5.12,.17,.46,limestone)
   for(const [u,d,w] of [[-.91,.79,36.50],[-28.10,2.77,17.49],[26.1,2.38,17.58]]){
     B.block(fogg,u,14.52,d,w,.21,.56,limestone)
@@ -138,7 +147,7 @@ function gundExterior(B){
 export async function addCorridorLandmarks(THREE,scene,world){
   const barkerMalkin=addBarkerMalkin(THREE,scene,world)
   const raw=new Float32Array(await loadAsset(new URL('../assets/structures.bin',import.meta.url),'arrayBuffer'))
-  const B=createElevationBatch(THREE,scene,materialRoot,'Harvard Art Museums and Gund Hall')
+  const B=createElevationBatch(THREE,scene,materialRoot,'Harvard Art Museums and Gund Hall',['fogg-flemish-brick'])
   for(const record of world.meshes){
     if(record.id!=='333-1' && record.id!=='299-6')continue
     const isGund=record.id==='299-6'

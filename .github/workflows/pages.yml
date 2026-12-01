@@ -36,7 +36,7 @@ jobs:
           SITE_URL: ${{ steps.publish.outputs.page_url }}
         run: |
           base="${SITE_URL%/}"
-          for path in index.html src/app.js src/campus-walks.json src/passages.js research/architecture.html research/kirkland-annex.html research/photo-guide.json; do
+          for path in index.html src/app.js src/campus-walks.json src/passages.js src/crimson-front.js src/street-opening-data.js assets/environment/street-window-surroundings.webp research/street-facade-depth.html research/architecture.html research/kirkland-annex.html research/photo-guide.json; do
             served="$RUNNER_TEMP/served-file"
             for attempt in {1..12}; do
               if curl --silent --show-error --fail --max-time 30 "$base/$path?release=$GITHUB_SHA" -o "$served" && cmp -s "$path" "$served"; then

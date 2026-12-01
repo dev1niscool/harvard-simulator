@@ -1,6 +1,8 @@
 // Per-address observations and measured wall registrations are built from the
 // corresponding city assessor photograph. Coordinates are metres east and south.
 import { profiles, supplementalFronts } from './street-profiles.js'
+import {streetPhotoDetails} from './street-openings.js'
+export {drawStreetPhotoWall} from './street-openings.js'
 
 const clamp = (number, low, high) => Math.max(low, Math.min(high, number))
 const molded = new Set(['porch', 'veranda', 'twin', 'pediment', 'hood', 'bay'])
@@ -162,6 +164,11 @@ function entrance(B, p) {
 }
 
 export function streetFace(builder, building) {
+  if (streetPhotoDetails(builder,building.id)) {
+    // The restored Art Deco lighting at 23 Church Street is the only transparent wall graphic in this set.
+    if (building.id === '319-24') photo(builder,supplementalFronts[building.id])
+    return
+  }
   const extra = supplementalFronts[building.id]
   if (extra) {
     photo(builder, extra)

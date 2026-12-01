@@ -17,7 +17,7 @@ function frame(x, z, nx, nz) {
   return { x, z, nx, nz, at: (u, y, d = 0) => [x + u * nz + d * nx, y, z - u * nx + d * nz] }
 }
 
-function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photographically documented House elevations') {
+function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photographically documented House elevations', shadowMaterials = []) {
   const groups = new Map()
   const meshes = new THREE.Group()
   const loader = new THREE.TextureLoader()
@@ -81,7 +81,7 @@ function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photo
       const mesh = new THREE.Mesh(geometry, materials.get(data.material))
       mesh.name = key
       mesh.receiveShadow = true
-      mesh.castShadow = data.material === 'solid'
+      mesh.castShadow = data.material === 'solid' || shadowMaterials.includes(data.material)
       meshes.add(mesh)
     }
     scene.add(meshes)

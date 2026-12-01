@@ -6,7 +6,9 @@ import {addYardClassic,addJohnstonGate,isYardClassic,classicSurface} from './yar
 import {passages,passageOpen,dunsterSteps,dunsterLanding,leverettLanding} from './passages.js'
 import {addKirklandLampoon,isKirkland} from './kirkland-lampoon.js'
 import {corridorStyle} from './corridor-surfaces.js'
-import {drawStreetShopWall,streetFace,streetStyle,streetWallUV} from './street-architecture.js'
+import {rebuiltStreetWall} from './rebuilt-street-walls.js'
+import {isFoggWestWall} from './fogg-front.js'
+import {drawStreetPhotoWall,drawStreetShopWall,streetFace,streetStyle,streetWallUV} from './street-architecture.js'
 import {loadAsset} from './load-asset.js'
 import {isDorm,dormWallProfile,drawDormWall,addDormDetails} from './yard-upgrades.js'
 import {isYardInstitution,yardInstitutionProfile,addYardInstitutionDetails} from './yard-institutions.js'
@@ -409,6 +411,9 @@ function pushMeasured(B,values,s,model,center,bounds) {
       B.tri(slate?'slate':'solid',slate?s.roofColor:(s.slate?0x666766:0x797873),a,b,c,roof(a),roof(b),roof(c))
       continue
     }
+    const streetTriangle=[a,b,c]
+    if(rebuiltStreetWall(model.id,streetTriangle)||(model.id==='333-1'&&isFoggWestWall(streetTriangle)))continue
+    if(drawStreetPhotoWall(B,model.id,streetTriangle,s))continue
     // Leverett's serrated rooftop screens enclose mechanical fans. The pale
     // folded faces have no apartment sash above the occupied floors.
     if((model.id==='498-2'||model.id==='498-6')&&Math.min(a[1],b[1],c[1])>=31){
@@ -467,7 +472,9 @@ function simpleWalls(T,B,b,s) {
     const tiling=s.facade.startsWith('facade-')
     const U=tiling?bays/4:f.len/11,V=tiling?floors/4:wallHeight/9
     const phase=tiling?(s.seed%4)*.25:0
-    B.quad(s.facade,s.wallColor,f.p(-f.len/2,.0),f.p(f.len/2,.0),f.p(f.len/2,wallHeight),f.p(-f.len/2,wallHeight),[phase,0],[phase+U,0],[phase+U,V],[phase,V])
+    const wall=[f.p(-f.len/2,0),f.p(f.len/2,0),f.p(f.len/2,wallHeight),f.p(-f.len/2,wallHeight)]
+    if(rebuiltStreetWall(b.id,wall)||(b.id==='333-1'&&isFoggWestWall(wall)))continue
+    B.quad(s.facade,s.wallColor,...wall,[phase,0],[phase+U,0],[phase+U,V],[phase,V])
   }
   const shape=rings.map(r=>r.map(([x,z])=>new T.Vector2(x,z)))
   const triangles=T.ShapeUtils.triangulateShape(shape[0],shape.slice(1))

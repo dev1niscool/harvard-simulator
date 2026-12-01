@@ -286,4 +286,4 @@ sharedSpot=readLocation(params.has('spot')?params:new URLSearchParams(location.h
 if(sharedSpot){const data=await world();const [w,n,e,s]=data.meta.bounds;if(sharedSpot.x<w||sharedSpot.x>e||sharedSpot.z<n||sharedSpot.z>s)sharedSpot=null}
 if(sharedSpot)document.querySelector('.play-game').title='Play from the shared location';
 if(room.invitation&&!params.get('guide'))groupRoom();
-else if(params.get('play')==='1'&&sharedSpot&&!panel.open)$('.play-game').click();
+else if(params.get('play')==='1'&&(requested||sharedSpot)&&!panel.open)$('.play-game').click();

@@ -10,7 +10,9 @@
     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
     "materials": [
       "assets/corridor-landmarks/fogg-hedge.webp",
-      "assets/corridor-landmarks/fogg-bay.webp"
+      "assets/corridor-landmarks/fogg-bay.webp",
+      "assets/corridor-landmarks/fogg-glass-sash.webp",
+      "assets/corridor-landmarks/fogg-window-pediment.webp"
     ]
   },
   {
@@ -23,7 +25,11 @@
     "credit": "Z3lvs · CC0",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
     "materials": [
-      "assets/corridor-landmarks/fogg-door.webp"
+      "assets/corridor-landmarks/fogg-door.webp",
+      "assets/corridor-landmarks/fogg-portal-parts.webp",
+      "assets/corridor-landmarks/fogg-glass-entry.webp",
+      "assets/corridor-landmarks/fogg-flemish-brick.webp",
+      "assets/corridor-landmarks/fogg-flemish-brick-relief.webp"
     ]
   },
   {
@@ -37,7 +43,8 @@
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "materials": [
       "assets/corridor-landmarks/fogg-west.webp",
-      "assets/corridor-landmarks/fogg-parapet.webp"
+      "assets/corridor-landmarks/fogg-parapet.webp",
+      "assets/corridor-landmarks/fogg-garden-sign.webp"
     ]
   },
   {

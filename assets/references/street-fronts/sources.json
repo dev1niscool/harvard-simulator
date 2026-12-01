@@ -1,0 +1,42 @@
+[
+  {
+    "place": "The Harvard Crimson",
+    "file": "assets/references/street-fronts/crimson-west.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Crimson%2C_14_Plympton_Street%2C_Cambridge%2C_Massachusetts.jpg",
+    "credit": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and converted to WebP.",
+    "caption": "The four sash windows on each side of the projecting central bay, the red entrance door and the small iron balcony on Plympton Street."
+  },
+  {
+    "place": "Harvard Book Store",
+    "file": "assets/references/street-fronts/book-corner.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Book_Store_(54941056538).jpg",
+    "credit": "Ajay Suresh",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Resized and converted to WebP.",
+    "caption": "The entrance between the two Massachusetts Avenue windows and the adjoining display turning onto Plympton Street."
+  },
+  {
+    "place": "The Harvard Coop",
+    "file": "assets/references/street-fronts/coop-entry.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_MIT_Cooperative_Society_(54941056578).jpg",
+    "credit": "Ajay Suresh",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Resized and converted to WebP.",
+    "caption": "The shadowed entrance behind the colonnade, iron balcony, upper sash and triangular pediment."
+  },
+  {
+    "place": "The Garage",
+    "file": "assets/references/street-fronts/garage-corner.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Garage_(former_Union_Railway_stable)%2C_September_2026.jpg",
+    "credit": "Pi.1415926535",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and converted to WebP.",
+    "caption": "The September 2026 corner view shows the arched shop openings, upper window groups, projecting signs, and the different frontages on Mount Auburn and Dunster streets."
+  }
+]

@@ -3,6 +3,18 @@
 const detailPoint=(id,name,group,[x,z],heading,pitch,description,source)=>({id,name,group,
   lon:-71.117+x/82100,lat:42.371-z/111132,heading,pitch,description,source});
 export const landmarkPlaces = [
+  detailPoint('harvard-crimson','The Harvard Crimson','Harvard Square',[26.38,-131.95],108.79,13.98,
+    'At 14 Plympton Street, the red door sits below the newsroom balcony. The name of the paper is carved into the stone above it.',
+    'https://commons.wikimedia.org/wiki/File:Harvard_Crimson%2C_14_Plympton_Street%2C_Cambridge%2C_Massachusetts.jpg'),
+  detailPoint('harvard-book-store','Harvard Book Store','Harvard Square',[45,-184.5],151.93,7.48,
+    'Stand across from the entrance on Massachusetts Avenue. From the corner you can see the book display continue along Plympton Street.',
+    'https://commons.wikimedia.org/wiki/File:Harvard_Book_Store_(54941056538).jpg'),
+  detailPoint('harvard-coop','The Harvard Coop','Harvard Square',[-186.75,-290.4],293.2,27.35,
+    'Look up past the four columns at the entrance to the Coop. The iron balcony and pediment face Harvard Square.',
+    'https://commons.wikimedia.org/wiki/File:Harvard_MIT_Cooperative_Society_(54941056578).jpg'),
+  detailPoint('the-garage','The Garage','Harvard Square',[-176.13,-163.5],287.23,19.56,
+    'Approach the arched Dunster Street shops and turn onto Mount Auburn Street at the corner of the former horsecar stable.',
+    'https://commons.wikimedia.org/wiki/File:The_Garage_(former_Union_Railway_stable)%2C_September_2026.jpg'),
   detailPoint('kirkland-annex','Kirkland annex fence','River Houses',[-254.75,-.62],301,2,
     'Look along the granite and iron boundary at 87 Dunster Street. The narrow garden path separates the annex from Smith Halls.',
     'https://harvardplanning.emuseum.com/sites/details/930C/kirkland-house--smith-hall'),

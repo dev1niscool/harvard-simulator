@@ -1,3 +1,4 @@
+import {streetPaneDistrict,configureStreetPane} from './street-glass.js'
 import {glazingLayout} from './glazing-layouts.js'
 
 // The label raster costs one byte per texel. The rectangle table carries the
@@ -188,6 +189,8 @@ const projectGlass=`
 `
 
 export function configureGlazing(T,scene,key,material){
+  const street=streetPaneDistrict(key)
+  if(street)return configureStreetPane(T,scene,material,street,street==='garage'||key.endsWith('-clear'))
   const layout=glazingLayout(key)
   if(!layout||!material.map)return material
   const optics=windowOptics(T,scene),slot=optics.atlas.register(layout)

@@ -1,0 +1,48 @@
+[
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Book_Store.jpg",
+    "creator": "Chris Rycroft",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "date": "2021-08-01",
+    "derivatives": ["book-details.webp"],
+    "changes": "Rectified the Massachusetts Avenue storefront. Isolated the two book displays, transoms, stone, black fascia and painted brackets for separate modeled surfaces."
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Book_Store_(54941056538).jpg",
+    "creator": "Ajay Suresh",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "date": "2025-11-07",
+    "derivatives": ["book-details.webp", "hampden-upper.webp"],
+    "changes": "Rectified the upper masonry, removed the parking meter and photographed balcony railings, and isolated doorway and oval sign details. The paired Massachusetts Avenue window pattern continues around the adjoining Plympton Street bay in the model, as seen obliquely in this view."
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_USA_-_Harvard_Book_Store_-_panoramio.jpg",
+    "creator": "Edgar El",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "date": "2015-10-28",
+    "derivatives": ["book-details.webp"],
+    "changes": "Isolated the three Plympton Street display panes, upper glass and plinth after perspective correction."
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_MIT_Cooperative_Society_(54941056578).jpg",
+    "creator": "Ajay Suresh",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "date": "2025-11-07",
+    "derivatives": ["coop-brick.webp", "coop-brick-relief.webp", "coop-details.webp"],
+    "changes": "Rectified the brick, pediment, central window hood, glass, recessed shop displays and hanging sign for separate surfaces. The entrance depth, flag folds and sash profiles are visual estimates."
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:2017_The_Coop,_Harvard_Square,_Cambridge,_Massachusetts.jpg",
+    "creator": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "date": "2017-08-14",
+    "derivatives": ["coop-details.webp"],
+    "derivativeLicense": "CC BY-SA 4.0",
+    "changes": "Cropped and rectified the carved HARVARD COOPERATIVE SOCIETY frieze from this unobstructed view."
+  }
+]

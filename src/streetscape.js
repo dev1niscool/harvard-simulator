@@ -1,17 +1,12 @@
+import {addCrimsonFront} from './crimson-front.js';
+import {addBookshopFronts} from './bookshop-fronts.js';
+import {addGarageFronts} from './garage-fronts.js';
 import {addFoodStorefronts} from './food-storefronts.js';
 import {addSquareShops} from './square-shops.js';
 import {addStorefronts} from './storefronts.js';
 // Meters east and south of the scene origin. Facade endpoints follow the
 // municipal footprints; texture attributions are in assets/street/credits.json.
 const asset = name => new URL('../assets/street/' + name, import.meta.url).href;
-
-const facades = [
-  ['book', [59.0,-173.8], [48.5,-177.3], 4.8, .14],
-  ['crimson', [37.4,-136.4], [32.4,-121.7], 8.6, .4],
-  ['coop', [-196.4,-287.5], [-191.1,-299.3], 13.5, .2],
-  ['garage-south', [-246.3,-176.3], [-194.3,-149.1], 15.9, .48],
-  ['garage-east', [-194.3,-149.1], [-178.6,-186.8], 15.9, .4],
-];
 
 // The two angles follow the road centerlines. Each pole is set into an
 // adjoining mapped sidewalk. Its precise position is interpretive.
@@ -88,15 +83,9 @@ export async function addStreetscape(T, scene, world) {
     texture.anisotropy=4;
     return new T.MeshLambertMaterial({map:texture,side});
   };
-  for(const [name,a,b,height,offset] of facades) {
-    const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    const x=-(b[1]-a[1])/length*offset, z=(b[0]-a[0])/length*offset;
-    const points=[a[0]+x,.12,a[1]+z,b[0]+x,.12,b[1]+z,
-      b[0]+x,height,b[1]+z,a[0]+x,height,a[1]+z];
-    const mesh=panel(T,material(name),points,[0,0,1,0,1,1,0,1],[0,1,2,0,2,3]);
-    mesh.name=name+' photograph facade';
-    group.add(mesh);
-  }
+  addCrimsonFront(T,group,world);
+  addBookshopFronts(T,group,world);
+  addGarageFronts(T,group,world);
   addStorefronts(T,group);
   addSquareShops(T,group);
   addFoodStorefronts(T,group,world);

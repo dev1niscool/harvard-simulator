@@ -1,0 +1,49 @@
+[
+  {
+    "assets": [
+      "crimson-bond.webp",
+      "crimson-bond-relief.webp",
+      "crimson-carving.webp (shield)"
+    ],
+    "title": "Harvard Crimson, 14 Plympton Street, Cambridge, Massachusetts",
+    "creator": "Beyond My Ken",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Crimson,_14_Plympton_Street,_Cambridge,_Massachusetts.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Rectified the brick between the stringcourses and reflected the edges to make a repeating material. Isolated the carved shield, removed crossing wires and a flagstaff, and matched the model's limestone color."
+  },
+  {
+    "assets": [
+      "crimson-carving.webp (entrance lintel inscription)"
+    ],
+    "title": "The Harvard Crimson",
+    "creator": "Victor Grigas",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Harvard_Crimson.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Cropped the lettering, extracted its contrast from the stone and removed the surrounding wall. The combined carving atlas is distributed under CC BY-SA 4.0."
+  },
+  {
+    "assets": [
+      "crimson-granite.webp",
+      "crimson-privet.webp",
+      "crimson-sprig.webp"
+    ],
+    "title": "14 Plympton Street, parcel 133-9",
+    "creator": "City of Cambridge Assessing Department",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/133-9",
+    "photo": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0148/IMG_1707_148847.JPG",
+    "changes": "Isolated the south foundation material, clipped foliage and individual cut-out sprigs from the garden. The oblique view also records both storeys of the south gable."
+  },
+  {
+    "title": "The Harvard Crimson, existing exterior elevations, drawing A3.000, February 7, 2025",
+    "creator": "KPMB Architects, filed with Cambridge Historical Commission",
+    "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case5263_plans.pdf#page=15",
+    "use": "Reference for the two gable-end sash groups, chimney stacks, entrance proportions, and steps."
+  },
+  {
+    "title": "City of Cambridge 3D Buildings, object 14815",
+    "source": "https://www.cambridgema.gov/gis/3d/3ddata/scenelayerpackage",
+    "use": "Mesh 401-1 supplies the west street corners, projecting central bay, side returns, eaves and ridge."
+  }
+]

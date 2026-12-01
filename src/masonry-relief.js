@@ -9,11 +9,19 @@ function family(path){
   return null;
 }
 export function loadMasonryRelief(T){
-  const texture=new T.TextureLoader().load(new URL('../assets/environment/masonry-relief.webp',import.meta.url).href);
+  const loader=new T.TextureLoader();
+  const texture=loader.load(new URL('../assets/environment/masonry-relief.webp',import.meta.url).href);
   texture.anisotropy=4;
-  return texture;
+  const registered=new Map();
+  for(const path of ['crimson-office/crimson-bond','bookshop-fronts/coop-brick','garage-fronts/brickwork','corridor-landmarks/fogg-flemish-brick']){
+    const height=loader.load(new URL('../assets/'+path+'-relief.webp',import.meta.url).href);
+    height.wrapS=height.wrapT=T.RepeatWrapping;
+    height.anisotropy=4;
+    registered.set(path.split('/').at(-1)+'.webp',height);
+  }
+  return {grain:texture,registered};
 }
-export function setMasonryRelief(scene,grain){
+export function setMasonryRelief(scene,{grain,registered}){
   const seen=new Set();
   for(const root of scene.children){
     if(!root.userData.webAnchor)continue;
@@ -22,7 +30,15 @@ export function setMasonryRelief(scene,grain){
       for(const m of Array.isArray(object.material)?object.material:[object.material]){
         if(!m?.isMeshLambertMaterial||seen.has(m)||m.transparent)continue;
         seen.add(m);
-        const type=family(m.map?.image?.currentSrc||m.map?.source?.data?.src||'');
+        const path=m.map?.image?.currentSrc||m.map?.source?.data?.src||'';
+        const joints=registered.get(path.split('/').at(-1));
+        if(joints){
+          m.bumpMap=joints;
+          m.bumpScale=.008;
+          m.needsUpdate=true;
+          continue;
+        }
+        const type=family(path);
         if(!type)continue;
         const tile=type==='concrete'?2:type==='granite'?1:0;
         const scale=tile===0?'vec2(2.15,2.36)':tile===1?'vec2(.65,.56)':'vec2(1.2,1.0)';

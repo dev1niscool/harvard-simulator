@@ -1,0 +1,61 @@
+{
+  "building": "The Garage, Cambridge structure 357-9",
+  "geometry": [
+    {
+      "source": "Cambridge GIS, 3D Active scene layer, object 16586",
+      "url": "https://www.cambridgema.gov/gis/3d/3ddata/scenelayerpackage",
+      "use": "Four surveyed triangles give the Mount Auburn and Dunster wall planes, shared corner and 16.623 m coping height."
+    },
+    {
+      "source": "Bruner/Cott Architects and Trinity Property Management, The Garage, Planning Board Special Permit Application, Vol. 2, December 6, 2021",
+      "url": "https://www.cambridgema.gov/-/media/Files/CDD/ZoningDevel/specialpermitsadvisory/sp386/sp386_appgraphics_20211220.pdf",
+      "pages": [
+        6,
+        7,
+        12,
+        15,
+        19,
+        40,
+        43
+      ],
+      "use": "Existing elevations on pages 40 and 43 locate the fifteen Dunster arcades, segmental and round heads, historic and modern window groups, frieze panels and sill heights. The existing-condition photographs locate stairs, signs and glazing. The interior depths, furnishings and concealed shop details are interpreted."
+    }
+  ],
+  "photograph": {
+    "title": "The Garage (former Union Railway stable), September 2026",
+    "credit": "Pi.1415926535",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Garage_%28former_Union_Railway_stable%29%2C_September_2026.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "derivatives": [
+      "brickwork.webp",
+      "signs-and-displays.webp",
+      "brickwork-relief.webp"
+    ],
+    "changes": "Rectified and isolated brick bond, the red Garage banner, tenant blades, curtains, blinds, window notices and individual display prints. Small wall signs were typeset from the visible names. The masonry relief map was derived from the aligned brick bond. The images of these finished materials are shared under the same license."
+  },
+  "supportingViews": [
+    {
+      "title": "MBTA route 1 bus on Dunster Street, Harvard Square, December 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:MBTA_route_1_bus_on_Dunster_Street_Harvard_Square_December_2025.jpg",
+      "use": "Dunster masonry, Subway blade and mixed-height shop openings."
+    },
+    {
+      "title": "The Garage at Harvard Square tenant directory",
+      "url": "https://www.thegarageharvardsq.com/home",
+      "use": "Verified Tasty Burger, Newbury Comics, Subway, Commonwealth Wine School, Lê’s, Anime Zakka and Mayfly names."
+    }
+  ],
+  "glass": "garage-glass.webp is a neutral tint. The game's view-dependent street reflection is blended over the separately modeled windows, stairs and display recesses.",
+  "interiorPhotograph": {
+    "title": "The Garage, Harvard Square",
+    "credit": "Ethan Long",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Garage,_Harvard_Square_(53231654313).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "derivatives": [
+      "mall-passage.webp"
+    ],
+    "changes": "Cropped the public mezzanine and escalator landing for the background beyond the closed Mount Auburn glass doors. Exact interior sightline is interpreted. This derivative is shared under the same license."
+  }
+}
