@@ -24,7 +24,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir _site
-          cp -R index.html credits.html style.css src assets vendor research _site/
+          cp -R index.html credits.html style.css game.css src assets vendor research _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

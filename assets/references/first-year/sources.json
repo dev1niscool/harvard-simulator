@@ -1,0 +1,50 @@
+[
+  {
+    "building": "Canaday Hall",
+    "photo_record": "https://commons.wikimedia.org/wiki/File:Canaday_Hall,_Harvard_-_IMG_6629.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Canaday_Hall%2C_Harvard_-_IMG_6629.JPG",
+    "author": "Daderot",
+    "photo_date": "24 April 2010",
+    "reuse_terms_as_listed": "Public domain",
+    "caption": "Canaday Hall, Harvard University, Cambridge, Massachusetts, USA.",
+    "file": "canaday.jpg",
+    "license_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "adaptation": "Rectified sash and window openings sampled for assets/dorms/canaday.webp."
+  },
+  {
+    "building": "Hollis Hall",
+    "photo_record": "https://commons.wikimedia.org/wiki/File:Hollis_Hall,_Harvard_University.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Hollis_Hall%2C_Harvard_University.JPG",
+    "author": "Daderot.",
+    "photo_date": "31 March 2007",
+    "reuse_terms_as_listed": "GFDL / CC BY-SA 3.0",
+    "caption": "Hollis Hall, Harvard University, Cambridge, Massachusetts, USA.",
+    "file": "hollis.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "adaptation": "Rectified sash and window openings sampled for assets/dorms/hollis.webp."
+  },
+  {
+    "building": "Straus Hall",
+    "photo_record": "https://commons.wikimedia.org/wiki/File:Straus_Hall_-_Harvard_University_-_DSC09306.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Straus_Hall_-_Harvard_University_-_DSC09306.JPG",
+    "author": "Daderot",
+    "photo_date": "1 February 2014, 11:41:46",
+    "reuse_terms_as_listed": "CC0",
+    "caption": "English: Straus Hall - Harvard College, Cambridge, Massachusetts, USA.",
+    "file": "straus.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "adaptation": "Rectified sash and window openings sampled for assets/dorms/straus.webp."
+  },
+  {
+    "building": "Thayer Hall",
+    "photo_record": "https://commons.wikimedia.org/wiki/File:Thayer_Hall_(Harvard_University)_-_DSC00063.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Thayer_Hall_%28Harvard_University%29_-_DSC00063.JPG",
+    "author": "Daderot",
+    "photo_date": "26 March 2011",
+    "reuse_terms_as_listed": "CC0",
+    "caption": "Thayer Hall, Harvard University, Cambridge, Massachusetts, USA.",
+    "file": "thayer.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "adaptation": "Rectified sash and window openings sampled for assets/dorms/thayer.webp."
+  }
+]

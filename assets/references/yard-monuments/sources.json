@@ -1,0 +1,56 @@
+[
+  {
+    "file": "widener-front.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Widener_Library_front.jpg",
+    "author": "Phoebe Barghouty",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "observations": "Main entry has three stone door surrounds, a sculptural panel above the central doorway, rectangular upper sash and Corinthian capitals.",
+    "changes": "Resized and converted to WebP. Crops of the central door, sash, and relief were perspective-corrected for display in the 3D portico. These three textures are licensed CC BY-SA 3.0."
+  },
+  {
+    "file": "widener-historic.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:HarvardUniversity_WidenerLibrary_ExteriorFront_c1915.jpg",
+    "author": "Unknown photographer, Harvard University Archives",
+    "license": "Public domain in the United States",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "observations": "Northwest exterior shows the projecting end pavilions, long side colonnade, rusticated base, plain north attic and flat frieze.",
+    "changes": "Resized and converted to WebP. Reference only."
+  },
+  {
+    "file": "widener-entrance.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:HarvardUniversity_WidenerLibrary_MassachusettsAvenueEntrance_c1915.jpeg",
+    "author": "Unknown photographer, Harvard University Archives",
+    "license": "Public domain in the United States",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "observations": "The Massachusetts Avenue elevation has a long run of attached pale columns and tall dark glazing separated by horizontal bars.",
+    "changes": "Resized and converted to WebP. Reference only."
+  },
+  {
+    "file": "church-front.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Memorial_Church,_Harvard.jpg",
+    "author": "Dudesleeper",
+    "license": "Released to the public domain by the photographer",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "observations": "Four square tower faces carry framed semicircular-head sash. The pale balustrade rises above the brick tower, with tall corner pinnacles, a square lantern, and gilded finial.",
+    "changes": "Resized and converted to WebP. Reference only."
+  },
+  {
+    "file": "church-yard.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Memorial_Church_in_Harvard_Yard.jpg",
+    "author": "Chris Rycroft",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "observations": "The September 2021 approach shows three crimson banners suspended between four porch columns.",
+    "changes": "Resized and converted to WebP. The three banner faces were cropped and perspective-corrected. Branches obscuring the fabric were retouched. They depict the photographed banner arrangement."
+  },
+  {
+    "file": "church-winter.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Memorial_Church,_February_2026.jpg",
+    "author": "Wyanhache",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "observations": "The winter photograph makes the porch frieze, raking cornice, clapboard field, and stage divisions legible.",
+    "changes": "Resized and converted to WebP. Reference only."
+  }
+]

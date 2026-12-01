@@ -1,3 +1,5 @@
+import {smithCourt,addSmithGarden} from './court-garden.js';
+
 // Surface coordinates, vegetation and furniture use local east/south meters.
 const TAU = Math.PI * 2;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -136,7 +138,7 @@ function paintKey(surface) {
   return material==='paved' ? 'asphaltPath' : 'path';
 }
 
-function addSurfaces(THREE, group, world, texture, geography) {
+function addSurfaces(THREE, group, world, texture, geography, landscape) {
   const palette = {
     lawn: ['lawn',5.5,0.013], asphalt: ['asphalt',5.0,0.032],
     sidewalk: ['sidewalk',3.4,0.085], gravel: ['gravel',3.6,0.091],
@@ -186,6 +188,8 @@ function addSurfaces(THREE, group, world, texture, geography) {
     polygon(THREE,batches[key],surface.ring,surface.holes,y,tile);
     if (key==='sidewalk' || key==='pavers') edge(curbs,surface.ring,y);
   }
+  for (const patch of landscape.lawns) polygon(THREE,batches.lawn,patch.ring,patch.holes,.103,5.5);
+  for (const patch of landscape.theatrePaths) polygon(THREE,batches.asphaltPath,patch.ring,patch.holes,.104,4.4);
   const measured = Boolean(world.surfaces?.length);
   for (const road of world.roads||[]) {
     const line=road.line;
@@ -207,7 +211,7 @@ function addSurfaces(THREE, group, world, texture, geography) {
     }
   }
   for (const [key, [file]] of Object.entries(palette)) {
-    const material=new THREE.MeshStandardMaterial({map:texture(file,true), color:key==='asphaltPath'?0xe6dfcf:0xffffff, roughness:key==='river'?.48:.96, metalness:0,side:THREE.DoubleSide});
+    const material=new THREE.MeshStandardMaterial({map:texture(file,true), color:key==='lawn'?0x9bd7af:key==='asphaltPath'?0xc7d0d9:0xffffff, roughness:key==='river'?.48:.96, metalness:0,side:THREE.DoubleSide});
     meshFromBatch(THREE,group,batches[key],material,'Ground · '+key);
   }
   meshFromBatch(THREE,group,curbs,new THREE.MeshLambertMaterial({color:0x8e877c,side:THREE.DoubleSide}),'Pavement curbs');
@@ -414,7 +418,7 @@ function addFurniture(THREE, group, world, geography) {
   instanceGroup(THREE,group,box,iron,supports,'Bench frames');
 }
 
-export function addEnvironment(THREE,scene,world) {
+export async function addEnvironment(THREE,scene,world) {
   const group=new THREE.Group();
   group.name='Cambridge landscape';
   const textures=new Map(), loader=new THREE.TextureLoader();
@@ -432,7 +436,15 @@ export function addEnvironment(THREE,scene,world) {
     paved:polygonIndex(world.surfaces||[]),
     blocked:polygonIndex([...(world.buildings||[]),...(world.water||[]).map(item=>item.ring?item:{ring:item})]),
   };
-  addSurfaces(THREE,group,world,texture,geography);
+  const response=await fetch(new URL('../assets/environment/lawns.json',import.meta.url));
+  if(!response.ok)throw Error('Could not load the campus lawn geometry');
+  const landscape=await response.json();
+  const smith=smithCourt(world);
+  if(smith){
+    landscape.lawns.push(...smith.holes.map(ring=>({ring})));
+    addSmithGarden(THREE,group,smith);
+  }
+  addSurfaces(THREE,group,world,texture,geography,landscape);
   addPlanting(THREE,group,world,texture);
   addFurniture(THREE,group,world,geography);
   scene.add(group);

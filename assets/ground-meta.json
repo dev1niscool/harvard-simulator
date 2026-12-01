@@ -1,18 +1,18 @@
 {
   "bbox": [
-    -71.127,
+    -71.1283,
     42.3644,
     -71.1098,
-    42.3793
+    42.3847
   ],
   "bounds": [
-    -821.0,
-    -922.4,
+    -927.73,
+    -1522.51,
     591.12,
     733.47
   ],
-  "width": 3206,
-  "height": 3760,
+  "width": 3449,
+  "height": 5122,
   "topEdge": "north",
   "source": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
   "date": "Spring 2025",

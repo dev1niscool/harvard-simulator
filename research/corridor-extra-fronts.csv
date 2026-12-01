@@ -1,0 +1,9 @@
+city_id,street,bays,source_quad_percent_tl_tr_br_bl,surface_rectangle_l_r_bottom_top,detail
+319-24,Church St,8,5 6 91 30 91 57 5 35,.035 .97 .51 .95,illuminated sign
+319-25,Church St,5,13 45 72 27 73 72 12 78,.04 .94 .15 .96,facade
+349-21,Prescott St,4,20 25 78 24 78 51 20 50,.05 .94 .46 .88,facade
+439-7,Arrow St,8,53 36 87 8 87 36 53 58,.30 .77 .45 .86,facade
+439-16,Arrow St,5,44 20 83 20 97 94 41 95,.30 .985 .035 .93,facade
+470-25,Grant St,4,33 21 49 15 50 78 31 78,.09 .56 .12 .96,facade
+470-26,Grant St,4,38 15 64 15 64 82 38 82,.22 .80 .10 .96,facade
+470-28,Banks St,4,41 31 68 35 74 93 41 93,.38 .96 .055 .97,facade

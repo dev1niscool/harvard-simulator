@@ -1,0 +1,226 @@
+{
+  "verified": "2026-12-01",
+  "provider": "Google Maps Street View",
+  "verification": "Each address, coordinate pair and panorama ID came from the live public Street View viewer’s View on Google Maps link. Headings are clockwise degrees from true north and pitch is in degrees above the horizon. The listed views were inspected at the recorded heading. A sphere allows a camera to rotate in place. An exterior orbit also requires a sequence of camera positions around a building.",
+  "landmarks": {
+    "lampoon": {
+      "name": "Harvard Lampoon Castle",
+      "orbit": "The four verified cameras show the west tower, both long walls and the Plympton end. A continuous, unobstructed point-by-point orbit was not verified. Close viewpoints, street furniture and parked cars affect the coverage."
+    },
+    "kirkland": {
+      "name": "Kirkland House",
+      "orbit": "The public approaches cover Smith’s two street entrances, Bryan’s South Street frontage, and the street-facing parts of Hicks. An uninterrupted orbit around the court, the backs of all three buildings and the Hicks-to-Smith connection was not verified. Both Winthrop intersection views show the approaches one block north."
+    }
+  },
+  "views": [
+    {
+      "id": "lampoon-square",
+      "landmark": "lampoon",
+      "name": "Harvard Lampoon Castle",
+      "label": "Freedom Square · west tower",
+      "url": "https://www.google.com/maps/@42.3717238,-71.1176623,0a,73.7y,106h,94t/data=!3m4!1e1!3m2!1su-MCLBK9uZtE4_06mvC2lQ!2e0?source=apiv3",
+      "panoramaId": "u-MCLBK9uZtE4_06mvC2lQ",
+      "latitude": 42.3717238,
+      "longitude": -71.1176623,
+      "heading": 106,
+      "pitch": 4,
+      "viewerStreetLabel": "Linden St",
+      "coverage": "Looking across the brick island and crosswalk toward the narrow tower, upper window, cap and finial. Bow and Mount Auburn diverge on either side. The panorama address is Linden Street."
+    },
+    {
+      "id": "lampoon-bow",
+      "landmark": "lampoon",
+      "name": "Harvard Lampoon Castle",
+      "label": "Bow Street · north wall",
+      "url": "https://www.google.com/maps/@42.3716601,-71.1171338,0a,73.7y,202h,94t/data=!3m4!1e1!3m2!1s2CiAtwPdyRp9gf1DA5XnVg!2e0?source=apiv3",
+      "panoramaId": "2CiAtwPdyRp9gf1DA5XnVg",
+      "latitude": 42.3716601,
+      "longitude": -71.1171338,
+      "heading": 202,
+      "pitch": 4,
+      "viewerStreetLabel": "53 Bow St",
+      "coverage": "Close view of red brick, horizontal stone bands, window openings and the brick sidewalk. The camera sits close to the long wall; rotate upward for the upper windows and gables."
+    },
+    {
+      "id": "lampoon-auburn",
+      "landmark": "lampoon",
+      "name": "Harvard Lampoon Castle",
+      "label": "Mount Auburn Street · south wall",
+      "url": "https://www.google.com/maps/@42.3715038,-71.117262,0a,73.7y,47h,94t/data=!3m4!1e1!3m2!1scWZtXcp-mhu5zQlVG7ZVtQ!2e0?source=apiv3",
+      "panoramaId": "cWZtXcp-mhu5zQlVG7ZVtQ",
+      "latitude": 42.3715038,
+      "longitude": -71.117262,
+      "heading": 47,
+      "pitch": 4,
+      "viewerStreetLabel": "57 Mt Auburn St",
+      "coverage": "The long brick side shows its recessed lower windows, stone lintel course and a tall upper window. A parked car cuts across the lower right."
+    },
+    {
+      "id": "lampoon-plympton",
+      "landmark": "lampoon",
+      "name": "Harvard Lampoon Castle",
+      "label": "Plympton Street · east end",
+      "url": "https://www.google.com/maps/@42.3714905,-71.1170365,0a,73.7y,289h,94t/data=!3m4!1e1!3m2!1sIXo_TKVsO4BTv0stWmKzQg!2e0?source=apiv3",
+      "panoramaId": "IXo_TKVsO4BTv0stWmKzQg",
+      "latitude": 42.3714905,
+      "longitude": -71.1170365,
+      "heading": 289,
+      "pitch": 4,
+      "viewerStreetLabel": "43 Plympton St",
+      "coverage": "Display windows, the central entrance and the iron balcony mark the broad end of the wedge. The adjacent street and brick sidewalk establish the corner."
+    },
+    {
+      "id": "kirkland-jfk",
+      "landmark": "kirkland",
+      "name": "Kirkland House",
+      "label": "JFK Street · Smith Hall west passage",
+      "url": "https://www.google.com/maps/@42.3711957,-71.1213452,0a,73.7y,110h,92t/data=!3m4!1e1!3m2!1sKeHBGxks6Qx20Qst53jfwA!2e0?source=apiv3",
+      "panoramaId": "KeHBGxks6Qx20Qst53jfwA",
+      "latitude": 42.3711957,
+      "longitude": -71.1213452,
+      "heading": 110,
+      "pitch": 2,
+      "viewerStreetLabel": "80 John F. Kennedy St",
+      "coverage": "The brick court range faces the camera across JFK. The central arch and upper white-trimmed windows are visible; parked vehicles obscure the lower edge."
+    },
+    {
+      "id": "kirkland-dunster",
+      "landmark": "kirkland",
+      "name": "Kirkland House",
+      "label": "Dunster Street · Smith Hall east passage",
+      "url": "https://www.google.com/maps/@42.370693,-71.1203194,0a,73.7y,294h,92t/data=!3m4!1e1!3m2!1sryB61RwaZXr36XEyZvY_CQ!2e0?source=apiv3",
+      "panoramaId": "ryB61RwaZXr36XEyZvY_CQ",
+      "latitude": 42.370693,
+      "longitude": -71.1203194,
+      "heading": 294,
+      "pitch": 2,
+      "viewerStreetLabel": "95 Dunster St",
+      "coverage": "The pale stone entrance surround, pedimented upper window and open central arch face the camera. Autumn trees partly screen the flanking brick bays."
+    },
+    {
+      "id": "kirkland-south",
+      "landmark": "kirkland",
+      "name": "Kirkland House",
+      "label": "South Street · Bryan Hall",
+      "url": "https://www.google.com/maps/@42.3713797,-71.1202665,0a,73.7y,194h,92t/data=!3m4!1e1!3m2!1sGUSZpByON9gytoCaje2aeQ!2e0?source=apiv3",
+      "panoramaId": "GUSZpByON9gytoCaje2aeQ",
+      "latitude": 42.3713797,
+      "longitude": -71.1202665,
+      "heading": 194,
+      "pitch": 2,
+      "viewerStreetLabel": "17 South St",
+      "coverage": "The street-facing brick range has white shutters, sash windows, pale stone courses and foundation planting. The close camera angle crops the upper range."
+    },
+    {
+      "id": "kirkland-hicks",
+      "landmark": "kirkland",
+      "name": "Kirkland House",
+      "label": "South Street · Hicks House side and return",
+      "url": "https://www.google.com/maps/@42.371552,-71.1207113,0a,73.7y,203h,92t/data=!3m4!1e1!3m2!1s6s5niCVSJu1kHXEAJXrJ_Q!2e0?source=apiv3",
+      "panoramaId": "6s5niCVSJu1kHXEAJXrJ_Q",
+      "latitude": 42.371552,
+      "longitude": -71.1207113,
+      "heading": 203,
+      "pitch": 2,
+      "viewerStreetLabel": "99 South St",
+      "coverage": "The present-day clapboard wing, shuttered sash, dark service door and sloped cellar hatch are visible above a low boundary. Shrubs screen the corner. The camera does not reveal the entire rear wall or its attachment to Smith."
+    },
+    {
+      "id": "kirkland-hicks-jfk",
+      "landmark": "kirkland",
+      "name": "Kirkland House",
+      "label": "JFK at South · Hicks House frontage",
+      "url": "https://www.google.com/maps/@42.3714785,-71.1210695,0a,73.7y,110h,92t/data=!3m4!1e1!3m2!1sTrWjI9t9uMfW82obZQTyOg!2e0?source=apiv3",
+      "panoramaId": "TrWjI9t9uMfW82obZQTyOg",
+      "latitude": 42.3714785,
+      "longitude": -71.1210695,
+      "heading": 110,
+      "pitch": 2,
+      "viewerStreetLabel": "74 John F. Kennedy St",
+      "coverage": "The white picket fence and pale clapboard building sit beside the South Street opening. Leafy trees interrupt the view of the JFK frontage; Smith’s taller brick range appears at right."
+    },
+    {
+      "id": "kirkland-winthrop",
+      "landmark": "kirkland",
+      "name": "Kirkland House",
+      "label": "Winthrop at JFK · approach south",
+      "url": "https://www.google.com/maps/@42.3721789,-71.1205032,0a,73.7y,212h,92t/data=!3m4!1e1!3m2!1s7HoLBGgtP_YVQM7HvGtAMQ!2e0?source=apiv3",
+      "panoramaId": "7HoLBGgtP_YVQM7HvGtAMQ",
+      "latitude": 42.3721789,
+      "longitude": -71.1205032,
+      "heading": 212,
+      "pitch": 2,
+      "viewerStreetLabel": "47 John F. Kennedy St",
+      "coverage": "Street businesses, a crossing and the tree-lined JFK corridor mark the approach from the north. The viewer places this camera on JFK. Kirkland sits farther down the street."
+    },
+    {
+      "id": "kirkland-winthrop-dunster",
+      "landmark": "kirkland",
+      "name": "Kirkland House",
+      "label": "Winthrop at Dunster · approach south",
+      "url": "https://www.google.com/maps/@42.3717741,-71.1196269,0a,73.7y,210h,92t/data=!3m4!1e1!3m2!1siPALAH0fARbsOkg_p3NzCA!2e0?source=apiv3",
+      "panoramaId": "iPALAH0fARbsOkg_p3NzCA",
+      "latitude": 42.3717741,
+      "longitude": -71.1196269,
+      "heading": 210,
+      "pitch": 2,
+      "viewerStreetLabel": "61 Dunster St",
+      "coverage": "The camera looks down Dunster between intervening brick buildings toward South Street. The viewer places it on Dunster. Kirkland’s elevations are screened from this intersection."
+    }
+  ],
+  "directionalPhotos": [
+    {
+      "landmark": "kirkland",
+      "name": "Hicks House",
+      "label": "South Street from JFK · inscribed Hicks stone",
+      "file": "assets/references/kirkland/south-street-approach.webp",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_South_Street_in_Cambridge_Massachusetts.jpg",
+      "creator": "M2545",
+      "date": "2020-03",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "coverage": "At the right edge, the John Hicks inscription identifies the white clapboard house behind the picket fence. The corner, shutters, roof edge and planting are in view."
+    },
+    {
+      "landmark": "kirkland",
+      "name": "Hicks House",
+      "label": "Current JFK elevation · Cambridge Historical Commission",
+      "url": "https://cambridgehistoricalcommission.blog/2025/04/18/midnight-harvard-square-april-18-1775/",
+      "imageUrl": "https://i0.wp.com/cambridgehistoricalcommission.blog/wp-content/uploads/2025/04/image-5.jpg?resize=273%2C253&ssl=1",
+      "creator": "Kathleen Fox",
+      "date": "published 2025-04-18",
+      "coverage": "The Commission identifies the modern image at 64 JFK and distinguishes it from the 1907 photograph at Dunster and Winthrop. Link-only photograph."
+    },
+    {
+      "landmark": "kirkland",
+      "name": "Hicks House",
+      "label": "Current JFK elevation · Harvard building inventory",
+      "url": "https://harvardplanning.emuseum.com/sites/details/930B/kirkland-house--hicks-house",
+      "imageUrl": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182927/preview",
+      "creator": "Harvard University Planning and Project Management",
+      "coverage": "The five-bay frontage, central entry, shutters and picket fence establish the relocated house’s front. Link-only photograph."
+    },
+    {
+      "landmark": "lampoon",
+      "name": "Harvard Lampoon Castle",
+      "label": "Plympton and Bow · east elevation",
+      "file": "assets/references/streets/424-2.webp",
+      "url": "https://www.cambridgema.gov/assess/PropertyDatabase/160-61",
+      "imageUrl": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_3565_153757.JPG",
+      "creator": "City of Cambridge Assessing Department",
+      "coverage": "The street blades identify Plympton and Bow. The image shows the full iron balcony, paired display windows, clay tiles, masonry bands and stepped gable."
+    },
+    {
+      "landmark": "lampoon",
+      "name": "Harvard Lampoon Castle",
+      "label": "Plympton · rear from the northeast",
+      "file": "assets/references/lampoon/plympton-rear.webp",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Harvard_Lampoon_from_east,_Cambridge,_Massachusetts.jpg",
+      "creator": "Beyond My Ken",
+      "date": "2017",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "coverage": "Shows the east-end balcony and doors, Bow Street flank and older roof finish."
+    }
+  ]
+}

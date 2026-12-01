@@ -2,5 +2,7 @@
   "name": "harvard-simulator",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node tools/check-world.mjs" }
+  "scripts": {
+    "test": "node tools/check-photo-guide.mjs && node tools/check-swing.mjs && node tools/check-world.mjs"
+  }
 }

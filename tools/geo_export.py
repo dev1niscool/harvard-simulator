@@ -3,6 +3,7 @@
 Run with Python 3, NumPy and Shapely 2. Optional city mesh uses geo_mesh.py.
 """
 import argparse
+import gzip
 import json
 from pathlib import Path
 import tempfile
@@ -14,14 +15,18 @@ from shapely.geometry import box, shape
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(tempfile.gettempdir()) / 'harvard-geo'
-BBOX = (-71.127, 42.3644, -71.1098, 42.3793)
+BBOX = (-71.1283, 42.3644, -71.1098, 42.3847)
 BOUNDS = box(*BBOX)
 LON, LAT, MX, MZ = -71.117, 42.371, 82100, 111132
 FEET = 0.3048
+# Spring 2021, 2023 and 2025 MassGIS orthophotos show open lawn and trees
+# across both reported outbuildings. The municipal 3D layer also has no models.
+THEATRE_SURVEY_ONLY = {'999-964', '999-966'}
 SOURCE = 'https://raw.githubusercontent.com/cambridgegis/cambridgegis_data/main/'
 LAYERS = {
     'buildings': 'Basemap/Buildings/BASEMAP_Buildings',
     'roads': 'Basemap/Roads/BASEMAP_Roads',
+    'parking': 'Basemap/Parking_Lots/BASEMAP_ParkingLots',
     'footpaths': 'Basemap/Public_Footpaths/BASEMAP_PublicFootpaths',
     'walkways': 'Basemap/Private_Walkways/BASEMAP_PrivateWalkways',
     'sidewalks': 'Basemap/Sidewalks/BASEMAP_Sidewalks',
@@ -93,12 +98,12 @@ def polygon(poly):
 
 def surface_material(code, kind):
     for token, material in [('TREE-WELL', 'soil'), ('TRAF-ISLAND', 'concrete'),
-                            ('BRICK', 'brick'), ('STONE', 'stone'), ('UNPAVED', 'gravel'),
+                            ('BRICK', 'brick'), ('STONE', 'stone'), ('UNPAVED', 'gravel'), ('PRKNG-UNP', 'gravel'),
                             ('CONC', 'concrete'), ('BITMINOUS', 'asphalt'),
                             ('ASPHALT', 'asphalt'), ('WOOD', 'wood')]:
         if token in code:
             return material
-    return {'road': 'asphalt', 'bridge': 'stone', 'sidewalk': 'concrete',
+    return {'road': 'asphalt', 'parking': 'asphalt', 'bridge': 'stone', 'sidewalk': 'concrete',
             'plaza': 'brick', 'path': 'paved'}[kind]
 
 
@@ -109,16 +114,21 @@ def make_world():
                       'url': 'https://github.com/cambridgegis/cambridgegis_data',
                       'license': 'Open Data Commons PDDL 1.0'},
              'buildings': [], 'roads': [], 'surfaces': [], 'water': [], 'trees': [],
-             'treeData': [], 'parks': []}
+             'treeData': [], 'parks': [], 'surveyOnlyBuildings': []}
     for poly, p in features('buildings', 'Polygon'):
         if poly.area < 4 or p.get('TYPE') == 'RUIN':
+            continue
+        if p['BldgID'] in THEATRE_SURVEY_ONLY:
+            world['surveyOnlyBuildings'].append({**polygon(poly), 'id': p['BldgID'],
+                                                  'sourceAttributes': p,
+                                                  'reason': 'No permanent building visible in the 2021, 2023 and 2025 spring orthophotos.'})
             continue
         top = (p.get('TOP_GL') or p.get('ELEV_GL') or 24) * FEET
         eave = (p.get('ELEV_GL') or top / FEET) * FEET
         world['buildings'].append({**polygon(poly), 'id': p['BldgID'], 'name': '',
                                    'height': round(max(top, 2), 1), 'eave': round(max(2, min(eave, top)), 1),
                                    'ground': round((p.get('BASE_ELEV') or 0) * FEET, 2)})
-    for layer, kind in [('roads', 'road'), ('sidewalks', 'sidewalk'), ('walkways', 'path'),
+    for layer, kind in [('roads', 'road'), ('parking', 'parking'), ('sidewalks', 'sidewalk'), ('walkways', 'path'),
                         ('footpaths', 'path'), ('plazas', 'plaza'), ('bridges', 'bridge')]:
         for poly, p in features(layer, 'Polygon'):
             if poly.area < 0.5:
@@ -166,4 +176,9 @@ if __name__ == '__main__':
     tmp = output.with_suffix('.tmp')
     tmp.write_text(json.dumps(world, ensure_ascii=False, separators=(',', ':')))
     tmp.replace(output)
+    for asset in [output, *([output.with_name('structures.bin')] if args.meshes else [])]:
+        packed = asset.with_name(asset.name + '.gz')
+        staging = packed.with_suffix('.gz.tmp')
+        staging.write_bytes(gzip.compress(asset.read_bytes(), compresslevel=7, mtime=0))
+        staging.replace(packed)
     print({key: len(val) for key, val in world.items() if isinstance(val, list)})

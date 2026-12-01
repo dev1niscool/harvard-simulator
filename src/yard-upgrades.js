@@ -1,0 +1,318 @@
+// First-year residence details drawn from Harvard Planning's exterior photo records.
+// Local space follows Cambridge GIS, with X east and Z south in metres.
+const profiles = {
+  '389-13': ['apley', 19.7, 3.15, 'stone', [[294, .5]]],
+  '318-1': ['canaday', 14.5, 3.2, 'modern', [[193,.32],[283,.64]]],
+  '318-10': ['canaday', 13.5, 3.2, 'modern', [[193,.67],[104,.52]]],
+  '318-9': ['canaday', 15.6, 3.2, 'modern', [[193,.23],[193,.74]]],
+  '318-26': ['grays', 15.7, 3.1, 'segment', [[13,.16],[13,.50],[13,.84]]],
+  '349-18': ['greenough', 15.2, 3.55, 'greenough', [[282,.22],[282,.74]]],
+  '318-12': ['hollis', 12.1, 2.78, 'pilaster', [[103,.20],[103,.50],[103,.80]]],
+  '318-6': ['holworthy', 13.7, 2.86, 'pilaster', [[193,.17],[193,.50],[193,.83]]],
+  '349-1': ['hurlbut', 16.2, 3.25, 'hurlbut', [[21,.54],[201,.50]]],
+  '318-11': ['lionel', 7.25, 2.93, 'pilaster', [[103,.19],[103,.78]]],
+  '318-18': ['massachusetts', 9.9, 2.66, 'pilaster', [[13,.23],[13,.75],[193,.24],[193,.75]]],
+  '318-21': ['matthews', 16.2, 3.18, 'gothic', [[103,.22],[103,.79],[283,.5]]],
+  '318-5': ['mower', 8.8, 3.12, 'pediment', [[104,.21],[104,.78]]],
+  '349-2': ['pennypacker', 14.3, 2.62, 'pennypacker', [[200,.5]]],
+  '318-7': ['stoughton', 12.6, 2.72, 'pilaster', [[103,.22],[103,.51],[103,.80]]],
+  '318-20': ['straus', 10.2, 3.05, 'pediment', [[101,.20],[101,.51],[101,.83]]],
+  '318-2': ['thayer', 20.2, 3.12, 'thayer', [[283,.51],[103,.49]]],
+  '318-22': ['weld', 15.9, 3.12, 'arcade', [[103,.52],[283,.5]]],
+  '318-36': ['wigglesworth', 7.15, 2.88, 'pediment', [[20,.13],[20,.43],[20,.74]]],
+  '318-32': ['wigglesworth', 7.8, 2.84, 'pediment', [[20,.12],[20,.38],[20,.68],[20,.90]]],
+};
+
+export const isDorm = id => Object.hasOwn(profiles,id);
+
+// Bind the image to the geographical facade, not to a bounding box. A pair
+// of triangles on one plane must share a bay grid, including on projecting bays.
+export function dormWallProfile(building) {
+  const p=profiles[building.id];
+  if (!p) return null;
+  const spans=new Map();
+  return {material:'../dorms/'+p[0], height:p[1], uv(point, tx, tz) {
+    const key=Math.round(Math.atan2(tz,tx)*90);
+    let range=spans.get(key);
+    if (!range) {
+      const extents=building.ring.map(([x,z])=>x*tx+z*tz);
+      const low=Math.min(...extents), width=Math.max(...extents)-low;
+      range={low,width,tx,tz,bays:Math.max(1,Math.round(width/p[2]))};
+      spans.set(key,range);
+    }
+    const y=point[1]/p[1];
+    return [((point[0]*range.tx+point[2]*range.tz-range.low)/range.width)*range.bays/4, Math.max(.004,Math.min(.996,y))];
+  }};
+}
+
+// Survey triangles at ground level identify the exterior wall a visitor
+// actually reaches, including recessed entrances in stepped footprints.
+function groundWalls(values) {
+  const walls=[];
+  for(let i=0;i<values.length;i+=9) {
+    const a=[values[i],values[i+1],values[i+2]], b=[values[i+3],values[i+4],values[i+5]], c=[values[i+6],values[i+7],values[i+8]];
+    if(Math.min(a[1],b[1],c[1])>1.8 || Math.max(a[1],b[1],c[1])<3.25)continue;
+    const u=b.map((value,i)=>value-a[i]),v=c.map((value,i)=>value-a[i]);
+    const nx=u[1]*v[2]-u[2]*v[1], ny=u[2]*v[0]-u[0]*v[2], nz=u[0]*v[1]-u[1]*v[0], len=Math.hypot(nx,nz);
+    if(len<.03 || Math.abs(ny)/len>.1)continue;
+    walls.push({nx:nx/len,nz:nz/len,corners:[a,b,c]});
+  }
+  return walls;
+}
+
+function entranceFrame(walls,ring,angle,fraction) {
+  const heading=angle*Math.PI/180;
+  const vx=Math.sin(heading),vz=-Math.cos(heading),ux=Math.cos(heading),uz=Math.sin(heading);
+  const along=ring.map(([x,z])=>x*ux+z*uz);
+  const u=Math.min(...along)+(Math.max(...along)-Math.min(...along))*fraction;
+  let best;
+  for(const wall of walls) {
+    const dot=wall.nx*vx+wall.nz*vz;if(dot<.90)continue;
+    const us=wall.corners.map(p=>p[0]*ux+p[2]*uz);
+    if(u<Math.min(...us)-.05||u>Math.max(...us)+.05)continue;
+    const a=wall.corners[0];
+    const v=((a[0]-u*ux)*wall.nx+(a[2]-u*uz)*wall.nz)/dot;
+    if(best && best.v>=v)continue;
+    best={v,x:u*ux+v*vx,z:u*uz+v*vz,nx:wall.nx,nz:wall.nz};
+  }
+  if(!best)return null;
+  const {x,z,nx,nz}=best;
+  return (u,y,v=0)=>[x-nz*u+nx*v,y,z+nx*u+nz*v];
+}
+
+function clipHeight(vertices,height,above) {
+  const result=[];
+  for(let i=0;i<vertices.length;i++) {
+    const start=vertices[i],end=vertices[(i+1)%vertices.length];
+    const a=above?start[1]>=height:start[1]<=height;
+    const b=above?end[1]>=height:end[1]<=height;
+    if(a)result.push(start);
+    if(a!==b) {
+      const ratio=(height-start[1])/(end[1]-start[1]);
+      result.push([start[0]+(end[0]-start[0])*ratio,height,start[2]+(end[2]-start[2])*ratio]);
+    }
+  }
+  return result;
+}
+
+function drawPolygon(builder,material,color,points,uv) {
+  for(let i=1;i<points.length-1;i++){
+    const [a,b,c]=[points[0],points[i],points[i+1]];
+    builder.tri(material,color,a,b,c,uv(a),uv(b),uv(c));
+  }
+}
+
+// A survey triangle can run from the slab to the ridge. Split at the eaves
+// so the stories stay level and the brick gable above them remains separate.
+export function drawDormWall(builder,profile,points,tx,tz) {
+  const uv=p=>profile.uv(p,tx,tz);
+  if(Math.max(...points.map(p=>p[1]))<=profile.height+.025){
+    drawPolygon(builder,profile.material,0xffffff,points,uv);
+    return;
+  }
+  drawPolygon(builder,profile.material,0xffffff,clipHeight(points,profile.height,false),uv);
+  drawPolygon(builder,'brick',0xb48e7d,clipHeight(points,profile.height,true),p=>[(p[0]*tx+p[2]*tz)/9,p[1]/7]);
+}
+
+const C={cream:0xdacfb6,shade:0xb3a48d,stone:0xa99e8c,red:0x9e624e,dark:0x382f27,iron:0x44453e,glass:0x384c51,door:0x394943,brass:0xada16c};
+function box(B,F,u,y,v,w,h,d,c) {
+  const pts=(a)=>[F(u-w/2,y,a),F(u+w/2,y,a),F(u+w/2,y+h,a),F(u-w/2,y+h,a)];
+  const a=pts(v+d/2),b=pts(v-d/2);
+  for(const q of [a,[b[1],b[0],b[3],b[2]],[a[1],b[1],b[2],a[2]],[b[0],a[0],a[3],b[3]],[a[3],a[2],b[2],b[3]]]) B.quad('solid',c,...q);
+}
+function gable(B,F,u,y,v,w,rise,d,c) {
+  for(const off of [-d/2,d/2])B.tri('solid',c,F(u-w/2,y,v+off),F(u+w/2,y,v+off),F(u,y+rise,v+off));
+  for(const sign of [-1,1])B.quad('solid',c,F(u+sign*w/2,y,v-d/2),F(u,y+rise,v-d/2),F(u,y+rise,v+d/2),F(u+sign*w/2,y,v+d/2));
+}
+function shaft(B,F,u,v,y,h,r,c) {
+  const n=12;
+  for(let i=0;i<n;i++){
+    const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;
+    B.quad('solid',c,F(u+r*Math.cos(a),y,v+r*Math.sin(a)),F(u+r*Math.cos(b),y,v+r*Math.sin(b)),
+      F(u+r*.88*Math.cos(b),y+h,v+r*.88*Math.sin(b)),F(u+r*.88*Math.cos(a),y+h,v+r*.88*Math.sin(a)));
+  }
+}
+function archBand(B,F,u,y,v,r,rise,thickness,depth,color,pointed=false) {
+  const outer=[],inner=[];
+  for(let k=0;k<=20;k++){
+    const t=k*Math.PI/20;
+    const x=Math.cos(t), f=pointed?(1-Math.abs(x))*.42+Math.sin(t)*.58:Math.sin(t);
+    outer.push([u+(r+thickness)*x,y+(rise+thickness)*f]);inner.push([u+r*x,y+rise*f]);
+  }
+  for(let i=1;i<outer.length;i++){
+    const shell=(p,side)=>F(p[0],p[1],side);
+    B.quad('solid',color,shell(outer[i-1],v),shell(outer[i],v),shell(inner[i],v),shell(inner[i-1],v));
+    B.quad('solid',color,shell(inner[i-1],v-depth),shell(inner[i],v-depth),shell(inner[i],v),shell(inner[i-1],v));
+    if(i%3===0)B.quad('solid',C.shade,shell(outer[i],v+.007),shell(inner[i],v+.007),F(inner[i][0]+.019,inner[i][1],v+.007),F(outer[i][0]+.019,outer[i][1],v+.007));
+  }
+}
+function stairs(B,F,w,n,rise,front) {
+  for(let i=0;i<n;i++)box(B,F,0,.015,front+(n-i-.5)*.29,w,rise*(i+1),.31,i%2?C.stone:C.shade);
+}
+function paneledDoor(B,F,u,y,v,w,h,tint=C.door) {
+  box(B,F,u,y,v,w+.16,h+.12,.11,C.dark);
+  box(B,F,u,y+.025,v+.074,w,h-.012,.075,tint);
+  for(const side of [-1,1]){
+    for(const row of [.23,.55]) {
+      const x=u+side*w*.234;
+      box(B,F,x,y+h*row-h*.10,v+.125,w*.34,h*.19,.034,C.dark);
+      box(B,F,x,y+h*row-h*.084,v+.148,w*.29,h*.16,.024,tint);
+    }
+    const glassWidth=w*.41,glassHeight=h*.22;
+    box(B,F,u+side*w*.232,y+h*.722,v+.117,glassWidth,glassHeight,.04,C.glass);
+    box(B,F,u+side*w*.232,y+h*.722,v+.145,.025,glassHeight,.026,C.shade);
+    box(B,F,u+side*w*.232,y+h*.821,v+.146,glassWidth,.025,.026,C.shade);
+  }
+  box(B,F,u+w*.335,y+h*.46,v+.165,.045,.17,.047,C.brass);
+}
+function classic(B,F,kind) {
+  stairs(B,F,2.35,2,.13,.17);const y=.275,h=2.38,w=1.56;
+  paneledDoor(B,F,0,y,.11,w,h);
+  for(const side of [-1,1]){
+    box(B,F,side*.97,y,.20,.24,h+.09,.29,C.cream);
+    box(B,F,side*.97,y,.24,.35,.17,.37,C.shade);
+    box(B,F,side*.97,y+h-.10,.24,.35,.18,.38,C.cream);
+  }
+  box(B,F,0,y+h+.02,.22,2.42,.14,.42,C.shade);
+  box(B,F,0,y+h+.14,.25,2.52,.095,.51,C.cream);
+  if(kind==='pediment') {gable(B,F,0,y+h+.22,.24,2.48,.42,.45,C.cream);gable(B,F,0,y+h+.24,.48,2.03,.28,.032,C.shade);}
+}
+function arched(B,F,kind) {
+  const double=kind==='arcade',gothic=kind==='gothic';
+  const n=double?2:1, width=double?5.1:gothic?3.25:2.45,depth=gothic?1.55:double?1.05:.38;
+  const y=.52,spring=gothic?2.88:double?2.72:2.50,r=double?.98:gothic?1.03:.90;
+  stairs(B,F,width+.3,4,.13,depth*.7);
+  for(let i=0;i<n;i++){
+    const x=double?(i-.5)*2.15:0;
+    box(B,F,x,y,.035,r*2+.1,spring-y+.41,.14,C.dark);
+    paneledDoor(B,F,x,y,.15,1.43,2.08,gothic?C.dark:C.door);
+    archBand(B,F,x,spring,depth,r,gothic?1.04:double?.41:.44,gothic?.25:.20,depth-.05,gothic?C.stone:double?C.red:C.shade,gothic);
+    for(const s of [-1,1]){
+      const col=double?C.red:gothic?C.stone:C.shade;
+      box(B,F,x+s*(r+.1),y,depth*.54,.24,spring-y,depth,col);
+      box(B,F,x+s*(r+.1),y,depth*.55,.36,.26,depth+.12,C.stone);
+      box(B,F,x+s*(r+.1),spring-.13,depth*.55,.36,.16,depth+.12,col);
+    }
+  }
+  if(gothic) {
+    gable(B,F,0,spring+.99,depth*.55,2.98,.77,depth+.1,C.red);
+    gable(B,F,0,spring+1.66,depth*.55,.24,.26,.29,C.shade);
+  } else if(double) {
+    box(B,F,0,spring+.65,depth*.49,width+.16,.21,depth+.2,C.cream);
+  }
+}
+function portico(B,F,kind) {
+  const broad=kind==='pennypacker', neo=kind==='stone', w=broad?5.7:neo?3.1:3.6, h=broad?3.35:3.05;
+  stairs(B,F,w+.2,3,.14,1.15);box(B,F,0,.02,.61,w,.42,1.33,C.stone);
+  paneledDoor(B,F,0,.45,.2,broad?1.89:1.65,2.28,neo?C.dark:C.door);
+  for(const u of broad?[-2.35,-.85,.85,2.35]:[-w*.39,w*.39]){
+    box(B,F,u,.44,1.08,.38,.20,.40,C.shade);
+    shaft(B,F,u,1.08,.64,h-.46,.15,C.cream);
+    box(B,F,u,h+.1,1.08,.43,.17,.45,C.cream);
+  }
+  box(B,F,0,h+.25,.62,w+.12,.22,1.55,C.shade);
+  box(B,F,0,h+.46,.62,w+.35,.12,1.70,C.cream);
+  if(broad){
+    for(let i=0;i<17;i++)box(B,F,-w*.47+i*w*.94/16,h+.57,1.25,.07,.66,.08,C.cream);
+    box(B,F,0,h+1.22,1.25,w+.2,.12,.14,C.cream);
+    for(let j=1;j<=2;j++){
+      box(B,F,0,h+.64+j*3.2,1.04,w-.1,.12,1.17,C.iron);
+      for(let k=0;k<17;k++)box(B,F,-w*.43+k*w*.86/16,h+.8+j*3.2,1.47,.039,.68,.04,C.iron);
+      box(B,F,0,h+1.43+j*3.2,1.47,w-.4,.055,.055,C.iron);
+    }
+  }
+}
+function modern(B,F) {
+  box(B,F,0,.02,-.02,2.45,2.72,.18,C.dark);
+  paneledDoor(B,F,0,.055,.13,1.62,2.46,0x545854);
+  box(B,F,0,2.70,.18,2.85,.18,.62,0x955f4d);
+  box(B,F,1.4,1.52,.12,.26,.31,.10,C.brass);
+}
+function moulding(B,F,x1,y1,x2,y2,depth,width,color) {
+  const dx=x2-x1,dy=y2-y1,r=width*.5/Math.hypot(dx,dy),ox=-dy*r,oy=dx*r;
+  B.quad('solid',color,F(x1-ox,y1-oy,depth),F(x2-ox,y2-oy,depth),F(x2+ox,y2+oy,depth),F(x1+ox,y1+oy,depth));
+}
+function fanlight(B,F,x,y,width,height,depth) {
+  for(let i=0;i<24;i++){
+    const a=i*Math.PI/12,b=(i+1)*Math.PI/12;
+    const pt=(angle,rx,ry,d)=>F(x+rx*Math.cos(angle),y+ry*Math.sin(angle),d);
+    B.tri('solid',C.glass,F(x,y,depth),pt(a,width,height,depth),pt(b,width,height,depth));
+    B.quad('solid',C.cream,pt(a,width,height,depth+.015),pt(b,width,height,depth+.015),pt(b,width+.105,height+.105,depth+.015),pt(a,width+.105,height+.105,depth+.015));
+  }
+  moulding(B,F,x-width,y,x+width,y,depth+.027,.046,C.cream);
+  moulding(B,F,x,y-height,x,y+height,depth+.027,.046,C.cream);
+}
+function gableDetails(B,F,kind) {
+  if(kind==='georgian') {
+    const base=12.17,peak=15.70,half=6.95;
+    moulding(B,F,-half,base,0,peak,.13,.22,C.cream);
+    moulding(B,F,0,peak,half,base,.13,.22,C.cream);
+    moulding(B,F,-half,base,half,base,.13,.17,C.cream);
+    for(const side of [-1,1])fanlight(B,F,side*3.26,base+.85,.40,.51,.15);
+    for(const side of [-1,1]) {
+      box(B,F,side*.30,base+.51,.12,.42,1.79,.09,C.cream);
+      box(B,F,side*.30,base+.58,.18,.28,1.62,.03,C.glass);
+      for(let j=1;j<=4;j++)box(B,F,side*.30,base+.58+.31*j,.207,.28,.031,.025,C.cream);
+    }
+  } else if(kind==='matthews') {
+    for(const sign of [-1,1])moulding(B,F,sign*3.4,16.1,0,21.9,.15,.16,C.shade);
+    for(const side of [-1,1]){
+      box(B,F,side*.52,17.15,.12,.73,1.55,.10,C.dark);
+      archBand(B,F,side*.52,18.67,.18,.35,.31,.12,.07,C.stone,true);
+      box(B,F,side*.52,17.14,.2,.86,.12,.15,C.stone);
+    }
+  } else {
+    // The curving parapet rises above the projected bays at Weld.
+    const edge=[[3.18,16.7],[3.18,17.34],[2.76,17.34],[2.76,17.86],[2.34,17.94],[2.14,18.25],[1.99,18.81],[1.63,19.05],[1.24,19.24],[.74,19.65],[.38,20.07],[.26,20.48],[0,20.78]];
+    for(const sign of [-1,1])for(let k=1;k<edge.length;k++){
+      const [x1,y1]=edge[k-1],[x2,y2]=edge[k];
+      B.quad('solid',0x92634f,F(sign*x1,16.35,.13),F(sign*x2,16.35,.13),F(sign*x2,y2,.13),F(sign*x1,y1,.13));
+      moulding(B,F,sign*x1,y1,sign*x2,y2,.17,.12,C.shade);
+    }
+    fanlight(B,F,0,18.31,.44,.49,.20);
+    for(const x of [-2.8,2.8])box(B,F,x,16.89,.18,.20,.53,.21,C.shade);
+  }
+}
+function masonryBands(B,mesh,heights,color) {
+  for(let i=0;i<mesh.length;i+=9){
+    const pts=[[mesh[i],mesh[i+1],mesh[i+2]],[mesh[i+3],mesh[i+4],mesh[i+5]],[mesh[i+6],mesh[i+7],mesh[i+8]]];
+    const [a,b,c]=pts, u=b.map((v,i)=>v-a[i]),v=c.map((p,i)=>p-a[i]);
+    const nx=u[1]*v[2]-u[2]*v[1],nz=u[0]*v[1]-u[1]*v[0],ny=u[2]*v[0]-u[0]*v[2],len=Math.hypot(nx,nz);
+    if(len<.02 || Math.abs(ny)>len*.075)continue;
+    const lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));
+    for(const y of heights){if(lo>y+.105||hi<y)continue;
+      const sliced=clipHeight(clipHeight(pts,y,true),y+.105,false);
+      const raised=sliced.map(p=>[p[0]+nx/len*.045,p[1],p[2]+nz/len*.045]);
+      drawPolygon(B,'solid',color,raised,()=>[0,0]);
+    }
+  }
+}
+function details(B,building,mesh) {
+  const profile=profiles[building.id];if(!profile||!mesh)return;
+  const [name, , ,kind,doors]=profile,walls=groundWalls(mesh);
+  if(name==='matthews'||name==='weld'){
+    masonryBands(B,mesh,name==='matthews'?[.60,3.82,7.75,11.67,15.45]:[.80,3.82,7.72,11.57,15.22],0xba9d83);
+    for(const frac of name==='matthews'?[.37,.59]:[.25,.70]){
+      const F=entranceFrame(walls,building.ring,103,frac);if(F)gableDetails(B,F,name);
+    }
+  } else if(name==='hollis'||name==='stoughton'){
+    const F=entranceFrame(walls,building.ring,103,.49);if(F)gableDetails(B,F,'georgian');
+  } else if(name==='apley'){
+    masonryBands(B,mesh,[3.90,15.58,19.21],C.cream);
+    for(const frac of [.022,.975]){
+      const F=entranceFrame(walls,building.ring,294,frac);if(!F)continue;
+      for(let y=4.14,i=0;y<19.22;y+=.48,i++)box(B,F,0,y,.10,i%2?.52:.78,.38,.23,C.cream);
+    }
+  }
+  for(const [angle,frac] of doors){
+    const F=entranceFrame(walls,building.ring,angle,frac);if(!F)continue;
+    if(kind==='modern')modern(B,F);
+    else if(['arcade','gothic','segment','thayer','greenough'].includes(kind))arched(B,F,kind);
+    else if(['stone','hurlbut','pennypacker'].includes(kind))portico(B,F,kind);
+    else classic(B,F,kind);
+  }
+}
+export function addDormDetails(builder,building,mesh) {details(builder,building,mesh);}
+
+// Shared survey frames and masonry primitives for the neighboring Yard elevations.
+export {groundWalls,entranceFrame,drawPolygon,clipHeight,box,gable,shaft,archBand,moulding,stairs,fanlight,masonryBands};

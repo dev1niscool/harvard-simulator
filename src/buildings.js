@@ -1,3 +1,12 @@
+import {squareReplacement,squareLandmarkStyle} from './square-landmarks.js'
+import {addYardClassic,addJohnstonGate,isYardClassic,classicSurface} from './yard-classics.js'
+import {addKirklandLampoon,isKirkland} from './kirkland-lampoon.js'
+import {corridorStyle} from './corridor-surfaces.js'
+import {drawStreetShopWall,streetFace,streetStyle,streetWallUV} from './street-architecture.js'
+import {loadAsset} from './load-asset.js'
+import {isDorm,dormWallProfile,drawDormWall,addDormDetails} from './yard-upgrades.js'
+import {isYardInstitution,yardInstitutionProfile,addYardInstitutionDetails} from './yard-institutions.js'
+
 // Cambridge geometry supplies the building dimensions. Distinctive architectural
 // details sit in the same metre-based coordinate system as the street network.
 const textureRoot = new URL('../assets/textures/', import.meta.url)
@@ -59,8 +68,9 @@ function makeBuilder(T, scene) {
   function getMaterial(key) {
     if (materials.has(key)) return materials.get(key)
     const data = {vertexColors:true, side:T.DoubleSide}
+    if (key === 'street-fronts') Object.assign(data, {transparent:true, depthWrite:false})
     if (key !== 'solid') {
-      const texture = loader.load(key==='aerial'?new URL('ground.jpg',assetRoot).href:new URL(key + '.webp',textureRoot).href)
+      const texture = loader.load(key==='aerial'?new URL('ground.jpg',assetRoot).href:key.endsWith('.webp')?key:new URL(key + '.webp',textureRoot).href)
       texture.wrapS = texture.wrapT = T.RepeatWrapping
       texture.colorSpace = T.SRGBColorSpace
       texture.anisotropy = 4
@@ -239,6 +249,7 @@ function summit(mesh) {
 
 const passageEnds = {
   '437-1': [[-291.64,17.87],[-279.19,25.98]],
+  '437-jfk': [[-330.1,-6.75],[-341.1,-13.77]],
   '424-3': [[-102.80,-7.81],[-98.35,-19.08]]
 }
 
@@ -295,12 +306,23 @@ function vault(B,pass) {
   B.quad('stone',0xaaa49c,side(-r,.035,-depth),side(r,.035,-depth),side(r,.035,depth),side(-r,.035,depth))
 }
 
-function pushMeasured(B,values,s,model,center) {
+// Photographed rooftop stages replace the coarse survey tower shells on these three Houses.
+const houseBelfries = {
+  '206-10': [-632.90, -1218.90, 17.14, 4.6],
+  '424-3': [-100.59, -14.31, 24.92, 8.1],
+  '513-1': [86.91, 254.68, 22.31, 8.8]
+}
+
+function pushMeasured(B,values,s,model,center,bounds) {
   const eave=model.eave||model.height||15
+  const belfry=houseBelfries[model.id]
+  const harvardCupola=model.id==='318-14'
+  const residence=dormWallProfile(model)
+  const institution=yardInstitutionProfile(model)
   const floors=Math.max(1,Math.round((eave-.7)/s.floor))
-  const floor=clamp((eave-.7)/floors,s.floor*.88,s.floor*1.15)
+  const floor=s.streetFloor || clamp((eave-.7)/floors,s.floor*.88,s.floor*1.15)
   const windowShift=(s.seed%4)*.25
-  const cut=passageFor(model.id)
+  const cuts=[passageFor(model.id),model.id==='437-1'?passageFor('437-jfk'):null].filter(Boolean)
   const longSide=s.landmark==='mather'?outwardEdges(model.ring).sort((a,b)=>b.len-a.len)[0]:null
   const special=s.landmark==='widener'?significantFront(model,0,-1,32,50):
     s.landmark==='church'?significantFront(model,0,1,14,18):null
@@ -308,6 +330,15 @@ function pushMeasured(B,values,s,model,center) {
     const a=[values[j],values[j+1],values[j+2]]
     const b=[values[j+3],values[j+4],values[j+5]]
     const c=[values[j+6],values[j+7],values[j+8]]
+    // The survey closes Gund Hall's column-supported overhang with two wall faces.
+    // Its recessed glass wall, concrete bands and columns are drawn separately.
+    if(model.id==='299-6' && [a,b,c].every(p=>Math.abs((p[0]-234.2)*-.98792+(p[2]+547.5)*-.15491-.59)<.17))continue
+    // Piano's Prescott Street envelope sets the glazed ground floor behind the cedar screen.
+    if(model.id==='333-1' && [a,b,c].every(p=>p[1]<20.15 &&
+      Math.abs((p[0]-210.1)*-.981+(p[2]+354.1)*-.192+56.45)<.36))continue
+    if(harvardCupola && [a,b,c].every(p=>p[1]>14.20 && Math.hypot(p[0]+98.02,p[2]+430.28)<2.6))continue
+    if(belfry && [a,b,c].every(p=>p[1]>=belfry[2] &&
+      Math.hypot(p[0]-belfry[0],p[2]-belfry[1])<belfry[3]))continue
     const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2]
     const ex=c[0]-a[0],ey=c[1]-a[1],ez=c[2]-a[2]
     const nx=dy*ez-dz*ey,ny=dz*ex-dx*ez,nz=dx*ey-dy*ex
@@ -325,7 +356,7 @@ function pushMeasured(B,values,s,model,center) {
     if(s.landmark==='church' && Math.min(a[1],b[1],c[1])>29.1)continue
     if(slope>.34){
       if(!s.landmark && (slope>.95 || !s.slate)) {
-        const geo=p=>[(p[0]+821)/1412.12,1-(p[2]+922.4)/1655.87]
+        const geo=p=>[(p[0]-bounds[0])/(bounds[2]-bounds[0]),1-(p[2]-bounds[1])/(bounds[3]-bounds[1])]
         B.tri('aerial',0xffffff,a,b,c,geo(a),geo(b),geo(c))
         continue
       }
@@ -342,22 +373,34 @@ function pushMeasured(B,values,s,model,center) {
     const tiny=span<1.15
     const smallRooftop=s.classic && Math.min(a[1],b[1],c[1])>eave*.72 && span<3.0
     const highY=Math.max(a[1],b[1],c[1]),lowY=Math.min(a[1],b[1],c[1])
-    if(smallRooftop && span>1.12 && span<2.55 && highY-lowY>1.25 && highY-lowY<2.48 && highY<eave+2.6){
+    const kirklandDormer=s.landmark==='kirkland' && model.id!=='437-9' && lowY>8 &&
+      highY<(model.id==='437-1'?15.55:13.9) && span>1.26 && span<1.89 && highY-lowY>1.28 && highY-lowY<2.12
+    if(kirklandDormer || (smallRooftop && span>1.12 && span<2.55 && highY-lowY>1.25 && highY-lowY<2.48 && highY<eave+2.6)){
       const along=p=>p[0]*tx+p[2]*tz,min=Math.min(along(a),along(b),along(c))
       const uv=p=>[(along(p)-min)/span,(p[1]-lowY)/(highY-lowY)]
       B.tri('dormer',0xffffff,a,b,c,uv(a),uv(b),uv(c))
       continue
     }
+    const low=Math.min(a[1],b[1],c[1])
+    if(institution && span>.17 && !smallRooftop && institution.draw(B,[a,b,c],nx/horizontal,nz/horizontal,tx,tz))continue
+    if(residence && span>1.38 && low<residence.height-.22 && !smallRooftop) {
+      drawDormWall(B,residence,[a,b,c],tx,tz)
+      continue
+    }
     const blankEnd=longSide && Math.abs(nx*longSide.nx+nz*longSide.nz)/horizontal<.55
     const textured=!blankEnd&&!upper&&!tiny&&!smallRooftop&&s.facade.startsWith('facade-')
-    const uv=textured?p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/(s.bay*4)+windowShift,(p[1]-.57)/(floor*4)]:
-      p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/11,p[1]/9]
+    const frontageUV=textured && streetWallUV(s,a,tx,tz)
+    if (frontageUV && drawStreetShopWall(B,s,[a,b,c],frontageUV))continue
+    const uv=frontageUV || (textured?p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/(s.bay*4)+windowShift,(p[1]-.57)/(floor*4)]:
+      p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/(s.landmark==='kirkland'?5.6:11),p[1]/(s.landmark==='kirkland'?4.9:9)])
     const bottom=Math.min(a[1],b[1],c[1])
     const paintedRoof=(s.landmark==='church'&&bottom>29)||(model.id==='424-3'&&bottom>33.4)||(model.id==='513-1'&&bottom>27.9)
     const material=blankEnd?'concrete':paintedRoof?'solid':textured?s.facade:s.wall
-    const color=paintedRoof?0xe0d8cb:s.wallColor
-    if(cut){
-      for(const polygon of carvePassage([a,b,c],cut)) for(let k=1;k<polygon.length-1;k++){
+    const color=paintedRoof?0xe0d8cb:!textured&&s.plainColor?s.plainColor:s.wallColor
+    if(cuts.length){
+      let polygons=[[a,b,c]]
+      for(const cut of cuts)polygons=polygons.flatMap(p=>carvePassage(p,cut))
+      for(const polygon of polygons) for(let k=1;k<polygon.length-1;k++){
         const p=polygon[0],q=polygon[k],r=polygon[k+1]
         B.tri(material,color,p,q,r,uv(p),uv(q),uv(r))
       }
@@ -435,22 +478,6 @@ function church(B,b) {
     if(Math.abs(e.x-f.x)<2 && Math.abs(e.z-f.z)<2)continue
     const count=Math.max(2,Math.round(e.len/5.9))
     for(let j=0;j<count;j++)panel(B,e,e.len*((j+.5)/count-.5),2.6,.99,2.1,5.2,'arched-window')
-  }
-}
-
-function sever(B,b) {
-  const f=significantFront(b,-1,-.22,8,10)
-  if(!f)return
-  // The recessed west entrance has concentric molded-brick Romanesque arches.
-  const brickBands=[0x804b3e,0x9a5845,0x754437,0x9e5c48,0x89503f,0xa46750]
-  panel(B,f,0,.15,1.02,3.0,3.5,'door')
-  for(let i=0;i<brickBands.length;i++){
-    const inner=1.46+i*.135,outer=inner+.135
-    for(const side of [-1,1])box(B,f,side*(inner+.068),0,1.12+i*.025,.135,2.42,.32,brickBands[i])
-    for(let j=0;j<22;j++){
-      const a=Math.PI*j/22,c=Math.PI*(j+1)/22
-      B.quad('solid',brickBands[i],f.p(Math.cos(a)*inner,2.42+Math.sin(a)*inner,1.35+i*.025),f.p(Math.cos(c)*inner,2.42+Math.sin(c)*inner,1.35+i*.025),f.p(Math.cos(c)*outer,2.42+Math.sin(c)*outer,1.35+i*.025),f.p(Math.cos(a)*outer,2.42+Math.sin(a)*outer,1.35+i*.025))
-    }
   }
 }
 
@@ -551,25 +578,7 @@ function houseTower(B,b,mesh) {
     round(B,f,0,36,0,3.4,3.08,.67,ivory)
     dome(B,f,36.65,3.1,2.58,0x52685b)
     round(B,f,0,39.15,0,.14,.045,2.4,0xa78b4e)
-  } else if(type==='lowell'){
-    squareStage(B,peak,axis,8.04,34.15,3.50,'arcade',3)
-    squareStage(B,peak,axis,5.77,38.0,4.20,'arcade',1)
-    box(B,f,0,33.79,0,8.75,.42,8.75,ivory)
-    box(B,f,0,37.68,0,6.85,.4,6.85,ivory)
-    round(B,f,0,42.45,0,3.04,2.78,.45,gray,8)
-    dome(B,f,42.9,2.69,1.42,0x66818e)
-    round(B,f,0,47.7,0,.54,.055,5.55,0xd8caa8,8)
-  } else if(type==='dunster'){
-    for(let i=0;i<8;i++){
-      const a=axis+i*TAU/8,nx=Math.cos(a),nz=Math.sin(a)
-      const face=frameAt(x+nx*3.16,z+nz*3.16,-nz,nx,nx,nz)
-      cupolaFace(B,face,0,31.05,0,2.55,6.05)
-      if(i%2===0)panel(B,face,0,27.35,.82,3.22,3.22,'clock-crimson')
-    }
-    round(B,f,0,37.12,0,3.65,3.4,.53,ivory,8)
-    dome(B,f,37.65,3.36,2.46,0x984359)
-    round(B,f,0,40.1,0,.36,.09,2.67,0xcbab6b,8)
-  } else {
+  } else if(type==='church'){
     squareStage(B,peak,axis,8.74,16.0,12.8,'church')
     box(B,f,0,29.05,0,9.05,.54,9.05,ivory)
     squareStage(B,peak,axis,5.9,29.59,9.1,'arcade',1)
@@ -647,15 +656,6 @@ function gore(B,b) {
   panel(B,e,0,4.92,1.48,2.15,4.35,'arched-window')
 }
 
-function university(B,b) {
-  const sides=outwardEdges(b.ring).filter(e=>e.len>25)
-  for(const f of sides){
-    const count=Math.round(f.len/4.0)
-    for(let i=0;i<count;i++)panel(B,f,(i+.5-count*.5)*f.len/count,6.2,.74,1.53,3.76,'granite-arch')
-    box(B,f,0,5.35,.58,f.len,.13,.50,0xdbd5c5)
-  }
-}
-
 function classicalDetails(B,b,s,mesh) {
   const edges=measuredEdges(b.ring,mesh)
   if(!edges.length)return
@@ -690,35 +690,44 @@ export async function addBuildings(THREE,scene,world) {
   const builder=makeBuilder(THREE,scene)
   let geometry=null
   if(world.meshes?.length) {
-    const response=await fetch(new URL('structures.bin',assetRoot))
-    if(!response.ok)throw new Error('The Cambridge building model could not load ('+response.status+').')
-    geometry=new Float32Array(await response.arrayBuffer())
+    geometry=new Float32Array(await loadAsset(new URL('structures.bin',assetRoot),'arrayBuffer'))
   }
   const drawn=new Set()
   for(const b of world.buildings){
-    if(!b.ring||b.ring.length<3)continue
+    if(!b.ring||b.ring.length<3||b.id==='424-2'||squareReplacement(b.id))continue
     const center=[average(b.ring.map(p=>p[0])),average(b.ring.map(p=>p[1]))]
     builder.select(center)
-    const s=look(b)
+    const s=streetStyle(b,corridorStyle(b,look(b)))
+    Object.assign(s,squareLandmarkStyle(b.id))
+    if(isKirkland(b.id)){
+      const surface=b.id==='437-9'?'kirk-clapboard':'kirk-masonry'
+      Object.assign(s,{facade:surface,wall:surface,landmark:'kirkland',classic:false,slate:true,roofColor:0xecf0ee})
+    }
+    if(isYardClassic(b.id))Object.assign(s,classicSurface(b.id))
     let main=null
     for(const i of b.meshes||[]){
       if(!geometry || drawn.has(i))continue
       drawn.add(i)
       const record=world.meshes[i], values=readMesh(geometry,record)
-      pushMeasured(builder,values,s,b,record.center||center)
+      pushMeasured(builder,values,s,b,record.center||center,world.meta.bounds)
       if(!main||main.length<values.length)main=values
     }
     if(!main && (!geometry || !b.meshes?.length))simpleWalls(THREE,builder,b,s)
+    streetFace(builder,b)
     if(s.landmark==='widener')widener(builder,b)
     if(s.landmark==='church')church(builder,b)
-    if(s.landmark==='sever')sever(builder,b)
     if(s.landmark==='mather')mather(builder,b)
-    if(s.landmark==='university')university(builder,b)
+    if(isYardClassic(b.id))addYardClassic(builder,b,{box,panel,round,roofFace})
     if(s.landmark==='gore')gore(builder,b)
-    if(s.classic && s.landmark)classicalDetails(builder,b,s,main)
+    if(isDorm(b.id))addDormDetails(builder,b,main)
+    else if(isYardInstitution(b.id))addYardInstitutionDetails(builder,b,main)
+    else if(s.classic && s.landmark && !isYardClassic(b.id))classicalDetails(builder,b,s,main)
     if(main)houseTower(builder,b,main)
     const passage=passageFor(b.id)
     if(passage)vault(builder,passage)
+    if(b.id==='437-1')vault(builder,passageFor('437-jfk'))
   }
+  addJohnstonGate(builder,{box,panel,round})
+  await addKirklandLampoon(builder,{box,panel,round,roofFace})
   return builder.finish()
 }

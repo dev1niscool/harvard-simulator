@@ -6,7 +6,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import urlopen
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageFilter
 
 from geo_export import BBOX, CACHE, ROOT, project
 
@@ -39,6 +40,21 @@ def tile(position):
         return x, y, im.convert('RGB')
 
 
+def summer_ground(aerial, output):
+    # The ground plane uses a softer summer palette. Roofs retain the dated RGB photo.
+    image = aerial.copy()
+    image.thumbnail((2600, 3400))
+    pixels = np.asarray(image.filter(ImageFilter.GaussianBlur(.75)), dtype=np.float32)
+    red, green, blue = pixels[:, :, 0], pixels[:, :, 1], pixels[:, :, 2]
+    luminance = .23 * red + .65 * green + .12 * blue
+    vegetation = np.clip((np.minimum(red, green) - blue - 2) / 17, 0, 1)
+    vegetation = .8 * vegetation + .2 * np.clip((green - red + 4) / 15, 0, 1)
+    grass = np.stack([107 + luminance * .14, 124 + luminance * .14, 67 + luminance * .15], axis=-1)
+    urban = pixels * .59 + np.array([59, 59, 50], dtype=np.float32)
+    mixed = urban + vegetation[:, :, None] * (grass - urban)
+    Image.fromarray(np.clip(mixed, 0, 255).astype('uint8')).save(output, quality=78, method=6)
+
+
 def build():
     west, south, east, north = BBOX
     x1, y1 = pixel(west, north)
@@ -53,7 +69,8 @@ def build():
     dimensions = (round(x2 - x1), round(y2 - y1))
     aerial = base.resize(dimensions, resample=Image.Resampling.LANCZOS, box=box)
     assets = ROOT / 'assets'
-    aerial.save(assets / 'ground.jpg', 'JPEG', quality=87, optimize=True)
+    aerial.save(assets / 'ground.jpg', 'JPEG', quality=85, optimize=True, progressive=True)
+    summer_ground(aerial, assets / 'environment' / 'terrain.webp')
     meta = {'bbox': BBOX, 'bounds': [*project(west, north), *project(east, south)],
             'width': dimensions[0], 'height': dimensions[1], 'topEdge': 'north',
             'source': 'MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS',

@@ -1,0 +1,162 @@
+{
+  "buildings": [
+    {
+      "id": "kiosk",
+      "name": "Harvard Square KiOSK",
+      "building_ids": [
+        "357-1"
+      ],
+      "sources": [
+        "https://www.cambridgema.gov/digital/stories/2025/thecambridgelifefallwinter2025/therebirthoftheharvardsquarekiosk",
+        "https://www.ttarch.com/harvard-square-kiosk"
+      ],
+      "photographs": [
+        "kiosk",
+        "kiosk-old"
+      ],
+      "interpretation": "Restored 2025 exterior, intersecting barrel roof, retained brick-and-stone piers and floor-to-ceiling glass. The 2006 image records its earlier newsstand use."
+    },
+    {
+      "id": "carpenter",
+      "name": "Carpenter Center for the Visual Arts",
+      "building_ids": [
+        "333-2",
+        "999-3378",
+        "999-3379"
+      ],
+      "sources": [
+        "https://carpenter.center/building"
+      ],
+      "photographs": [
+        "carpenter-east",
+        "carpenter-nw",
+        "carpenter-west",
+        "carpenter-sw"
+      ],
+      "interpretation": "Surveyed curved studio volumes, exposed pilotis, directionally angled brise-soleil and the public ramp passing through the center."
+    },
+    {
+      "id": "smith",
+      "name": "Richard A. and Susan F. Smith Campus Center",
+      "building_ids": [
+        "357-2",
+        "357-3",
+        "357-6",
+        "357-10",
+        "357-11"
+      ],
+      "sources": [
+        "https://commonspaces.harvard.edu/smith-campus-center"
+      ],
+      "photographs": [
+        "smith",
+        "smith-historic"
+      ],
+      "interpretation": "Sert’s concrete-and-glass tower, glazed Massachusetts Avenue pavilion and street-level glazed arcades. The 1978 photograph documents the original pattern."
+    }
+  ],
+  "photographs": [
+    {
+      "id": "kiosk",
+      "photo_record": "https://commons.wikimedia.org/wiki/File:Harvard_Square_Subway_Kiosk,_June_2025.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Harvard_Square_Subway_Kiosk%2C_June_2025.jpg/960px-Harvard_Square_Subway_Kiosk%2C_June_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20250927011904",
+      "author": "Pi.1415926535",
+      "date": "Taken on 16 September 2025",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "English: Harvard Square Subway Kiosk in September 2025. It reopened in May 2025 after a 5-year renovation.",
+      "file": "kiosk-additional.webp",
+      "adaptation": "Resized reference photograph."
+    },
+    {
+      "id": "kiosk-old",
+      "photo_record": "https://commons.wikimedia.org/wiki/File:2006_newsstand_Cambridge_Massachusetts_USA_150445218.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/2006_newsstand_Cambridge_Massachusetts_USA_150445218.jpg/960px-2006_newsstand_Cambridge_Massachusetts_USA_150445218.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20120329162643",
+      "author": "Dan4th Nicholas from Cambridge, MA, USA",
+      "date": "19 May 2006, 17:35",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "Out of Town News, Cambridge MA",
+      "file": "kiosk-old-additional.webp",
+      "adaptation": "Resized reference photograph."
+    },
+    {
+      "id": "carpenter-east",
+      "photo_record": "https://commons.wikimedia.org/wiki/File:2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-02-East_view.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-02-East_view.jpg/960px-2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-02-East_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420160504",
+      "author": "Bobak Ha'Eri",
+      "date": "Taken on 23 March 2023",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "caption": "English: East view of Harvard University's Carpenter Center for the Visual Arts (1960-63), the only building in the United States designed by renowned modernist Le Corbusier, in Cambridge, Massachusetts.",
+      "file": "carpenter-east-additional.webp",
+      "adaptation": "Resized reference photograph. Cropped concrete and glass-block masonry textures use the same license."
+    },
+    {
+      "id": "carpenter-nw",
+      "photo_record": "https://commons.wikimedia.org/wiki/File:2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-04-NW_view.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-04-NW_view.jpg/960px-2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-04-NW_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420160430",
+      "author": "Bobak Ha'Eri",
+      "date": "Taken on 23 March 2023",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "caption": "English: Northwest view of Harvard University's Carpenter Center for the Visual Arts (1960-63), the only building in the United States designed by renowned modernist Le Corbusier, in Cambridge, Massachusetts.",
+      "file": "carpenter-nw-additional.webp",
+      "adaptation": "Resized reference photograph. The studio-glass texture is a cropped window from this photograph, used under the same license."
+    },
+    {
+      "id": "carpenter-west",
+      "photo_record": "https://commons.wikimedia.org/wiki/File:2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-05-West_view.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-05-West_view.jpg/960px-2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-05-West_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420152235",
+      "author": "Bobak Ha'Eri",
+      "date": "Taken on 23 March 2023",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "caption": "English: West view of Harvard University's Carpenter Center for the Visual Arts (1960-63), the only building in the United States designed by renowned modernist Le Corbusier, in Cambridge, Massachusetts.",
+      "file": "carpenter-west-additional.webp",
+      "adaptation": "Resized reference photograph."
+    },
+    {
+      "id": "carpenter-sw",
+      "photo_record": "https://commons.wikimedia.org/wiki/File:2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-06-SW_view.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-06-SW_view.jpg/960px-2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-06-SW_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420152329",
+      "author": "Bobak Ha'Eri",
+      "date": "Taken on 23 March 2023",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "caption": "English: West view of Harvard University's Carpenter Center for the Visual Arts (1960-63), the only building in the United States designed by renowned modernist Le Corbusier, in Cambridge, Massachusetts. This view shows how the walkway through the building meets the back of the Harvard Art Museums 2",
+      "file": "carpenter-sw-additional.webp",
+      "adaptation": "Resized reference photograph."
+    },
+    {
+      "id": "smith",
+      "photo_record": "https://commons.wikimedia.org/wiki/File:Smith_Campus_Center_-_Harvard_University_(54939978992).jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Smith_Campus_Center_-_Harvard_University_%2854939978992%29.jpg/960px-Smith_Campus_Center_-_Harvard_University_%2854939978992%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251123041959",
+      "author": "ajay_suresh",
+      "date": "7 November 2025, 09:12",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "Cambridge, MA",
+      "file": "smith-additional.webp",
+      "adaptation": "Resized reference photograph. Projectively rectified wall and pavilion textures use the same license."
+    },
+    {
+      "id": "smith-historic",
+      "photo_record": "https://commons.wikimedia.org/wiki/File:Holyoke_Center_-_Harvard_University_-_Cambridge,_MA_(1978).jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Holyoke_Center_-_Harvard_University_-_Cambridge%2C_MA_%281978%29.jpg/500px-Holyoke_Center_-_Harvard_University_-_Cambridge%2C_MA_%281978%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260414170249",
+      "author": "Peter Christian Riemann",
+      "date": "18 March 1978, 15:02:42",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "Deutsch: Harvard University, Smith Campus Center (formerly Holyoke Center), Architektː Josep Lluís Sert. Aufnahme von der Dunster Street",
+      "file": "smith-historic-additional.webp",
+      "adaptation": "Resized reference photograph."
+    }
+  ],
+  "survey": {
+    "source": "https://www.cambridgema.gov/gis/3d/3ddata/scenelayerpackage",
+    "planimetric_source": "https://github.com/cambridgegis/cambridgegis_data",
+    "frame": "Local metres east and south, with building heights relative to local grade.",
+    "adaptations": "Measured exterior triangles and wall-edge spans are in assets/square-landmarks/measured.json. Ramp centerlines follow the two separately inventoried ramp footprint polygons. The connecting deck, screen depth, curtain-wall modules and restored kiosk roof are reconstructed from the exterior photographs and architect’s sections."
+  }
+}

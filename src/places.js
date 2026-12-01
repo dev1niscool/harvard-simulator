@@ -26,8 +26,8 @@ export const places = [
   },
   {
     id: 'kirkland', name: 'Kirkland House', group: 'River Houses',
-    lat: 42.3709246, lon: -71.1207433, heading: 351, pitch: 10,
-    description: 'Paths cross the enclosed lawn of Smith Halls. White-trimmed windows, slate dormers and paired brick chimneys frame the courtyard.',
+    lat: 42.3710319, lon: -71.1209635, heading: 123, pitch: 10,
+    description: 'Face the white balcony above the Dunster Street passage. Tall round-headed dining-room windows line the court on your right. A second vaulted passage behind you leads toward JFK Street.',
     source: 'https://harvardplanning.emuseum.com/sites/details/930C/kirkland-house--smith-hall',
   },
   {

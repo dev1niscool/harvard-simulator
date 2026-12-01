@@ -12,10 +12,11 @@ from geo_export import BBOX, CACHE, FEET, project
 
 CROWNS = 'https://services1.arcgis.com/WnzC35krSYGuYov4/arcgis/rest/services/Tree_Canopy_2024/FeatureServer/0/query'
 DEM = 'https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/LiDAR/ELEVATION_LIDAR_INT_2013to2021/ImageServer/exportImage'
+REGION = '_'.join(map(str, BBOX))
 
 
 def canopy():
-    path = CACHE / 'lidar-crowns.json'
+    path = CACHE / f'lidar-crowns-{REGION}.json'
     if path.exists():
         return json.loads(path.read_bytes())
     params = {'geometry': ','.join(map(str, BBOX)), 'geometryType': 'esriGeometryEnvelope',
@@ -50,7 +51,7 @@ def attach_landscape(world):
         row = world['treeData'][index]
         if 'height' not in row:
             row.update(height=round(height, 1), radius=round(radius, 1))
-    path = CACHE / 'dem.tiff'
+    path = CACHE / f'dem-{REGION}.tiff'
     if not path.exists():
         params = {'bbox': ','.join(map(str, BBOX)), 'bboxSR': 4326, 'imageSR': 4326,
                   'size': '65,65', 'adjustAspectRatio': 'false', 'format': 'tiff',

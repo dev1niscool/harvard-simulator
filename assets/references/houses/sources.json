@@ -1,0 +1,482 @@
+[
+  {
+    "house": "adams",
+    "subject": "Russell Hall",
+    "image": "adams0.webp",
+    "creator": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Russell_Hall%2C_Adams_House%2C_Harvard_University%2C_Cambridge%2C_Massachusetts.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/87/Russell_Hall%2C_Adams_House%2C_Harvard_University%2C_Cambridge%2C_Massachusetts.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "adams",
+    "subject": "Claverly Hall",
+    "image": "adams2.webp",
+    "creator": "Daderot",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Claverly_Hall_-_Harvard_University_-_DSC05337.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Claverly_Hall_-_Harvard_University_-_DSC05337.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/claverly-front.webp"
+    ]
+  },
+  {
+    "house": "adams",
+    "subject": "Westmorly Court",
+    "image": "adams10.webp",
+    "creator": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Westmorly_Court_entrance%2C_Adams_House%2C_Harvard_University%2C_13-21_Bow_Street%2C_Cambridge%2C_Massachusetts.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/64/Westmorly_Court_entrance%2C_Adams_House%2C_Harvard_University%2C_13-21_Bow_Street%2C_Cambridge%2C_Massachusetts.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/westmorly-arches.webp"
+    ]
+  },
+  {
+    "house": "adams",
+    "subject": "Randolph Hall in 1901",
+    "image": "adams12.webp",
+    "creator": "Unknown author Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Randolph_Hall%2C_Cambridge%2C_Massachusetts%2C_1901.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Randolph_Hall%2C_Cambridge%2C_Massachusetts%2C_1901.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "cabot",
+    "subject": "Cabot Hall west elevation",
+    "image": "cabot0.webp",
+    "creator": "Bostonian13",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cabot_Hall_2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/17/Cabot_Hall_2.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "cabot",
+    "subject": "Cabot Hall in autumn",
+    "image": "cabot2.webp",
+    "creator": "Daderot",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cabot_House%2C_Radcliffe_Quadrangle_-_IMG_1684.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/06/Cabot_House%2C_Radcliffe_Quadrangle_-_IMG_1684.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/cabot-sash.webp",
+      "../../houses/cabot-bow.webp",
+      "../../houses/cabot-attic.webp"
+    ]
+  },
+  {
+    "house": "cabot",
+    "subject": "Briggs Hall",
+    "image": "cabot3.webp",
+    "creator": "Bostonian13",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Briggs_Hall.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/Briggs_Hall.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "cabot",
+    "subject": "Whitman Hall",
+    "image": "cabot4.webp",
+    "creator": "Daderot",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Whitman_Hall%2C_Radcliffe_Quadrangle_-_IMG_1676.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Whitman_Hall%2C_Radcliffe_Quadrangle_-_IMG_1676.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "currier",
+    "subject": "Glazed entry pavilion",
+    "image": "currier0.webp",
+    "creator": "Daderot",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Currier_House%2C_Radcliffe_Quadrangle_-_IMG_1693.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Currier_House%2C_Radcliffe_Quadrangle_-_IMG_1693.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/currier-doors.webp",
+      "../../houses/currier-glass.webp"
+    ]
+  },
+  {
+    "house": "currier",
+    "subject": "Gilt entrance sign",
+    "image": "currier10.webp",
+    "creator": "Mreckhow",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Currier_009.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Currier_009.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/currier-sign.webp"
+    ]
+  },
+  {
+    "house": "currier",
+    "subject": "Entry from the Quad roadway",
+    "image": "currier11.webp",
+    "creator": "Daderot",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Currier_House_-_Harvard_University.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/00/Currier_House_-_Harvard_University.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "currier",
+    "subject": "Daniels Hall window arrangement",
+    "image": "currier12.webp",
+    "creator": "Bostonian13",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Daniels_Hall.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Daniels_Hall.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/currier-bay.webp"
+    ]
+  },
+  {
+    "house": "pforzheimer",
+    "subject": "Moors Hall and its cupola",
+    "image": "pfoho10.webp",
+    "creator": "Bostonian13",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moors_Hall_2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/29/Moors_Hall_2.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/moors-sunroom.webp",
+      "../../houses/moors-front.webp",
+      "../../houses/moors-gable.webp",
+      "../../houses/moors-lantern.webp",
+      "../../houses/moors-sash.webp"
+    ]
+  },
+  {
+    "house": "pforzheimer",
+    "subject": "Moors Hall pilasters",
+    "image": "pfoho12.webp",
+    "creator": "Daderot",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Moors_Hall%2C_Radcliffe_Quadrangle_-_IMG_1686.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/76/Moors_Hall%2C_Radcliffe_Quadrangle_-_IMG_1686.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "pforzheimer",
+    "subject": "Holmes Hall doorway",
+    "image": "pfoho1.webp",
+    "creator": "Bostonian13",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Holmes_Hall.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Holmes_Hall.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/holmes-door.webp"
+    ]
+  },
+  {
+    "house": "eliot",
+    "subject": "Eliot cupola and bell",
+    "image": "eliot20.webp",
+    "creator": "Daderot",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Eliot_House_cupola_-_Harvard_University.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Eliot_House_cupola_-_Harvard_University.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/eliot-lantern.webp"
+    ]
+  },
+  {
+    "house": "lowell",
+    "subject": "Lowell triple belfry, octagonal lantern and gilded vane",
+    "image": "lowell20.webp",
+    "creator": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lowell_House_bell_tower%2C_Harvard_University%2C_Cambridge%2C_Massachusetts_IMG_4044.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/Lowell_House_bell_tower%2C_Harvard_University%2C_Cambridge%2C_Massachusetts_IMG_4044.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/lowell-triple.webp",
+      "../../houses/lowell-lantern.webp"
+    ]
+  },
+  {
+    "house": "eliot",
+    "subject": "River courtyard from the air",
+    "image": "eliot0.webp",
+    "creator": "Nick Allen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Eliot_House_aerial.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Harvard_Eliot_House_aerial.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "eliot",
+    "subject": "Courtyard sash and entries",
+    "image": "eliot10.webp",
+    "creator": "Daderot",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Eliot_House_-_IMG_1770.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/58/Eliot_House_-_IMG_1770.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/eliot-brick.webp",
+      "../../houses/eliot-sash.webp"
+    ]
+  },
+  {
+    "house": "eliot",
+    "subject": "Eliot House courtyard",
+    "image": "eliot11.webp",
+    "creator": "Daderot",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Eliot_House_-_IMG_1773.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Eliot_House_-_IMG_1773.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "dunster",
+    "subject": "Dunster river pavilion",
+    "image": "dunster0.webp",
+    "creator": "Margaret Maloney",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunster_House.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Dunster_House.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/dunster-pediment.webp"
+    ]
+  },
+  {
+    "house": "dunster",
+    "subject": "Roof, chimneys and clock drum",
+    "image": "dunster10.webp",
+    "creator": "Daderot",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunster_House_roofline_-_Harvard_University_-_DSC03005.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/30/Dunster_House_roofline_-_Harvard_University_-_DSC03005.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "dunster",
+    "subject": "Clock tower",
+    "image": "dunster11.webp",
+    "creator": "Tim Sackton",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunster_House_tower.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Dunster_House_tower.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/dunster-clock.webp",
+      "../../houses/dunster-lantern.webp"
+    ]
+  },
+  {
+    "house": "quincy",
+    "subject": "New Quincy street elevation",
+    "image": "quincy10.webp",
+    "creator": "User:Magicpiano",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_NewQuincyHouse.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Harvard_NewQuincyHouse.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/quincy-windows.webp"
+    ]
+  },
+  {
+    "house": "quincy",
+    "subject": "Stone Hall entrance",
+    "image": "quincy12.webp",
+    "creator": "Pundit",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stone_Hall_2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Stone_Hall_2.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/stone-portal.webp"
+    ]
+  },
+  {
+    "house": "leverett",
+    "subject": "Leverett tower window grid",
+    "image": "leverett0.webp",
+    "creator": "Daderot",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:F_and_G_towers%2C_Leverett_House%2C_Harvard_University_-_DSC09422.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/96/F_and_G_towers%2C_Leverett_House%2C_Harvard_University_-_DSC09422.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/leverett-grid.webp"
+    ]
+  },
+  {
+    "house": "leverett",
+    "subject": "McKinlock Hall",
+    "image": "leverett1.webp",
+    "creator": "User:Austin512",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:McKinlock_Hall_Leverett_House_2009.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/dd/McKinlock_Hall_Leverett_House_2009.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "mather",
+    "subject": "Mather river elevation",
+    "image": "mather0.webp",
+    "creator": "Daderot",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03006.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Mather_House_-_Harvard_University_-_DSC03006.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/concrete-bands.webp",
+      "../../houses/concrete-end.webp",
+      "../../houses/concrete-vent.webp"
+    ]
+  },
+  {
+    "house": "mather",
+    "subject": "Shadowed end wall and inset bay groups",
+    "image": "mather10.webp",
+    "creator": "Daderot",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03004.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/06/Mather_House_-_Harvard_University_-_DSC03004.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "mather",
+    "subject": "Lower courtyard and tower",
+    "image": "mather11.webp",
+    "creator": "user123123",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:MatherHouse.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0f/MatherHouse.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "lowell",
+    "subject": "Lowell courtyard and belfry",
+    "image": "lowell10.webp",
+    "creator": "Daderot",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lowell_House_-_IMG_1760.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Lowell_House_-_IMG_1760.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "lowell",
+    "subject": "Balustrade and cupola",
+    "image": "lowell11.webp",
+    "creator": "Daderot",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lowell_House_-_IMG_1763.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/78/Lowell_House_-_IMG_1763.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "lowell",
+    "subject": "Street gable and lunette",
+    "image": "lowell12.webp",
+    "creator": "Bostonian13",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lowell_House.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/73/Lowell_House.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": [
+      "../../houses/lowell-lunette.webp"
+    ]
+  },
+  {
+    "house": "winthrop",
+    "subject": "Gore and Standish courtyard plan",
+    "image": "winthrop0.webp",
+    "creator": "Nick Allen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Winthrop_House_aerial_extract.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/82/Winthrop_House_aerial_extract.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "winthrop",
+    "subject": "Winthrop street elevation",
+    "image": "winthrop10.webp",
+    "creator": "Diego Tirira from Quito, Ecuador",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:US_Boston_0107_002_%2817248667491%29.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f8/US_Boston_0107_002_%2817248667491%29.jpg",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "winthrop",
+    "subject": "Gore Hall river elevation, Detroit Publishing Company, ca. 1910–20",
+    "image": "gore-hall-archive.webp",
+    "creator": "Detroit Publishing Company",
+    "license": "No known restrictions on publication",
+    "license_url": "https://www.loc.gov/rr/print/res/083_detroit.html",
+    "source": "https://www.loc.gov/resource/det.4a24775/",
+    "original": "https://tile.loc.gov/storage-services/service/pnp/det/4a20000/4a24000/4a24700/4a24775r.jpg",
+    "adaptation": "Converted to WebP.",
+    "rectified_materials": []
+  }
+]

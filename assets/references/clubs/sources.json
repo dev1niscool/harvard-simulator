@@ -1,0 +1,418 @@
+{
+  "reference_date": "2026-12-01",
+  "architecture": "https://sah-archipedia.org/buildings/MA-01-HS4",
+  "historic_eight_clubhouses": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+  "clubhouses": [
+    {
+      "id": "owl",
+      "name": "The Owl Club",
+      "building_id": "424-1",
+      "address": "30 Holyoke Street",
+      "evidence": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+      "additional_photo": {
+        "id": "owl",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:Owlclubhouse.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Owlclubhouse.jpg/960px-Owlclubhouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20090628221128",
+        "author": "owl club",
+        "date": "28 June 2009",
+        "license": "Public domain",
+        "license_url": "",
+        "caption": "English: owlclubhouse",
+        "redistributed_as": "owl-additional.webp",
+        "adaptation": "Resized reference photograph."
+      },
+      "municipal_photo": {
+        "street_address": "30 Holyoke St",
+        "street": "Holyoke St",
+        "cambridge_building_id": "424-1",
+        "municipal_building_name": "",
+        "parcel_id": "161-5",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/161-5",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_4906_153412.JPG",
+        "image_width_px": 640,
+        "image_height_px": 480,
+        "address_match": "Assessor and City address point agree",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "../streets/424-1.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    },
+    {
+      "id": "fox",
+      "name": "The Fox Club",
+      "building_id": "405-6",
+      "address": "44 John F. Kennedy Street",
+      "evidence": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+      "additional_photo": {
+        "id": "fox",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:Fox_Club,_44_John_F._Kennedy_Street,_Cambridge,_Massachusetts.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Fox_Club%2C_44_John_F._Kennedy_Street%2C_Cambridge%2C_Massachusetts.jpg/960px-Fox_Club%2C_44_John_F._Kennedy_Street%2C_Cambridge%2C_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20190408235829",
+        "author": "Beyond My Ken",
+        "date": "14 August 2017",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "English: The en:Fox Club:Fox Club, located at 44 John F. Kennedy Street at the corner of Mount Auburn Street in Cambridge, Massachusetts, is an undergraduate \"final club\" of Harvard University. Founded in 1898 as the \"Digamma Club\", the clubhouse was built in 1906 and was designed by Guy Lowell. An ",
+        "redistributed_as": "fox-additional.webp",
+        "adaptation": "Resized reference photograph."
+      },
+      "municipal_photo": {
+        "street_address": "46 Jfk St",
+        "street": "Jfk St",
+        "cambridge_building_id": "405-6",
+        "municipal_building_name": "",
+        "parcel_id": "162-4",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/162-4",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_4915_153428.JPG",
+        "image_width_px": 640,
+        "image_height_px": 480,
+        "address_match": "Single City building ID on the parcel within corridor; addresses differ",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "fox-assessor.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    },
+    {
+      "id": "delphic",
+      "name": "The Delphic Club",
+      "building_id": "389-12",
+      "address": "9 Linden Street",
+      "evidence": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+      "additional_photo": {
+        "id": "delphic",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:Delphic_Club_-_Harvard_University_-_DSC06448.JPG",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Delphic_Club_-_Harvard_University_-_DSC06448.JPG/960px-Delphic_Club_-_Harvard_University_-_DSC06448.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20111024210954",
+        "author": "Daderot",
+        "date": "15 October 2011, 10:17:20",
+        "license": "Public domain",
+        "license_url": "",
+        "caption": "Delphic Club, Harvard University, Cambridge, Massachusetts, USA.",
+        "redistributed_as": "delphic-additional.webp",
+        "adaptation": "Resized reference. The street elevation uses the central entrance and right pavilion from this public-domain photograph, rectified and reflected across the facade center using the municipal photograph to confirm its paired pavilions."
+      },
+      "municipal_photo": {
+        "street_address": "9 Linden St",
+        "street": "Linden St",
+        "cambridge_building_id": "389-12",
+        "municipal_building_name": "",
+        "parcel_id": "160-55",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/160-55",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_4901_153409.JPG",
+        "image_width_px": 640,
+        "image_height_px": 480,
+        "address_match": "Assessor and City address point agree",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "../streets/389-12.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      },
+      "additional_history": "https://www.thecrimson.com/article/2020/9/21/delphic-bee-divorce/"
+    },
+    {
+      "id": "ad",
+      "name": "The A.D. Club",
+      "building_id": "395-1",
+      "address": "1 Plympton Street",
+      "evidence": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+      "additional_photo": {
+        "id": "ad",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:A.D._Club_entryway_detail_-_Cambridge,_MA_-_DSC00391.JPG",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/A.D._Club_entryway_detail_-_Cambridge%2C_MA_-_DSC00391.JPG/960px-A.D._Club_entryway_detail_-_Cambridge%2C_MA_-_DSC00391.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20111216103440",
+        "author": "Daderot",
+        "date": "27 November 2011",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "caption": "English: A.D. Club entryway detail - 1 Plympton Street, Cambridge, Massachusetts, USA.",
+        "redistributed_as": "ad-additional.webp",
+        "adaptation": "Resized reference photograph. Perspective-corrected texture crops in assets/clubhouses use this same license."
+      },
+      "municipal_photo": {
+        "street_address": "1270 Massachusetts Ave",
+        "street": "Massachusetts Ave",
+        "cambridge_building_id": "395-1",
+        "municipal_building_name": "",
+        "parcel_id": "160-46",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/160-46",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/04/31/77.jpg",
+        "image_width_px": 4000,
+        "image_height_px": 3000,
+        "address_match": "Assessor and City address point agree",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "../streets/395-1.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    },
+    {
+      "id": "porcellian",
+      "name": "The Porcellian Club",
+      "building_id": "389-4",
+      "address": "1324 Massachusetts Avenue",
+      "evidence": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+      "additional_photo": {
+        "id": "porcellian",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:1324_Massachusetts_Ave_Cambridge_MA.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/1324_Massachusetts_Ave_Cambridge_MA.jpg/250px-1324_Massachusetts_Ave_Cambridge_MA.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20090514012302",
+        "author": "Tim Pierce",
+        "date": "13 May 2009",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "caption": "English: 1324 Massachusetts Avenue, Cambridge, Massachusetts. The site of Harvard University's Porcellian Club.",
+        "redistributed_as": "porcellian-additional.webp",
+        "adaptation": "Resized reference photograph."
+      },
+      "municipal_photo": {
+        "street_address": "1324 Massachusetts Ave",
+        "street": "Massachusetts Ave",
+        "cambridge_building_id": "389-4",
+        "municipal_building_name": "",
+        "parcel_id": "160-24",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/160-24",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_4900_153408.JPG",
+        "image_width_px": 640,
+        "image_height_px": 480,
+        "address_match": "Assessor and City address point agree",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "../streets/389-4.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    },
+    {
+      "id": "fly",
+      "name": "The Fly Club",
+      "building_id": "424-5",
+      "address": "2 Holyoke Place",
+      "evidence": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+      "additional_photo": {
+        "id": "fly",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:Fly_Club,_Harvard_University,_2009.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Fly_Club%2C_Harvard_University%2C_2009.jpg/960px-Fly_Club%2C_Harvard_University%2C_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20090725205747",
+        "author": "User:Austin512",
+        "date": "25 July 2009",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "caption": "English: A view of the en:Fly Club, a Final Club at Harvard University.",
+        "redistributed_as": "fly-additional.webp",
+        "adaptation": "Resized reference photograph. Perspective-corrected texture crops in assets/clubhouses use this same license."
+      },
+      "municipal_photo": {
+        "street_address": "64 Mt Auburn St",
+        "street": "Mt Auburn St",
+        "cambridge_building_id": "424-5",
+        "municipal_building_name": "",
+        "parcel_id": "161-93",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/161-93",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/20/44.jpg",
+        "image_width_px": 4896,
+        "image_height_px": 3672,
+        "address_match": "Single City building ID on the parcel within corridor; addresses differ",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "fly-assessor.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    },
+    {
+      "id": "phoenix",
+      "name": "The Phoenix S.K. Club",
+      "building_id": "424-4",
+      "address": "72 Mount Auburn Street",
+      "evidence": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+      "additional_photo": {
+        "id": "phoenix",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:S.K.Clubhouse.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/S.K.Clubhouse.jpg/960px-S.K.Clubhouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20180429233253",
+        "author": "Unknown authorUnknown author",
+        "date": "28 March 1916",
+        "license": "Public domain",
+        "license_url": "",
+        "caption": "English: S.K. Clubhouse, circa 1916",
+        "redistributed_as": "phoenix-additional.webp",
+        "adaptation": "Resized reference photograph."
+      },
+      "municipal_photo": {
+        "street_address": "72 Mt Auburn St",
+        "street": "Mt Auburn St",
+        "cambridge_building_id": "424-4",
+        "municipal_building_name": "",
+        "parcel_id": "161-2",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/161-2",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0136/IMG_3581_136093.JPG",
+        "image_width_px": 640,
+        "image_height_px": 480,
+        "address_match": "Assessor and City address point agree",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "../streets/424-4.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    },
+    {
+      "id": "spee",
+      "name": "The Spee Club",
+      "building_id": "405-15",
+      "address": "76 Mount Auburn Street",
+      "evidence": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+      "additional_photo": {
+        "id": "spee",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:Spee_Club_Clubhouse,_Cambridge_MA.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Spee_Club_Clubhouse%2C_Cambridge_MA.jpg/960px-Spee_Club_Clubhouse%2C_Cambridge_MA.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20180928060008",
+        "author": "Prpnod",
+        "date": "20 September 2018",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "English: Spee Club Clubhouse - 76 Mt Auburn St Cambridge MA",
+        "redistributed_as": "spee-additional.webp",
+        "adaptation": "Resized reference photograph. Perspective-corrected texture crops in assets/clubhouses use this same license."
+      },
+      "municipal_photo": {
+        "street_address": "76 Mt Auburn St",
+        "street": "Mt Auburn St",
+        "cambridge_building_id": "405-15",
+        "municipal_building_name": "",
+        "parcel_id": "162-62",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/162-62",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_4905_153413.JPG",
+        "image_width_px": 640,
+        "image_height_px": 480,
+        "address_match": "Assessor and City address point agree",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "../streets/405-15.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    },
+    {
+      "id": "hasty",
+      "name": "Hasty Pudding Institute",
+      "building_id": "405-9",
+      "address": "45 Dunster Street",
+      "evidence": "https://www.thecrimson.com/article/2018/9/19/hasty-pudding-clubhouse/",
+      "additional_photo": {
+        "photo_record": "https://www.thecrimson.com/article/2018/9/19/hasty-pudding-clubhouse/",
+        "image_url": "https://thumbnails.thecrimson.com/photos/2018/09/18/220410_1332159.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+        "caption": "The former Bee and current Hasty Pudding Institute clubhouse on Dunster Street.",
+        "publisher": "The Harvard Crimson",
+        "use": "External reference only."
+      },
+      "municipal_photo": {
+        "street_address": "45 Dunster St",
+        "street": "Dunster St",
+        "cambridge_building_id": "405-9",
+        "municipal_building_name": "",
+        "parcel_id": "162-67",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/162-67",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0136/IMG_3566_136079.JPG",
+        "image_width_px": 640,
+        "image_height_px": 480,
+        "address_match": "Assessor and City address point agree",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "../streets/405-9.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    },
+    {
+      "id": "bee",
+      "name": "The Bee Club",
+      "building_id": "407-4",
+      "address": "12 Bow Street",
+      "evidence": "https://www.thecrimson.com/article/2021/9/24/bee-purchases-cafe-pamplona/",
+      "additional_photo": {
+        "id": "bee",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:Cafepamplonaaug2005.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Cafepamplonaaug2005.jpg/960px-Cafepamplonaaug2005.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20150819042043",
+        "author": "Lyo at English Wikipedia",
+        "date": "August 2005",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "English: Cafe Pamplon in Cambridge, Massachusetts",
+        "redistributed_as": "bee-additional.webp",
+        "adaptation": "Resized reference photograph."
+      },
+      "municipal_photo": {
+        "street_address": "12 Bow St",
+        "street": "Bow St",
+        "cambridge_building_id": "407-4",
+        "municipal_building_name": "",
+        "parcel_id": "133-21",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/133-21",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0144/IMG_0518_144262.JPG",
+        "image_width_px": 5472,
+        "image_height_px": 3648,
+        "address_match": "Assessor and City address point agree",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "../streets/407-4.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    },
+    {
+      "id": "sab",
+      "name": "The Sab Club",
+      "building_id": "439-8",
+      "address": "1130 Massachusetts Avenue",
+      "evidence": "https://commons.wikimedia.org/wiki/File:1130-MassAve.jpg",
+      "additional_photo": {
+        "id": "sab",
+        "photo_record": "https://commons.wikimedia.org/wiki/File:1130-MassAve.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/1130-MassAve.jpg/250px-1130-MassAve.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+        "author": "ANYC12",
+        "date": "4 February 2024",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "English: Picture of The SAB Club's clubhouse at 1130 Massachusetts Avenue",
+        "redistributed_as": "sab-additional.webp",
+        "adaptation": "Resized reference photograph."
+      },
+      "municipal_photo": {
+        "street_address": "1130 Massachusetts Ave",
+        "street": "Massachusetts Ave",
+        "cambridge_building_id": "439-8",
+        "municipal_building_name": "",
+        "parcel_id": "133-28",
+        "source_record": "https://www.cambridgema.gov/assess/PropertyDatabase/133-28",
+        "exterior_photograph": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_4891_153397.JPG",
+        "image_width_px": 640,
+        "image_height_px": 480,
+        "address_match": "Assessor and City address point agree",
+        "reference_scope": "Public exterior reference; assessor record gives no image capture date.",
+        "local_reference": "sab-assessor.webp",
+        "model_use": "Measured city facades and projectively rectified exterior detail crops."
+      }
+    }
+  ],
+  "other_documented_clubs": [
+    {
+      "name": "The IC (formerly Isis)",
+      "location_status": "The club lost its Trowbridge Street apartment lease in 2003. The contemporary public sources checked do not identify a verified current building.",
+      "sources": [
+        "https://www.thecrimson.com/article/2003/10/7/female-clubs-search-for-space-this/",
+        "https://www.thecrimson.com/article/2018/8/24/no-more-female-clubs/"
+      ]
+    },
+    {
+      "name": "La Vie",
+      "location_status": "Documented as a final club. No independently verified, precise current public clubhouse address was found.",
+      "sources": [
+        "https://www.thecrimson.com/article/2018/8/24/no-more-female-clubs/",
+        "https://www.thecrimson.com/flyby/article/2010/10/7/club-founded-crimson-date/"
+      ]
+    },
+    {
+      "name": "The Pleiades Society",
+      "location_status": "Documented as a final club. No independently verified current public clubhouse building was identified.",
+      "sources": [
+        "https://www.thecrimson.com/article/2018/8/24/no-more-female-clubs/"
+      ]
+    },
+    {
+      "name": "The Seneca",
+      "location_status": "Reported obtaining space in 2006 without disclosing its address. Its official site describes fundraising for a permanent women’s center.",
+      "sources": [
+        "https://www.thecrimson.com/article/2006/6/2/seneca-snags-space-in-square-the/",
+        "https://www.the-seneca.org/"
+      ]
+    },
+    {
+      "name": "The Oak Club",
+      "location_status": "The Crimson reported in 2017 that it did not own a clubhouse. The Delta Upsilon predecessor occupied 45 Dunster historically.",
+      "sources": [
+        "https://www.thecrimson.com/article/2017/1/25/oak-club-to-go-coed/",
+        "https://www.thecrimson.com/article/2018/9/19/hasty-pudding-clubhouse/"
+      ]
+    }
+  ]
+}

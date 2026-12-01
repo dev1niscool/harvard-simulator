@@ -1,0 +1,452 @@
+[
+ {
+  "name": "Boylston Hall",
+  "photo": "assets/references/yard/boylston-hall.webp",
+  "source": "https://college.harvard.edu/student-life/student-stories/day-my-life-harvard-college",
+  "caption": "Gray coursed stone. Two tiers of round arches below a broad dark mansard. Tall dormer windows, pale molded trim and a central staircase."
+ },
+ {
+  "name": "Grays Hall",
+  "photo": "assets/references/yard/grays-hall.webp",
+  "source": "https://calendar.college.harvard.edu/event/complete-the-fy-housing-questionnaire",
+  "caption": "Rose-red brick, alternating gray quoins at projections, pale horizontal bands and dark green doors under segmental openings. Gray dormered slope begins above a bracketed cornice."
+ },
+ {
+  "name": "Harvard Hall",
+  "photo": "assets/references/yard/harvard-hall.webp",
+  "source": "https://calendar.college.harvard.edu/harvard_hall",
+  "caption": "Long red-brick flank, large white-trimmed arched windows, pale stone base, deep horizontal cornice and balustrade, small white cupola and an end chimney."
+ },
+ {
+  "name": "Holden Chapel",
+  "photo": "assets/references/yard/holden-chapel.webp",
+  "source": "https://calendar.college.harvard.edu/holden_chapel",
+  "caption": "Small gable-front brick chapel with one centered dark door inside a pale surround. A blue triangular pediment bears a conspicuous light carved coat of arms."
+ },
+ {
+  "name": "Hollis Hall",
+  "photo": "assets/references/yard/hollis-hall.webp",
+  "source": "https://harvardplanning.emuseum.com/sites/926/hollis-hall",
+  "caption": "Long four-story red-brick elevation with evenly set white sash, a short top row, pale door surrounds and a low sloping roof edged in white."
+ },
+ {
+  "name": "Holworthy Hall",
+  "photo": "assets/references/yard/holworthy-hall.webp",
+  "source": "https://harvardplanning.emuseum.com/sites/927/holworthy-hall",
+  "caption": "Long four-story red-brick range with three stone-framed entries, white sash, a strong pale cornice and projecting brick chimneys. Rear has iron fire escapes."
+ },
+ {
+  "name": "Houghton Library",
+  "photo": "assets/references/yard/houghton-library.webp",
+  "source": "https://alumni.harvard.edu/community/stories/houghton-library-reopening-celebration",
+  "caption": "Low red-brick frontage with a shallow bowed center, tall narrow windows flanking a pale formal doorway, white cornice and two tall brick stacks. The entry walkway crosses lower landscaped space."
+ },
+ {
+  "name": "Lamont Library",
+  "photo": "assets/references/yard/lamont-library.webp",
+  "source": "https://harvardplanning.emuseum.com/sites/587/lamont-library",
+  "caption": "Red brick with a quiet roof edge. Rectangular windows form horizontal bands and a light stone portal projects across the glazed entrance. Three rows of windows are visible on the end."
+ },
+ {
+  "name": "Lehman Hall",
+  "photo": "assets/references/yard/lehman-hall.webp",
+  "source": "https://gsas.harvard.edu/student-center/commons-lehman-hall",
+  "caption": "Tall arched windows and slim upper rectangular lights flank the formal entry. Cream full-height pilasters rise to a triangular pediment. Dark double doors beneath a scrolled broken pediment."
+ },
+ {
+  "name": "Lionel Hall",
+  "photo": "assets/references/yard/lionel-hall.webp",
+  "source": "https://cambridgehistoricalcommission.blog/2020/04/17/historic-buildings-lionel-hall-and-mower-hall-at-harvard/",
+  "caption": "Long red-brick courtyard facade. Two full upper-and-lower sash rows, closely spaced roof dormers, white entrance surrounds, two plain green doors and chimneys."
+ },
+ {
+  "name": "Loeb House",
+  "photo": "assets/references/yard/loeb-house.webp",
+  "source": "https://www.thecrimson.com/article/2024/5/21/harvard-overseers-election-results-2024/",
+  "caption": "Broad symmetrical red-brick house with white-trimmed sash and dark shutters. White columned half-round porch carries a black metal balcony. Side wings, a gray roof and brick chimneys are visible."
+ },
+ {
+  "name": "Massachusetts Hall",
+  "photo": "assets/references/yard/massachusetts-hall.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Harvard_University_Massachusetts_Hall.jpg",
+  "caption": "Long red-brick range with pale multi-pane sash. Paired steep brick end gables and chimneys frame the roof; dark simple doors contrast with white stone surrounds."
+ },
+ {
+  "name": "Matthews Hall",
+  "photo": "assets/references/yard/matthews-hall.webp",
+  "source": "https://www.thecrimson.com/article/2020/5/27/commencement-2020-freshmen/",
+  "caption": "Red Victorian Gothic brick with stone bands, projecting bays, tall steep gables and pale ribs outlining pointed entrance porches. Multiple gray stone entry stairs face the lawn."
+ },
+ {
+  "name": "Mower Hall",
+  "photo": "assets/references/yard/mower-hall.webp",
+  "source": "https://cambridgehistoricalcommission.blog/2020/04/17/historic-buildings-lionel-hall-and-mower-hall-at-harvard/",
+  "caption": "Long narrow twin to Lionel Hall, enclosing a second small court beside Holden Chapel. In the identified aerial its gray dormered roof runs parallel to Peabody Street."
+ },
+ {
+  "name": "Phillips Brooks House",
+  "photo": "assets/references/yard/phillips-brooks-house.webp",
+  "source": "https://college.harvard.edu/student-life/student-stories/learning-through-service-my-experience-working-harvard-square-homeless",
+  "caption": "Red-brick, light-trimmed facade; central projecting pediment with a small circular window, a tall arched window over the entrance, stone surround and short stairs."
+ },
+ {
+  "name": "Pusey Library",
+  "photo": "assets/references/yard/pusey-library.webp",
+  "source": "https://library.harvard.edu/about/news/2025-03-17/coming-april-28-new-look-harvards-records-schedules",
+  "caption": "Below-grade library. Broad stone steps and handrails descend to dark glazed doors and windows; low pink-brown stone retaining walls enclose a planted roof near Widener."
+ },
+ {
+  "name": "Robinson Hall",
+  "photo": "assets/references/yard/robinson-hall.webp",
+  "source": "https://college.harvard.edu/student-life/student-stories/everything-has-historyperhaps-you-should-explore-it-harvard",
+  "caption": "Two broad brick stories separated by pale bands. Tall pilasters, pale relief panels and long upper windows differentiate the entrance elevation. Low reddish roof behind a pale cornice."
+ },
+ {
+  "name": "Sever Hall",
+  "photo": "assets/references/yard/sever-hall.webp",
+  "source": "https://college.harvard.edu/student-life/student-stories/large-lecture-no-problem",
+  "caption": "Deep red ornamental brickwork around a wide recessed round arch, grouped windows, rounded projecting bays under conical roofs and a red-brown hipped roof."
+ },
+ {
+  "name": "Stoughton Hall",
+  "photo": "assets/references/yard/stoughton-hall.webp",
+  "source": "https://harvardplanning.emuseum.com/sites/954/stoughton-hall",
+  "caption": "Four red-brick stories with white sash, small upper windows, narrow pale cornice and very tall plain brick chimneys. A small central roof projection breaks the long front."
+ },
+ {
+  "name": "Straus Hall",
+  "photo": "assets/references/yard/straus-hall.webp",
+  "source": "https://www.ehs.harvard.edu/about",
+  "caption": "Three rows of white-trimmed sash above the basement line, a regular line of dormers set in the gray roof, pale stone door surround with dark green door."
+ },
+ {
+  "name": "Thayer Hall",
+  "photo": "assets/references/yard/thayer-hall.webp",
+  "source": "https://www.thecrimson.com/article/2024/4/19/hura-union-busting/",
+  "caption": "Long red-brick range with projecting central section, dark sash under contrasting pale lintels, repeated horizontal masonry bands and a projecting bracketed cornice."
+ },
+ {
+  "name": "University Hall",
+  "photo": "assets/references/yard/university-hall.webp",
+  "source": "https://dso.college.harvard.edu/office-culture-community",
+  "caption": "Pale coursed stone, tall arched upper windows, low balustrade and a wide symmetric front with pilasters. Broad stairs frame the central John Harvard statue and flagpole."
+ },
+ {
+  "name": "Wadsworth House",
+  "photo": "assets/references/yard/wadsworth-house.webp",
+  "source": "https://www.nps.gov/places/wadsworth-house.htm",
+  "caption": "Yellow horizontal siding, black shutters, formal dark door with white pedimented surround, two stories and a row of dormers between tall brick chimneys."
+ },
+ {
+  "name": "Weld Hall",
+  "photo": "assets/references/yard/weld-hall.webp",
+  "source": "https://www.thecrimson.com/article/2024/4/5/new-freshman-advising/",
+  "caption": "Red-brick building with projecting bays, narrow pale masonry bands, paired round-arched entries, gray basement and dark slate dormered roof."
+ },
+ {
+  "name": "Widener Library",
+  "photo": "assets/references/yard/widener-library.webp",
+  "source": "https://library.harvard.edu/libraries/widener",
+  "caption": "Monumental pale columned portico across a long brick face, high rectangular upper windows and a very broad flight of stairs from the Yard. Flat classical entablature above the colonnade."
+ },
+ {
+  "name": "Wigglesworth Hall",
+  "photo": "assets/references/yard/wigglesworth-hall.webp",
+  "source": "https://calendar.college.harvard.edu/group/wigglesworth_hall",
+  "caption": "Long low red-brick terraces with pale cornice, white window frames, green doors within triangular pedimented stone surrounds, dormers and iron wall lanterns."
+ },
+ {
+  "name": "Anderson Bridge",
+  "photo": "assets/references/street-views/anderson-bridge.webp",
+  "source": "https://kartaview.org/details/8568425/134/track-info",
+  "caption": "At bridge level the masonry parapets, regular narrow lamp posts and upward crest interrupt the horizon. The river is mostly hidden by the parapets."
+ },
+ {
+  "name": "Arrow St",
+  "photo": "assets/references/street-views/arrow-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Arrow_Street_Cambridge_Massachusetts.jpg",
+  "caption": "A tall brick church wall, rose window and deeply recessed arched portal rise directly behind the sidewalk. White crossing bars span the approach."
+ },
+ {
+  "name": "Athens St",
+  "photo": "assets/references/street-views/athens-st.webp",
+  "source": "https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/22athensstreetbza0170882019documents.pdf#page=38",
+  "caption": "The street-view images on the top row show wood-sided houses close to the sidewalk, overhead wires, porches and small trees. The bottom row is aerial."
+ },
+ {
+  "name": "Athens Ter",
+  "photo": "assets/references/street-views/athens-ter.webp",
+  "source": "https://www.huhousing.harvard.edu/our-properties/4-6-athens-terrace",
+  "caption": "Low wood-sided housing with a steep gable, a front porch, greenery, and a small brick-paved entrance defines this lane."
+ },
+ {
+  "name": "Banks St",
+  "photo": "assets/references/street-views/banks-st.webp",
+  "source": "https://www.huhousing.harvard.edu/our-properties/18-banks-street",
+  "caption": "18 Banks has a narrow light-painted facade with a corner turret and a bay beside a brick neighbor. This is one frontage."
+ },
+ {
+  "name": "Bennett St",
+  "photo": "assets/references/street-views/bennett-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Bennett_St_Cambridge_Massachusetts.jpg",
+  "caption": "A broad marked crossing reaches a square brick midrise with a white parking level and a bus at the corner."
+ },
+ {
+  "name": "Bow St",
+  "photo": "assets/references/street-views/bow-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Bow_Street_Cambridge_Massachusetts.jpg",
+  "caption": "The corner has a rounded green bay on a red-brick wedge building. Multi-globe lamps and textured sidewalks frame the junction."
+ },
+ {
+  "name": "Brattle St",
+  "photo": "assets/references/street-views/brattle-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Brattle_Street_and_John_F._Kennedy_Street_in_Cambridge,_Massachusetts.jpg",
+  "caption": "The JFK corner has brick paving, ornamental lamps and multi-story shopfronts closely aligned with the sidewalk."
+ },
+ {
+  "name": "Broadway",
+  "photo": "assets/references/street-views/broadway.webp",
+  "source": "https://kartaview.org/details/9013993/271/track-info",
+  "caption": "The frame shows a broad road, a yellow double centerline, street trees, curb parking and a continuous brick frontage on one side."
+ },
+ {
+  "name": "Cambridge St",
+  "photo": "assets/references/street-views/cambridge-st.webp",
+  "source": "https://kartaview.org/details/8717657/92/track-info",
+  "caption": "Signals hang over a multi-lane intersection. A concrete building is close to the roadway and a green-painted cycle crossing is visible."
+ },
+ {
+  "name": "Church St",
+  "photo": "assets/references/street-views/church-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Church_St_Cambridge_Massachusetts.jpg",
+  "caption": "Low shops and a taller brick wall frame the street. The near crossing has broad white bars and parked cars extend down the block."
+ },
+ {
+  "name": "Cowperthwaite St",
+  "photo": "assets/references/street-views/cowperthwaite-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Cowperthwaite_Street_2024.jpg",
+  "caption": "The 2024 street view shows a modern, several-story brick frontage with vertical bands, a low continuous hedge and a curb-level sidewalk."
+ },
+ {
+  "name": "DeWolfe St",
+  "photo": "assets/references/street-views/dewolfe-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:St._Paul_Church_Cambridge_Massachusetts_stitch.jpg",
+  "caption": "Saint Paul\u2019s square brick tower, narrow arched windows and lower adjoining masonry volume make a strong skyline marker near the north end."
+ },
+ {
+  "name": "Dunster St",
+  "photo": "assets/references/street-views/dunster-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:MBTA_route_1_bus_on_Dunster_Street_Harvard_Square_December_2025.jpg",
+  "caption": "The Garage block has a long red-brick wall, individual ground-floor openings and brick paving. The photographed bus fills much of the narrow approach."
+ },
+ {
+  "name": "Eliot St",
+  "photo": "assets/references/street-views/eliot-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:MBTA_66_bus_at_Elliot_St_@_Bennet_Street.jpg",
+  "caption": "The photographed bus stop lies at a corner facing a large masonry block. Night lighting and the foreground bus limit the view of the opposite sidewalk."
+ },
+ {
+  "name": "Fallon Pl",
+  "photo": "assets/references/street-views/fallon-pl.webp",
+  "source": "https://www.verani.com/ma-real-estate/cambridge/15-fallon-pl-15a-mls-73568650",
+  "caption": "The listing exterior shows a three-story pale clapboard house and red entrance doors behind a short front walk. It shows a frontage farther down the lane."
+ },
+ {
+  "name": "Farwell Pl",
+  "photo": "assets/references/street-views/farwell-pl.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Farwell_Place_Cambridge_Massachusetts.jpg",
+  "caption": "A narrow dead end with curb parking and utility poles has a brick sidewalk and tall apartments on one side."
+ },
+ {
+  "name": "Flagg St",
+  "photo": "assets/references/street-views/flagg-st.webp",
+  "source": "https://www.huhousing.harvard.edu/our-properties/23-25-flagg-street",
+  "caption": "A pale, gable-ended wood house stands at a leafy residential corner with overhead utility lines, parked cars and brick at the sidewalk."
+ },
+ {
+  "name": "Garden St",
+  "photo": "assets/references/street-views/garden-st.webp",
+  "source": "https://kartaview.org/details/9013993/232/track-info",
+  "caption": "A wide marked crossing and traffic signals border a fenced green space. Low brick buildings and a cupola sit across the junction."
+ },
+ {
+  "name": "Grant St",
+  "photo": "assets/references/street-views/grant-st.webp",
+  "source": "https://www.huhousing.harvard.edu/our-properties/12-12-12-grant-street",
+  "caption": "The Grant Street house has projecting bays, three levels of closely spaced windows and little setback. The image gives a frontage rather than a long street view."
+ },
+ {
+  "name": "Green St",
+  "photo": "assets/references/street-views/green-st.webp",
+  "source": "https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/3840485456banksstbza1165941documents.pdf#page=40",
+  "caption": "The bottom-right photograph looks west toward Banks. Other eye-level images show simple, multi-story clapboard buildings lining Green Street."
+ },
+ {
+  "name": "Harvard St",
+  "photo": "assets/references/street-views/harvard-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Ikeda_Center_for_Peace%2C_Learning%2C_and_Dialogue%2C_Harvard_Street%2C_Boston_USA.jpg",
+  "caption": "A gable-ended brick building with white-trimmed windows stands behind a low masonry edge and mature street trees."
+ },
+ {
+  "name": "Holyoke Pl",
+  "photo": "assets/references/street-views/holyoke-pl.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Fly_Club%2C_Harvard_University%2C_2009.jpg",
+  "caption": "The Fly Club faces the street with a white columned entrance, red-brick wings and a short stair. Bollards and a small planted strip appear in front."
+ },
+ {
+  "name": "Holyoke St",
+  "photo": "assets/references/street-views/holyoke-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Mount_Auburn_St._at_Holyoke_St._in_Cambridge%2C_Massachusetts.jpg",
+  "caption": "The corner photo shows the street sign junction, brick sidewalks and the contrast between a substantial brick facade and lower commercial buildings."
+ },
+ {
+  "name": "JFK St",
+  "photo": "assets/references/street-views/jfk-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:MBTA_route_86_bus_on_JFK_Street%2C_August_2026.JPG",
+  "caption": "At the Square, the curved brick commercial block and ground-floor shops sit close to the paving. Near Memorial Drive the roadway opens out between trees and large residential facades."
+ },
+ {
+  "name": "Linden St",
+  "photo": "assets/references/street-views/linden-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Linden_St_Cambridge_Massachusetts.jpg",
+  "caption": "At the intersection a pale stone shopfront base meets an upper brick facade. The narrow cross street has brick walks and short storefront setbacks."
+ },
+ {
+  "name": "Massachusetts Ave",
+  "photo": "assets/references/street-views/massachusetts-ave.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Harvard_Square_May_2014.jpg",
+  "caption": "The Harvard Square panorama shows a broad paved plaza, a line of shopfronts, traffic lanes and distinct rounded masonry corner buildings."
+ },
+ {
+  "name": "Memorial Dr",
+  "photo": "assets/references/street-views/memorial-dr.webp",
+  "source": "https://kartaview.org/details/8568425/128/track-info",
+  "caption": "The reference captures the Anderson Bridge junction, with a landscaped splitter, broad paving, traffic lights and the boat house across the junction."
+ },
+ {
+  "name": "Mifflin Pl",
+  "photo": "assets/references/street-views/mifflin-pl.webp",
+  "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/hscdstudy/draftreportv12.pdf#page=64",
+  "caption": "The lower photograph shows the mouth of a short paved side street between multi-story buildings, with trees beyond and bollards along the frontage."
+ },
+ {
+  "name": "Mill St",
+  "photo": "assets/references/street-views/mill-st.webp",
+  "source": "https://www.thecrimson.com/article/2017/8/30/new-winthrop-opens/",
+  "caption": "At the Plympton corner, Beren Hall has a narrow brick profile, pale window headers and a glazed ground floor meeting the sidewalk."
+ },
+ {
+  "name": "Mt Auburn St",
+  "photo": "assets/references/street-views/mt-auburn-st.webp",
+  "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case5370_app.pdf#page=2",
+  "caption": "The Lampoon sits on a wedge with a cylindrical tiled turret, patterned masonry, steep roof, brick sidewalk and an adjoining green bicycle lane."
+ },
+ {
+  "name": "Palmer St",
+  "photo": "assets/references/street-views/palmer-st.webp",
+  "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case3987_presentation090618.pdf#page=22",
+  "caption": "The photographed service-street frontage has a continuous brick wall, a large mural and a long, narrow view toward lower buildings."
+ },
+ {
+  "name": "Peabody St",
+  "photo": "assets/references/street-views/peabody-st.webp",
+  "source": "https://kartaview.org/details/6263497/321/track-info",
+  "caption": "The street bends between low retaining walls and iron railings. Greenery and mature deciduous trees are visible beyond the walls."
+ },
+ {
+  "name": "Plympton St",
+  "photo": "assets/references/street-views/plympton-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Harvard_Crimson%2C_14_Plympton_Street%2C_Cambridge%2C_Massachusetts.jpg",
+  "caption": "The Crimson building has a red entrance door, pale window lintels, patterned brickwork and a short iron fence along the brick pavement."
+ },
+ {
+  "name": "Prescott St",
+  "photo": "assets/references/street-views/prescott-st.webp",
+  "source": "https://www.huhousing.harvard.edu/our-properties/16-prescott-street",
+  "caption": "A pale clapboard building has a projecting bay, prominent gable and planted front setback beside a larger brick building."
+ },
+ {
+  "name": "Putnam Ave",
+  "photo": "assets/references/street-views/putnam-ave.webp",
+  "source": "https://kartaview.org/details/6263545/170/track-info",
+  "caption": "Approaching the square, the road points toward a tower block while a low modern glass shopfront parallels the brick sidewalk."
+ },
+ {
+  "name": "Quincy St",
+  "photo": "assets/references/street-views/quincy-st.webp",
+  "source": "https://kartaview.org/details/8717657/95/track-info",
+  "caption": "The concrete Science Center colonnade meets the brick walk near the north end. The carriageway has a yellow double centerline."
+ },
+ {
+  "name": "Remington St",
+  "photo": "assets/references/street-views/remington-st.webp",
+  "source": "https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/382392harvardstbza138603documents.pdf#page=7",
+  "caption": "The lower photographs include the Remington side of a wood-clad corner building with projecting bays and a narrow gap between structures."
+ },
+ {
+  "name": "South St",
+  "photo": "assets/references/street-views/south-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_South_Street_in_Cambridge_Massachusetts.jpg",
+  "caption": "A narrow asphalt street separates closely spaced gabled houses. Brick sidewalks, front fencing and a small white picket fence mark the curb edges."
+ },
+ {
+  "name": "Story St",
+  "photo": "assets/references/street-views/story-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Story_St_Cambridge_Massachusetts.jpg",
+  "caption": "Brick buildings front both sides of a modest-width road. A red awning and street trees mark the near corner."
+ },
+ {
+  "name": "Surrey St",
+  "photo": "assets/references/street-views/surrey-st.webp",
+  "source": "https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/20surreyst0150082017documents.pdf#page=18",
+  "caption": "The 20 Surrey frontage is narrow and vertical, with white trim, a prominent bay and mature trees close to the building."
+ },
+ {
+  "name": "Trowbridge St",
+  "photo": "assets/references/street-views/trowbridge-st.webp",
+  "source": "https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/51trowbridgest0118342016documents.pdf#page=8",
+  "caption": "A reference farther north shows residential setbacks, broad tree cover and brick sidewalk. The nearby 1105 Massachusetts Avenue filing separately shows the commercial block at the approach to Putnam Square."
+ },
+ {
+  "name": "University Rd",
+  "photo": "assets/references/street-views/university-rd.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_University_Road_Cambridge_Massachusetts.jpg",
+  "caption": "The road passes a large brick building with a deep sequence of ground-floor arches. Narrow brick sidewalks follow the bend."
+ },
+ {
+  "name": "Ware St",
+  "photo": "assets/references/street-views/ware-st.webp",
+  "source": "https://www.huhousing.harvard.edu/our-properties/15-ware-street",
+  "caption": "A tree-lined residential frontage combines brick and light-colored wood siding, with little gap between the sidewalk and planting."
+ },
+ {
+  "name": "Warren Pl",
+  "photo": "assets/references/street-views/warren-pl.webp",
+  "source": "https://www.huhousing.harvard.edu/our-properties/37-banks-street",
+  "caption": "The 2004 Harvard\u2013Cambridge property exhibit identifies 37\u201339 Banks as Warren Place. The housing photograph shows that frontage. The lane has no separately named centerline in the data used."
+ },
+ {
+  "name": "Weeks Footbridge",
+  "photo": "assets/references/street-views/weeks-footbridge.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Weeks_Bridge_2023c.jpg",
+  "caption": "The riverbank photograph shows the brick-clad arches, pale trim, balustrade and narrow lamp poles. The bridge deck is seen from the side."
+ },
+ {
+  "name": "Winthrop St",
+  "photo": "assets/references/street-views/winthrop-st.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Grendel%27s_Den%2C_Cambridge%2C_2023-02-21.jpg",
+  "caption": "The reference shows red-brick paving around the recessed basement-level storefront. The city report also photographs the shared street and Winthrop Square park."
+ },
+ {
+  "name": "Emerson Hall",
+  "photo": "assets/references/yard/emerson-hall.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Emerson_Hall_Harvard.jpg",
+  "caption": "Andrevruas \u00b7 CC BY-SA 3.0 / GFDL"
+ },
+ {
+  "name": "Canaday Hall",
+  "photo": "assets/references/yard/canaday-hall.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Canaday_Hall,_Harvard_-_IMG_6629.JPG",
+  "caption": "Daderot \u00b7 Public domain"
+ }
+]

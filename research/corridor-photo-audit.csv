@@ -1,0 +1,359 @@
+city_id,municipal_name,street_address,area_m2,inclusion,photo_status,source,supplementary_view_scope,campus_reference
+245-24,26-28 Church Street,26 Church St | 28 Church St | 47 Palmer St,223.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-81,,
+266-20,Annenberg Hall,1785 Cambridge St | 45 Quincy St,3139.2,address point,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/143-17,,
+299-6,Gund Hall,48 Quincy St,3790.7,address point,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/378/gund-hall,facade,
+318-1,Canaday Hall,,526.3,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/924/canaday-hall,,https://harvardplanning.emuseum.com/sites/924/canaday-hall
+318-10,Canaday Hall,,353.1,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/924/canaday-hall,,https://harvardplanning.emuseum.com/sites/924/canaday-hall
+318-11,Lionel Hall,,271.6,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/946/lionel-hall,,https://harvardplanning.emuseum.com/sites/946/lionel-hall
+318-12,Hollis Hall,,488.1,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/926/hollis-hall,,https://harvardplanning.emuseum.com/sites/926/hollis-hall
+318-13,Memorial Church,,1585.7,footprint,Separate campus exterior survey,https://commons.wikimedia.org/wiki/File:Memorial_Church_of_Harvard_University_%2854939978802%29.jpg,,https://commons.wikimedia.org/wiki/File:Memorial_Church_of_Harvard_University_%2854939978802%29.jpg
+318-14,Harvard Hall,,572.4,footprint,Separate campus exterior survey,https://calendar.college.harvard.edu/harvard_hall,,https://calendar.college.harvard.edu/harvard_hall
+318-15,Robinson Hall,,1137.4,footprint,Separate campus exterior survey,https://college.harvard.edu/student-life/student-stories/everything-has-historyperhaps-you-should-explore-it-harvard,,https://college.harvard.edu/student-life/student-stories/everything-has-historyperhaps-you-should-explore-it-harvard
+318-16,University Hall,,737.8,footprint,Separate campus exterior survey,https://dso.college.harvard.edu/office-culture-community,,https://dso.college.harvard.edu/office-culture-community
+318-17,Sever Hall,,1313.4,footprint,Separate campus exterior survey,https://college.harvard.edu/student-life/student-stories/large-lecture-no-problem,,https://college.harvard.edu/student-life/student-stories/large-lecture-no-problem
+318-18,Massachusetts Hall,,407.8,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/951/massachusetts-hall,,https://harvardplanning.emuseum.com/sites/951/massachusetts-hall
+318-2,Thayer Hall,,1001.7,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/955/thayer-hall,,https://harvardplanning.emuseum.com/sites/955/thayer-hall
+318-20,Straus Hall,,575.7,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/249/straus-hall,,https://harvardplanning.emuseum.com/sites/249/straus-hall
+318-21,Matthews Hall,,856.3,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/952/matthews-hall,,https://harvardplanning.emuseum.com/sites/952/matthews-hall
+318-22,Weld Hall,,728.3,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/956/weld-hall,,https://harvardplanning.emuseum.com/sites/956/weld-hall
+318-23,Emerson Hall,,1144.4,footprint,Separate campus exterior survey,https://commons.wikimedia.org/wiki/File:Emerson_Hall_Harvard.jpg,,https://commons.wikimedia.org/wiki/File:Emerson_Hall_Harvard.jpg
+318-24,Widener Library,,4947.5,footprint,Separate campus exterior survey,https://library.harvard.edu/libraries/widener,,https://library.harvard.edu/libraries/widener
+318-25,"Lehman Hall, Dudley House",,721.0,footprint,Separate campus exterior survey,https://gsas.harvard.edu/student-center/commons-lehman-hall,,https://gsas.harvard.edu/student-center/commons-lehman-hall
+318-26,Grays Hall,,626.5,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/925/grays-hall,,https://harvardplanning.emuseum.com/sites/925/grays-hall
+318-27,Loeb House,,606.3,footprint,Separate campus exterior survey,https://www.thecrimson.com/article/2024/5/21/harvard-overseers-election-results-2024/,,https://www.thecrimson.com/article/2024/5/21/harvard-overseers-election-results-2024/
+318-28,Wadsworth House,,668.7,footprint,Separate campus exterior survey,https://www.nps.gov/places/wadsworth-house.htm,,https://www.nps.gov/places/wadsworth-house.htm
+318-29,Boylston Hall,,851.2,footprint,Separate campus exterior survey,https://college.harvard.edu/student-life/student-stories/day-my-life-harvard-college,,https://college.harvard.edu/student-life/student-stories/day-my-life-harvard-college
+318-3,Holden Chapel,,182.1,footprint,Separate campus exterior survey,https://calendar.college.harvard.edu/holden_chapel,,https://calendar.college.harvard.edu/holden_chapel
+318-30,Houghton Library,,722.5,footprint,Separate campus exterior survey,https://alumni.harvard.edu/community/stories/houghton-library-reopening-celebration,,https://alumni.harvard.edu/community/stories/houghton-library-reopening-celebration
+318-32,Wigglesworth Hall,,751.8,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/957/wigglesworth-hall,,https://harvardplanning.emuseum.com/sites/957/wigglesworth-hall
+318-35,Lamont Library,,1752.1,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/587/lamont-library,,https://harvardplanning.emuseum.com/sites/587/lamont-library
+318-36,Wigglesworth Hall C,,580.6,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/957/wigglesworth-hall,,https://harvardplanning.emuseum.com/sites/957/wigglesworth-hall
+318-4,Phillips Brooks House,,341.2,footprint,Separate campus exterior survey,https://college.harvard.edu/student-life/student-stories/learning-through-service-my-experience-working-harvard-square-homeless,,https://college.harvard.edu/student-life/student-stories/learning-through-service-my-experience-working-harvard-square-homeless
+318-5,Mower Hall,,271.8,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/953/mower-hall,,https://harvardplanning.emuseum.com/sites/953/mower-hall
+318-6,Holworthy Hall,,501.5,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/927/holworthy-hall,,https://harvardplanning.emuseum.com/sites/927/holworthy-hall
+318-7,Stoughton Hall,,491.0,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/954/stoughton-hall,,https://harvardplanning.emuseum.com/sites/954/stoughton-hall
+318-8,,27 Harvard Yard,193.0,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/159-1,,
+318-9,Canaday Hall,,348.8,footprint,Separate campus exterior survey,https://harvardplanning.emuseum.com/sites/924/canaday-hall,,https://harvardplanning.emuseum.com/sites/924/canaday-hall
+319-19,,0 Church St | 1 Church St | 1446 Massachusetts Ave | 3 Church St,1057.4,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/169-79,,
+319-21,Division of Continuing Education,51 Brattle St,620.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-14,,
+319-22,,27 Church St,216.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-68,,
+319-23,,29 Church St | 31 Church St | 33 Church St,172.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-67,,
+319-24,,23 Church St,239.2,footprint,Individually matched supplementary exterior,https://www.thecrimson.com/article/2025/11/10/23-church-street-lighting/,facade,
+319-25,Division of Continuing Education,53 Church St,381.3,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/377/53-church-street,facade,
+319-26,,59 Church St | 59-A Church St | 61 Church St | 63 Church St,592.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-85,,
+319-27,,47 Brattle St | 49 Brattle St | 49-A Brattle St | 49-B Brattle St,564.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-86,,
+323-1,Sackler Museum,485 Broadway,1077.1,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/340/arthur-m-sackler-building,facade,
+323-2,Fire Headquarters,491 Broadway,944.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/137-1,,
+323-3,1746 Cambridge Street,1746 Cambridge St,145.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/137-4,,
+323-4,85-95 Prescott Street,85 Prescott St | 95 Prescott St,1142.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/137-35,,
+325-5,,84 Prescott St,757.2,address point,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/137-16,,
+332-10,,11 Story St | 13 Story St | 13-B Story St,737.4,address point,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/185584,,
+332-15,,15 Story St,89.8,address point,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-40,,
+332-19,,56 Brattle St,248.5,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/168-57,,
+332-2,,7 Story St | 7-B Story St,191.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-5,,
+332-20,,5 Story St,126.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-4,,
+332-4,,1 Story St | 52 Brattle St,578.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-64,,
+332-8,,9 Story St,122.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-6,,
+333-1,Fogg Art Museum,25 Prescott St | 32 Quincy St,3118.1,footprint,Individually matched supplementary exterior,https://www.harvardmagazine.com/2014/11/harvard-art-museums-preview,partial elevation,
+333-2,Carpenter Center,19 Prescott St | 24 Quincy St,1631.6,footprint,Individually matched supplementary exterior,https://commons.wikimedia.org/wiki/File%3A2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-04-NW_view.jpg,landmark,research/photo-guide.json
+333-3,Faculty Club,13 Prescott St | 20 Quincy St,1048.9,footprint,Individually matched supplementary exterior,https://cmiinterser.com.br/september-harvard-for-women/,facade,
+333-5,Dana Palmer,16 Quincy St,232.6,footprint,Individually matched supplementary exterior,https://commons.wikimedia.org/wiki/File:CambridgeMA_DanaPalmerHouse.jpg,facade,
+333-6,"Barker Center, Warren House",11 Prescott St,366.6,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/339/barker-center-warren-house,facade,
+333-7,Barker Center,12 Quincy St,2066.8,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/895/barker-center,facade,
+345-1,32-42 Church Street,32 Church St | 36 Church St | 42 Church St,473.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-82,,
+345-10,,1400 Massachusetts Ave,614.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-93,,research/photo-guide.json
+345-12,,17 Brattle St | 19 Brattle St | 21 Brattle St | 25 Brattle St | 27 Brattle St,603.0,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/169-46,,
+345-13,,11 Brattle St | 13 Brattle St | 15 Brattle St,534.6,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/169-98,,
+345-14,,33 Brattle St | 35 Brattle St | 35-A Brattle St | 37 Brattle St,277.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-46,,
+345-15,,29 Brattle St | 31 Brattle St,519.7,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/169-46,,
+345-16,,1394 Massachusetts Ave | 3 Brattle St | 4 Brattle St | 5 Brattle St | 6 Brattle St | 8 Brattle St,572.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-50,,
+345-2,,1420 Massachusetts Ave | 1426 Massachusetts Ave | 1430 Massachusetts Ave | 1432 Massachusetts Ave | 1434 Massachusetts Ave | 1436 Massachusetts Ave | 1438 Massachusetts Ave | 1440 Massachusetts Ave | 6 Church St,1303.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-99,,
+345-3,,12 Palmer St | 14 Palmer St | 16 Palmer St | 18 Palmer St,984.5,footprint,No usable exterior in checked assessor record,https://www.cambridgema.gov/assess/PropertyDatabase/169-42,,
+345-4,,10 Church St,1066.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-100,,
+345-5,,50 Church St | 52 Church St,1711.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-98,,
+345-6,,43 Brattle St | 54 Church St | 58 Church St | 60 Church St | 64 Church St | 66 Church St,773.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-84,,
+345-7,,1414 Massachusetts Ave,1623.8,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/04554/1414-massachusetts-avenue,facade,
+345-9,,39 Brattle St | 41 Brattle St,543.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/169-47,,
+349-1,Hurlbut Hall,2 Prescott St | 391 Harvard St,386.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-39,,https://harvardplanning.emuseum.com/sites/937/hurlbut-hall
+349-13,18 Prescott Street,18 Prescott St,147.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-12,,
+349-16,16 Prescott Street,16 Prescott St,145.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-11,,
+349-18,Greenough Hall,10 Prescott St | 12 Prescott St,487.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-34,,https://harvardplanning.emuseum.com/sites/935/greenough-hall
+349-2,Pennypacker Hall,387 Harvard St | 389 Harvard St,559.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-21,,https://harvardplanning.emuseum.com/sites/959/pennypacker-hall
+349-20,9-13A Ware Street,11 Ware St | 13 Ware St | 9 Ware St | 9-A Ware St,1590.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-37,,
+349-21,8 Prescott St,8 Prescott St,187.5,footprint,Individually matched supplementary exterior,https://commons.wikimedia.org/wiki/File:8_Prescott_St.jpg,facade,
+349-23,7 Ware Street,7 Ware St,238.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-20,,
+349-24,Morton Prince House,6 Prescott St,265.1,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/321/morton-prince-house,facade,
+349-3,472-474 Broadway,474 Broadway,278.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-23,,
+349-5,22-24 Prescott Street,22 Prescott St | 24 Prescott St,590.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-22,,
+349-9,20-20A Prescott Street,20 Prescott St | 20-A Prescott St,729.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/136-13,,
+355-1,,48 Brattle St,448.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-59,,
+355-10,,1 Mifflin Pl,617.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-21,,
+355-11,,1 Brattle Sq,2133.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-36,,
+355-12,,2 Brattle Sq,488.4,footprint,Individually matched supplementary exterior,https://www.loopnet.com/Listing/2-Brattle-Sq-Cambridge-MA/33221259/,facade,
+355-13,,111 Mt Auburn St | 115 Mt Auburn St,338.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-16,,
+355-2,8 Story Street,4 Story St | 46 Brattle St | 6 Story St,481.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-60,,
+355-3,8 Story Street,12 Story St | 8 Story St,480.2,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/219/8-story-street,facade,
+355-4,,44 Brattle St,1228.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-13,,
+355-5,14 Story Street,14 Story St,478.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-25,,
+355-6,,42 Brattle St,420.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-32,,
+355-7,,125 Mt Auburn St,1049.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/168-22,,
+355-8,,40 Brattle St,524.1,footprint,Individually matched supplementary exterior,"https://commons.wikimedia.org/wiki/File:Brattle_Hall,_40_Brattle_Street,_Cambridge,_Massachusetts.jpg",facade,
+355-9,,44-R Brattle St,274.0,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/168-20,,
+356-26,University Place,124 Mt Auburn St,4116.3,address point,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/165-53,,
+357-1,Out of Town News,0 Harvard Sq,124.1,footprint,Individually matched supplementary exterior,https://commons.wikimedia.org/wiki/File:Harvard_Square_Subway_Kiosk_(station).jpg,landmark,research/photo-guide.json
+357-10,Smith Campus Center Shops,24 Dunster St,318.1,footprint,Separate landmark model,research/photo-guide.json,,research/photo-guide.json
+357-11,Smith Center Health Services,75 Mt Auburn St,357.4,footprint,Individually matched supplementary exterior,https://www.thecrimson.com/article/2025/2/13/huhs-report-findings/,entrance,research/photo-guide.json
+357-2,Smith Center Health Services,1350 Massachusetts Ave | 30 Dunster St,3354.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-14,,research/photo-guide.json
+357-3,Smith Campus Center Garage,11 Holyoke St,871.3,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/274/smith-campus-center-garage,entrance,research/photo-guide.json
+357-4,,1380 Massachusetts Ave | 1384 Massachusetts Ave | 14 JFK St | 6 JFK St,1054.0,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/160-69,,
+357-5,,1374 Massachusetts Ave,498.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-58,,
+357-6,Smith Center Health Services,1336 Massachusetts Ave,344.9,footprint,Individually matched supplementary exterior,https://niclehoux.com/news/2018/12/2/hopkins-architects-smith-campus-center-at-harvard-cambridge,complex elevation,research/photo-guide.json
+357-7,,11 Dunster St | 13 Dunster St | 15 Dunster St | 17 Dunster St | 19 Dunster St | 21 Dunster St,687.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-59,,
+357-8,,18 JFK St | 20 JFK St | 22 JFK St | 24 JFK St | 26 JFK St | 28 JFK St,857.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-70,,
+357-9,,30 JFK St | 33 Dunster St | 34 JFK St | 35 Dunster St | 36 JFK St | 38 JFK St | 40 JFK St | 81 Mt Auburn St | 83 Mt Auburn St,1982.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-11,,research/photo-guide.json
+376-1,,1 JFK St | 11 JFK St | 14 Brattle St | 15 JFK St | 16 Brattle St | 18 Brattle St | 20 Brattle St | 22 Brattle St | 25 JFK St | 5 JFK St | 7 JFK St | 9 JFK St,1421.4,footprint,Individually matched supplementary exterior,"https://commons.wikimedia.org/wiki/File:1_John_F._Kennedy_Street,_Harvard_Square,_Cambridge,_Massachusetts.jpg",facade,
+376-4,,26 Brattle St,250.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-63,,
+376-5,,30 Brattle St,440.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-64,,
+376-6,,95 Mt Auburn St | 97 Mt Auburn St,548.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-71,,
+376-7,,99 Mt Auburn St,302.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-66,,
+376-8,,29 JFK St | 31 JFK St | 33 JFK St | 35 JFK St | 37 JFK St | 39 JFK St,522.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-72,,
+380-1,,122 Mt Auburn St | 2 University Rd | 4 University Rd | 6 Bennett St | 6 University Rd,1228.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/165-40,,
+380-3,,114 Mt Auburn St | 4 Bennett St,1102.5,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/165-57,,
+380-6,Harvard Square Hotel,110 Mt Auburn St,1468.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/165-34,,
+380-7,,2 Bennett St,251.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/165-57,,
+389-1,,24 Holyoke St,161.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-76,,
+389-10,65 Mount Auburn Street,65 Mt Auburn St,319.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-53,,
+389-11,,67 Mt Auburn St | 67-A Mt Auburn St | 71 Mt Auburn St,264.6,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/160-77,,
+389-12,,9 Linden St,437.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-55,,research/photo-guide.json
+389-13,Apley Court at Dudley House,16 Holyoke St,313.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-37,,https://harvardplanning.emuseum.com/sites/916/apley-court
+389-14,,20 Holyoke St,97.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-83,,
+389-15,Claverly Hall,,1123.7,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+389-17,,22 Holyoke St,79.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-84,,
+389-18,,8 Holyoke St,255.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-85,,
+389-2,65 Rear Mount Auburn,65-R Mt Auburn St,156.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-36,,
+389-3,Manter Hall,1326 Massachusetts Ave | 2 Holyoke St,206.4,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/160-74,,
+389-4,,1320 Massachusetts Ave | 1324 Massachusetts Ave,270.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-24,,research/photo-guide.json
+389-5,5-7 Linden Street,5 Linden St | 7 Linden St,308.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-54,,
+389-6,Fairfax Hall,1300 Massachusetts Ave | 1304 Massachusetts Ave | 1306 Massachusetts Ave | 1308 Massachusetts Ave | 1312 Massachusetts Ave | 1316 Massachusetts Ave,791.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-25,,
+389-9,Farkas Hall,10 Holyoke St | 12 Holyoke St,785.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-38,,
+395-1,,1 Plympton St | 1270 Massachusetts Ave,362.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-46,,research/photo-guide.json
+395-2,,1276 Massachusetts Ave | 1280 Massachusetts Ave | 1288 Massachusetts Ave | 1290 Massachusetts Ave | 1294 Massachusetts Ave,994.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-48,,
+395-3,"Randolph Hall, Adams House",,1130.9,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+395-4,Linden Street Studios,6 Linden St | 8 Linden St,829.7,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/860/linden-street-studios,facade,
+395-5,"Apthorp, Adams House",,376.2,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+396-1,,14 Eliot St | 14-A Eliot St,120.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-65,,
+396-10,,57 JFK St | 80 Winthrop St | 84 Winthrop St | 88 Winthrop St | 90 Winthrop St | 92 Winthrop St,1178.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-54,,
+396-11,,20 Eliot St | 22 Eliot St | 24 Eliot St | 28 Eliot St | 59 JFK St | 61 JFK St | 63 JFK St | 65 JFK St,1361.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-66,,
+396-12,,89 Winthrop St | 91 Winthrop St,283.2,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/propertydatabase/12721,,
+396-2,,16 Eliot St | 18 Eliot St,454.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-26,,
+396-3,,1 Eliot St | 100 Mt Auburn St | 102 Mt Auburn St | 104 Mt Auburn St | 93 Winthrop St | 95 Winthrop St | 97 Winthrop St,1503.5,footprint,Individually matched supplementary exterior,https://www.loopnet.com/Listing/102-104-Mount-Auburn-St-Cambridge-MA/21556874/,facade,
+396-4,,106 Winthrop St | 8 Eliot St | 8-1/2 Eliot St,170.4,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/162-17,,
+396-5,,10 Eliot St,157.9,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/162-29,,
+396-7,,98 Winthrop St,237.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-18,,
+396-8,,12 Eliot St | 12-B Eliot St,173.1,footprint,Individually matched supplementary exterior,https://www.loopnet.com/Listing/12-12B-Eliot-St-Cambridge-MA/27522163/,facade,
+396-9,,96 Winthrop St,207.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-19,,
+398-1,Belfer Center,79 JFK St,2890.8,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/707/belfer-center,facade,
+398-2,,1 Bennett St | 20 University Rd | 5 Bennett St,8236.4,footprint,Individually matched supplementary exterior,https://www.loopnet.com/Listing/1-Bennett-St-Cambridge-MA/26326707/,facade,
+398-3,Taubman Building,15 Eliot St,1624.2,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/164-5,,
+398-4,,975 Memorial Dr,3485.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/12813,,
+398-5,Belfer Center,,737.9,footprint,No matched city address point or individual photograph in retained corridor records,,,
+398-8,Gateway Building,19 Eliot St,1499.0,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/164-5,,
+398-9,David Rubenstein Building,,551.8,footprint,No matched city address point or individual photograph in retained corridor records,,,
+401-1,,12 Plympton St | 14 Plympton St,583.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-9,,research/photo-guide.json
+401-10,"Westmorely Court, Adams House",,2198.8,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+401-11,"Russell Hall, Adams House",,498.2,footprint,Separate campus exterior survey,research/river-houses.csv,,research/river-houses.csv
+401-2,Hampden Hall,1246 Massachusetts Ave | 1256 Massachusetts Ave | 6 Plympton St | 8 Plympton St,666.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-53,,research/photo-guide.json
+401-3,,1 Bow St | 1230 Massachusetts Ave | 1236 Massachusetts Ave | 1238 Massachusetts Ave,1093.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-51,,
+401-4,,3 Bow St,447.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10392,,
+401-6,22 Plympton Street,22 Plympton St,227.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-8,,
+401-8,9 Bow Street,9 Bow St,196.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-3,,
+405-1,,69 Winthrop St,104.6,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/162-9,,
+405-10,65-67 Winthrop Street,65 Winthrop St | 67 Winthrop St,268.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-47,,
+405-11,78 Mount Auburn Street,78 Mt Auburn St,215.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-11,,
+405-12,,50 JFK St | 74 Winthrop St,220.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-72,,
+405-13,41 Winthrop Street,41 Winthrop St,88.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-14,,
+405-14,"53 Dunster Street, Dudley House",,171.0,footprint,No matched city address point or individual photograph in retained corridor records,,,
+405-15,,25 Holyoke St | 76 Mt Auburn St | 76-A Mt Auburn St,387.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-62,,research/photo-guide.json
+405-16,,52 JFK St | 52-B JFK St | 54 JFK St | 54-B JFK St,239.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-73,,
+405-17,,66 Winthrop St,676.8,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/162-31,,
+405-18,54 Dunster Street,,386.2,footprint,No matched city address point or individual photograph in retained corridor records,,,
+405-19,,56 JFK St | 58 JFK St,332.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-36,,
+405-2,60 Kennedy Street,60 JFK St,183.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-35,,
+405-20,Maklin Athletic Center,39 Holyoke St,2194.9,footprint,Individually matched supplementary exterior,https://www.thecrimson.com/image/2017/3/27/malkin-athletic/,facade,
+405-21,69 Dunster Street,,98.5,footprint,No matched city address point or individual photograph in retained corridor records,,,
+405-22,Advocate Building,21 South St,73.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-52,,
+405-23,17-19 South Street,17 South St | 19 South St,85.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-51,,
+405-24,77 Dunster Street,,217.3,footprint,No matched city address point or individual photograph in retained corridor records,,,
+405-25,,48 JFK St | 75 Winthrop St,199.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-9,,
+405-5,,46 Dunster St | 48 Dunster St,265.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-10,,
+405-6,,44 JFK St,262.0,footprint,Separate landmark model,research/photo-guide.json,,research/photo-guide.json
+405-8,90 Mount Auburn Street,90 Mt Auburn St | 92 Mt Auburn St,502.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-68,,
+405-9,,45 Dunster St | 82 Mt Auburn St,298.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/162-67,,research/photo-guide.json
+407-1,,1168 Massachusetts Ave | 9 Arrow St,67.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10371,,
+407-2,,1 Arrow St | 1154 Massachusetts Ave | 1156 Massachusetts Ave | 1158 Massachusetts Ave | 1160 Massachusetts Ave | 1166 Massachusetts Ave | 3 Arrow St | 5 Arrow St,213.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-20,,
+407-3,,1218 Massachusetts Ave | 2 Bow St,191.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-14,,
+407-4,,12 Bow St,87.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-21,,research/photo-guide.json
+407-5,,1208 Massachusetts Ave | 1210 Massachusetts Ave | 8 Bow St,172.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-15,,
+407-7,,1206 Massachusetts Ave,41.7,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/133-15,,
+407-8,,1200 Massachusetts Ave | 19 Arrow St | 23 Arrow St,1427.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-43,,
+407-9,,11 Arrow St | 11-A Arrow St | 1170 Massachusetts Ave | 1172 Massachusetts Ave | 1174 Massachusetts Ave,188.4,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/propertydatabase/10371,,
+408-10,,1137 Massachusetts Ave,431.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10406,,
+408-2,,9 Remington St,137.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10402,,
+408-3,The Inn at Harvard,1201 Massachusetts Ave,1632.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/134-1,,
+408-4,,382 Harvard St | 384 Harvard St | 386 Harvard St | 388 Harvard St | 390 Harvard St | 392 Harvard St,422.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/134-4,,
+408-5,Old Cambridge Baptist Church,1151 Massachusetts Ave | 400 Harvard St,1175.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/134-2,,
+408-6,IKEDA CENTER,396 Harvard St,488.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/134-3,,
+408-7,,15 Remington St,172.3,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/134-4,,
+408-8,,11 Remington St | 13 Remington St,204.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/134-5,,
+408-9,Hotel Veritas,1 Remington St,350.6,footprint,Individually matched supplementary exterior,https://www.stashrewards.com/hotel/cambridge/the-hotel-veritas,facade,
+424-1,,30 Holyoke St,330.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/161-5,,research/photo-guide.json
+424-10,,68 Mt Auburn St,284.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/161-3,,
+424-2,,44 Bow St | 57 Mt Auburn St,177.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/160-61,,research/photo-guide.json
+424-3,Lowell House,,5908.4,footprint,Separate campus exterior survey,research/river-houses.csv,,research/river-houses.csv
+424-4,,72 Mt Auburn St,242.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/161-2,,research/photo-guide.json
+424-5,,2 Holyoke Pl,432.4,footprint,Separate landmark model,research/photo-guide.json,,research/photo-guide.json
+424-6,,27 Holyoke Pl,172.6,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/161-3,,
+424-7,Rosovsky Hall,52 Mt Auburn St | 59 Plympton St,564.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/161-94,,
+424-8,74 Mount Auburn Street,74 Mt Auburn St,284.6,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/161-1,,
+424-9,Lowell Masters House,,310.1,footprint,No matched city address point or individual photograph in retained corridor records,,,
+433-12,,1105 Massachusetts Ave,1247.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10641,,
+433-16,,1073 Massachusetts Ave | 1075 Massachusetts Ave | 1077 Massachusetts Ave | 1079 Massachusetts Ave | 1081 Massachusetts Ave,813.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/134-50,,
+433-3,,10 Remington St | 12 Remington St | 14 Remington St,1059.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10470,,
+433-5,,16 Remington St,305.3,address point,Assessor image with unverified building or address match,https://www.cambridgema.gov/propertydatabase/10444,,
+437-1,"Smith Hall, Kirkland House",,4867.3,footprint,Separate campus exterior survey,research/river-houses.csv,,research/river-houses.csv
+437-10,"Gore Hall, Winthrop House",,2243.5,footprint,Separate campus exterior survey,research/river-houses.csv,,research/river-houses.csv
+437-11,Weld Boat House,,1220.3,footprint,No matched city address point or individual photograph in retained corridor records,,,
+437-12,Eliot Kirkland Link,,377.2,footprint,No matched city address point or individual photograph in retained corridor records,,,
+437-13,Eliot House,,3435.5,footprint,Separate campus exterior survey,research/river-houses.csv,,research/river-houses.csv
+437-2,Eliot House Masters Residence,,553.2,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+437-3,"Bryan Hall, Kirkland House",,766.4,footprint,Separate landmark model,research/photo-guide.json,,research/photo-guide.json
+437-5,"Standish Hall, Winthrop House",,1602.0,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+437-7,Blyth House,,129.1,footprint,No matched city address point or individual photograph in retained corridor records,,,
+437-8,101 Plympton Street,101 Plympton St,75.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/161-57,,
+437-9,"Hicks House, Kirkland House",,171.5,footprint,Separate landmark model,research/photo-guide.json,,research/photo-guide.json
+438-1,"Mather Hall, Quincy House",,2233.7,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+438-10,Leverett Masters House,,835.4,footprint,No matched city address point or individual photograph in retained corridor records,,,
+438-2,"McKinlock Hall, Leverett House",,1539.5,footprint,Separate campus exterior survey,research/river-houses.csv,,research/river-houses.csv
+438-3,,30 Plympton St | 40 Bow St | 53 Mt Auburn St,178.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-11,,
+438-4,,45-1/2 Mt Auburn St | 47 Mt Auburn St | 49 Mt Auburn St,449.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-12,,
+438-5,,30 Bow St | 45 Mt Auburn St,297.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-49,,
+438-6,Quincy House Stone Hall,,1199.4,footprint,Separate campus exterior survey,research/river-houses.csv,,research/river-houses.csv
+438-8,"Mather Hall, Quincy House",,146.1,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+439-1,,,485.9,footprint,No matched city address point or individual photograph in retained corridor records,,,
+439-11,,15 Mt Auburn St,159.9,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/propertydatabase/185839,,
+439-12,,11-B Mt Auburn St,86.4,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/133-62,,
+439-13,,1110 Massachusetts Ave,107.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-31,,
+439-14,,1100 Massachusetts Ave,929.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-33,,
+439-15,,11 Mt Auburn St | 11-A Mt Auburn St,149.0,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/133-62,,
+439-16,Oberon,2 Arrow St,1037.6,footprint,Individually matched supplementary exterior,https://www.bostonglobe.com/2023/01/12/arts/moonbox-productions-will-anchor-new-performance-venue-harvard-square/,facade,
+439-2,,1124 Massachusetts Ave,106.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-29,,
+439-3,,1120 Massachusetts Ave,237.2,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/133-30,,
+439-4,,25 Mt Auburn St | 27 Mt Auburn St,731.9,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/assess/PropertyDatabase/133-23,,
+439-5,,29 Mt Auburn St,485.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-61,,
+439-6,,,1277.3,footprint,No matched city address point or individual photograph in retained corridor records,,,
+439-7,,10 Arrow St | 12 Arrow St | 14 Arrow St,804.0,footprint,Individually matched supplementary exterior,https://www.loopnet.com/Listing/10-14-Arrow-St-Cambridge-MA/26097371/,facade,
+439-8,,1130 Massachusetts Ave | 1132 Massachusetts Ave | 1134 Massachusetts Ave,306.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/133-26,,research/photo-guide.json
+457-1,,30 Mt Auburn St | 30-A Mt Auburn St | 30-B Mt Auburn St,125.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10240,,
+457-10,,13 Athens St | 15 Athens St,153.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-8,,
+457-11,,17 Athens St,136.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-9,,
+457-12,,23 Athens St | 25 Athens St,215.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-150,,
+457-13,DeWolfe Street Housing,,815.8,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+457-14,,27 Athens St | 29 Athens St,220.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-151,,
+457-16,,23 Grant St,83.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-149,,
+457-17,,31 Athens St,99.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-125,,
+457-18,,27 Grant St,59.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/193472,,
+457-19,,25 Grant St,107.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-148,,
+457-2,,26 Mt Auburn St | 28 Mt Auburn St,207.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10298,,
+457-20,,21 Grant St | 33 Athens St,127.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-124,,
+457-4,,32 Mt Auburn St | 32-A Mt Auburn St | 32-B Mt Auburn St | 34 Mt Auburn St,354.2,footprint,Assessor image with unverified building or address match,https://www.cambridgema.gov/assess/PropertyDatabase/132-153,,
+457-5,,24 Mt Auburn St | 24-B Mt Auburn St | 7 Athens St,233.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-6,,
+457-6,,30-C Mt Auburn St,75.5,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/propertydatabase/10240,,
+457-7,DeWolfe Street Housing,,805.9,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+457-8,,9 Athens St,98.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-7,,
+457-9,,29 Grant St,67.9,footprint,Individually matched supplementary exterior,https://www.zillow.com/homedetails/29-Grant-St-29-Cambridge-MA-02138/2100016311_zpid/,facade,
+470-1,17 Grant Street,17 Grant St,72.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-33,,
+470-10,4-6 Athens Terrace,4 Athens Ter | 6 Athens Ter,142.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-14,,
+470-11,,14 Athens St,93.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-17,,
+470-12,,16 Athens St,86.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-16,,
+470-14,,23 Banks St,83.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/193425,,
+470-15,,26 Athens St,105.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-116,,
+470-16,1-2 Athens Terrace,1 Athens Ter | 2 Athens Ter,125.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-133,,
+470-17,33-35 Banks Street,33 Banks St | 35 Banks St,163.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-24,,
+470-18,,28 Athens St | 30 Athens St,131.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-118,,
+470-19,3 Athens Terrace,3 Athens Ter,80.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-134,,
+470-2,,20 Athens St | 22 Athens St,114.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-15,,
+470-20,,25 Banks St,79.5,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/propertydatabase/193425,,
+470-21,41-43 Banks Street,41 Banks St | 43 Banks St,133.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-112,,
+470-23,3 Grant Street,3 Grant St,167.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-28,,
+470-24,47 Banks Street,47 Banks St,99.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-113,,
+470-25,11 Grant Street,11 Grant St,157.7,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/06288/11-grant-street,facade,
+470-26,5 Grant Street,5 Grant St,159.6,footprint,Individually matched supplementary exterior,https://www.huhousing.harvard.edu/our-properties/5-grant-street,facade,
+470-27,7 Grant Street,7 Grant St,155.9,footprint,Individually matched supplementary exterior,https://www.huhousing.harvard.edu/our-properties/7-grant-street,facade,
+470-28,37 Banks Street,37 Banks St | 39 Banks St,135.7,footprint,Individually matched supplementary exterior,https://www.huhousing.harvard.edu/our-properties/37-banks-street,facade,
+470-29,9 Grant Street,9 Grant St,158.9,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/06287/9-grant-street,facade,
+470-3,,22 Mt Auburn St,112.3,footprint,Parcel photograph with unverified building match,https://www.cambridgema.gov/propertydatabase/10253,,
+470-4,,18 Mt Auburn St | 20 Mt Auburn St,115.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10256,,
+470-5,,14 Mt Auburn St | 16 Mt Auburn St,120.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-143,,
+470-6,,12 Mt Auburn St | 7 Banks St | 9 Banks St,300.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-21,,
+470-7,,6 Athens St,107.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10253,,
+470-8,,14-R Mt Auburn St | 16-A Mt Auburn St,85.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-145,,
+470-9,,17 Banks St | 19 Banks St,185.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-141,,
+476-1,,28 Banks St | 30 Banks St,163.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10341,,
+476-10,,4-A Mt Auburn St,94.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-131,,
+476-11,,22 Banks St,92.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-66,,
+476-12,,36 Banks St,89.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-64,,
+476-13,,17 Putnam Ave | 17-A Putnam Ave | 19 Putnam Ave,178.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-50,,
+476-17,,21 Putnam Ave | 23 Putnam Ave,175.8,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10270,,
+476-18,,48 Banks St,73.4,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-62,,
+476-19,,54 Banks St | 56 Banks St,127.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-61,,
+476-2,8A Mount Auburn Street,8-A Mt Auburn St,319.2,footprint,Individually matched supplementary exterior,https://www.huhousing.harvard.edu/our-properties/8a-mount-auburn-street,facade,
+476-21,,58 Banks St | 60 Banks St | 62 Banks St | 64 Banks St,163.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-60,,
+476-22,,66 Banks St | 68 Banks St,136.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-59,,
+476-3,4-6 Mount Auburn Street,4 Mt Auburn St | 6 Mt Auburn St,233.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-122,,
+476-4,,38 Banks St | 40 Banks St,126.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-63,,
+476-5,,701 Green St | 703 Green St,138.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-103,,
+476-6,,694 Green St | 698 Green St | 702 Green St,641.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-54,,
+476-7,8-10 Mount Auburn Street,10 Mt Auburn St | 18 Banks St | 8 Mt Auburn St,841.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-97,,
+476-8,,20 Banks St,140.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10295,,
+476-9,,2 Mt Auburn St,562.0,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-138,,
+489-3,,1050 Massachusetts Ave,1005.3,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/121-2,,
+498-1,59 Banks Street,59 Banks St,99.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-79,,
+498-10,2 Grant Street,2 Grant St,57.4,footprint,Individually matched supplementary exterior,https://www.huhousing.harvard.edu/our-properties/2-grant-street,facade,
+498-12,,65 Banks St | 67 Banks St,122.2,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-80,,
+498-13,4 Grant Street,4 Grant St,120.6,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-78,,
+498-14,Cowperthwaite Garage,69 Banks St,158.0,footprint,Individually matched supplementary exterior,https://graduatecommons.huhousing.harvard.edu/our-properties/69-banks-street,facade,
+498-15,5 Cowperthwaite,5 Cowperthwaite St,1670.2,footprint,Individually matched supplementary exterior,https://harvardplanning.emuseum.com/sites/06277/5-cowperthwaite-street,facade,
+498-2,Leverett Tower F,,430.6,footprint,No matched city address point or individual photograph in retained corridor records,,,
+498-3,Leverett Library Building,,318.3,footprint,No matched city address point or individual photograph in retained corridor records,,,
+498-4,16 Grant Street,16 Grant St,139.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-73,,
+498-5,12-12.5 Grant Street,12 Grant St | 12-1/2 Grant St,114.5,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-74,,
+498-6,Leverett Tower G,,427.3,footprint,No matched city address point or individual photograph in retained corridor records,,,
+498-7,8 Grant Street,8 Grant St,81.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-75,,
+498-8,,6 Grant St | 6-1/2 Grant St,91.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/132-76,,
+513-1,Dunster House,,3620.3,footprint,Separate campus exterior survey,research/river-houses.csv,,research/river-houses.csv
+513-2,Dunster House,,251.4,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+513-3,Mather House,,3640.1,footprint,Separate campus exterior survey,research/river-houses.csv,,research/river-houses.csv
+513-4,Mather House,,302.0,footprint,River House complex reference,research/river-houses.csv,,research/river-houses.csv
+532-1,Corporal Burns Shelter,26 Surrey St,121.7,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10195,,
+532-10,,92 Banks St,122.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10230,,
+532-14,,96 Banks St,117.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/10226,,
+532-18,,100 Banks St,381.3,address point,Individually matched assessor exterior,https://www.cambridgema.gov/propertydatabase/202040,,
+532-19,,112 Banks St,75.3,address point,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/131-66,,
+532-24,118 Banks Street and 23-25 Flagg Street,25 Flagg St,144.1,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/131-67,,
+560-4,,26 Flagg St | 28 Flagg St,135.9,footprint,Individually matched assessor exterior,https://www.cambridgema.gov/assess/PropertyDatabase/130-85,,
+999-3377,,,29.5,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-3378,,,112.0,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-3379,,,122.7,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-3466,17 Grant Street Garage,,86.2,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-3483,,,129.4,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-3485,,,62.2,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-459,,,32.7,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-4978,,,21.1,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-559,,,34.1,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-589,,,21.1,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-610,,,36.3,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-755,,,47.0,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-848,15 Ware Street Garage,,40.6,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-862,18 Prescott Street Garage,,39.6,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-949,,,32.8,footprint,No matched city address point or individual photograph in retained corridor records,,,
+999-969,,,25.5,footprint,No matched city address point or individual photograph in retained corridor records,,,

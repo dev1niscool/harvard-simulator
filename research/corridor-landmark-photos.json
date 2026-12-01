@@ -1,0 +1,181 @@
+[
+  {
+    "id": "harvard-art-museums",
+    "name": "Harvard Art Museums",
+    "photo": "assets/references/corridor-landmarks/fogg0.webp",
+    "caption": "Pedimented windows, lanterns and Quincy Street entry stair.",
+    "source": "https://commons.wikimedia.org/wiki/File:Fogg_Museum_building_of_the_Harvard_Art_Museums_from_Quincy_Street%2C_Harvard_University%2C_Cambridge%2C_Massachusetts.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Fogg_Museum_building_of_the_Harvard_Art_Museums_from_Quincy_Street%2C_Harvard_University%2C_Cambridge%2C_Massachusetts.jpg",
+    "credit": "Z3lvs · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "materials": [
+      "assets/corridor-landmarks/fogg-hedge.webp",
+      "assets/corridor-landmarks/fogg-bay.webp"
+    ]
+  },
+  {
+    "id": "harvard-art-museums",
+    "name": "Harvard Art Museums",
+    "photo": "assets/references/corridor-landmarks/fogg1.webp",
+    "caption": "The carved cartouche and Fogg Museum of Art inscription above the original double doors.",
+    "source": "https://commons.wikimedia.org/wiki/File:Fogg_Museum_entrance_with_carved_cartouche_and_inscription%2C_Harvard_University%2C_Cambridge%2C_Massachusetts.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/06/Fogg_Museum_entrance_with_carved_cartouche_and_inscription%2C_Harvard_University%2C_Cambridge%2C_Massachusetts.jpg",
+    "credit": "Z3lvs · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "materials": [
+      "assets/corridor-landmarks/fogg-door.webp"
+    ]
+  },
+  {
+    "id": "harvard-art-museums",
+    "name": "Harvard Art Museums",
+    "photo": "assets/references/corridor-landmarks/fogg4.webp",
+    "caption": "The full historic Quincy Street elevation.",
+    "source": "https://commons.wikimedia.org/wiki/File:Fogg_Art_Museum_-_Harvard_Art_Museums_%2854941056523%29.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/Fogg_Art_Museum_-_Harvard_Art_Museums_%2854941056523%29.jpg",
+    "credit": "ajay_suresh · CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "materials": [
+      "assets/corridor-landmarks/fogg-west.webp",
+      "assets/corridor-landmarks/fogg-parapet.webp"
+    ]
+  },
+  {
+    "id": "harvard-art-museums",
+    "name": "Harvard Art Museums",
+    "photo": "assets/references/corridor-landmarks/fogg5.webp",
+    "caption": "Oblique view of the original brick wing.",
+    "source": "https://commons.wikimedia.org/wiki/File:Fogg_Art_Museum%2C_Harvard_University.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Fogg_Art_Museum%2C_Harvard_University.jpg",
+    "credit": "Daderot · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "materials": []
+  },
+  {
+    "id": "harvard-art-museums",
+    "name": "Harvard Art Museums",
+    "photo": "assets/references/corridor-landmarks/136-2-4.webp",
+    "caption": "City of Cambridge 2022 view of the suspended Prescott Street cedar volume, banner and shaded glazing.",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/136-2",
+    "original": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0145/IMG_0005_145089.JPG",
+    "credit": "City of Cambridge, Assessing Department, November 18, 2022",
+    "license": "",
+    "materials": [
+      "assets/corridor-landmarks/fogg-banner.webp",
+      "assets/corridor-landmarks/fogg-ground.webp"
+    ]
+  },
+  {
+    "id": "harvard-art-museums",
+    "name": "Harvard Art Museums",
+    "photo": "assets/references/corridor-landmarks/189124-full.webp",
+    "caption": "Renzo Piano’s cedar-clad addition and glazed roof seen from Prescott Street.",
+    "source": "https://harvardplanning.emuseum.com/sites/455/32-quincy-street/",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/189124/full",
+    "credit": "Harvard University Planning and Design",
+    "license": "",
+    "materials": [
+      "assets/corridor-landmarks/fogg-roof.webp",
+      "assets/corridor-landmarks/fogg-cedar.webp"
+    ]
+  },
+  {
+    "id": "gund-hall",
+    "name": "Gund Hall",
+    "photo": "assets/references/corridor-landmarks/gund0.webp",
+    "caption": "The two glazed office ribbons and the Quincy Street colonnade.",
+    "source": "https://commons.wikimedia.org/wiki/File:Gund_Hall%2C_Harvard_University_-_front_view.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Gund_Hall%2C_Harvard_University_-_front_view.jpg",
+    "credit": "Daderot · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "materials": [
+      "assets/corridor-landmarks/gund-upper.webp",
+      "assets/corridor-landmarks/gund-concrete.webp"
+    ]
+  },
+  {
+    "id": "gund-hall",
+    "name": "Gund Hall",
+    "photo": "assets/references/corridor-landmarks/gund1.webp",
+    "caption": "The south face steps down beside the city’s Cambridge Street sidewalk.",
+    "source": "https://commons.wikimedia.org/wiki/File:Gund_Hall%2C_Harvard_University_-_side_view.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Gund_Hall%2C_Harvard_University_-_side_view.jpg",
+    "credit": "Daderot · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "materials": []
+  },
+  {
+    "id": "gund-hall",
+    "name": "Gund Hall",
+    "photo": "assets/references/corridor-landmarks/gund2.webp",
+    "caption": "Studio clerestories and the repeated tubular beams above the roof.",
+    "source": "https://commons.wikimedia.org/wiki/File:Gund_Hall_detail_-_Harvard_University.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/47/Gund_Hall_detail_-_Harvard_University.jpg",
+    "credit": "Daderot · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "materials": []
+  },
+  {
+    "id": "gund-hall",
+    "name": "Gund Hall",
+    "photo": "assets/references/corridor-landmarks/gund6.webp",
+    "caption": "Glazed east studio elevation and corner of the covered entrance court.",
+    "source": "https://commons.wikimedia.org/wiki/File:Gund_Hall_-_Graduate_School_Of_Design_-_Harvard_University_-_Cambridge%2C_MA_-_DSC02725.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Gund_Hall_-_Graduate_School_Of_Design_-_Harvard_University_-_Cambridge%2C_MA_-_DSC02725.jpg",
+    "credit": "Daderot · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "materials": [
+      "assets/corridor-landmarks/gund-grid.webp",
+      "assets/corridor-landmarks/gund-door.webp",
+      "assets/corridor-landmarks/gund-roof.webp"
+    ]
+  },
+  {
+    "id": "gund-hall",
+    "name": "Gund Hall",
+    "photo": "assets/references/corridor-landmarks/145680-full.webp",
+    "caption": "The Quincy and Cambridge Street corner, under the deep overhang.",
+    "source": "https://harvardplanning.emuseum.com/sites/378/gund-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/145680/full",
+    "credit": "Harvard University Planning and Design",
+    "license": "",
+    "materials": []
+  },
+  {
+    "id": "gund-hall",
+    "name": "Gund Hall",
+    "photo": "assets/references/corridor-landmarks/145681-full.webp",
+    "caption": "Round columns and the recessed entrance from the opposite side of Quincy Street.",
+    "source": "https://harvardplanning.emuseum.com/sites/378/gund-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/145681/full",
+    "credit": "Harvard University Planning and Design",
+    "license": "",
+    "materials": []
+  },
+  {
+    "id": "barker-center",
+    "name": "Barker Center",
+    "photo": "assets/references/barker-malkin/barker-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/895/barker-center",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182898/full",
+    "caption": "Barker’s Harvard Street frontage has two gabled end wings, rows of dormers, and a circular columned pavilion in front of the old Harvard Union.",
+    "credit": "Harvard University Planning and Design",
+    "surveyIds": [
+      "333-7"
+    ],
+    "adaptation": "Rectified window and facade samples with hand-modeled exterior detail."
+  },
+  {
+    "id": "malkin-athletic-center",
+    "name": "Malkin Athletic Center",
+    "photo": "assets/references/barker-malkin/malkin-assessor.webp",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/162-61",
+    "original": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/66/18.jpg",
+    "caption": "The 2018 Holyoke Street corner view shows five central doors beneath arched lights, two upper rows of divided windows, banded corner masonry and a dentiled cornice.",
+    "credit": "City of Cambridge, Assessing Department, September 20, 2018",
+    "surveyIds": [
+      "405-20"
+    ],
+    "adaptation": "Rectified window and facade samples with hand-modeled exterior detail."
+  }
+]

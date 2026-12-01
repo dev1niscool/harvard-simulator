@@ -1,0 +1,326 @@
+[
+  {
+    "id": "apley-court",
+    "name": "Apley Court",
+    "photo": "assets/references/first-year/harvard-planning/apley-court-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/916/apley-court",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/237375/full",
+    "caption": "The Holyoke Street front rises above the neighboring low building. Pale quoins outline its projecting brick corner.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "apley-court",
+    "name": "Apley Court",
+    "photo": "assets/references/first-year/harvard-planning/apley-court-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/916/apley-court",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182903/full",
+    "caption": "The stone base frames the arched ground-floor windows and central entrance.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "apley-court",
+    "name": "Apley Court",
+    "photo": "assets/references/first-year/harvard-planning/apley-court-3.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/916/apley-court",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182904/full",
+    "caption": "An oblique street view shows the inset middle bays and the depth of the entrance surround.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "canaday-hall",
+    "name": "Canaday Hall",
+    "photo": "assets/references/first-year/harvard-planning/canaday-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/924/canaday-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182918/full",
+    "caption": "A flat-topped brick range faces the grass across a planted courtyard.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "canaday-hall",
+    "name": "Canaday Hall",
+    "photo": "assets/references/first-year/harvard-planning/canaday-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/924/canaday-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182914/full",
+    "caption": "Deep-set vertical windows repeat down the corner block beside the path.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "canaday-hall",
+    "name": "Canaday Hall",
+    "photo": "assets/references/first-year/harvard-planning/canaday-hall-3.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/924/canaday-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182917/full",
+    "caption": "The entrance path passes a nearly blank end wall and a recessed lower door.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "grays-hall",
+    "name": "Grays Hall",
+    "photo": "assets/references/first-year/harvard-planning/grays-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/925/grays-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182919/full",
+    "caption": "A long red-brick elevation with a central raised roof section faces the lawn.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "grays-hall",
+    "name": "Grays Hall",
+    "photo": "assets/references/first-year/harvard-planning/grays-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/925/grays-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182920/full",
+    "caption": "The corner view shows horizontal stone bands, an arched dark door, and the dormered mansard.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "greenough-hall",
+    "name": "Greenough Hall",
+    "photo": "assets/references/first-year/harvard-planning/greenough-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/935/greenough-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182932/full",
+    "caption": "Shallow projecting bays step along Prescott Street beneath a flat parapet.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "greenough-hall",
+    "name": "Greenough Hall",
+    "photo": "assets/references/first-year/harvard-planning/greenough-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/935/greenough-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182933/full",
+    "caption": "A street-level view shows paired dark sashes and arched entrance surrounds between the bays.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "hollis-hall",
+    "name": "Hollis Hall",
+    "photo": "assets/references/first-year/harvard-planning/hollis-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/926/hollis-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182922/full",
+    "caption": "White door surrounds and white window frames punctuate the brick elevation behind the trees.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "hollis-hall",
+    "name": "Hollis Hall",
+    "photo": "assets/references/first-year/harvard-planning/hollis-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/926/hollis-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182921/full",
+    "caption": "The end of the building reveals the chimneys, upper cornice, and pediment facing the Yard.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "holworthy-hall",
+    "name": "Holworthy Hall",
+    "photo": "assets/references/first-year/harvard-planning/holworthy-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/927/holworthy-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182923/full",
+    "caption": "Four tiers of regularly spaced sash windows and three entries face the lawn.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "holworthy-hall",
+    "name": "Holworthy Hall",
+    "photo": "assets/references/first-year/harvard-planning/holworthy-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/927/holworthy-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182924/full",
+    "caption": "The long, low roof and tall brick chimneys run above the warmer red end wall.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "hurlbut-hall",
+    "name": "Hurlbut Hall",
+    "photo": "assets/references/first-year/harvard-planning/hurlbut-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/937/hurlbut-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182935/full",
+    "caption": "A pale columned entrance stands beside projecting brick bays with wide, grouped sashes.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "hurlbut-hall",
+    "name": "Hurlbut Hall",
+    "photo": "assets/references/first-year/harvard-planning/hurlbut-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/937/hurlbut-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182934/full",
+    "caption": "An oblique street view shows the stepped wall, flat roofline, and repeating broad windows.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "lionel-hall",
+    "name": "Lionel Hall",
+    "photo": "assets/references/first-year/harvard-planning/lionel-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/946/lionel-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182944/full",
+    "caption": "The low brick elevation has a steep slate roof with small dormers facing a green court.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "lionel-hall",
+    "name": "Lionel Hall",
+    "photo": "assets/references/first-year/harvard-planning/lionel-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/946/lionel-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182945/full",
+    "caption": "Two white-trimmed entrances interrupt the two brick stories beneath the dormered roof.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "massachusetts-hall",
+    "name": "Massachusetts Hall",
+    "photo": "assets/references/first-year/harvard-planning/massachusetts-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/951/massachusetts-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182948/full",
+    "caption": "The tall brick gable end rises between two square chimneys.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "massachusetts-hall",
+    "name": "Massachusetts Hall",
+    "photo": "assets/references/first-year/harvard-planning/massachusetts-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/951/massachusetts-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182949/full",
+    "caption": "The long side has two white door surrounds, rows of sash windows and a closely spaced rank of dormers.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "matthews-hall",
+    "name": "Matthews Hall",
+    "photo": "assets/references/first-year/harvard-planning/matthews-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/952/matthews-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182950/full",
+    "caption": "Tall gables, pointed entry porches and horizontal masonry bands face the Yard.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "matthews-hall",
+    "name": "Matthews Hall",
+    "photo": "assets/references/first-year/harvard-planning/matthews-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/952/matthews-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182951/full",
+    "caption": "The front view shows paired tall gables above the central bays between the long mansard wings.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "mower-hall",
+    "name": "Mower Hall",
+    "photo": "assets/references/first-year/harvard-planning/mower-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/953/mower-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182953/full",
+    "caption": "Small dormers rise above the low courtyard facade and its white entrance surround.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "mower-hall",
+    "name": "Mower Hall",
+    "photo": "assets/references/first-year/harvard-planning/mower-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/953/mower-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182952/full",
+    "caption": "A long canopy of trees frames the two rows of windows beneath the slate roof.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "pennypacker-hall",
+    "name": "Pennypacker Hall",
+    "photo": "assets/references/first-year/harvard-planning/pennypacker-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/959/pennypacker-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182969/full",
+    "caption": "The entrance columns and a stack of iron-railed balconies mark the middle of the street facade.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "pennypacker-hall",
+    "name": "Pennypacker Hall",
+    "photo": "assets/references/first-year/harvard-planning/pennypacker-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/959/pennypacker-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182968/full",
+    "caption": "An oblique corner view shows paired sashes and the projecting cornice around the brick block.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "stoughton-hall",
+    "name": "Stoughton Hall",
+    "photo": "assets/references/first-year/harvard-planning/stoughton-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/954/stoughton-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182955/full",
+    "caption": "The narrow end reveals the two large chimneys and the plain red-brick side wall.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "stoughton-hall",
+    "name": "Stoughton Hall",
+    "photo": "assets/references/first-year/harvard-planning/stoughton-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/954/stoughton-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182954/full",
+    "caption": "White surrounds mark the entrances beneath the central triangular pediment.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "straus-hall",
+    "name": "Straus Hall",
+    "photo": "assets/references/first-year/harvard-planning/straus-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/249/straus-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/144173/full",
+    "caption": "Slate dormers, high chimneys and a projecting end gable overlook the courtyard.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "straus-hall",
+    "name": "Straus Hall",
+    "photo": "assets/references/first-year/harvard-planning/straus-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/249/straus-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/144274/full",
+    "caption": "A longer street view shows the breadth of the dormered roof and its end wings.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "thayer-hall",
+    "name": "Thayer Hall",
+    "photo": "assets/references/first-year/harvard-planning/thayer-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/955/thayer-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182956/full",
+    "caption": "The center block rises one story above the wings, with pale window heads and a heavy dark cornice.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "thayer-hall",
+    "name": "Thayer Hall",
+    "photo": "assets/references/first-year/harvard-planning/thayer-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/955/thayer-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182957/full",
+    "caption": "Snow makes the stepped roofline, chimneys and deep cornice clear on the oblique view.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "weld-hall",
+    "name": "Weld Hall",
+    "photo": "assets/references/first-year/harvard-planning/weld-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/956/weld-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/237374/full",
+    "caption": "Curved brick gables rise above the corners and a broad rooftop pavilion.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "weld-hall",
+    "name": "Weld Hall",
+    "photo": "assets/references/first-year/harvard-planning/weld-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/956/weld-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182958/full",
+    "caption": "The paired arches in the center entrance face the lawn across a tree-lined path.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "weld-hall",
+    "name": "Weld Hall",
+    "photo": "assets/references/first-year/harvard-planning/weld-hall-3.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/956/weld-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182959/full",
+    "caption": "The oblique snowy view shows projecting gabled bays, bands of trim and the dark roof structure.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  },
+  {
+    "id": "wigglesworth-hall",
+    "name": "Wigglesworth Hall",
+    "photo": "assets/references/first-year/harvard-planning/wigglesworth-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/957/wigglesworth-hall",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182961/full",
+    "caption": "A low row of brick bays, white-trimmed entrances and roof dormers faces the path.",
+    "credit": "Harvard University Planning and Design, Facilities History"
+  }
+]

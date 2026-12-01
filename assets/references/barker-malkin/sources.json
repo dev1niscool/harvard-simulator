@@ -1,0 +1,28 @@
+[
+  {
+    "id": "barker-center",
+    "name": "Barker Center",
+    "photo": "assets/references/barker-malkin/barker-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/895/barker-center",
+    "original": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182898/full",
+    "caption": "Barker\u2019s Harvard Street frontage has two gabled end wings, rows of dormers, and a circular columned pavilion in front of the old Harvard Union.",
+    "credit": "Harvard University Planning and Design",
+    "surveyIds": [
+      "333-7"
+    ],
+    "adaptation": "Rectified window and facade samples with hand-modeled exterior detail."
+  },
+  {
+    "id": "malkin-athletic-center",
+    "name": "Malkin Athletic Center",
+    "photo": "assets/references/barker-malkin/malkin-assessor.webp",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/162-61",
+    "original": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/66/18.jpg",
+    "caption": "The 2018 Holyoke Street corner view shows five central doors beneath arched lights, two upper rows of divided windows, banded corner masonry and a dentiled cornice.",
+    "credit": "City of Cambridge, Assessing Department, September 20, 2018",
+    "surveyIds": [
+      "405-20"
+    ],
+    "adaptation": "Rectified window and facade samples with hand-modeled exterior detail."
+  }
+]

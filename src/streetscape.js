@@ -55,49 +55,6 @@ function streetSigns(T, group, material) {
   group.add(poles,panel(T,material,pos,uv,indices));
 }
 
-function lampoon(T,group,photo) {
-  // The rounded west end is visible in both the footprint and street images.
-  const x=-29.11, z=-69.59, front=-2.74, radius=2.77;
-  const brick=new T.MeshLambertMaterial({color:0x9c5435});
-  const stone=new T.MeshLambertMaterial({color:0xc3ac85});
-  const tile=new T.MeshLambertMaterial({color:0x944c2c});
-  const copper=new T.MeshLambertMaterial({color:0x537a68});
-  function solid(geometry,material,y) {
-    const mesh=new T.Mesh(geometry,material);
-    mesh.position.set(x,y,z);
-    mesh.castShadow=true;
-    mesh.receiveShadow=true;
-    group.add(mesh);
-  }
-  solid(new T.CylinderGeometry(radius,radius,7.6,32),brick,5.25);
-  for (let i=0;i<7;i++) {
-    const stepRadius=radius+.92-i*.13;
-    const step=new T.Mesh(new T.CylinderGeometry(stepRadius,stepRadius,.21,32),stone);
-    step.position.set(x,(i+.5)*.21,z); group.add(step);
-  }
-  solid(new T.CylinderGeometry(radius+.11,radius+.11,.14,32),stone,8.98);
-  const pos=[],uv=[],idx=[];
-  for(let i=0;i<=24;i++) {
-    const u=i/24, a=front+(.5-u)*2.72, r=radius+.035;
-    const px=x+r*Math.cos(a), pz=z+r*Math.sin(a);
-    pos.push(px,1.42,pz,px,9.01,pz);
-    uv.push(u,0,u,1);
-    if(i) {const j=2*i; idx.push(j-2,j-1,j,j,j-1,j+1);}
-  }
-  group.add(panel(T,photo,pos,uv,idx));
-  // The 2025 historical submission shows terracotta tiles and a metal finial.
-  const profile=[[0,3.24],[.22,3.27],[.65,3.12],[1.13,2.89],[1.59,2.53],
-    [1.97,2.05],[2.3,1.55],[2.53,.94],[2.62,.6]];
-  solid(new T.LatheGeometry(profile.map(([y,r])=>new T.Vector2(r,y)),36),tile,9);
-  for(let i=1;i<profile.length-1;i++) {
-    const [y,r]=profile[i];const band=new T.Mesh(new T.TorusGeometry(r,.038,5,36),stone);
-    band.rotation.x=Math.PI/2; band.position.set(x,9+y,z); group.add(band);
-  }
-  solid(new T.CylinderGeometry(.43,.63,.28,16),copper,11.73);
-  solid(new T.OctahedronGeometry(.63),copper,12.3);
-  solid(new T.CylinderGeometry(.035,.07,1.15,8),copper,13.02);
-}
-
 async function addPaint(T,group) {
   const response=await fetch(asset('markings.bin'));
   if (!response.ok) return;
@@ -138,7 +95,6 @@ export async function addStreetscape(T, scene, world) {
     group.add(mesh);
   }
   streetSigns(T,group,material('signs',T.FrontSide));
-  lampoon(T,group,material('lampoon'));
   await addPaint(T,group);
   return group;
 }
