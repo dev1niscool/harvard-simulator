@@ -16,6 +16,10 @@ import {createCampusCollision,EYE_HEIGHT} from './collision.js';
 import {addBuildings} from './buildings.js';
 import {addRiverEastFronts} from './river-east-fronts.js';
 import {addRiverWestFronts} from './river-west-fronts.js';
+import {addYardPerimeter} from './yard-perimeter.js';
+import {addLamontBronze} from './lamont-bronze.js';
+import {addSmithInscriptions} from './smith-inscriptions.js';
+import {addHouseWestRefinements} from './house-west-refinements.js';
 import {addHouseUpgrades} from './house-upgrades.js';
 import {addCorridorLandmarks} from './corridor-landmarks.js';
 import {addClubhouses} from './club-streets.js';
@@ -89,12 +93,15 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     await new Promise(requestAnimationFrame);
     await addEnvironment(THREE,scene,world,compact);
     addPusey(THREE,scene);
+    addYardPerimeter(THREE,scene);
     const landscape=new Set(scene.children);
     onProgress('Placing buildings and landmarks…',57);
     await new Promise(requestAnimationFrame);
     await Promise.all([addBuildings(THREE,scene,world),addStreetscape(THREE,scene,world)]);
-    await Promise.all([addRoofCaps(THREE,scene),addHouseUpgrades(THREE,scene,world),addYardMonuments(THREE,scene,world),addClubhouses(THREE,scene,world),addSquareLandmarks(THREE,scene,world),addCorridorLandmarks(THREE,scene,world)]);
+    await Promise.all([addLamontBronze(THREE,scene),addRoofCaps(THREE,scene),addHouseUpgrades(THREE,scene,world),addYardMonuments(THREE,scene,world),addClubhouses(THREE,scene,world),addSquareLandmarks(THREE,scene,world),addCorridorLandmarks(THREE,scene,world)]);
+    addSmithInscriptions(THREE,scene,world);
     addRiverWestFronts(THREE,scene);
+    addHouseWestRefinements(THREE,scene,world);
     addRiverEastFronts(THREE,scene,world);
     addRoofEquipment(THREE,scene,world);
     for(const object of scene.children)if(!landscape.has(object))object.userData.webAnchor=true;
@@ -323,8 +330,11 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       for(const avatar of peers.values())if(avatar.interpolate(t))dirty=true;
       if(dirty||!lastDraw||moved){
         scene.userData.updateCanopy?.(x,camera.position.y,z,!!scene.userData.dusk,quality.compactCrowns);
+        scene.userData.updateHouseDetail?.(x,camera.position.y,z,compact);
         scene.userData.updateWindowDetail?.(x,camera.position.y,z);lamps.update(x,camera.position.y,z,view.clientHeight);
-        const renderCamera=player.getCamera(mode,t);visibleFurniture(renderCamera,quality.compactCrowns);
+        const renderCamera=player.getCamera(mode,t);
+        scene.userData.updateYardDetail?.(renderCamera,renderer.domElement.height);
+        visibleFurniture(renderCamera,quality.compactCrowns);
         timing.begin();renderer.render(scene,renderCamera);timing.end(t);
         lastDraw={x,y:camera.position.y,z,yaw,pitch};dirty=false;
       }

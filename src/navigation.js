@@ -1,3 +1,5 @@
+import {memorialWestPorchOpen} from './memorial-west-porch.js';
+import {isBlythPorchOpen} from './blyth-porch.js';
 import {passageOpen} from './passages.js';
 import {gundArcadeOpen,gundPostFootprints} from './gund-arcade.js';
 import {carpenterRampBuilding,carpenterRampHeight} from './carpenter-ramp.js';
@@ -15,6 +17,8 @@ export function inside(x,z,ring) {
 }
 
 function inPassage(x,z,building) {
+  if(building.id==='318-13')return memorialWestPorchOpen(x,z);
+  if(building.id==='437-7')return isBlythPorchOpen(x,z);
   if(building.id==='299-6')return gundArcadeOpen(x,z);
   if(building.id==='333-2'||carpenterRampBuilding(building.id))return carpenterRampHeight(x,z)!==null;
   return passageOpen(x,z,building.id);
@@ -33,7 +37,7 @@ export function makeNavigator(world) {
       }
     }
   }
-  world.buildings.filter(b=>b.height>1.7&&!/Pusey Library/i.test(b.name)).forEach(b=>index(b,'building'));
+  world.buildings.filter(b=>b.height>1.7&&b.id!=='438-8'&&b.id!=='999-559'&&!/Pusey Library/i.test(b.name)).forEach(b=>index(b,'building'));
   if(world.buildings.some(b=>b.id==='299-6'))gundPostFootprints.forEach(post=>index(post,'building'));
   world.water.forEach(ring=>index({ring},'water'));
   world.surfaces.filter(s=>/bridge/i.test(s.type)).forEach(s=>index(s,'bridge'));

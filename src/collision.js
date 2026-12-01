@@ -1,3 +1,4 @@
+import {inventoryTreeBase} from './pusey-court.js';
 import {presentTree,treeSize,trunkPoint} from './canopy.js';
 // A 1.94 m high player sweeps against the actual rendered triangles. On foot
 // the shoulders have 3.5 cm of give when brushing a jamb or a bench corner.
@@ -43,7 +44,7 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
   const registeredSolids=new Set();
   function registerMesh(obj,webAnchor){
     if(obj.userData.playerSolid)registeredSolids.add(obj);
-    if(!obj.isInstancedMesh){register(obj.geometry,obj.matrixWorld,webAnchor);return}
+    if(!obj.isInstancedMesh){register(obj.userData.collisionGeometry??obj.geometry,obj.matrixWorld,webAnchor);return}
     for(let i=0;i<obj.count;i++){
       obj.getMatrixAt(i,instance);matrix.multiplyMatrices(obj.matrixWorld,instance);
       register(obj.geometry,matrix,webAnchor);
@@ -70,7 +71,7 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
       if(!presentTree(data))continue;
       const tree=treeSize(data,i),[x,z]=trunkPoint(point,data);
       const trunkRadius=tree.trunkRadius,height=Math.max(1.3,Math.min(7.2,tree.height*.43));
-      matrix.makeScale(trunkRadius,height,trunkRadius);matrix.setPosition(x,height*.5,z);register(trunk,matrix,false);
+      matrix.makeScale(trunkRadius,height,trunkRadius);matrix.setPosition(x,inventoryTreeBase(data)+height*.5,z);register(trunk,matrix,false);
     }
   }
   // A gate, low wall or ramp may have a simpler invisible physical mesh.

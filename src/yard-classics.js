@@ -62,7 +62,7 @@ function balustrade(B,f,h,span,v,{box,round},height=.72) {
 }
 
 function harvardHall(B,H){
-  const {box,round,panel}=H
+  const {box,round}=H
   const south=[
     [frame(-111.20,-422.04,-.236,.972),11.04,7.23,false],
     [frame(-100.60,-419.72,-.236,.972),10.65,11.96,true],
@@ -71,21 +71,9 @@ function harvardHall(B,H){
   const long=frame(-96.58,-436.50,.236,-.972)
   const endW=frame(-114.25,-433.9,-.972,-.235),endE=frame(-82.1,-426.3,.972,.235)
   for(const [f,len,h,central] of [...south,[long,33.3,11.96,false],[endW,12.8,11.96,false],[endE,12.8,11.96,false]]){
-    f.windowOwner='318-14'
     const longBack=f===long, end=f===endW||f===endE
-    const count=longBack?9:central||end?3:4
-    box(B,f,0,0,.07,len,1.32,.15,0xb4ab96,'stone')
-    for(let i=0;i<count;i++){
-      const u=(i+.5-count/2)*len/count
-      if(central&&i===1){
-        arched(B,f,u,1.26,.12,2.02,3.83,'university-door',granite,.22)
-        for(let s=0;s<6;s++)box(B,f,u,0,.27+(5-s)*.30,3.4,(s+1)*.21,.35,granite)
-      }else{
-        arched(B,f,u,2.12,.12,1.32,3.60,'harvard-sash',cream,.09)
-        panel(B,f,u,.23,.16,1.18,.77,'university-sash')
-      }
-      if(h>9 && !end)arched(B,f,u,7.40,.12,1.45,2.88,'harvard-sash',cream,.09)
-    }
+    // The basement lights and masonry between them belong to the cut survey wall.
+    if(central)for(let s=0;s<6;s++)box(B,f,0,0,.27+(5-s)*.30,3.4,(s+1)*.21,.35,granite)
     for(const [y,d,t] of [[1.43,.32,.18],[h-.30,.38,.14],[h-.12,.56,.22]])box(B,f,0,y,.09,len+.15,t,d,cream)
     if(!central&&!longBack&&!end)balustrade(B,f,h+.08,len,.04,H)
     if(end) {
@@ -95,11 +83,20 @@ function harvardHall(B,H){
   }
   const g=frame(-98.02,-430.28,.236,-.972)
   // A white octagonal drum sits in the middle of the intersection of four roofs.
-  for(const [y,lo,hi,h,c] of [[14.27,2.18,1.98,.48,cream],[14.72,1.99,1.94,2.27,white],[16.98,2.0,2.16,.19,granite],[17.16,2.16,1.83,.29,white],[17.42,1.73,1.69,3.54,white],[20.91,1.91,1.97,.32,cream],[21.21,1.97,1.63,.48,0x9b9e95],[21.68,1.64,1.03,.62,0xa8aaa1],[22.29,1.04,.45,.40,0xadb1a9],[22.67,.44,.08,.19,0x92968c],[22.86,.055,.04,.55,0x665f4f]])round(B,g,0,y,0,lo,hi,h,c,8)
+  for(const [y,lo,hi,h,c] of [[14.27,2.18,1.98,.48,cream],[14.72,1.99,1.94,2.27,white],[16.98,2.0,2.16,.19,granite],[17.16,2.16,1.83,.29,white],[20.91,1.91,1.97,.32,cream],[21.21,1.97,1.63,.48,0x9b9e95],[21.68,1.64,1.03,.62,0xa8aaa1],[22.29,1.04,.45,.40,0xadb1a9],[22.67,.44,.08,.19,0x92968c],[22.86,.055,.04,.55,0x665f4f]])round(B,g,0,y,0,lo,hi,h,c,8)
   for(let i=0;i<8;i++){
     const theta=i*Math.PI/4+.22,nx=Math.cos(theta),nz=Math.sin(theta)
     const f=frame(g.x+nx*1.587,g.z+nz*1.587,nx,nz)
-    arched(B,f,0,17.86,.12,.97,2.40,'university-sash',white,.13)
+    // A visitor can see sky through opposite arches of the open timber lantern.
+    const half=.665,r=.455,spring=20.15,ceiling=20.94
+    for(const side of [-1,1])box(B,f,side*(half+r)/2,17.43,-.04,half-r,3.50,.29,white)
+    for(let j=1;j<=12;j++){
+      const points=arcPoints(0,spring,r,.51,(j-1)*Math.PI/12,j*Math.PI/12,1)
+      const [[a,y],[b,yy]]=points
+      for(const v of [.10,-.19])B.quad('solid',white,f.p(a,y,v),f.p(b,yy,v),f.p(b,ceiling,v),f.p(a,ceiling,v))
+      B.quad('solid',cream,f.p(a,y,.10),f.p(b,yy,.10),f.p(b,yy,-.19),f.p(a,y,-.19))
+    }
+    box(B,f,0,17.43,-.02,half*2,.18,.33,cream)
     const o=frame(g.x+nx*1.79,g.z+nz*1.79,nx,nz)
     for(let j=1;j<=14;j++){const corners=arcPoints(0,15.84,.24,.24,(j-1)*Math.PI/7,j*Math.PI/7,1);B.tri('solid',iron,o.p(0,15.84,.067),...corners.map(p=>o.p(...p,.069)))}
   }
@@ -109,18 +106,7 @@ function boylston(B,H){
   const {box,panel,roofFace}=H
   const faces=[[-34.24,-272.47,.230,-.973,10.8,2],[-22.56,-270.36,.230,-.973,12.9,3],[-11.16,-267.0,.230,-.973,10.8,2],[-27.48,-249.36,-.230,.973,34.5,7],[-41.89,-263.52,-.973,-.229,20.9,4],[-8.28,-255.56,.973,.229,20.9,4]]
   for(const [x,z,nx,nz,length,count] of faces){
-    const f=frame(x,z,nx,nz);f.windowOwner='318-29'
-    for(let s=0;s<count;s++){
-      const u=(s+.5-count/2)*length/count,door=count===3&&s===1
-      for(const [y,h] of [[1.35,4.64],[7.55,4.2]]){
-        const mat=door&&y<2?'university-door':'harvard-sash'
-        arched(B,f,u,y,.09,2.04,h,mat,0xa49e91,.23)
-        box(B,f,u,y-.08,.13,2.39,.15,.34,granite)
-      }
-      panel(B,f,u,.19,.10,1.32,.55,'university-sash')
-    }
-    for(const [y,h,d] of [[1.1,.15,.26],[6.6,.25,.44],[12.89,.23,.39],[13.21,.26,.60],[13.50,.21,.89]])
-      box(B,f,0,y,.04,length+.08,h,d,granite)
+    const f=frame(x,z,nx,nz)
     // A steep slate apron and projecting dormers give the Second Empire upper storey its silhouette.
     const back=.060
     B.quad('slate',0xb6bfcc,f.p(-length/2,13.64,.48),f.p(length/2,13.64,.48),f.p(length/2,19.36,back),f.p(-length/2,19.36,back),[0,0],[length/5,0],[length/5,1],[0,1])
@@ -130,46 +116,36 @@ function boylston(B,H){
       box(B,f,u,14.14,.17,w,4.23,.85,0x7c8181)
       for(let j=0;j<3;j++){
         const a=u+(j-1)*(w-.49)/3
-        box(B,f,a,14.72,.65,(w-.9)/3,3.10,.12,granite)
-        panel(B,f,a,14.87,.73,(w-1.33)/3,2.82,'university-sash')
+        const paneWidth=(w-1.33)/3,glass='../yard-architecture/yard-pane'
+        // The tall modern dormer casements share Boylston's bronze meeting rails.
+        // The pane sits behind the projecting jambs and their stone sill.
+        const material=B.yardPane?.({x:f.x,z:f.z,at:f.p},{u:a,y:14.86},glass)||glass
+        panel(B,f,a,14.86,.605,paneWidth,2.88,material,0xbdc1c2)
+        for(const sign of [-1,1])box(B,f,a+sign*(paneWidth*.5+.057),14.70,.70,.113,3.18,.29,granite)
+        box(B,f,a,14.72,.72,paneWidth+.25,.14,.35,granite)
+        box(B,f,a,17.76,.72,paneWidth+.25,.16,.32,granite)
+        box(B,f,a,14.86,.635,.042,2.88,.046,0x514e43)
+        box(B,f,a,17.04,.636,paneWidth,.061,.052,0x514e43)
       }
       box(B,f,u,18.36,.18,w+.3,.17,1.1,granite)
       if(count===3)roofFace(B,f,u,18.5,.18,w+.35,.80,1.12,granite)
     }
-    if(count===3)for(let s=0;s<7;s++)box(B,f,0,0,.48+(6-s)*.33,6.42,(s+1)*.19,.38,granite)
   }
 }
 
 function universityHall(B,H){
-  const {box,panel,round}=H
+  const {box,round}=H
   const faces=[[-14.18,-386.20,-.974,-.228,44],[1.84,-382.42,.974,.228,44],[-1.16,-405.71,.230,-.973,16.45],[-11.18,-362.90,-.230,.973,16.46]]
   for(const [x,z,nx,nz,len] of faces){
     const f=frame(x,z,nx,nz),long=len>20
-    f.windowOwner='318-16'
-    const sash=(u,y,v,w,h)=>B.opening(f.windowOwner,f,u,y,w,h,'stone',()=>panel(B,f,u,y,v,w,h,'university-sash'))
     for(const [y,h,d] of [[1.19,.17,.26],[5.7,.14,.32],[11.86,.19,.36],[12.45,.28,.62],[12.88,.24,.87]])box(B,f,0,y,.055,len+.12,h,d,cream)
-    const n=long?11:4
-    for(let j=0;j<n;j++){
-      const u=len*(j+.5-n/2)/n,door=long&&(nx>0?j===5:j===2||j===8),archedBay=long&&Math.abs(j-5)<3
-      if(door){
-        arched(B,f,u,1.39,.16,1.67,3.82,'university-door',granite,.22)
-        for(const d of [-1,1]){
-          round(B,f,u+d*1.59,1.37,.25,.24,.23,10.22,cream,12)
-          box(B,f,u+d*1.59,1.38,.24,.69,.20,.67,granite)
-          box(B,f,u+d*1.59,11.48,.24,.75,.32,.69,cream)
-        }
-        for(let k=0;k<8;k++)box(B,f,u,0,.47+(7-k)*.31,3.33,(k+1)*.174,.36,granite)
-        // The photo-registered cast rails are built in yard-facade-depth.js.
-      } else{
-        sash(u,1.45,.108,1.58,3.05)
-        box(B,f,u,1.35,.11,1.80,.13,.28,granite)
-        sash(u,.11,.106,1.05,.70)
+    for(const u of !long?[]:nx>0?[0]:[-12,12]){
+      for(const d of [-1,1]){
+        round(B,f,u+d*1.59,1.37,.25,.24,.23,10.22,cream,12)
+        box(B,f,u+d*1.59,1.38,.24,.69,.20,.67,granite)
+        box(B,f,u+d*1.59,11.48,.24,.75,.32,.69,cream)
       }
-      if(archedBay)arched(B,f,u,6.58,.112,1.74,4.56,'university-sash',granite,.15)
-      else{
-        sash(u,6.60,.11,1.5,2.55)
-        sash(u,10.18,.11,1.5,1.14)
-      }
+      for(let k=0;k<8;k++)box(B,f,u,0,.47+(7-k)*.31,3.33,(k+1)*.174,.36,granite)
     }
     if(long)balustrade(B,f,13.04,len-.58,-.18,H,.70)
   }
@@ -180,7 +156,6 @@ function severHall(B,H){
   const {box,panel,roofFace}=H, west=frame(111.74,-377.04,-.973,-.230)
   // The west gate, granite stairs and deep archivolts are built in yard-facade-depth.js.
   // The west pavilion has two sets of five sashes and a carved terracotta apron.
-  for(const [y,h] of [[6.1,3.20],[11.05,2.63]])panel(B,west,0,y,.32,7.40,h,'sever-center')
   panel(B,west,0,5.53,.36,7.54,.70,'sever-spandrel')
   panel(B,west,0,10.03,.30,7.58,.71,'sever-spandrel')
   roofFace(B,west,0,15.06,.10,10.26,2.57,1.05,0x9c6151)
@@ -188,21 +163,10 @@ function severHall(B,H){
   for(const s of [-1,1])ribbon(B,west,[[s*5.25,15.14],[0,17.86]],.23,.69,clay)
   const faces=[[113.89,-384.42,-.973,-.230,6.1],[110.35,-369.48,-.973,-.230,6.1],[107.13,-355.87,-.973,-.230,11.0],[117.17,-398.29,-.973,-.230,11.3],[117.26,-347.83,-.232,.973,23.4],[129.92,-350.45,.973,.230,11.0],[134.94,-371.67,.973,.230,21.6],[139.98,-392.96,.973,.230,11.1],[129.87,-401.09,.232,-.973,23.4]]
   for(const [x,z,nx,nz,len] of faces){
-    const f=frame(x,z,nx,nz),n=len>17?3:len>10?2:1
-    for(let i=0;i<n;i++){
-      const u=len*(i+.5-n/2)/n
-      // The two flat bays beside the portal carry independent 3/3/4-sash groups.
-      if(nx>-.95||len>7)for(const [y,h] of [[1.93,3.38],[6.51,3.02],[11.27,2.80]])panel(B,f,u,y,.078,len/n*.79,h,'sever-group')
-      panel(B,f,u,.27,.081,len/n*.67,.65,'university-sash',0xdbba9e)
-    }
+    const f=frame(x,z,nx,nz)
     for(const [y,h,mat] of [[1.20,.19,brick],[5.71,.12,clay],[10.30,.14,clay],[14.65,.27,brick],[15.28,.20,clay]])box(B,f,0,y,.09,len+.05,h,.32,mat)
   }
-  // The floor-to-floor window clusters follow the curved bays, including their flanks.
-  for(const [x,z,nx,nz,w] of [[114.5,-392.56,-.427,-.904,1.03],[113.66,-391.95,-.734,-.680,.90],[113.16,-391.18,-.927,-.375,.82],[112.92,-390.26,-.993,-.121,.98],[113.02,-389.23,-.954,.299,1.0],[113.5,-388.38,-.736,.677,.88],[114.2,-387.72,-.643,.766,.90],[108.66,-366.54,-.199,-.980,.63],[107.82,-366.13,-.559,-.829,1.12],[107.06,-365.2,-.926,-.378,1.15],[106.75,-364.14,-.986,-.168,.87],[106.86,-363.15,-.945,.328,1.0],[107.33,-362.20,-.825,.565,.93],[108.0,-361.49,-.597,.802,.89]]){
-    const f=frame(x,z,nx,nz)
-    for(const [y,h] of [[2.1,3.30],[6.71,2.96],[11.48,2.72]])panel(B,f,0,y,.055,w*.74,h,'university-sash',0xd7b194)
-    for(const y of [1.56,5.72,10.30,14.82])box(B,f,0,y,.074,w+.10,.15,.22,clay)
-  }
+  // Rounded bays and their sashes follow the individual survey facets.
 }
 
 function scroll(B,f,x,y,rx,ry,mirror,v,width=.042) {
@@ -238,11 +202,12 @@ function johnston(B,H){
       box(B,g,0,4.22,.045,1.07,1.57,.11,granite)
       panel(B,g,0,4.24,.112,.99,1.49,'johnston-shield')
     }
-    const wallU=s*6.60
-    box(B,f,wallU,0,0,4.82,.32,1.0,granite)
-    box(B,f,wallU,.30,0,4.85,3.09,.75,0xffdcc3,'brick')
-    box(B,f,wallU,3.39,0,4.95,.18,1.0,granite)
-    const wing=reframe(f,s*8.95,0)
+    // The outer piers stop before the two independent pedestrian lanes.
+    const wallU=s*5.43
+    box(B,f,wallU,0,0,2.46,.32,1.0,granite)
+    box(B,f,wallU,.30,0,2.49,3.09,.75,0xffdcc3,'brick')
+    box(B,f,wallU,3.39,0,2.58,.18,1.0,granite)
+    const wing=reframe(f,s*6.67,0)
     box(B,wing,0,0,0,.86,3.62,.93,0xf6d6bb,'brick')
     box(B,wing,0,3.61,0,1.03,.19,1.11,granite)
     ellipsoid(B,wing,0,4.01,0,.23,.27,.23,granite)

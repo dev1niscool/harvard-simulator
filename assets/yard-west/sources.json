@@ -1,0 +1,36 @@
+[
+  {
+    "materials": ["georgian-bond.webp", "sash-glass-0.webp", "sash-glass-1.webp", "sash-glass-2.webp"],
+    "sourceFile": "assets/references/yard/wigglesworth-hall.webp",
+    "source": "https://calendar.college.harvard.edu/group/wigglesworth_hall",
+    "credit": "Harvard College Calendar, Wigglesworth Hall exterior photograph. A photographer is not identified in the reference record.",
+    "rights": "Harvard College photograph. The source page does not list an open reuse license.",
+    "adaptation": "Rectified an exposed masonry patch and sampled the reflection or shadow inside individual lights. Some glazing tiles combine material from the Grays photograph."
+  },
+  {
+    "materials": ["pressed-brick.webp", "sash-glass-1.webp", "sash-glass-2.webp"],
+    "sourceFile": "assets/references/yard/grays-hall.webp",
+    "source": "https://calendar.college.harvard.edu/event/complete-the-fy-housing-questionnaire",
+    "credit": "Harvard College Calendar, Grays Hall exterior photograph. A photographer is not identified in the reference record.",
+    "rights": "Harvard College photograph. The source page does not list an open reuse license.",
+    "adaptation": "Rectified an exposed pressed-brick patch, a reflective upper light and a shaded lower light. The optical tiles also use Wigglesworth glazing."
+  },
+  {
+    "materials": ["hollis-bond.webp"],
+    "sourceFile": "assets/references/yard-facade-depth/hollis-entry.webp",
+    "source": "https://www.loc.gov/pictures/item/ma0762.photos.080021p/",
+    "credit": "Arthur C. Haskell, Historic American Buildings Survey, Library of Congress.",
+    "rights": "Library of Congress Historic American Buildings Survey collection rights statement. https://www.loc.gov/pictures/collection/hh/rights.html",
+    "adaptation": "Rectified the exposed bond to the right of the front doorway, leveled the broad illumination gradient, and applied a color based on modern Hollis exterior photographs."
+  },
+  {
+    "materials": ["massachusetts-tablet.webp"],
+    "sourceFile": "assets/references/yard/massachusetts-hall.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_University_Massachusetts_Hall.jpg",
+    "credit": "Muns, Harvard University Massachusetts Hall, via Wikimedia Commons.",
+    "rights": "The original photograph and this adapted texture are licensed under Creative Commons Attribution-ShareAlike 3.0 Unported.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "adaptation": "Cropped and rectified the dedication tablet to fit the measured gable. Attribution, source and license are also embedded in the WebP XMP."
+  }
+]

@@ -241,8 +241,8 @@ function instanceGroup(THREE, group, geometry, material, instances, name, cast =
 function addTreeContactShadows(THREE,group,trees){
   if(!trees.length)return;
   const object=new THREE.Object3D();
-  const shadows=trees.map(({x,z,radius})=>{
-    object.position.set(x,.113,z);object.rotation.set(-Math.PI/2,0,0);object.scale.set(radius*1.15,radius*.89,1);
+  const shadows=trees.map(({x,z,radius,base})=>{
+    object.position.set(x,(base||0)+.113,z);object.rotation.set(-Math.PI/2,0,0);object.scale.set(radius*1.15,radius*.89,1);
     object.updateMatrix();return {matrix:object.matrix.clone()};
   });
   const geometry=new THREE.PlaneGeometry();

@@ -1,3 +1,4 @@
+import { addEastHouseDetails } from './house-east-refinements.js';
 import { leverettLanding, leverettSteps } from './passages.js';
 import { createElevationBatch, elevationFrame } from './house-upgrades.js';
 
@@ -6,11 +7,17 @@ const groupName = 'Five river House elevations';
 
 export function addRiverEastFronts(THREE, scene, world) {
   const batch = createElevationBatch(THREE, scene, materialRoot, groupName);
-  for (const [house, draw] of Object.entries({adams:claverly, leverett:library, mather:matherCourt, quincy:stoneHall, lowell:lowellCourt})) {
+  const footprints = new Set(world.buildings.filter(b=>b.ring?.length).map(b=>b.id));
+  for (const [house, id, draw] of [
+    ['adams','389-15',claverly], ['leverett','498-3',library], ['mather','513-3',matherCourt],
+    ['quincy','438-6',stoneHall], ['lowell','424-3',lowellCourt]
+  ]) {
+    if(!footprints.has(id))continue;
     batch.setHouse(house);
     draw(batch, world);
   }
   batch.finish();
+  addEastHouseDetails(THREE, scene, world);
   const group=scene.getObjectByName(groupName);
   group.userData.webAnchor=true;
   const evening=group.children.filter(m=>m.name.endsWith('/night-pane'));
@@ -97,7 +104,9 @@ function cornice(B,f,w,y,d,palette) {
   B.block(f,0,y,d,w,.16,.32,base);
   B.block(f,0,y+.24,d+.04,w+.10,.14,.41,light);
   const count=Math.max(5,Math.round(w/.46));
-  for(let i=0;i<count;i++)B.block(f,(i+.5-count/2)*w/count,y+.15,d+.17,.15,.13,.17,base);
+  B.fine(()=>{
+    for(let i=0;i<count;i++)B.block(f,(i+.5-count/2)*w/count,y+.15,d+.17,.15,.13,.17,base);
+  });
 }
 
 function claverly(B,world) {
@@ -189,12 +198,14 @@ function library(B,world){
       // Each projecting block has one folded edge, with the pattern staggered
       // vertically by half a course in alternating columns.
       const n=8,rows=9,tw=pw/n,th=3.82/rows;
-      for(let col=0;col<n;col++)for(let j=0;j<rows;j++){
-        const l=center-pw/2+col*tw,y=3.49+j*th;
-        const tip=f.at(l+tw*.36,y+th*.53,.49+((col+j)%2)*.025);
-        B.tri('solid',0xc9c1af,[f.at(l+.025,y+.02,.434),tip,f.at(l+.025,y+th-.016,.434)]);
-        B.tri('solid',0xe7dfcf,[tip,f.at(l+tw-.022,y+th*.53,.435),f.at(l+.025,y+th-.016,.434)]);
-      }
+      B.fine(()=>{
+        for(let col=0;col<n;col++)for(let j=0;j<rows;j++){
+          const l=center-pw/2+col*tw,y=3.49+j*th;
+          const tip=f.at(l+tw*.36,y+th*.53,.49+((col+j)%2)*.025);
+          B.tri('solid',0xc9c1af,[f.at(l+.025,y+.02,.434),tip,f.at(l+.025,y+th-.016,.434)]);
+          B.tri('solid',0xe7dfcf,[tip,f.at(l+tw-.022,y+th*.53,.435),f.at(l+.025,y+th-.016,.434)]);
+        }
+      });
       B.block(f,center,3.32,.40,pw+.04,.14,.31,stone);
     }
     for(let k=0;k<=count;k++){
@@ -278,7 +289,10 @@ function matherCourt(B,world){
         B.block(f,u,winY+wh-.04,.44,ww,.09,.25,0x817970);
         B.panel(f,'mather-ribbon',u,winY+.005,.29,ww-.14,wh-.05,ribbon?0xe5e8e3:0xbabfba);
         if((k+2*row+edge)%7===0)B.panel(f,'night-pane',u,winY+.03,.295,ww-.16,wh-.10);
-        for(let j=1,n=ribbon?4:2;j<n;j++)B.block(f,u-ww/2+j*ww/n,winY,.365,.092,wh,.105,iron);
+        B.fine(()=>{
+          const n=ribbon?4:2;
+          for(let j=1;j<n;j++)B.block(f,u-ww/2+j*ww/n,winY,.365,.092,wh,.105,iron);
+        });
       }
     }
     B.block(f,0,base-.08,.47,w,.17,.32,0x998e81);

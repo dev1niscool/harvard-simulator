@@ -23,6 +23,15 @@ function houseAtlas(entries){
 const fullPane=[[.06,.048,.94,.952]],archPane=[[.102,.234,.90,.959],[.175,.143,.825,.231],[.292,.074,.708,.141]]
 const narrowPane=[[.22,.14,.79,.87]]
 const panels={
+  // The Holmes inscription fills cell four. The blue door slab in cell two
+  // keeps its photographed finish while its transom and sidelights receive light.
+  'residential-joinery':houseAtlas([
+    [0,[[.07,.04,.94,.46],[.08,.55,.94,.94]]],
+    [1,[[.055,.04,.94,.43],[.08,.51,.94,.94]]],
+    [2,[[.065,.29,.13,.81],[.875,.29,.94,.81],[.17,.065,.79,.17]]],
+    [3,[[.23,.23,.77,.77]]],[5,[[.05,.03,.88,.96]]],
+    [6,[[.05,.04,.93,.44],[.06,.51,.93,.92]]],[7,[[.06,.53,.94,.95]]]
+  ]),
   'dunster':houseAtlas([[0,archPane],[1,fullPane],[2,fullPane],[5,fullPane]]),
   'eliot':houseAtlas([[0,archPane],[1,archPane],[2,archPane],[3,narrowPane],[4,narrowPane]]),
   'kirkland':houseAtlas([[0,archPane],[1,archPane],[3,fullPane]]),
@@ -90,7 +99,7 @@ export function glazingLayout(key){
     }else if(name==='westmorly-arches'||name==='westmorly-wing'){
       rooms=windows.map((rect,i)=>[windows[i-i%2][0],windows[i-i%2][1],windows[i-i%2][2],windows[i-i%2+1][3]])
     }
-    if(['dunster','eliot','kirkland','gore'].includes(name)){
+    if(['dunster','eliot','kirkland','gore','residential-joinery'].includes(name)){
       rooms=windows.map(([l,b,r,t])=>{
         const x=Math.floor((l+r)*2)/4,y=Math.floor((b+t))/2
         return [x,y,x+.25,y+.5]

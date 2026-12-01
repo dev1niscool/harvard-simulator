@@ -124,20 +124,25 @@ function sever(B,frame){
   }
   // Completed leaves, open in Daderot's photograph and shut in Zirkel's. The
   // tongue-and-groove boards follow a chevron below two pairs of branched hinges.
+  const inside={...f,p:(u,y,d)=>f.p(u,y,d-.75)};
+  // Carry the inner brick soffit and reveals through the survey wall to the door.
+  B.item(f,0,spring,0,1,1,1,0x765340,archMoulding(T,leaf,[[0,-.49],[0,.29]]));
+  for(const side of [-1,1])B.item(f,side*(leaf+.022),(threshold+spring)/2,-.095,.046,spring-threshold,.78,0x765340);
+  B.item(f,0,threshold/2,-.09,2*leaf,threshold,1.11,0xb5a997);
   const door=archFace(T,leaf,threshold,spring);
-  B.item(f,0,0,.263,1,1,1,0x4b5545,door);
+  B.item(inside,0,0,.263,1,1,1,0x4b5545,door);
   const hinge=tube(T,[[1.16,0,.33],[.89,.105,.341],[.58,.255,.345],[.30,.284,.345],[.21,.216,.346],[.239,.144,.348]],.026);
   for(const sign of [-1,1]){
     for(let k=0;k<26;k++){
       const u=leaf*k/25,top=spring+Math.sqrt(leaf*leaf-u*u);
-      B.line(f,sign*u,threshold,.280,sign*u,Math.max(threshold+.04,top-.035),.280,.014,.013,0x383f34);
+      B.line(inside,sign*u,threshold,.280,sign*u,Math.max(threshold+.04,top-.035),.280,.014,.013,0x383f34);
     }
     for(const y of [1.40,2.06]){
-      B.line(f,sign*.18,y,.331,sign*1.17,y,.331,.068,.070,iron);
-      for(const dir of [-1,1])B.item(f,0,y,0,sign,dir,1,iron,hinge);
-      B.item(f,sign*1.12,y,.348,.14,.14,.11,iron,B.ornament);
+      B.line(inside,sign*.18,y,.331,sign*1.17,y,.331,.068,.070,iron);
+      for(const dir of [-1,1])B.item(inside,0,y,0,sign,dir,1,iron,hinge);
+      B.item(inside,sign*1.12,y,.348,.14,.14,.11,iron,B.ornament);
     }
-    B.item(f,sign*.049,2.01,.327,.047,2.16,.082,iron);
+    B.item(inside,sign*.049,2.01,.327,.047,2.16,.082,iron);
   }
   const profiles=[
     [1.26,[[0,.27],[.075,.31],[.13,.43],[.25,.43],[.28,.46]],0x694e3f],
@@ -180,14 +185,11 @@ function severWindowBays(B,frame){
   // aprons have carved panels below the sash. Each west bay is a single deep recess.
   for(const [x,z] of [[113.89,-384.42],[110.35,-369.48]]){
     const f=frame([x,z],[-.973,-.230]);
-    for(const [level,[y,h,count]] of [[1.87,3.19,3],[6.70,2.78,3],[11.25,2.33,4]].entries()){
+    for(const [y,h,count] of [[1.87,3.19,3],[6.70,2.78,3],[11.25,2.33,4]]){
       const width=4.83,spacing=width/count;
-      B.item(f,0,y+h/2,.025,width,h,.10,0x443d32);
       for(let j=0;j<count;j++){
         const u=(j+.5-count/2)*spacing,w=spacing-.20;
-        B.picture(f,u,y+h/2,.091,w,h-.13,tile+(level?'sever-upper-sash':'sever-ground-sash'));
         for(const sign of [-1,1])B.item(f,u+w*sign/2,y+h/2,.165,.105,h,.245,0x9b6b57);
-        B.item(f,u,y+h*.675,.131,w,.062,.1,0x685644);
       }
       for(let j=1;j<count;j++){
         const u=(j-count/2)*spacing;

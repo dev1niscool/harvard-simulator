@@ -238,6 +238,14 @@ for item in records('assets/references/street-fronts/sources.json'):
     gallery[:]=[existing for existing in gallery if existing['source']!=item['source']]
     record=photo(item['place'],item['file'],item['source'],caption)
     record['licenseUrl']=item['licenseUrl']
+for item in records('assets/references/yard-perimeter/sources.json'):
+    record=photo(item['place'],item['file'],item['source'],item['caption']+' '+item['credit']+'.')
+    if item.get('licenseUrl'):
+        record['licenseUrl']=item['licenseUrl']
+bronze=records('assets/sculpture/lamont-bronze.json')
+photo('Lamont Library',bronze['photo'],bronze['source'],'Four separate bronze forms on the low plinth opposite Lamont. Photograph by Daderot. Sculpture by Henry Moore.')
+for study in records('research/campus-elevations.json'):
+    entries[study['place']]['exteriorStudy']='research/architecture.html#campus/'+study['id']
 for name,view in [('The Harvard Crimson','crimson'),('Harvard Book Store','book-store'),
                   ('The Harvard Coop','coop'),('The Garage','garage-dunster'),('Harvard Art Museums','fogg')]:
     entries[name]['exteriorStudy']='research/street-facade-depth.html#'+view

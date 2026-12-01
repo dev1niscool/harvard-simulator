@@ -30,4 +30,16 @@ for (const [name,x,z,ux,uz,pier] of gates) {
     assert(eye.y<5.9,name+' overhead must stop upward flight');
   }
 }
+const gatesGroup=scene.getObjectByName('Mill Street and Memorial Drive gates');
+const renderCount=()=>gatesGroup.children.reduce((total,m)=>total+Math.min(m.geometry.drawRange.count,m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
+const close=renderCount();
+assert.equal(typeof scene.userData.updateHouseDetail,'function','River ironwork follows the same House camera distances');
+scene.userData.updateHouseDetail(151.8,1.76,-352.4,false);
+assert(renderCount()<close-20000,'Distant gate details save at least 20,000 triangles');
+const gate=scene.getObjectByName('Winthrop gate at Mill Street/solid');
+const near=gate.userData.collisionGeometry;
+assert(gate.geometry.index.count>0,'Distant rail, pier caps and crest retain physical shape');
+const {center}=near.boundingSphere;
+scene.userData.updateHouseDetail(center.x,center.y,center.z,true);
+assert.equal(gate.geometry,near,'Restores all iron scrolls on approach');
 console.log('Verified five river gate openings, ten masonry piers, and three overheads.');

@@ -1,3 +1,10 @@
+import {makeYardBatch,createYardDetailDistance} from './yard-detail-distance.js'
+import {iconYardFace} from './yard-icon-refinements.js'
+import {westernYardFace} from './yard-west-refinements.js'
+import {easternYardFace} from './eastern-yard.js'
+import {prepareYardWalls} from './yard-survey-walls.js'
+import {isBlythPorchWall} from './house-west-refinements.js'
+import {yardPaneKey,configureStreetPane} from './street-glass.js'
 import {roofPhotograph} from './architectural-roofs.js'
 import {johnHarvardMesh} from './john-harvard-statue.js'
 import {createWindowDepth} from './window-depth.js'
@@ -11,7 +18,7 @@ import {isFoggWestWall} from './fogg-front.js'
 import {drawStreetPhotoWall,drawStreetShopWall,streetFace,streetStyle,streetWallUV} from './street-architecture.js'
 import {loadAsset} from './load-asset.js'
 import {isDorm,dormWallProfile,drawDormWall,addDormDetails} from './yard-upgrades.js'
-import {isYardInstitution,yardInstitutionProfile,addYardInstitutionDetails} from './yard-institutions.js'
+import {isYardInstitution} from './yard-institutions.js'
 
 // Cambridge geometry supplies the building dimensions. Distinctive architectural
 // details sit in the same metre-based coordinate system as the street network.
@@ -66,6 +73,8 @@ function look(building) {
 function makeBuilder(T, scene) {
   const loader = new T.TextureLoader()
   const windowDepth=createWindowDepth(T,scene)
+  const registerYardDetail=createYardDetailDistance(T,scene),yardBatches=new Map()
+  let yardTrimZone='',yardSurfaceZone='',yardLayer='always'
   let measuredId=null,windowPanel=null
   const materials = new Map()
   const batches = new Map()
@@ -75,22 +84,53 @@ function makeBuilder(T, scene) {
   let zone = ''
   function getMaterial(key) {
     if (materials.has(key)) return materials.get(key)
+    const yardGlass=key.startsWith('yard-pane|')?key.split('|'):null
+    const surface=yardGlass?yardGlass[3]:key
     const data = {vertexColors:true, side:T.DoubleSide}
     if (key === 'street-fronts') Object.assign(data, {transparent:true, depthWrite:false})
-    if (key !== 'solid') {
+    if (surface !== 'solid') {
       const roof=key.match(/^roof-photo-(\d+)$/)
-      const texture = loader.load(roof?new URL('roofs/campus-'+roof[1]+'.webp',assetRoot).href:key==='aerial'?new URL('ground.jpg',assetRoot).href:key.endsWith('.webp')?key:new URL(key + '.webp',textureRoot).href)
+      const texture = loader.load(roof?new URL('roofs/campus-'+roof[1]+'.webp',assetRoot).href:key==='aerial'?new URL('ground.jpg',assetRoot).href:surface.endsWith('.webp')?surface:new URL(surface + '.webp',textureRoot).href)
       texture.wrapS = texture.wrapT = T.RepeatWrapping
       texture.colorSpace = T.SRGBColorSpace
       texture.anisotropy = 4
       data.map = texture
     }
     const material = windowDepth.material(key,new T.MeshLambertMaterial(data))
+    if(yardGlass)configureStreetPane(T,scene,material,yardGlass[1],false,yardGlass[2]==='lit')
     materials.set(key,material)
     return material
   }
   function select(point) { zone = Math.floor(point[0] / 210) + ',' + Math.floor(point[1] / 210) }
+  function tint(color){
+    let rgb=colors.get(color)
+    if(!rgb){rgb=new T.Color(color);colors.set(color,rgb)}
+    return rgb
+  }
+  function yardGeometry(mat,col,points,coords){
+    // Localize the dense solid trim. A pane or inscription is typically only
+    // two triangles. Batching those sparse materials across a wider area
+    // avoids a draw call for every texture on every little group of walls.
+    const id=(mat==='solid'?yardTrimZone:yardSurfaceZone)+'/'+mat
+    let group=yardBatches.get(id)
+    if(!group){group={mat,batch:makeYardBatch(mat)};yardBatches.set(id,group)}
+    group.batch.add(yardLayer,tint(col),points,coords)
+  }
+  function yardFace(_face,paint){
+    // Only the new detail changes batches. Legacy compensated wall UV and
+    // window-depth vertex runs retain their original buffer indices.
+    // A building's own bounding box lets the renderer discard its entire
+    // hidden courtyard or distant gable while an opposite neighbor is in view.
+    yardTrimZone='yard/trim/'+measuredId
+    yardSurfaceZone='yard/surfaces/'+zone
+    try{paint()}finally{yardTrimZone=''}
+  }
+  function yardTrim(level,paint){
+    const previous=yardLayer;yardLayer=level
+    try{paint()}finally{yardLayer=previous}
+  }
   function tri(mat, color, a,b,c, uvA=[0,0],uvB=[1,0],uvC=[0,1]) {
+    if(yardTrimZone){yardGeometry(mat,color,[a,b,c],[uvA,uvB,uvC]);return}
     const id=zone+'/'+mat
     let bucket=batches.get(id)
     if (!bucket) {
@@ -104,13 +144,13 @@ function makeBuilder(T, scene) {
       else runs.push([measuredId,vertex,vertex+3])
     }
     if(windowPanel)windowPanel.backup.push({bucket,off:vertex})
-    let rgb=colors.get(color)
-    if (!rgb) {rgb=new T.Color(color); colors.set(color,rgb)}
+    const rgb=tint(color)
     bucket.position.push(...a,...b,...c)
     bucket.uv.push(...uvA,...uvB,...uvC)
     for(let i=0;i<3;i++) bucket.color.push(rgb.r,rgb.g,rgb.b)
   }
   function quad(mat,color,a,b,c,d,u0=[0,0],u1=[1,0],u2=[1,1],u3=[0,1]) {
+    if(yardTrimZone){yardGeometry(mat,color,[a,b,c,d],[u0,u1,u2,u3]);return}
     tri(mat,color,a,b,d,u0,u1,u3)
     tri(mat,color,b,c,d,u1,u2,u3)
   }
@@ -132,6 +172,12 @@ function makeBuilder(T, scene) {
       // Release boxed arrays as soon as the GPU buffer has been prepared.
       b.position=b.color=b.uv=null
     }
+    for(const [id,{mat,batch}] of yardBatches){
+      const result=batch.finish(T),mesh=new T.Mesh(result.geometry,getMaterial(mat))
+      mesh.name=id;mesh.castShadow=mesh.receiveShadow=true
+      registerYardDetail(mesh,result);group.add(mesh)
+    }
+    yardBatches.clear()
     windowDepth.ready()
     scene.add(group)
     return group
@@ -142,7 +188,7 @@ function makeBuilder(T, scene) {
     try{paint()}finally{windowPanel=null}
     windowDepth.explicit.push(record)
   }
-  return {select,tri,quad,finish,opening,measure:id=>{measuredId=id}}
+  return {select,tri,quad,finish,opening,yardFace,yardTrim,yardPane:yardPaneKey,measure:id=>{measuredId=id}}
 }
 
 function frameAt(x,z,tx,tz,nx,nz) {
@@ -350,11 +396,11 @@ const houseBelfries = {
 }
 
 function pushMeasured(B,values,s,model,center,bounds) {
+  const yardWall=model.id.startsWith('318-')?prepareYardWalls(model,values,(b,f)=>easternYardFace(b,f)||westernYardFace(b,f)||iconYardFace(b,f)):null
   const eave=model.eave||model.height||15
   const belfry=houseBelfries[model.id]
   const harvardCupola=model.id==='318-14'
-  const residence=dormWallProfile(model)
-  const institution=yardInstitutionProfile(model)
+  const residence=yardWall?null:dormWallProfile(model)
   const floors=Math.max(1,Math.round((eave-.7)/s.floor))
   const floor=s.streetFloor || clamp((eave-.7)/floors,s.floor*.88,s.floor*1.15)
   const windowShift=(s.seed%4)*.25
@@ -411,7 +457,15 @@ function pushMeasured(B,values,s,model,center,bounds) {
       B.tri(slate?'slate':'solid',slate?s.roofColor:(s.slate?0x666766:0x797873),a,b,c,roof(a),roof(b),roof(c))
       continue
     }
+    if(model.id==='395-5'&&Math.min(a[1],b[1],c[1])>12&&Math.max(a[1],b[1],c[1])>15){
+      const along=p=>(p[0]*nz-p[2]*nx)/horizontal
+      B.tri('kirk-masonry',0xe2c6b3,a,b,c,...[a,b,c].map(p=>[along(p)/5.6,p[1]/4.9]))
+      continue
+    }
     const streetTriangle=[a,b,c]
+    if(model.id==='437-7'&&isBlythPorchWall(a,b,c))continue
+    const gateCut=cuts.length&&(model.id==='318-32'||model.id==='318-36')?carvePassage(streetTriangle,cuts[0]):null
+    if(yardWall?.(B,j,gateCut))continue
     if(rebuiltStreetWall(model.id,streetTriangle)||(model.id==='333-1'&&isFoggWestWall(streetTriangle)))continue
     if(drawStreetPhotoWall(B,model.id,streetTriangle,s))continue
     // Leverett's serrated rooftop screens enclose mechanical fans. The pale
@@ -437,9 +491,17 @@ function pushMeasured(B,values,s,model,center,bounds) {
       continue
     }
     const low=Math.min(a[1],b[1],c[1])
-    if(institution && span>.17 && !smallRooftop && institution.draw(B,[a,b,c],nx/horizontal,nz/horizontal,tx,tz))continue
+    // Tiny returns and chimney shafts outside the authored elevations use plain
+    // masonry. Projecting a whole elevation across one side of a stack creates
+    // a miniature row of windows that appears to slide around the roof.
+    if(yardWall){
+      const stone=model.id==='318-16'||model.id==='318-29'
+      const uv=p=>[(p[0]*tx+p[2]*tz)/(stone?4.1:5.6),p[1]/(stone?2.7:4.9)]
+      B.tri(stone?'stone':'kirk-masonry',stone?s.wallColor:0xefe3dc,a,b,c,uv(a),uv(b),uv(c))
+      continue
+    }
     if(residence && span>1.38 && low<residence.height-.22 && !smallRooftop) {
-      drawDormWall(B,residence,[a,b,c],tx,tz)
+      for(const poly of gateCut||[streetTriangle])for(let k=1;k+1<poly.length;k++)drawDormWall(B,residence,[poly[0],poly[k],poly[k+1]],tx,tz)
       continue
     }
     const blankEnd=longSide && Math.abs(nx*longSide.nx+nz*longSide.nz)/horizontal<.55
@@ -527,15 +589,6 @@ function church(B,b) {
   box(B,f,0,12.8,-2.48,width+.95,.42,5.9,0xe2dccc)
   roofFace(B,f,0,13.22,-2.55,width+.95,4.42,5.9,0xd0c9b9)
   B.tri('solid',0xbcb6a7,f.p(-6.85,13.66,.425),f.p(6.85,13.66,.425),f.p(0,17.18,.425))
-  // The surveyed porch's recessed blue door and open window surrounds are built in yard-closeup.js.
-  for(const e of outwardEdges(b.ring)){
-    if(e.len<12 || Math.abs(e.nz)<.65)continue
-    if(Math.abs(e.x-f.x)<2 && Math.abs(e.z-f.z)<2)continue
-    // The two long south nave walls have individually recessed arched sash.
-    if(e.nz>.90&&e.len>14&&e.len<16)continue
-    const count=Math.max(2,Math.round(e.len/5.9))
-    for(let j=0;j<count;j++)panel(B,e,e.len*((j+.5)/count-.5),2.6,.99,2.1,5.2,'arched-window')
-  }
 }
 
 function cupolaFace(B,f,u,y,v,width,height,bays=1) {
@@ -742,7 +795,7 @@ export async function addBuildings(THREE,scene,world) {
   const geometry=structures ? new Float32Array(structures) : null
   const drawn=new Set()
   for(const b of world.buildings){
-    if(!b.ring||b.ring.length<3||b.id==='424-2'||squareReplacement(b.id))continue
+    if(!b.ring||b.ring.length<3||b.id==='424-2'||b.id==='318-8'||b.id==='438-8'||b.id==='999-559'||squareReplacement(b.id))continue
     const center=[average(b.ring.map(p=>p[0])),average(b.ring.map(p=>p[1]))]
     builder.select(center)
     const s=streetStyle(b,corridorStyle(b,look(b)))
@@ -752,6 +805,7 @@ export async function addBuildings(THREE,scene,world) {
       const surface=b.id==='437-9'?'kirk-clapboard':'kirk-masonry'
       Object.assign(s,{facade:surface,wall:surface,landmark:'kirkland',classic:false,slate:true,roofColor:0xecf0ee})
     }
+    if(b.id==='395-5')Object.assign(s,{facade:'kirk-clapboard',wall:'kirk-clapboard',wallColor:0xffdfa3,classic:false})
     if(isYardClassic(b.id))Object.assign(s,classicSurface(b.id))
     let main=null
     for(const i of b.meshes||[]){
@@ -769,9 +823,8 @@ export async function addBuildings(THREE,scene,world) {
     if(s.landmark==='church')church(builder,b)
     if(s.landmark==='mather')mather(builder,b)
     if(isYardClassic(b.id))addYardClassic(builder,b,{box,panel,round,roofFace,statue})
-    if(isDorm(b.id))addDormDetails(builder,b,main)
-    else if(isYardInstitution(b.id))addYardInstitutionDetails(builder,b,main)
-    else if(s.classic && s.landmark && !isYardClassic(b.id))classicalDetails(builder,b,s,main)
+    if(isDorm(b.id)){if(!['318-1','318-9','318-10'].includes(b.id))addDormDetails(builder,b,main)}
+    else if(s.classic && s.landmark && !isYardInstitution(b.id)&&!isYardClassic(b.id))classicalDetails(builder,b,s,main)
     if(main)houseTower(builder,b,main)
     const passage=passageFor(b.id)
     if(passage)vault(builder,passage)

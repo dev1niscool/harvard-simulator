@@ -1,0 +1,15 @@
+# The river residences and the Quad
+
+The five pairs show the same first-person game camera before and after the changes. The eye height is 1.76 m. The Cambridge survey determines the building position, principal wall planes, floor envelope and roof. The photographs supply the bay sequence, construction detail and materials. The depths of individual reveals, railings and trim are estimated. [Cambridge 3-D survey](https://www.cambridgema.gov/GIS/3D)
+
+![Five pairs of ground-level game views comparing the river residences and Quad elevations](west-house-details.webp)
+
+| House and surveyed building | Features visible from the walk |
+| --- | --- |
+| **Eliot House**, faculty residence, 437-2 | Five sash bays face Memorial Drive. Three bays turn the corner to the side garden, where the long wing steps back. The four dormer fronts occupy their individual survey positions. Their projecting curved hoods, the dentils and thin brick courses follow the photographed building. Room sash details use photographs of Eliot House. [Harvard planning photograph](https://harvardplanning.emuseum.com/sites/details/922A/eliot-house-faculty-dean-residence) · [Eliot sash photograph](../assets/references/houses/eliot10.webp) |
+| **Winthrop House**, the Blyth Building, 437-7 | The older white-clapboard volume has two curved bays, two roof dormers and columns under a railed upper porch. The six vertical survey triangles that enclosed the lower porch have been removed. Three treads lead onto a raised deck. Painted boards follow the facets of both bows. The sash texture is a period-window approximation. [Harvard planning photograph](https://harvardplanning.emuseum.com/sites/details/960B/winthrop-house--blyth-house) |
+| **Cabot House**, Whitman Hall, 206-6 | The stepped Quad elevation and its southern end have barred basement lights in a pale plinth, segmental brick arches and keyed surrounds at the ground floor, flared upper lintels, a thin stone belt and a projecting dentil cornice. The lower and upper sash textures come from this building. [Whitman Hall photograph](../assets/references/houses/cabot4.webp) |
+| **Currier House**, Daniels residential wing, 206-15 | Projecting brick infill sits inside inverted-U groups of clerestory and side glazing. Narrow lights turn the corners on the setback planes. Concrete bands follow the stepped massing and the height change at the service wing. The photograph documents the Daniels window family. The city mesh supplies the layout on this wing. [Daniels Hall photograph](../assets/references/houses/currier12.webp) |
+| **Pforzheimer House**, Daniel Henry Holmes Hall, 206-4 | Seven granite treads spread out towards the brick approach. Curved iron rails, two planters, the blue door with glazed transom and sidelights, raised stone blocks, two circular windows and the carved name band are modeled separately. The inscription and blue door come from the photograph of this exact entrance. [Holmes Hall photograph](../assets/references/houses/pfoho1.webp) |
+
+[Photograph credits, licenses and atlas cells](../assets/house-west-refinements/sources.json) · [Reproduce the material atlas](../tools/house-west-materials.py)

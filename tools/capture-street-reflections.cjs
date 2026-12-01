@@ -5,7 +5,8 @@ const {writeFileSync}=require('node:fs');
 const {execFileSync}=require('node:child_process');
 const {join}=require('node:path');
 
-const probes=[
+const yard=process.argv.includes('--yard');
+const probes=yard?[[-54,3.1,-407],[56.53,3.3,-341.31],[109,3.3,-252],[123,3.1,-404]]:[
   [31.2,3.2,-130.2], [47,3.3,-179], [-190.6,4.4,-291.8],
   [-193,4.8,-146], [206,6.0,-354.7]
 ];
@@ -54,6 +55,8 @@ async function capture(){
           lamps.update(x,y,z,size);
           for(let k=0;k<axes.length;k++){
             const f=axes[k];camera.up.set(...ups[k]);camera.lookAt(x+f[0],y+f[1],z+f[2]);visibleFurniture(camera,false);
+            scene.userData.updateYardDetail?.(camera,size);
+            scene.userData.updateHouseDetail?.(x,y,z,false);
             renderer.render(scene,camera);flat.drawImage(renderer.domElement,0,0);
             faces.push(flat.getImageData(0,0,size,size).data);
           }
@@ -73,10 +76,10 @@ async function capture(){
       }
       ctx.putImageData(pixels,0,0);return out.toDataURL('image/png').split(',')[1];
     },probes);
-    const output=join(__dirname,'../assets/environment/street-window-surroundings.webp');
+    const output=join(__dirname,'../assets/environment/',(yard?'yard':'street')+'-window-surroundings.webp');
     const encode='import io,sys; from PIL import Image; Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGB").save(sys.stdout.buffer, format="WEBP",quality=82,method=6)';
     const encoded=execFileSync('python3',['-c',encode],{input:Buffer.from(result,'base64'),maxBuffer:4e6});
-    writeFileSync(output,encoded);console.log('Saved five daytime and five dusk reflection probes to',output);
+    writeFileSync(output,encoded);console.log('Saved',probes.length,'daytime and dusk reflection probes to',output);
   }finally{await browser.close()}
 }
 capture().catch(e=>{console.error(e);process.exitCode=1});

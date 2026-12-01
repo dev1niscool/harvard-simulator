@@ -1,5 +1,6 @@
 // Facade coordinates are metres to the right, up, and toward the street.
 // Cut the actual survey triangles, including the individual facets of bay windows.
+import {carve,cross} from './facade-clipping.js'
 import {streetOpenings} from './street-opening-data.js'
 import {profiles} from './street-profiles.js'
 import {streetOrnament} from './street-facade-ornament.js'
@@ -9,7 +10,6 @@ const entrances = new WeakMap()
 const layouts = new Map()
 const low = (array, i) => Math.min(...array.map(p => p[i]))
 const high = (array, i) => Math.max(...array.map(p => p[i]))
-const cross = (a, b, p) => (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
 const rect = (l, b, r, t) => [[l,b],[r,b],[r,t],[l,t]]
 
 function getLayout(id) {
@@ -46,30 +46,6 @@ function local(f,[x,y,z]) {
 }
 function world(f,[u,y,d],offset=0) {
   return [f.x+(u+f.start)*f.tx+(d+offset)*f.nx,y,f.z+(u+f.start)*f.tz+(d+offset)*f.nz]
-}
-function split(polygon, a, b) {
-  const inside=[],outside=[]
-  let prev=polygon.at(-1),before=cross(a,b,prev)
-  for(const cur of polygon){
-    const after=cross(a,b,cur)
-    if((before>0&&after<0)||(before<0&&after>0)){
-      const t=before/(before-after),intersection=prev.map((v,i)=>v+(cur[i]-v)*t)
-      inside.push(intersection);outside.push(intersection)
-    }
-    if(after>=0)inside.push(cur)
-    if(after<=0)outside.push(cur)
-    prev=cur;before=after
-  }
-  return [inside,outside]
-}
-function carve(polygon, outline, remainder) {
-  let core=polygon
-  for(let i=0;i<outline.length&&core.length>=3;i++){
-    const [inside,outside]=split(core,outline[i],outline[(i+1)%outline.length])
-    if(remainder&&outside.length>=3)remainder.push(outside)
-    core=inside
-  }
-  return core
 }
 function paint(B,f,polygon,material,color,depth,uv) {
   if(polygon.length<3)return

@@ -1,0 +1,44 @@
+[
+  {
+    "place": "Meyer Gate",
+    "file": "assets/references/yard-perimeter/meyer.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Meyer_gate.jpg",
+    "caption": "Meyer’s recessed court has two side wickets, a central gate beneath a suspended lantern, and a pair of outside lanterns.",
+    "credit": "Astrophobe · Wikimedia Commons · resized for this guide",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "place": "Bradstreet Gate",
+    "file": "assets/references/yard-perimeter/bradstreet.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Bradstreet_Gate_aka_1997_Gate_(Harvard_Yard)_-_IMG_8987.JPG",
+    "caption": "The pedestrian arch and its two narrow lantern supports rise above the fence opposite the Science Center Plaza.",
+    "credit": "Daderot · Wikimedia Commons · resized for this guide",
+    "license": "Public domain"
+  },
+  {
+    "place": "Class of 1885 Gate",
+    "file": "assets/references/yard-perimeter/sever.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1885_Gate_-_Harvard_Yard.jpg",
+    "caption": "The 1885 gate toward Sever Hall has carved urns, recessed brick pier faces, open iron leaves and a crest.",
+    "credit": "Daderot · Wikimedia Commons · resized for this guide",
+    "license": "Public domain"
+  },
+  {
+    "place": "Class of 1857 Gate",
+    "file": "assets/references/yard-perimeter/1857.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1857_Gate_-_Harvard_Yard_-_Cambridge,_Massachusetts_-_DSC06515.jpg",
+    "caption": "Three arched doorways open directly from Massachusetts Avenue beside the white clapboards of Wadsworth House.",
+    "credit": "Daderot · Wikimedia Commons · resized for this guide",
+    "license": "Public domain"
+  },
+  {
+    "place": "Peter J. Solomon Gate",
+    "file": "assets/references/yard-perimeter/solomon.webp",
+    "source": "https://www.flickr.com/photos/193316968@N06/52110270602/",
+    "caption": "The contemporary limestone entrance and bookshelf-like metal leaves at the Quincy Street crossing, photographed in 2022.",
+    "credit": "Chris Rycroft · Flickr · resized for this guide",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  }
+]

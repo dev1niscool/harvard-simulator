@@ -1,3 +1,4 @@
+import {memorialWestPorchHeight} from './memorial-west-porch.js';
 import {passageFloorHeight} from './passages.js';
 import {carpenterRampHeight} from './carpenter-ramp.js';
 import {puseyGround,puseyOpen} from './pusey.js';
@@ -5,9 +6,9 @@ import {EYE_HEIGHT,PLAYER_RADIUS} from './collision.js';
 
 function walkGround(x,z){return carpenterRampHeight(x,z)??puseyGround(x,z);}
 export function standingHeight(x,z){
-  const ramp=carpenterRampHeight(x,z);
-  const surface=ramp===null?passageFloorHeight:carpenterRampHeight;
-  const center=ramp??surface(x,z);
+  const surface=carpenterRampHeight(x,z)!==null?carpenterRampHeight:
+    memorialWestPorchHeight(x,z)!==null?memorialWestPorchHeight:passageFloorHeight;
+  const center=surface(x,z);
   if(center===null)return puseyGround(x,z)+EYE_HEIGHT;
   let height=center;
   // The toes of the player volume meet the uphill edge of a sloping deck.

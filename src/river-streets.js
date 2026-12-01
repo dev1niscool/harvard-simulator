@@ -49,18 +49,25 @@ export function addRiverStreets(T, scene, createBatch) {
     }
   }
   function spindle(f,u,d,profile,color,n=12) {
-    for(let j=1;j<profile.length;j++) for(let i=0;i<n;i++) {
-      const a=i*tau/n,b=(i+1)*tau/n,[lo,r0]=profile[j-1],[hi,r1]=profile[j];
-      const pos=(theta,r,y)=>f.at(u+Math.cos(theta)*r,y,d+Math.sin(theta)*r);
-      B.quad('solid',color,pos(a,r0,lo),pos(b,r0,lo),pos(b,r1,hi),pos(a,r1,hi));
+    function lathe(points,sides){
+      for(let j=1;j<points.length;j++)for(let i=0;i<sides;i++){
+        const a=i*tau/sides,b=(i+1)*tau/sides,[lo,r0]=points[j-1],[hi,r1]=points[j];
+        const pos=(theta,r,y)=>f.at(u+Math.cos(theta)*r,y,d+Math.sin(theta)*r);
+        B.quad('solid',color,pos(a,r0,lo),pos(b,r0,lo),pos(b,r1,hi),pos(a,r1,hi));
+      }
     }
+    if(n<12){lathe(profile,n);return}
+    B.fine(()=>lathe(profile,n));
+    B.distant(()=>lathe(profile.filter((p,i)=>i%2===0||i===profile.length-1),6));
   }
   function pickets(f,length,bottom,top,spear,d=0) {
     const count=Math.max(2,Math.round(length/.145));
     for(let i=0;i<count;i++) {
       const u=length*((i+.5)/count-.5);
-      slab(f,u,bottom,d,.026,top-bottom,.032,iron);
-      if(spear)spindle(f,u,d,[[top-.035,.016],[top+.022,.038],[top+.118,0]],iron,4);
+      const bar=()=>slab(f,u,bottom,d,.026,top-bottom,.032,iron);
+      if(i%4===0||i===count-1)bar();
+      else B.fine(bar);
+      if(spear)B.fine(()=>spindle(f,u,d,[[top-.035,.016],[top+.022,.038],[top+.118,0]],iron,4));
     }
     for(const y of [bottom+.09,top-.10]) slab(f,0,y,d,length,.042,.046,iron);
   }
@@ -101,7 +108,10 @@ export function addRiverStreets(T, scene, createBatch) {
       const t=i/20,k=r*(1-.85*t),angle=phase+t*1.34*tau;
       p.push([x+flip*k*Math.cos(angle),y+stretch*k*Math.sin(angle)]);
     }
-    strap(f,p,.046,.057,.038,color);
+    B.fine(()=>strap(f,p,.046,.057,.038,color));
+    // The broad curls carry the crest's outline above its two horizontal
+    // rails. A few chords keep that outline visible across the Yard.
+    if(r>=.19)B.distant(()=>strap(f,p.filter((v,i)=>i%4===0),.046,.057,.038,color));
   }
   function gateCrest(f,half,base,kind) {
     const fly=kind==='fly',rise=fly?.50:.42;

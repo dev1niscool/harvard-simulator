@@ -1,3 +1,4 @@
+import {inventoryTreeBase} from './pusey-court.js';
 // The inventory fixes each root in place. Only foliage outside the walking area
 // uses an impostor; close trunks, branches and leaves never face the camera.
 const TAU=Math.PI*2;
@@ -267,7 +268,9 @@ export function addCanopy(T,group,world,texture,compact=false){
     const [x,z]=trunkPoint(inventoryPoints[index],info),garden=info.id===gardenBeech;
     const dims=treeSize(info,index);
     const rng=seeded(dims.seed^129211),key=garden?'Kirkland garden beech':dims.type+'-'+dims.variant,angle=rng()*TAU;
-    const t={...dims,x,z,angle,key,tint:tintFor(T,dims.type,rng,info.species||'')};
+    const base=inventoryTreeBase(info);
+    const t={...dims,x,z,angle,key,base,tint:tintFor(T,dims.type,rng,info.species||'')};
+    if(base<0)t.tint.setRGB(1.04,.33,1.78);
     const tx=Math.floor(x/tileSize),tz=Math.floor(z/tileSize),fk=tileKey(tx,tz);
     if(!farTiles.has(fk))farTiles.set(fk,{cx:(tx+.5)*tileSize,cz:(tz+.5)*tileSize,trees:[]});
     const tile=farTiles.get(fk);t.tile=tile;t.slot=tile.trees.length;tile.trees.push(t);
@@ -277,7 +280,7 @@ export function addCanopy(T,group,world,texture,compact=false){
     data.push(t);
   }
   function distantMatrix(t){
-    dummy.position.set(t.x-t.tile.cx,t.height*.5+.10,t.z-t.tile.cz);
+    dummy.position.set(t.x-t.tile.cx,t.base+t.height*.5+.10,t.z-t.tile.cz);
     dummy.rotation.set(0,0,0);
     dummy.scale.set(t.radius*2.42,t.height*1.21,1);dummy.updateMatrix();return dummy.matrix;
   }
@@ -320,7 +323,7 @@ export function addCanopy(T,group,world,texture,compact=false){
     for(let gx=Math.floor((x-radius)/ring);gx<=Math.floor((x+radius)/ring);gx++){
       for(let gz=Math.floor((z-radius)/ring);gz<=Math.floor((z+radius)/ring);gz++){
         for(const t of grid.get(tileKey(gx,gz))||[]){
-          const dy=Math.max(0,y-t.height);
+          const dy=Math.max(0,y-t.base-t.height);
           if((t.x-x)**2+(t.z-z)**2+dy*dy>(previous.has(t)?radius:limit)**2)continue;
           showing.add(t);forms.get(t.key).rows.push(t);
           if(!previous.has(t)){t.tile.mesh.setMatrixAt(t.slot,dead);t.tile.mesh.instanceMatrix.needsUpdate=true}
@@ -336,7 +339,7 @@ export function addCanopy(T,group,world,texture,compact=false){
       prepare(form,form.rows.length);
       const [wood,leaf]=form.meshes,ratio=wood.geometry.attributes.stemScale;
       for(const [i,t] of form.rows.entries()){
-        dummy.position.set(t.x,.09,t.z);dummy.scale.set(t.radius,t.height,t.radius);
+        dummy.position.set(t.x,t.base+.09,t.z);dummy.scale.set(t.radius,t.height,t.radius);
         dummy.rotation.set(0,t.angle,0);dummy.updateMatrix();
         for(const m of form.meshes)m.setMatrixAt(i,dummy.matrix);
         leaf.setColorAt(i,t.tint);

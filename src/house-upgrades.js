@@ -1,3 +1,4 @@
+import {registerHouseDetail} from './house-detail-lod.js'
 import {configureGlazing} from './window-glazing.js'
 import { loadAsset } from './load-asset.js'
 import { addRiverStreets } from './river-streets.js'
@@ -23,12 +24,24 @@ function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photo
   const loader = new THREE.TextureLoader()
   const materials = new Map()
   const colors = new Map()
-  let house = ''
+  let house = '', detailLevel = 'all'
+  function atLevel(level, draw) {
+    const previous = detailLevel
+    detailLevel = level
+    try { draw() } finally { detailLevel = previous }
+  }
   meshes.name = groupName
   function tri(material, color, points, uv = [[0, 0], [1, 0], [0, 1]]) {
     const key = house + '/' + material
-    if (!groups.has(key)) groups.set(key, { material, position: [], color: [], uv: [] })
-    const group = groups.get(key)
+    if (!groups.has(key)) groups.set(key, {material, position: [], color: [], uv: [], fineRanges: [], distant: null})
+    const data = groups.get(key)
+    if (detailLevel === 'distant' && !data.distant) data.distant = {position: [], color: [], uv: []}
+    const group = detailLevel === 'distant' ? data.distant : data
+    if (detailLevel === 'fine') {
+      const start = data.position.length / 3, previous = data.fineRanges.at(-1)
+      if (previous && previous[0] + previous[1] === start) previous[1] += 3
+      else data.fineRanges.push([start,3])
+    }
     if (!colors.has(color)) colors.set(color, new THREE.Color(color))
     const c = colors.get(color)
     for (let i = 0; i < 3; i++) {
@@ -73,8 +86,9 @@ function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photo
         materials.set(data.material,configureGlazing(THREE,scene,data.material,material))
       }
       const geometry = new THREE.BufferGeometry()
+      const nearCount = data.position.length / 3
       for (const [attr, n] of [['position', 3], ['color', 3], ['uv', 2]]) {
-        geometry.setAttribute(attr, new THREE.Float32BufferAttribute(data[attr], n))
+        geometry.setAttribute(attr, new THREE.Float32BufferAttribute(data.distant ? data[attr].concat(data.distant[attr]) : data[attr], n))
       }
       geometry.computeVertexNormals()
       geometry.computeBoundingSphere()
@@ -82,11 +96,12 @@ function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photo
       mesh.name = key
       mesh.receiveShadow = true
       mesh.castShadow = data.material === 'solid' || shadowMaterials.includes(data.material)
+      if (data.fineRanges.length || data.distant) registerHouseDetail(THREE, scene, mesh, data.fineRanges, nearCount)
       meshes.add(mesh)
     }
     scene.add(meshes)
   }
-  return { tri, quad, panel, block, setHouse: id => { house = id }, finish }
+  return { tri, quad, panel, block, fine: draw => atLevel('fine',draw), distant: draw => atLevel('distant',draw), setHouse: id => { house = id }, finish }
 }
 
 function trimLine(B, f, a, b, thickness, depth, color) {
@@ -158,14 +173,11 @@ function lowellTower(B,f) {
   stage(B,f,24.82,.68,5.58,4,'solid',ivory)
   stage(B,f,25.48,.35,5.32,4,'solid',stone)
   stage(B,f,25.81,1.06,4.85,4,'solid',ivory)
-  stage(B,f,26.84,8.08,4.25,4,'lowell-triple')
   stage(B,f,34.90,.45,4.55,4,'solid',ivory)
   stage(B,f,35.34,.27,4.07,4,'solid',stone)
   stage(B,f,35.58,1.32,3.46,4,'solid',ivory)
-  stage(B,f,36.84,5.70,2.66,8,'lowell-lantern')
   stage(B,f,42.52,.3,2.94,8,'solid',ivory)
   turned(B,f,0,0,[[42.8,3.08],[43.17,3.06],[43.42,2.65],[44.0,2.37],[44.59,1.75],[45.14,1.10]],0x3c6876,24)
-  stage(B,f,45.14,1.65,.96,8,'lowell-lantern')
   turned(B,f,0,0,[[46.71,1.24],[47.02,1.14],[47.33,.68],[47.61,.53],[48.55,.39],[50.4,.21],[52.70,.06]],ivory,12)
   turned(B,f,0,0,[[51.75,.15],[51.94,.22],[52.13,.11],[53.29,.03]],0xc3a152,10)
   B.block(f,.40,52.75,0,1.04,.095,.10,0xc7ab5b)
@@ -180,7 +192,6 @@ function dunsterTower(B,f) {
   stage(B,f,22.83,4.90,4.12,4,'solid',0xd6c5ac)
   stage(B,f,27.69,.35,4.35,4,'solid',ivory)
   stage(B,f,28.02,.43,3.79,8,'solid',ivory)
-  stage(B,f,28.43,8.76,3.07,8,'dunster-lantern')
   stage(B,f,37.17,.45,3.38,8,'solid',ivory)
   turned(B,f,0,0,[[37.59,3.66],[38.08,3.59],[38.57,3.37],[39.08,2.92],[39.62,2.13],[40.20,1.26],[40.87,.66],[41.36,.24]],0x923b41,16)
   turned(B,f,0,0,[[41.32,.23],[41.64,.30],[41.86,.17],[42.15,.06],[43.21,.045]],0xbd914c,8)
@@ -225,8 +236,6 @@ function moors(B,world) {
       B.block(wf,0,2.70,.55,width+.07,.30,.43,stone)
     }
   }
-  const holmes=frame(-695.1,-1237.9,-.85,.53)
-  B.panel(holmes,'holmes-door',0,0,.40,9.60,4.96)
 }
 
 function cabot(B) {
@@ -281,7 +290,10 @@ function matherWindows(B, f, span, bottom, height, count) {
     function strip(x0,x1,top,base,depth){
       patch([x0,top,depth],[x1,top,depth],[x1,base,depth],[x0,base,depth])
     }
-    openings.forEach(([start,end],i)=>{
+    // The same rectified photograph covers these sub-pixel returns in the
+    // distant model, with one quad per floor and the original crop and tint.
+    B.distant(()=>strip(0,450,py,py+step,front))
+    B.fine(()=>openings.forEach(([start,end],i)=>{
       const x0=i?(openings[i-1][1]+start)/2:0
       const x1=i===6?450:(end+openings[i+1][0])/2
       const head=py+6.3+i*1.55, sill=py+60+i*.72
@@ -310,7 +322,7 @@ function matherWindows(B, f, span, bottom, height, count) {
         B.quad('solid',0x9d856b,...[[mid-half,y,glass],[mid+half,y,glass],
           [mid+half-bevel,y,projection],[mid-half+bevel,y,projection]].map(corner))
       }
-    })
+    }))
   }
 }
 
@@ -328,10 +340,7 @@ function modernTowers(B, building, house) {
       B.block(f,0,31.39,.24,width+.18,.24,.33,stone)
       continue
     }
-    if(width<20){
-      B.panel(f,'concrete-end',0,.06,.76,width,56.24,0xffffff,[1,2.05])
-      continue
-    }
+    if(width<20)continue
     const span=width-2.85
     for(const side of [-1,1])B.panel(f,'solid',side*(width+span)/4,.06,.82,(width-span)/2,56.31,0xc7bda0)
     let previous=.06

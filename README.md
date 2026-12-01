@@ -4,9 +4,13 @@
 
 Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church. The arrows on the title screen switch between five photographed or modeled starting views. The map lets you pick any destination.
 
+[Walk the Bryan Hall side of Smith Halls](https://dev1niscool.github.io/harvard-simulator/?spot=-296.261,-26.851,211.77,-19.61,1.76,walk&light=day&camera=first&play=1) · [Visit the faculty deans’ end of the garden](https://dev1niscool.github.io/harvard-simulator/?spot=-266.355,-8.954,211.77,28.25,1.76,walk&light=day&camera=first&play=1)
+
 [Visit The Harvard Crimson](https://dev1niscool.github.io/harvard-simulator/?start=harvard-crimson&play=1) · [Compare the modeled street fronts with their original photographs](https://dev1niscool.github.io/harvard-simulator/research/street-facade-depth.html#crimson)
 
-[Compare Harvard’s photographed elevations and stand on the same walkway](https://dev1niscool.github.io/harvard-simulator/research/architecture.html) · [Walk through Smith Court](https://dev1niscool.github.io/harvard-simulator/?start=kirkland)
+[Enter the Yard through the Class of 1885 Gate on Quincy Street](https://dev1niscool.github.io/harvard-simulator/?start=sever-gate&camera=first&play=1) · [See the 26 Yard gate positions and fence survey](research/yard-perimeter.md)
+
+[Compare 29 Yard buildings and all 12 Houses with their reference photographs](https://dev1niscool.github.io/harvard-simulator/research/architecture.html) · [Walk through Smith Court](https://dev1niscool.github.io/harvard-simulator/?start=kirkland)
 
 ## Campus walks
 

@@ -1,3 +1,4 @@
+import {westYardPassageClear,addWestYardRoofWalk,westernYardEntrances} from './yard-west-refinements.js';
 // First-year residence details drawn from Harvard Planning's exterior photo records.
 // Local space follows Cambridge GIS, with X east and Z south in metres.
 const profiles = {
@@ -5,22 +6,22 @@ const profiles = {
   '318-1': ['canaday', 14.5, 3.2, 'modern', [[193,.32],[283,.64]]],
   '318-10': ['canaday', 13.5, 3.2, 'modern', [[193,.67],[104,.52]]],
   '318-9': ['canaday', 15.6, 3.2, 'modern', [[193,.23],[193,.74]]],
-  '318-26': ['grays', 15.7, 3.1, 'segment', [[13,.16],[13,.50],[13,.84]]],
+  '318-26': ['grays', 15.7, 3.1, 'segment'],
   '349-18': ['greenough', 15.2, 3.55, 'greenough', [[282,.22],[282,.74]]],
-  '318-12': ['hollis', 12.1, 2.78, 'pilaster', [[103,.259],[103,.50],[103,.746]]],
-  '318-6': ['holworthy', 13.7, 2.86, 'pilaster', [[193,.17],[193,.50],[193,.83]]],
+  '318-12': ['hollis', 12.1, 2.78, 'pilaster'],
+  '318-6': ['holworthy', 13.7, 2.86, 'pilaster'],
   '349-1': ['hurlbut', 16.2, 3.25, 'hurlbut', [[21,.54],[201,.50]]],
-  '318-11': ['lionel', 7.25, 2.93, 'pilaster', [[103,.19],[103,.78]]],
-  '318-18': ['massachusetts', 9.9, 2.66, 'pilaster', [[13,.23],[13,.75],[193,.24],[193,.75]]],
-  '318-21': ['matthews', 16.2, 3.18, 'gothic', [[103,.22],[103,.79]]],
-  '318-5': ['mower', 8.8, 3.12, 'pediment', [[104,.21],[104,.78]]],
+  '318-11': ['lionel', 7.25, 2.93, 'pilaster'],
+  '318-18': ['massachusetts', 9.9, 2.66, 'pilaster'],
+  '318-21': ['matthews', 16.2, 3.18, 'gothic'],
+  '318-5': ['mower', 8.8, 3.12, 'pediment'],
   '349-2': ['pennypacker', 14.3, 2.62, 'pennypacker', [[200,.5]]],
-  '318-7': ['stoughton', 12.6, 2.72, 'pilaster', [[103,.22],[103,.51],[103,.80]]],
-  '318-20': ['straus', 10.2, 3.05, 'pediment', [[101,.20],[101,.51],[101,.83]]],
-  '318-2': ['thayer', 20.2, 3.12, 'thayer', [[283,.51],[103,.49]]],
-  '318-22': ['weld', 15.9, 3.12, 'arcade', [[103,.52],[283,.5]]],
-  '318-36': ['wigglesworth', 7.15, 2.88, 'pediment', [[20,.13],[20,.43],[20,.74]]],
-  '318-32': ['wigglesworth', 7.8, 2.84, 'pediment', [[20,.12],[20,.38],[20,.68],[20,.90]]],
+  '318-7': ['stoughton', 12.6, 2.72, 'pilaster'],
+  '318-20': ['straus', 10.2, 3.05, 'pediment'],
+  '318-2': ['thayer', 20.2, 3.12, 'thayer'],
+  '318-22': ['weld', 15.9, 3.12, 'arcade'],
+  '318-36': ['wigglesworth', 7.15, 2.88, 'pediment'],
+  '318-32': ['wigglesworth', 7.8, 2.84, 'pediment'],
 };
 
 export const isDorm = id => Object.hasOwn(profiles,id);
@@ -407,7 +408,9 @@ function graysFront(B,building,mesh,walls){
 }
 function details(B,building,mesh) {
   const profile=profiles[building.id];if(!profile||!mesh)return;
-  const [name, , ,kind,doors]=profile,walls=groundWalls(mesh);
+  const [name, , ,kind]=profile,walls=groundWalls(mesh);
+  const doors=westernYardEntrances(building.id)||profile[4];
+  addWestYardRoofWalk(B,building.id);
   if(name==='grays')graysFront(B,building,mesh,walls);
   if(name==='matthews'||name==='weld'){
     if(name==='matthews')for(const heading of [103,283])matthewsCourt(B,building,walls,heading);
@@ -429,10 +432,11 @@ function details(B,building,mesh) {
     // The surveyed west entrance at Thayer and Hollis's central east portal have their own full masonry models.
     if((name==='thayer'&&angle===283)||(name==='hollis'&&frac===.50))continue;
     const F=entranceFrame(walls,building.ring,angle,frac);if(!F)continue;
+    const [x,,z]=F(0,0,0);if(!westYardPassageClear(building.id,x,z,3.1))continue;
     if(kind==='modern')modern(B,F);
     else if(['arcade','gothic','segment','thayer','greenough'].includes(kind))arched(B,F,kind);
     else if(['stone','hurlbut','pennypacker'].includes(kind))portico(B,F,kind);
-    else classic(B,F,kind);
+    else classic(B,F,name==='straus'&&frac!==.482?'pilaster':kind);
   }
 }
 export function addDormDetails(builder,building,mesh) {details(builder,building,mesh);}

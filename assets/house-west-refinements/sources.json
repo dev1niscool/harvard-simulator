@@ -1,0 +1,58 @@
+{
+  "material": "residential-joinery.webp",
+  "additional_material": "daniels-spandrels.webp",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "adaptation": "Individual sash, narrow glazed strips, door joinery and lettering were cropped, perspective-corrected and packed in an eight-cell atlas.",
+  "sources": [
+    {
+      "subject": "Whitman Hall",
+      "creator": "Daderot",
+      "source": "https://commons.wikimedia.org/wiki/File:Whitman_Hall%2C_Radcliffe_Quadrangle_-_IMG_1676.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "reference": "../references/houses/cabot4.webp",
+      "cells": [
+        0,
+        1
+      ]
+    },
+    {
+      "subject": "Holmes Hall doorway",
+      "creator": "Bostonian13",
+      "source": "https://commons.wikimedia.org/wiki/File:Holmes_Hall.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "reference": "../references/houses/pfoho1.webp",
+      "cells": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "subject": "Daniels Hall window arrangement",
+      "additional_adaptation": "Perspective-corrected brick and lintel crops, colour-adjusted for in-game lighting, in daniels-spandrels.webp.",
+      "creator": "Bostonian13",
+      "source": "https://commons.wikimedia.org/wiki/File:Daniels_Hall.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "reference": "../references/houses/currier12.webp",
+      "cells": [
+        5
+      ]
+    },
+    {
+      "subject": "Courtyard sash and entries",
+      "creator": "Daderot",
+      "source": "https://commons.wikimedia.org/wiki/File:Eliot_House_-_IMG_1770.JPG",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "reference": "../references/houses/eliot10.webp",
+      "cells": [
+        6,
+        7
+      ]
+    }
+  ]
+}

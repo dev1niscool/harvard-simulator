@@ -55,10 +55,16 @@ function rail(B,f,x1,x2,y,d,h,spacing,color) {
   B.block(f,mid,y,d,w,.105,.30,color)
   B.block(f,mid,y+h-.11,d,w+.055,.125,.34,color)
   const n=Math.max(2,Math.round(w/spacing))
-  for(let i=0;i<n;i++){
-    const u=x1+w*(i+.5)/n
-    turned(B,f,u,d,[[y+.09,.071],[y+h*.26,.093],[y+h*.41,.055],[y+h*.62,.102],[y+h*.80,.066],[y+h-.08,.076]],color,8)
-  }
+  B.fine(()=>{
+    for(let i=0;i<n;i++){
+      const u=x1+w*(i+.5)/n
+      turned(B,f,u,d,[[y+.09,.071],[y+h*.26,.093],[y+h*.41,.055],[y+h*.62,.102],[y+h*.80,.066],[y+h-.08,.076]],color,8)
+    }
+  })
+  // Keep solid balustrade uprights between the continuous rails in distant views.
+  B.distant(()=>{
+    for(let i=1;i<n;i+=3)B.block(f,x1+w*(i+.5)/n,y+.09,d,.13,h-.17,.13,color)
+  })
   for(const u of [x1,x2]){
     B.block(f,u,y,d,.27,h,.33,color)
     B.block(f,u,y+h-.10,d,.33,.13,.39,color)

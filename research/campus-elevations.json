@@ -1,0 +1,743 @@
+[
+  {
+    "id": "boylston-hall",
+    "place": "Boylston Hall",
+    "group": "Harvard Yard",
+    "title": "Stone arches on the Yard front",
+    "caption": "Two tiers of round-headed windows rise under the mansard. The College photograph shows the granite entrance in evening light.",
+    "photo": "assets/references/yard/boylston-hall.webp",
+    "source": "https://college.harvard.edu/student-life/student-stories/day-my-life-harvard-college",
+    "credit": "Harvard College",
+    "pose": [
+      -20.8,
+      -294.5,
+      182,
+      15.0,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "canaday-hall",
+    "place": "Canaday Hall",
+    "group": "Harvard Yard",
+    "title": "Brick wings and recessed bays",
+    "caption": "The projecting masonry piers divide the windows into pairs. The photograph shows another angle on the Canaday complex and its changes of roof height.",
+    "photo": "assets/references/yard/canaday-hall.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Canaday_Hall%2C_Harvard_-_IMG_6629.JPG",
+    "credit": "Daderot",
+    "pose": [
+      129.5,
+      -440,
+      330.018361,
+      11.377216,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "emerson-hall",
+    "place": "Emerson Hall",
+    "group": "Harvard Yard",
+    "title": "The west end of Emerson Hall",
+    "caption": "Pale carved hoods surround the windows above the stone base. The short elevation shows how the brick pilasters and cornice turn the corner.",
+    "photo": "assets/references/yard-architecture/emerson-hall-3.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/319/emerson-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      108.5,
+      -329,
+      106.084576,
+      10.747616,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "grays-hall",
+    "place": "Grays Hall",
+    "group": "Harvard Yard",
+    "title": "The north entrance bays",
+    "caption": "Stone quoins pick out the projecting brick bays. Look for the green door, recessed sash, and the stone courses that change direction around the wall.",
+    "photo": "assets/references/first-year/harvard-planning/grays-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/925/grays-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -63.97,
+      -324.8,
+      182.99,
+      13.78,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "harvard-hall",
+    "place": "Harvard Hall",
+    "group": "Harvard Yard",
+    "title": "The south front and cupola",
+    "caption": "Arched sash rise above the stone base. A balustrade above the cornice and a small white cupola break the roofline.",
+    "photo": "assets/references/yard-classics/harvard-south.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Hall_-_Harvard_University_-_DSC00655.jpg",
+    "credit": "Daderot",
+    "pose": [
+      -73.2,
+      -404.15,
+      317.8,
+      14.9,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "holden-chapel",
+    "place": "Holden Chapel",
+    "group": "Harvard Yard",
+    "title": "Armorial pediment",
+    "caption": "The blue field and painted arms sit inside the pediment above the entrance. The upper mouldings cast a narrow shadow over the brickwork.",
+    "photo": "assets/references/yard-architecture/holden-chapel-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/325/holden-chapel",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -112.15,
+      -477.01,
+      92.7,
+      17.5,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "hollis-hall",
+    "place": "Hollis Hall",
+    "group": "Harvard Yard",
+    "title": "The long court elevation",
+    "caption": "Regular rows of sash run past white wooden door surrounds. The uppermost windows shorten just beneath the eaves.",
+    "photo": "assets/references/first-year/harvard-planning/hollis-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/926/hollis-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -45.43,
+      -442.04,
+      283.36,
+      10.2,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "holworthy-hall",
+    "place": "Holworthy Hall",
+    "group": "Harvard Yard",
+    "title": "The dormitory range at the head of the Yard",
+    "caption": "The four-story facade is divided by its entrance surrounds. The canopy changes how many of the bays are visible from the game path.",
+    "photo": "assets/references/first-year/harvard-planning/holworthy-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/927/holworthy-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -16.08,
+      -477.78,
+      349.27,
+      9.34,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "houghton-library",
+    "place": "Houghton Library",
+    "group": "Harvard Yard",
+    "title": "The bowed library entrance",
+    "caption": "Tall sash flank the pale doorway on a shallow brick bow. The bridge across the lower garden gives the approach its height.",
+    "photo": "assets/references/yard-architecture/houghton-library-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/586/houghton-library",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      131.2,
+      -231.2,
+      287.744672,
+      4.757604,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "lamont-library",
+    "place": "Lamont Library",
+    "group": "Harvard Yard",
+    "title": "Lamont’s modern entrance",
+    "caption": "A straight stone frame projects over the low glazed entrance. Bands of rectangular windows mark the adjoining brick block.",
+    "photo": "assets/references/yard-architecture/lamont-library-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/587/lamont-library",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      141.9,
+      -227.2,
+      203.60711,
+      10.083643,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "lehman-hall",
+    "place": "Lehman Hall",
+    "group": "Harvard Yard",
+    "title": "The pedimented entrance front",
+    "caption": "Tall pilasters, arched lower windows and smaller upper lights frame the central door. The triangular pediment sits above the deep cornice.",
+    "photo": "assets/references/yard-architecture/lehman-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/104/lehman-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -90.45,
+      -307.9,
+      239,
+      13.4,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "lionel-hall",
+    "place": "Lionel Hall",
+    "group": "Harvard Yard",
+    "title": "Sash and dormers on the court",
+    "caption": "Two main stories sit beneath the pitched roof. White door surrounds interrupt the long brick wall, with smaller dormers above.",
+    "photo": "assets/references/first-year/harvard-planning/lionel-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/946/lionel-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -94.63,
+      -451.23,
+      291.67,
+      7.41,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "loeb-house",
+    "place": "Loeb House",
+    "group": "Harvard Yard",
+    "title": "The semicircular porch",
+    "caption": "White columns support the curved balcony and its iron railing. Dark shutters pick out the sash window openings in the brick facade.",
+    "photo": "assets/references/yard-architecture/loeb-house-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/103/loeb-house-17-quincy-street",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      162.007365,
+      -265.271178,
+      281.03876,
+      11.036727,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "massachusetts-hall",
+    "place": "Massachusetts Hall",
+    "group": "Harvard Yard",
+    "title": "The gable end and chimneys",
+    "caption": "The tall brick gable rises between two chimneys. The long range turns away from the corner towards the Old Yard.",
+    "photo": "assets/references/first-year/harvard-planning/massachusetts-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/951/massachusetts-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -74.77,
+      -374.99,
+      286.61,
+      13.99,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "matthews-hall",
+    "place": "Matthews Hall",
+    "group": "Harvard Yard",
+    "title": "Brick bays and dormer windows",
+    "caption": "Projecting bays and steep gables divide the long Victorian building. The photograph and game camera approach the building from different points along the path.",
+    "photo": "assets/references/first-year/harvard-planning/matthews-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/952/matthews-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -65.63,
+      -326.24,
+      290.06,
+      12.22,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "memorial-church",
+    "place": "Memorial Church",
+    "group": "Harvard Yard",
+    "title": "The west landing and columned portico",
+    "caption": "Four Doric columns stand clear of the blue doors and their fanlights. The photograph looks into the same shaded portico, beneath its coffered ceiling.",
+    "photo": "assets/references/yard-monuments/church-west.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Memorial_Church,_west-facing_doors.jpg",
+    "credit": "Wgreaves",
+    "pose": [
+      37.81,
+      -443.54,
+      98,
+      24.9,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "mower-hall",
+    "place": "Mower Hall",
+    "group": "Harvard Yard",
+    "title": "The court-side dormitory front",
+    "caption": "Rows of pale sash and a closely spaced line of dormers follow the brick range. The individual doorway surrounds stand forward of the wall.",
+    "photo": "assets/references/first-year/harvard-planning/mower-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/953/mower-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -83.95,
+      -491.8,
+      294.85,
+      8.33,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "phillips-brooks-house",
+    "place": "Phillips Brooks House",
+    "group": "Harvard Yard",
+    "title": "The central Palladian window",
+    "caption": "A tall arched central light rises above the doorway, between two smaller lights. The photograph shows the same central bay from the side, with the brick wings extending beyond it.",
+    "photo": "assets/references/yard-architecture/phillips-brooks-house-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/225/phillips-brooks-house",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -80,
+      -491,
+      8,
+      16,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "pusey-library",
+    "place": "Pusey Library",
+    "group": "Harvard Yard",
+    "title": "The sunken library approach",
+    "caption": "The library entrance lies below the path between Widener and Houghton. The camera looks down into the cut in the ground, where the retaining walls and railings define its edge.",
+    "photo": "assets/references/yard/pusey-library.webp",
+    "source": "https://library.harvard.edu/about/news/2025-03-17/coming-april-28-new-look-harvards-records-schedules",
+    "credit": "Harvard Library",
+    "pose": [
+      83.35,
+      -294.2,
+      100.479617,
+      -14.835325,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "robinson-hall",
+    "place": "Robinson Hall",
+    "group": "Harvard Yard",
+    "title": "A stone entrance in the brick pavilion",
+    "caption": "The center of the facade projects towards the approach. Deep borders at the doorway and windows stand out against the brick.",
+    "photo": "assets/references/yard-architecture/robinson-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/376/robinson-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      164.4,
+      -383.2,
+      3.163884,
+      11.955069,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "sever-hall",
+    "place": "Sever Hall",
+    "group": "Harvard Yard",
+    "title": "The west entrance pavilion",
+    "caption": "The deep round arch, patterned brickwork and grouped windows mark the middle of the facade. The curved corner turrets carry the wall into its side elevations.",
+    "photo": "assets/references/yard-classics/sever-west.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sever_Hall_(Harvard_University)_-_west_facade.JPG",
+    "credit": "Daderot",
+    "pose": [
+      90.3,
+      -381.1,
+      100.722885,
+      11.954264,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "stoughton-hall",
+    "place": "Stoughton Hall",
+    "group": "Harvard Yard",
+    "title": "Georgian sash facing the Yard",
+    "caption": "Pale entrance casings interrupt the long brick elevation. The upper windows sit close to the white cornice.",
+    "photo": "assets/references/first-year/harvard-planning/stoughton-hall-2.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/954/stoughton-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -29.83,
+      -482.98,
+      280.55,
+      10.01,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "straus-hall",
+    "place": "Straus Hall",
+    "group": "Harvard Yard",
+    "title": "Straus Hall’s entrance court",
+    "caption": "Roof dormers rise above the long row of white-framed windows. Compare the changes in brick plane around the entrances.",
+    "photo": "assets/references/first-year/straus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Straus_Hall_-_Harvard_University_-_DSC09306.JPG",
+    "credit": "Daderot",
+    "pose": [
+      -107.94,
+      -344.78,
+      280.78,
+      6.73,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "thayer-hall",
+    "place": "Thayer Hall",
+    "group": "Harvard Yard",
+    "title": "The projecting entrance bays",
+    "caption": "A rectangular green door, narrow transom and stone cornice mark the west entrance. The seven-bay central pavilion rises a full story above the wings.",
+    "photo": "assets/references/first-year/harvard-planning/thayer-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/955/thayer-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -4.09,
+      -454.33,
+      102.94,
+      16.22,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "university-hall",
+    "place": "University Hall",
+    "group": "Harvard Yard",
+    "title": "The granite colonnade",
+    "caption": "The portico, stone steps and iron rails stand forward of the granite facade. The photograph concentrates on the entrance detail, while the game shows its place in the broader front.",
+    "photo": "assets/references/yard-classics/university-entry.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:University_Hall,_Harvard,_Cambridge,_Massachusetts_(2019)_-_010.jpg",
+    "credit": "Another Believer",
+    "pose": [
+      -34,
+      -389.8,
+      100,
+      11.0,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "wadsworth-house",
+    "place": "Wadsworth House",
+    "group": "Harvard Yard",
+    "title": "Painted clapboards and doorway",
+    "caption": "The wooden house has pale siding, contrasting shutters, a projecting entry surround and a gambrel roof.",
+    "photo": "assets/references/yard-architecture/wadsworth-house-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/106/wadsworth-house",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -98.8,
+      -236,
+      21,
+      9,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "weld-hall",
+    "place": "Weld Hall",
+    "group": "Harvard Yard",
+    "title": "The brick window bays",
+    "caption": "The Victorian brick elevation is divided by projecting groups of sash. The windows on either side of the entrance retain their individual reveals and sills.",
+    "photo": "assets/references/first-year/harvard-planning/weld-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/956/weld-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -39.55,
+      -349.83,
+      118.76,
+      13.51,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "widener-library",
+    "place": "Widener Library",
+    "group": "Harvard Yard",
+    "title": "The portico and main stair",
+    "caption": "The columned entrance rises above the broad stone stair. The reference shows the library around 1915, with the landscaping and clothing of an earlier Yard.",
+    "photo": "assets/references/yard-monuments/widener-historic.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:HarvardUniversity_WidenerLibrary_ExteriorFront_c1915.jpg",
+    "credit": "Unknown photographer, Harvard University Archives",
+    "pose": [
+      58.866,
+      -359.042,
+      189.554,
+      12.846,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "wigglesworth-hall",
+    "place": "Wigglesworth Hall",
+    "group": "Harvard Yard",
+    "title": "The range along Massachusetts Avenue",
+    "caption": "The photograph shows the courtyard doors with white painted surrounds. From Massachusetts Avenue, the game view looks at the Class of 1889 passage through the range, below the line of dormers.",
+    "photo": "assets/references/first-year/harvard-planning/wigglesworth-hall-1.webp",
+    "source": "https://harvardplanning.emuseum.com/sites/957/wigglesworth-hall",
+    "credit": "Harvard University Planning and Design, Facilities History",
+    "pose": [
+      -23.88,
+      -212.94,
+      34.16,
+      8.08,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "adams",
+    "place": "Adams House",
+    "group": "River Houses",
+    "title": "Apthorp House’s garden front",
+    "caption": "Five shuttered bays face the garden. Four square pilasters carry a shallow pediment above the iron-railed entrance steps. The photograph gives an oblique view of the same house.",
+    "photo": "https://harvardplanning.emuseum.com/internal/media/dispatcher/146973/preview",
+    "source": "https://harvardplanning.emuseum.com/sites/details/910A/adams-house--apthorp-house",
+    "credit": "Harvard University Planning and Project Management",
+    "pose": [
+      -12,
+      -107,
+      22.474107,
+      9.768594,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "dunster",
+    "place": "Dunster House",
+    "group": "River Houses",
+    "title": "The clock tower and open lantern",
+    "caption": "An octagonal white lantern rises above the four clock faces. The aerial camera shows the open arches and curved hoods at tower height.",
+    "photo": "assets/references/houses/dunster11.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunster_House_tower.jpg",
+    "credit": "Tim Sackton",
+    "pose": [
+      56,
+      276,
+      55.404246,
+      8.333031,
+      27.5
+    ],
+    "light": "day",
+    "mode": "fly"
+  },
+  {
+    "id": "eliot",
+    "place": "Eliot House",
+    "group": "River Houses",
+    "title": "The faculty residence on Memorial Drive",
+    "caption": "Five sash bays face the river and three turn the corner to the side garden. Four individually hooded dormers rise above the cornice.",
+    "photo": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182912/preview",
+    "source": "https://harvardplanning.emuseum.com/sites/details/922A/eliot-house-faculty-dean-residence",
+    "credit": "Harvard University Planning and Project Management",
+    "pose": [
+      -266,
+      134,
+      318.576334,
+      14,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "kirkland",
+    "place": "Kirkland House",
+    "group": "River Houses",
+    "title": "The annex walk at Smith Halls",
+    "caption": "The photograph looks along South Street beside Kirkland House. The game turns towards the shuttered brick wall on the Bryan Hall walk. The small lettering on the wall was created for the simulator.",
+    "photo": "assets/references/kirkland/south-street-approach.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_South_Street_in_Cambridge_Massachusetts.jpg",
+    "credit": "M2545",
+    "pose": [
+      -291,
+      -33,
+      218.183364,
+      6.385072,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "leverett",
+    "place": "Leverett House",
+    "group": "River Houses",
+    "title": "The McKinlock court and garden gate",
+    "caption": "Brick piers and ironwork frame the garden path. Beyond them the entrance pavilion stands above the courtyard. The model leaves the gate open for walking.",
+    "photo": "assets/references/houses/leverett1.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:McKinlock_Hall_Leverett_House_2009.jpg",
+    "credit": "User:Austin512",
+    "pose": [
+      -51.8,
+      158.9,
+      14.223852,
+      4.999729,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "lowell",
+    "place": "Lowell House",
+    "group": "River Houses",
+    "title": "The open belfry",
+    "caption": "The square lower stage has twelve full openings. The upper octagonal lanterns and blue dome are visible above it. The game camera is at tower height.",
+    "photo": "assets/references/houses/lowell20.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lowell_House_bell_tower%2C_Harvard_University%2C_Cambridge%2C_Massachusetts_IMG_4044.jpg",
+    "credit": "Beyond My Ken",
+    "pose": [
+      -120,
+      24,
+      26.869337,
+      11.195325,
+      30.5
+    ],
+    "light": "day",
+    "mode": "fly"
+  },
+  {
+    "id": "mather",
+    "place": "Mather House",
+    "group": "River Houses",
+    "title": "The concrete tower",
+    "caption": "Recessed panes, strong vertical ribs and horizontal bands give the tower its depth. The airborne camera faces the side of the tower, above the nearer court buildings.",
+    "photo": "assets/references/houses/mather10.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03004.JPG",
+    "credit": "Daderot",
+    "pose": [
+      104,
+      347,
+      68.198591,
+      -4.550221,
+      44
+    ],
+    "light": "day",
+    "mode": "fly"
+  },
+  {
+    "id": "quincy",
+    "place": "Quincy House",
+    "group": "River Houses",
+    "title": "The Qube on its columns",
+    "caption": "The brick common room rises above an open ground level on concrete columns. An elevated terrace and return stair connect the room to the courtyard.",
+    "photo": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Quincy_01.jpg",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "credit": "Harvard Gazette",
+    "pose": [
+      -14,
+      81,
+      45,
+      6.654762,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "winthrop",
+    "place": "Winthrop House",
+    "group": "River Houses",
+    "title": "The Blyth Building",
+    "caption": "The clapboard house has curved bays, two roof dormers and an open porch with a railed balcony. The photograph also shows the neighboring modern addition.",
+    "photo": "https://harvardplanning.emuseum.com/internal/media/dispatcher/190989/preview",
+    "source": "https://harvardplanning.emuseum.com/sites/details/960B/winthrop-house--blyth-house",
+    "credit": "Harvard University Planning and Project Management",
+    "pose": [
+      -96,
+      138,
+      8.746162,
+      16,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "cabot",
+    "place": "Cabot House",
+    "group": "Quad Houses",
+    "title": "Whitman Hall at the corner of the Quad",
+    "caption": "The basement plinth, brick arches and dentil cornice continue around the corner. Lower and upper floor sash have different proportions.",
+    "photo": "assets/references/houses/cabot4.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Whitman_Hall%2C_Radcliffe_Quadrangle_-_IMG_1676.jpg",
+    "credit": "Daderot",
+    "pose": [
+      -541,
+      -1129,
+      11.888658,
+      17,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "currier",
+    "place": "Currier House",
+    "group": "Quad Houses",
+    "title": "The Daniels residential bays",
+    "caption": "Narrow glazed strips flank projecting brick panels and turn at the corners. The photograph records the same window family from a roadway beside the residential blocks.",
+    "photo": "assets/references/houses/currier12.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Daniels_Hall.JPG",
+    "credit": "Bostonian13",
+    "pose": [
+      -679.309699,
+      -1130.956709,
+      351.869898,
+      22.0,
+      1.76
+    ],
+    "light": "day"
+  },
+  {
+    "id": "pforzheimer",
+    "place": "Pforzheimer House",
+    "group": "Quad Houses",
+    "title": "The blue door of Holmes Hall",
+    "caption": "A carved name band crosses the doorway and its two circular windows. Seven treads flare towards the brick walk between curved iron rails.",
+    "photo": "assets/references/houses/pfoho1.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Holmes_Hall.jpg",
+    "credit": "Bostonian13",
+    "pose": [
+      -707,
+      -1232,
+      59.743563,
+      11.0,
+      1.76
+    ],
+    "light": "day"
+  }
+]

@@ -88,38 +88,8 @@ function addWidener(B) {
   }
   B.item(north,0,10.92,-2.23,3.34,1.17,.24,lightStone);
   B.picture(north,0,10.92,-2.10,3.17,1.06,'widener-relief');
-  // The two long lateral courts show tall attached columns against brick
-  // between the projecting end pavilions in the 1915 photographs.
-  for(const side of [
-    {p:[12.20,-279.15],n:[-.974,-.227]},
-    {p:[70.90,-265.25],n:[.974,.226]},
-    {p:[32.50,-233.50],n:southEast},
-  ]) {
-    const f=frame(side.p,side.n),south=side.p[1]>-240;
-    const v=south?-1.44:.86,span=south?43.4:42.6,count=south?11:12;
-    B.item(f,0,10.22,v,span,15.03,.32,0xa59788,B.box,'textures/brick',true);
-    B.item(f,0,2.12,v+.04,span,.36,.54,stone);
-    B.item(f,0,3.16,v+.07,span,1.79,.55,0xbfb6a8);
-    B.item(f,0,4.19,v+.12,span+.30,.27,.78,lightStone);
-    for(let i=0;i<count;i++) {
-      const u=span*((i+.44)/(count-.12)-.5);
-      B.item(f,u,4.40,v+.17,1.10,.20,1.05,stone);
-      B.item(f,u,4.60,v+.20,.53,.20,.53,lightStone,B.round);
-      B.item(f,u,10.94,v+.21,.45,12.48,.45,stone,B.round);
-      B.item(f,u,17.26,v+.22,.56,.28,.56,lightStone,B.round);
-      B.item(f,u,17.48,v+.24,1.15,.24,.98,lightStone);
-      if(i<count-1) {
-        const mid=u+span/(count-.12)/2;
-        sash(B,f,mid,10.82,v+.21,1.52,11.22);
-        for(const y of [7.35,10.65,14.1])B.item(f,mid,y,v+.32,1.62,.105,.1,0x7c7065);
-        B.item(f,mid,2.91,v+.35,1.25,1.40,.08,0x423f38);
-      }
-    }
-    B.item(f,0,17.78,v+.09,span+.53,.44,1.01,stone);
-    B.item(f,0,18.14,v+.07,span+.88,.30,1.23,lightStone);
-    for(let i=0;i<47;i++)B.item(f,span*((i+.5)/47-.5),18.36,v+.50,.23,.19,.27,stone);
-    B.item(f,0,18.60,v+.13,span+1.0,.36,1.30,lightStone);
-  }
+  // The lateral galleries and end pavilions are cut directly into the surveyed walls.
+
 }
 
 function archedOpening(B,f,u,y,v,w,h,trim,face,grille) {
