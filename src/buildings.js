@@ -1,4 +1,6 @@
+import {memorialHallTriangle, addMemorialHall} from './memorial-hall.js'
 import { replacesEastRiverWall } from './river-east-audit.js'
+import {drawScienceCenterMesh} from './science-center.js'
 import {cutMatherFacade} from './mather-entry.js'
 import {matherAccessories,matherShell,matherStairFootprints} from './mather-complex.js'
 import {addLowellTerrace,lowellCourtLanding} from './lowell-terrace.js'
@@ -59,6 +61,7 @@ function look(building) {
   else if (building.id==='513-4') Object.assign(style, {facade:'facade-concrete',wall:'stone',slate:false,classic:false,bay:3.65,floor:3.05,landmark:'mather',trim:0xa6a08e})
   else if (building.id==='513-3'||/mather hall, quincy/.test(name)) Object.assign(style,{facade:'facade-ribbon',slate:false,classic:false,bay:3.6,floor:3.2})
   else if (/leverett.*tower|tower.*leverett|f-?tower|g-?tower/.test(name)) Object.assign(style,{facade:'facade-grid',wall:'stone',slate:false,classic:false,bay:3.45,floor:3.05,landmark:'leverettTower'})
+  else if (building.id==='266-18') Object.assign(style,{facade:'concrete',wall:'concrete',slate:false,classic:false})
   else if (/currier house/.test(name)) Object.assign(style,{facade:'brick',wall:'brick',slate:false,classic:false})
   else if (/cabot house/.test(name)) Object.assign(style,{facade:'facade-brick',wall:'brick',bay:3.1,floor:3.32})
   else if (/new quincy|quincy.*new|dewolfe|de wolfe|smith campus|holyoke center|holyoke centre|pusey|lamont|cabot science|science center|science centre|carpenter|fogg|art museum|canaday|crimson apartments|leverett.*library|quincy.*(library|commons)|littauer/.test(name)) Object.assign(style,{facade:/quincy|dewolfe|de wolfe|lamont|canaday/.test(name)?'facade-ribbon':'facade-grid',slate:false,classic:false,bay:3.8,floor:3.4,trim:0xbdb4a3})
@@ -97,8 +100,9 @@ function makeBuilder(T, scene) {
   function getMaterial(key) {
     if (materials.has(key)) return materials.get(key)
     const yardGlass=key.startsWith('yard-pane|')?key.split('|'):null
-    const surface=yardGlass?yardGlass[3]:key
+    const surface=key==='science-clear'?'solid':yardGlass?yardGlass[3]:key
     const data = {vertexColors:true, side:T.DoubleSide}
+    if (key==='science-sunshade')data.alphaTest=.46
     if (key === 'street-fronts') Object.assign(data, {transparent:true, depthWrite:false})
     if (surface !== 'solid') {
       const roof=key.match(/^roof-photo-(\d+)$/)
@@ -109,6 +113,7 @@ function makeBuilder(T, scene) {
       data.map = texture
     }
     const material = windowDepth.material(key,new T.MeshLambertMaterial(data))
+    if(key==='science-clear')configureStreetPane(T,scene,material,'new-yard',true)
     if(yardGlass)configureStreetPane(T,scene,material,yardGlass[1],false,yardGlass[2]==='lit')
     materials.set(key,material)
     return material
@@ -435,6 +440,7 @@ function pushMeasured(B,values,s,model,center,bounds) {
     const a=[values[j],values[j+1],values[j+2]]
     const b=[values[j+3],values[j+4],values[j+5]]
     const c=[values[j+6],values[j+7],values[j+8]]
+    if(model.id==='266-20'){memorialHallTriangle(B,a,b,c);continue}
     if(model.id==='318-24'){
       const remainder=widenerRoofRemainder(a,b,c)
       if(remainder){
@@ -862,7 +868,8 @@ export async function addBuildings(THREE,scene,world) {
       drawn.add(i)
       const record=world.meshes[i], values=measuredRoofVertices(b.id,readMesh(geometry,record))
       builder.measure(b.id)
-      pushMeasured(builder,values,s,b,record.center||center,world.meta.bounds)
+      const shell=b.id==='266-18'?drawScienceCenterMesh(builder,values,record.objectId):values
+      pushMeasured(builder,shell,s,b,record.center||center,world.meta.bounds)
       builder.measure(null)
       if(!main||main.length<values.length)main=values
     }
@@ -870,6 +877,9 @@ export async function addBuildings(THREE,scene,world) {
       if(b.id==='513-3')builder.measure(b.id)
       simpleWalls(THREE,builder,b,s)
       builder.measure(null)
+    }
+    if(main&&b.id==='266-20'){
+      builder.measure(b.id);addMemorialHall(builder);builder.measure(null)
     }
     streetFace(builder,b)
     if(s.landmark==='widener')widener(builder,b)

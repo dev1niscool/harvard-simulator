@@ -1,8 +1,17 @@
-// Starting points use the pedestrian approaches to the two reconstructed landmarks.
+// Starting points use the pedestrian approaches to reconstructed landmarks.
 
 const detailPoint=(id,name,group,[x,z],heading,pitch,description,source)=>({id,name,group,
   lon:-71.117+x/82100,lat:42.371-z/111132,heading,pitch,description,source});
 export const landmarkPlaces = [
+  detailPoint('memorial-hall','Memorial Hall','North campus',[162,-499],359,31,
+    'Face the south transept from Cambridge Street. Above its stone portal, the clockless tower rises between the long dining wing and Sanders Theatre.',
+    'https://websites.harvard.edu/memhall/home-2/buildings/memorial-hall-tower/'),
+  detailPoint('annenberg','Annenberg Hall','North campus',[106,-559.2],118.61,45.87,
+    'Look up at the great west window from the plaza. Inside the dining hall, two rows of brass lights hang beneath the hammerbeam roof.',
+    'https://college.harvard.edu/about/campus/annenberg-hall'),
+  detailPoint('science-center','Science Center','North campus',[27.34,-537.5],10.48,12.65,
+    'The concrete laboratory floors step back from the plaza. Under the lowest slab, the entrance glass is set behind the columns. The building is also known as Zimmer Hall.',
+    'https://www.gsd.harvard.edu/2026/09/josep-lluis-sert-harvard-graduate-school-of-design/'),
   detailPoint('meyer-gate','Meyer Gate','Yard',[24.8,-525],181,6,
     'From the Science Center plaza, the gate opens between the brick walls of the northern forecourt.',
     'https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/'),

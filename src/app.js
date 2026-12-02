@@ -39,6 +39,15 @@ const tours=campusWalks({open:modal,close,guide,body,prompt:$('#walk-discovery')
   here:()=>engine&&!walk.hidden?engine.viewState():null,
   travel:stop=>enterPoint({x:stop.point[0],z:stop.point[1],heading:stop.heading,pitch:stop.pitch,y:1.78,mode:'walk'})
 });
+const diningRoomLink=$('#dining-room-link');
+diningRoomLink.addEventListener('click',()=>{
+  if(engine)diningRoomLink.search=new URL(locationLink(engine.viewState(),profile)).search;
+});
+function updateDiningEntrance(x,z){
+  const atPortal=Math.hypot(x-169.39,z+529.42)<35;
+  const atWestWindow=Math.hypot(x-106,z+559.2)<12;
+  diningRoomLink.hidden=!(atPortal||atWestWindow);
+}
 let arrivalTimer;
 function arrival(place){
   const item=$('#arrival');const fromYard=place.id==='yard';
@@ -130,15 +139,18 @@ async function guide(query=''){
     const photos=archive[p.name]?.photos||[];
     const houseStudy=['River Houses','Quad Houses'].includes(p.category)
       ? '<a href="research/house-exterior-audit.html#'+escape(p.id)+'" target="_blank" rel="noopener">Exterior photo study ↗</a>' : '';
+    const northStudy=p.group==='North campus'||p.category==='North campus';
+    const study=northStudy?'<a href="research/north-campus/index.html#'+escape(p.id)+'">Architecture study →</a>':'';
+    const dining=['annenberg','memorial-hall'].includes(p.id)?'<a href="research/annenberg.html">Enter Annenberg dining hall →</a>':'';
     const small=photos.length?' · '+photos.length+(photos.length===1?' photograph':' photographs'):'';
     return '<details><summary>'+escape(p.name)+'</summary><small>'+escape(p.category+small)+'</small><p>'+escape(p.description||'')+'</p>'+
       (p.limits?'<p class="note">'+escape(p.limits)+'</p>':'')+
       (p.id?'<button class="guide-walk" data-walk="'+escape(p.id)+'">Walk here →</button>':'')+
-      '<div class="reference-gallery"></div><div class="reference-links"><a href="'+escape(p.source)+'" target="_blank" rel="noopener">Source record ↗</a>'+houseStudy+'</div></details>';
+      '<div class="reference-gallery"></div><div class="reference-links"><a href="'+escape(p.source)+'" target="_blank" rel="noopener">Source record ↗</a>'+houseStudy+study+dining+'</div></details>';
   }
   function render(){
     const q=input.value.trim().toLowerCase();
-    const visible=records.filter(p=>(q||!p.address)&&(p.name+' '+p.category+' '+(p.address?p.description:'')+' '+(archive[p.name]?.buildingIds||[]).join(' ')).toLowerCase().includes(q));
+    const visible=records.filter(p=>(q||!p.address)&&(p.name+' '+p.category+' '+(p.address?p.description:'')+' '+[...(archive[p.name]?.buildingIds||[]),...(archive[p.name]?.aliases||[])].join(' ')).toLowerCase().includes(q));
     list.innerHTML=visible.length?visible.map(entry).join(''):'<p>No matching location.</p>';
     [...list.children].forEach((details,i)=>{
       if(details.tagName!=='DETAILS')return;
@@ -219,7 +231,7 @@ async function enter(id,spot=null){
   const progress=(msg,value)=>{$('#boot-label').textContent=msg;load.textContent=msg;if(value)$('#boot-bar').value=value};
   load.hidden=first;progress('Loading '+p.name+'…',12);
   try{
-    if(!enginePromise)enginePromise=Promise.all([loadGameModule('./campus-scene.js','./walk.js'),world()]).then(([m,data])=>{minimap=createMinimap($('#mini-map'),data,places);return m.createWalk($('#viewport'),data,places,(name,compass,x,z,heading)=>{$('#here').textContent=name;$('#compass').textContent=compass;minimap(x,z,heading,tours.path());markVisit(x,z);tours.update(x,z,heading,engine?.viewState().y??1.78)},progress)}).catch(e=>{enginePromise=null;throw e});
+    if(!enginePromise)enginePromise=Promise.all([loadGameModule('./campus-scene.js','./walk.js'),world()]).then(([m,data])=>{minimap=createMinimap($('#mini-map'),data,places);return m.createWalk($('#viewport'),data,places,(name,compass,x,z,heading)=>{$('#here').textContent=name;updateDiningEntrance(x,z);$('#compass').textContent=compass;minimap(x,z,heading,tours.path());markVisit(x,z);tours.update(x,z,heading,engine?.viewState().y??1.78)},progress)}).catch(e=>{enginePromise=null;throw e});
     engine=await enginePromise;if(token!==enterToken)return;engine.enter(p);if(spot)engine.restoreView(spot);applyProfile(false);
     if(!resetTouch)resetTouch=bindTouchControls($('#viewport'),$('#joystick'),engine);
     clearTimeout(tipTimer);const tip=$('#touch-tip');tip.hidden=!first||!matchMedia('(pointer: coarse)').matches;if(!tip.hidden)tipTimer=setTimeout(()=>tip.hidden=true,5200);

@@ -1,0 +1,161 @@
+[
+  {
+    "title": "North wall of Annenberg Hall, Memorial Hall, Harvard.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:North_wall_of_Annenberg_Hall,_Memorial_Hall,_Harvard.jpg",
+    "credit": "Bestbudbrian",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Cropped architectural and decorative details, resized and encoded in WebP. The derivatives retain the source license. Wood grain is a tonal detail with the lighting gradient removed.",
+    "files": [
+      "north-glass-1.webp",
+      "north-glass-2.webp",
+      "north-glass-3.webp",
+      "north-glass-4.webp",
+      "north-glass-5.webp",
+      "ceiling-field.webp",
+      "stencil.webp",
+      "panelling.webp",
+      "wood-grain.webp"
+    ],
+    "cropCoordinateSpace": {
+      "width": 945,
+      "height": 627,
+      "origin": "top left",
+      "order": "left top right bottom"
+    },
+    "cropRectangles": {
+      "north-glass-1.webp": [
+        41,
+        270,
+        145,
+        415
+      ],
+      "north-glass-2.webp": [
+        231,
+        267,
+        331,
+        414
+      ],
+      "north-glass-3.webp": [
+        418,
+        266,
+        523,
+        413
+      ],
+      "north-glass-4.webp": [
+        609,
+        264,
+        714,
+        412
+      ],
+      "north-glass-5.webp": [
+        800,
+        266,
+        904,
+        411
+      ],
+      "ceiling-field.webp": [
+        413,
+        25,
+        519,
+        174
+      ],
+      "stencil.webp": [
+        532,
+        28,
+        552,
+        179
+      ],
+      "panelling.webp": [
+        380,
+        454,
+        475,
+        498
+      ],
+      "wood-grain.webp": [
+        380,
+        454,
+        475,
+        498
+      ]
+    }
+  },
+  {
+    "title": "Annenberg Hall in Memorial Hall, Harvard.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Annenberg_Hall_in_Memorial_Hall,_Harvard.jpg",
+    "credit": "Bestbudbrian",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Cropped architectural and decorative details, resized and encoded in WebP. The derivatives retain the source license.",
+    "files": [
+      "west-glass.webp",
+      "portrait-1.webp",
+      "portrait-2.webp",
+      "beam-grain.webp"
+    ],
+    "cropCoordinateSpace": {
+      "width": 824,
+      "height": 550,
+      "origin": "top left",
+      "order": "left top right bottom"
+    },
+    "cropRectangles": {
+      "west-glass.webp": [
+        363,
+        321,
+        458,
+        437
+      ],
+      "portrait-1.webp": [
+        64,
+        431,
+        94,
+        485
+      ],
+      "portrait-2.webp": [
+        35,
+        447,
+        54,
+        484
+      ],
+      "beam-grain.webp": [
+        184,
+        36,
+        311,
+        45
+      ]
+    }
+  },
+  {
+    "title": "Annenberg Hall, Memorial Hall, Harvard.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Annenberg_Hall,_Memorial_Hall,_Harvard.jpg",
+    "credit": "Bestbudbrian",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Cropped architectural and decorative details, resized and encoded in WebP. The derivatives retain the source license.",
+    "files": [
+      "portrait-3.webp",
+      "portrait-4.webp"
+    ],
+    "cropCoordinateSpace": {
+      "width": 824,
+      "height": 550,
+      "origin": "top left",
+      "order": "left top right bottom"
+    },
+    "cropRectangles": {
+      "portrait-3.webp": [
+        743,
+        432,
+        775,
+        487
+      ],
+      "portrait-4.webp": [
+        583,
+        442,
+        602,
+        475
+      ]
+    }
+  }
+]

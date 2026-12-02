@@ -81,6 +81,7 @@ COLLECTION_NAMES = {
     "corridor-extra": "Additional corridor exteriors", "first-year/harvard-planning": "Harvard Planning dormitory records",
     "glazing": "Dormitory glazing", "river-house-ornament": "River House ornaments",
     "yard-architecture-details": "Yard entrances, gates and ornaments",
+    "north-campus": "Memorial Hall and Science Center references",
     "streets/updates": "Updated street exteriors", "assets/photos": "Harvard Yard title photograph",
     "assets/sculpture": "Lamont sculpture reference", "college-panoramas": "College tour panorama previews",
     "college-film": "College Admissions film stills",
@@ -132,6 +133,7 @@ def ledger_evidence(files):
         "first-year-photos.json", "corridor-landmark-photos.json", "corridor-extra-photos.json",
         "street-photo-archive.json", "street-cameras.json", "house-film-archive.json",
         "tour-views.json", "street-architecture.csv", "architecture-views.json", "campus-elevations.json",
+        "memorial-hall-evidence.json", "science-center-evidence.json",
     )]
     for ledger in ledgers:
         if ledger.suffix == ".csv":
@@ -142,7 +144,7 @@ def ledger_evidence(files):
         for item in rows:
             paths = set()
             for field in ("file", "photo", "image", "redistributed_as", "local_reference",
-                          "local_photo", "thumbnail", "texture_reference"):
+                          "local_photo", "localImage", "thumbnail", "texture_reference"):
                 value = item.get(field)
                 if not isinstance(value, str) or not value or is_url(value):
                     continue
@@ -153,7 +155,7 @@ def ledger_evidence(files):
             if ledger.name == "street-cameras.json" and "id" in item:
                 paths.add(f"assets/references/street-cameras/{item['id']}.webp")
             keys = ["original", "original_url", "originalPhoto", "image_url", "image",
-                    "thumbnailSource", "direct_image", "video"]
+                    "thumbnailSource", "direct_image", "imageUrl", "video"]
             if ledger.parent.name == "archive-walks":
                 keys.append("url")
             urls = {url for k in keys if (url := media_url(item.get(k)))}
@@ -278,6 +280,12 @@ def supplementary(files):
     }) + len(extra & {
         (REFERENCES / "glazing" / r["file"]).resolve().relative_to(ROOT).as_posix() for r in glazing
     } - {r["file"] for r in spheres})
+    room_credits = read("assets/references/annenberg-interior/credits.json")
+    room_crops = {"assets/references/annenberg-interior/"+f for item in room_credits for f in item["files"]}
+    if not room_crops <= extra:
+        raise ValueError("Annenberg material credits must identify local texture crops outside the photo guide.")
+    material_count += len(room_crops)
+    north_ledgers = [read("research/"+name+"-evidence.json") for name in ("memorial-hall", "science-center")]
     accounted = material_count + comparison_count + pano_count + field_count
     if accounted != len(extra):
         raise ValueError("Classify the new out-of-guide files under assets/references.")
@@ -310,6 +318,15 @@ def supplementary(files):
         metric("Harvard College dorm interiors", sum("/" not in r["file"] for r in glazing), "additional reference photos",
                "assets/references/glazing/sources.json", "These reference files informed the furnished window views. "
                "The same ledger also credits reused College tour panoramas."),
+        metric("Memorial Hall and Science Center", sum(len(r["photographs"]) for r in north_ledgers),
+               "reviewed photographic works", "research/north-campus/index.html#sources",
+               "The building ledgers count still photographs once within each building study. Films, panoramas and material crops are recorded separately."),
+        metric("North campus film evidence", sum(len(f["frames"]) for r in north_ledgers for f in r["films"]),
+               "examined timestamps", "research/north-campus/index.html#sources",
+               "Three moving films supply these frame observations. Repeat timestamps within one film are separately identifiable in each ledger."),
+        metric("Annenberg dining room", len(room_crops), "photographic texture crops",
+               "assets/references/annenberg-interior/credits.json",
+               "Crops of three original photographs supply glass, portraits, roof and timber finishes in the playable room."),
         metric("Pusey Library", len(eastern), "additional architectural references",
                "assets/references/eastern-yard/sources.json", "Two Harvard HOLLIS photographs and one Architectural Record floor plan, "
                "reproduced by the Cambridge Historical Commission."),

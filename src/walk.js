@@ -17,6 +17,7 @@ import {addBuildings} from './buildings.js';
 import {addRiverEastFronts} from './river-east-fronts.js';
 import {addRiverWestFronts} from './river-west-fronts.js';
 import {addYardPerimeter} from './yard-perimeter.js';
+import {addTannerFountain} from './tanner-fountain.js';
 import {addLamontBronze} from './lamont-bronze.js';
 import {addSmithInscriptions} from './smith-inscriptions.js';
 import {addHouseWestRefinements} from './house-west-refinements.js';
@@ -79,6 +80,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     }`
   }));
   scene.add(sky);
+  const updateFountain = addTannerFountain(THREE, scene);
   const materials=THREE.DefaultLoadingManager;
   const loadingBatch='campus-scene';
   const surfaceStudy=loadMasonryRelief(THREE);
@@ -326,6 +328,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       const quality=budget.setting(t,moved);
       if(renderer.getPixelRatio()!==quality.ratio){renderer.setPixelRatio(quality.ratio);dirty=true}
       if(lastCompactCrowns!==quality.compactCrowns){lastCompactCrowns=quality.compactCrowns;dirty=true}
+      if(updateFountain(t,x,z))dirty=true;
       if(pedestrians.update(t,x,camera.position.y,z,showPeople,budget.peopleInterval))dirty=true;
       for(const avatar of peers.values())if(avatar.interpolate(t))dirty=true;
       if(dirty||!lastDraw||moved){

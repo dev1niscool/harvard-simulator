@@ -1,0 +1,105 @@
+{
+  "baselineRevision": "caeaf6cbbaa25d877d2d555f28ed6e48f637989a",
+  "capture": {
+    "width": 984,
+    "height": 620,
+    "verticalFieldOfView": 69,
+    "camera": "first",
+    "light": "day",
+    "people": false
+  },
+  "comparisons": [
+    {
+      "name": "Memorial Hall and Annenberg Hall",
+      "image": "memorial-hall-comparison.webp",
+      "views": [
+        {
+          "name": "South transept and tower",
+          "url": "../../?spot=162,-499,359,31,1.76,walk&light=day&camera=first&play=1"
+        },
+        {
+          "name": "Annenberg Hall west gable",
+          "url": "../../?spot=106,-559.2,118.61,45.87,1.76,walk&light=day&camera=first&play=1"
+        },
+        {
+          "name": "Sanders Theatre from Quincy Street",
+          "url": "../../?spot=219,-514,305,20,1.76,walk&light=day&camera=first&play=1"
+        },
+        {
+          "name": "Memorial Hall from the southwest",
+          "url": "../../?spot=110,-492,41,3,28,fly&light=day&camera=first&play=1"
+        }
+      ]
+    },
+    {
+      "name": "Harvard Science Center",
+      "image": "science-center-comparison.webp",
+      "views": [
+        {
+          "name": "Science Center from the Plaza",
+          "url": "../../?spot=27.34,-537.5,10.48,12.65,1.76,walk&light=day&camera=first&play=1"
+        },
+        {
+          "name": "South entrance from the brick walk",
+          "url": "../../?spot=41.74,-552.92,345.19,18.13,1.76,walk&light=day&camera=first&play=1"
+        },
+        {
+          "name": "Terraces and observatory from the southeast",
+          "url": "../../?spot=133,-525,307,1.5,34,fly&light=day&camera=first&play=1"
+        },
+        {
+          "name": "Tanner Fountain on the Plaza",
+          "url": "../../?spot=57,-540,339.21,2,1.76,walk&light=day&camera=first&play=1"
+        }
+      ]
+    }
+  ],
+  "walk": {
+    "name": "Science Center Plaza to Memorial Hall",
+    "speedMetersPerSecond": 3.1,
+    "runSpeedMetersPerSecond": 8.4,
+    "waypoints": [
+      [
+        27.34,
+        -537.5
+      ],
+      [
+        55,
+        -533
+      ],
+      [
+        91,
+        -535
+      ],
+      [
+        110,
+        -528
+      ],
+      [
+        145,
+        -513
+      ],
+      [
+        162,
+        -499
+      ]
+    ]
+  },
+  "interior": {
+    "image": "annenberg-dining-room.webp",
+    "viewer": "../annenberg.html",
+    "preset": "Gallery view",
+    "eye": [
+      0,
+      7.65,
+      21.15
+    ],
+    "target": [
+      0,
+      7.6,
+      -24
+    ],
+    "width": 1230,
+    "height": 790
+  }
+}

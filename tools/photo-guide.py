@@ -255,5 +255,37 @@ for study in records('research/campus-elevations.json'):
 for name,view in [('The Harvard Crimson','crimson'),('Harvard Book Store','book-store'),
                   ('The Harvard Coop','coop'),('The Garage','garage-dunster'),('Harvard Art Museums','fogg')]:
     entries[name]['exteriorStudy']='research/street-facade-depth.html#'+view
+# North campus photo studies use distinct records for films and still photographs.
+# The dining room and its exterior can both cite the same original exposure.
+for ledger, place in [('memorial-hall-evidence.json', 'Memorial Hall'),
+                      ('science-center-evidence.json', 'Science Center')]:
+    study = records('research/'+ledger)
+    for item in study['photographs']:
+        if not item.get('localImage'):
+            continue
+        targets = [place]
+        if place == 'Memorial Hall' and item['id'].startswith('annenberg-'):
+            targets.append('Annenberg Hall')
+        for target in targets:
+            item_photo = photo(target, item['localImage'], item['sourcePage'],
+                               item['observed']+' '+item['credit']+'.')
+            if item.get('licenseUrl'):
+                item_photo['licenseUrl'] = item['licenseUrl']
+    for film in study.get('films', []):
+        for frame in film.get('frames', []):
+            if frame.get('localImage'):
+                item_photo = photo(place, frame['localImage'], film['mediaUrl']+'#t='+str(frame['seconds']),
+                                   frame['timecode']+' · '+frame['observation']+' '+film['credit']+'.')
+                item_photo.update(sourceRecord=film['sourcePage'], licenseUrl=film['licenseUrl'])
+# The tour archive used the longer name before Science Center was a game start.
+former = entries.pop('Harvard Science Center')
+science = entries['Science Center']
+for image in former['photos']:
+    if all(image['file'] != existing['file'] for existing in science['photos']):
+        science['photos'].append(image)
+science['spheres'] = former['spheres']
+science['aliases'] = ['Harvard Science Center', 'Zimmer Hall']
+for name in ('Memorial Hall', 'Annenberg Hall', 'Science Center'):
+    entries[name]['category'] = 'North campus'
 (root/'research/photo-guide.json').write_text(json.dumps(entries,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(entries),'locations;',len({p['file'] for r in entries.values() for p in r['photos']}),'local photographs')

@@ -1,3 +1,4 @@
+import {insideScienceCanopy} from './science-center.js';
 import {addCanopy} from './canopy.js';
 import {addYardRopes} from './yard-lawns.js';
 import {isTheatreLawn,isOldYardLawn} from './yard-arrival.js';
@@ -285,6 +286,8 @@ function addFurniture(THREE, group, world, geography) {
     piece(stems,x,4.02,z,.035,.13,.035);
   }
   function bench(x,z,angle) {
+    // Synthetic path furniture must leave the photographed glass vestibule clear.
+    if(insideScienceCanopy(x,z))return;
     function local(bucket,lx,y,lz,sx,sy,sz,tilt=0) {
       piece(bucket,x+Math.cos(angle)*lx+Math.sin(angle)*lz,y,z-Math.sin(angle)*lx+Math.cos(angle)*lz,sx,sy,sz,angle,tilt);
     }

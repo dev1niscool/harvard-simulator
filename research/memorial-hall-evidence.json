@@ -1,0 +1,588 @@
+{
+  "subject": "Memorial Hall, including Annenberg Hall, the Memorial Transept and Sanders Theatre",
+  "scope": "Visual evidence for the present exterior and two interior axes. Rooms with documented reference views are distinguished from spaces represented solely by plans.",
+  "summary": {
+    "uniquePhotographicWorks": 29,
+    "retainedLicensedPhotoDerivatives": 9,
+    "decodedFilms": 2,
+    "inspectedFilmFrames": 6,
+    "method": "The photograph total counts distinct still works. Each photograph reproduced on a slide has a panel locator. Diagrams, the six independently identified panorama cameras, and decoded movie samples have separate records. Crops and texture maps preserve their source association.",
+    "retainedFilmFrames": 1,
+    "distinctTourPanoramas": 6
+  },
+  "architecture": {
+    "orientation": "The long axis runs east and west. Sanders occupies the polygonal east end. The long Annenberg dining hall occupies the west. The shorter north–south transept has two major entrance facades, under the crossing tower.",
+    "transeptAndDining": "A central opening in the west wall of the transept leads into the dining room. The paired flights on the east side serve the theater. The dining room has ten structural bays, with stained glass in nine bays on each side, and galleries at its ends. Annenberg photographs show opposed end walls, the hammer-beam ceiling, a hall-length sequence of chandeliers, tables and walking aisles. The 360 view shows ANNENBERG above paired doors in a deep, rounded timber surround, with pale wall tablets and pointed wood arches on both sides.",
+    "tower": "The 1999 reconstruction follows the clockless 1878 design. The four large 1897 dials were lost in the 1956 fire. Post-1956 views of the truncated tower and pre-fire clock images are dated separately.",
+    "limits": "The photographs establish proportions, circulation and artistic detail from specific viewpoints. Table arrangements can vary. Curtain colors, live event staging and underexposed glass are sensitive to the photograph date and lighting. The VSBA plan illustrated below its dining-hall cross-section is labeled lower level."
+  },
+  "documents": [
+    {
+      "title": "National Historic Landmark nomination, section 7: description",
+      "sourcePage": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/70000685_text#page=2",
+      "use": "Cross-shaped plan, outside transept bays, interior directions of access, dining-hall bays and seven-sided theater. The tower passage predates reconstruction."
+    },
+    {
+      "title": "Harvard Memorial Hall, The Tower",
+      "sourcePage": "https://websites.harvard.edu/memhall/home-2/buildings/memorial-hall-tower/",
+      "use": "Date and design of clockless reconstruction."
+    },
+    {
+      "title": "Annenberg Hall, Harvard University",
+      "sourcePage": "https://websites.harvard.edu/memhall/home-2/buildings/annenberg-hall/",
+      "use": "Hammer-beam trusses, stenciled ceiling, walnut paneling, east end arrangement and dining use."
+    },
+    {
+      "title": "Memorial Transept, Harvard University",
+      "sourcePage": "https://websites.harvard.edu/memhall/home-2/buildings/memorial-transept/",
+      "use": "Marble pavement, black walnut paneling and two stained glass windows under a sixty-foot Gothic vault."
+    },
+    {
+      "title": "Memorial Hall restoration, section through Annenberg and lower-level plan",
+      "sourcePage": "https://venturiscottbrown.org/pdfs/HarvardMemorialHall01.pdf#page=3",
+      "use": "The cross-section distinguishes dining level, walls and trusses from spaces beneath it. The floor plan on the same sheet documents the lower level."
+    },
+    {
+      "title": "Memorial Hall roof restoration, Preservation Massachusetts",
+      "sourcePage": "https://www.preservationmass.org/single-post/memorial-hall-roof-restoration-project-at-harvard-university-receives-paul-niki-tsongas-award",
+      "use": "Project record identifies the Sanders, transept and Annenberg restoration phases and reinstated ridge cresting."
+    },
+    {
+      "title": "Historic main-level architectural sketch, 1874",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:HarvardUniversity_MemorialHall_ArchitecturalSketch_Plan_2874.jpeg",
+      "use": "Plan marks the east stage and fan-shaped seating, north and south vestibule openings, and the central west passage into Annenberg. Nominal drawing labels give the dining hall as 60 by 164 feet and vestibule as 30 by 112 feet. The separate National Park Service description gives the dining hall length as 149 feet. These reflect different documents and should not replace measured exterior geometry."
+    }
+  ],
+  "photographs": [
+    {
+      "id": "annenberg-looking-west",
+      "type": "photograph",
+      "view": "Dining hall, looking toward the west window",
+      "title": "Annenberg Hall in Memorial Hall, Harvard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Annenberg_Hall_in_Memorial_Hall,_Harvard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Annenberg_Hall_in_Memorial_Hall%2C_Harvard.jpg",
+      "credit": "Bestbudbrian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2016-01-06",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "Two rows of suspended ring chandeliers align with the wall bays. Curved braces lead into open hammer-beam trusses and a blue-gray stenciled ceiling. The far end has a high stained-glass window above a timber gallery.",
+      "localImage": "assets/references/north-campus/annenberg-looking-west.webp",
+      "adaptation": "Whole frame resized and converted to WebP. The derivative retains the source license.",
+      "modelTextureDerivatives": [
+        {
+          "path": "assets/textures/memorial-west-glass.webp",
+          "adaptation": "West window cropped from an interior-facing photograph, flipped for the exterior viewpoint and darkened for reflected light.",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "annenberg-looking-east",
+      "type": "photograph",
+      "view": "Dining hall, looking toward the transept",
+      "title": "Annenberg Hall, Memorial Hall, Harvard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Annenberg_Hall,_Memorial_Hall,_Harvard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Annenberg_Hall%2C_Memorial_Hall%2C_Harvard.jpg",
+      "credit": "Bestbudbrian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2016-01-06",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "The reverse angle ends in the deep timber gallery over a pointed opening rather than the west glass wall. Tables, portraits, sculpted busts and hanging brass lights repeat down the hall.",
+      "localImage": "assets/references/north-campus/annenberg-looking-east.webp",
+      "adaptation": "Whole frame resized and converted to WebP. The derivative retains the source license."
+    },
+    {
+      "id": "annenberg-west-glass",
+      "type": "photograph",
+      "view": "Annenberg west window, interior detail",
+      "title": "Details of west window, Annenberg Hall, Memorial Hall, Harvard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Details_of_west_window,_Annenberg_Hall,_Memorial_Hall,_Harvard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Details_of_west_window%2C_Annenberg_Hall%2C_Memorial_Hall%2C_Harvard.jpg",
+      "credit": "Bestbudbrian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2016-01-06",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "The great window has one central many-lobed roundel with a shield, two smaller circular compositions below its sides and the tips of narrow lancets. Dark tracery separates intensely colored glass.",
+      "localImage": "assets/references/north-campus/annenberg-west-glass.webp",
+      "adaptation": "Whole frame resized and converted to WebP. The derivative retains the source license.",
+      "modelTextureDerivatives": [
+        {
+          "path": "assets/textures/memorial-west-rose.webp",
+          "adaptation": "Upper west-window glass cropped from this interior detail and used within the modeled rose.",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "memorial-kirkland-north",
+      "type": "photograph",
+      "view": "North transept and reconstructed tower from Kirkland Street",
+      "title": "Memorial Hall tower above the north transept from Kirkland Street, Harvard University, Cambridge, Massachusetts.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Memorial_Hall_tower_above_the_north_transept_from_Kirkland_Street,_Harvard_University,_Cambridge,_Massachusetts.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Memorial_Hall_tower_above_the_north_transept_from_Kirkland_Street%2C_Harvard_University%2C_Cambridge%2C_Massachusetts.jpg",
+      "credit": "Z3lvs",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "date": "2023-07-15",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "Leafy trees partially hide the entrance. The transversely facing gable aligns below the tower. A narrow pointed dormer interrupts the steep banded roof above a row of open pointed belfry arches.",
+      "localImage": "assets/references/north-campus/memorial-kirkland-north.webp",
+      "adaptation": "Whole frame resized and converted to WebP. The derivative retains the source license."
+    },
+    {
+      "id": "memorial-sanders-roof",
+      "type": "photograph",
+      "view": "Sanders roof, crossing tower and transept",
+      "title": "Harvard University Memorial Hall roof.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harvard_University_Memorial_Hall_roof.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Harvard_University_Memorial_Hall_roof.jpg",
+      "credit": "Ryan Pflaum",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2019-09-22",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "The faceted east roof has straight stripes and a contrasting sawtooth band. Thin iron cresting runs along its upper perimeter. Behind it the square tower has slit-like dormers in the steep slate faces.",
+      "localImage": "assets/references/north-campus/memorial-sanders-roof.webp",
+      "adaptation": "Whole frame resized and converted to WebP. The derivative retains the source license."
+    },
+    {
+      "id": "tower",
+      "type": "photograph",
+      "view": "Crossing tower, belfry detail",
+      "title": "Details of Memorial Hall tower, Harvard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Details_of_Memorial_Hall_tower,_Harvard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Details_of_Memorial_Hall_tower%2C_Harvard.jpg",
+      "credit": "Bestbudbrian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2016-01-06",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "Each visible belfry face has a row of narrow open arches. Alternating pale and brick detailing emphasizes their pointed heads. Small corner turrets rise above the arcade toward the slate roof."
+    },
+    {
+      "id": "memorial-transept-interior",
+      "type": "photograph",
+      "view": "Memorial Transept, interior axis",
+      "title": "Memorial Transept, Memorial Hall, Harvard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Memorial_Transept,_Memorial_Hall,_Harvard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Memorial_Transept%2C_Memorial_Hall%2C_Harvard.jpg",
+      "credit": "Bestbudbrian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2016-01-06",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "Dark pointed-arch wall screens line both sides, with pale inset tablets and benches below. Dark and light bands articulate the reflective stone floor. The far wall has door leaves below an expansive stained window.",
+      "localImage": "assets/references/north-campus/memorial-transept-interior.webp",
+      "adaptation": "Whole frame resized and converted to WebP. The derivative retains the source license."
+    },
+    {
+      "id": "memorial-south-glass",
+      "type": "photograph",
+      "view": "South transept window from indoors",
+      "title": "South window of Memorial Transept, Memorial Hall, Harvard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:South_window_of_Memorial_Transept,_Memorial_Hall,_Harvard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/South_window_of_Memorial_Transept%2C_Memorial_Hall%2C_Harvard.jpg",
+      "credit": "Bestbudbrian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2016-01-06",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "A large circular stained composition dominates the head of the pointed window, above a low line of roundels and narrow figural panels. The projecting timber doorway canopy partly overlaps the lower glazing.",
+      "localImage": "assets/references/north-campus/memorial-south-glass.webp",
+      "adaptation": "Whole frame resized and converted to WebP. The derivative retains the source license."
+    },
+    {
+      "id": "memorial-sanders-demosthenes",
+      "type": "photograph",
+      "view": "Sanders gable, Demosthenes",
+      "title": "Details of Demosthenes, facade of Memorial Hall, Harvard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Details_of_Demosthenes,_facade_of_Memorial_Hall,_Harvard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Details_of_Demosthenes%2C_facade_of_Memorial_Hall%2C_Harvard.jpg",
+      "credit": "Bestbudbrian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2016-01-06",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "A named pale stone portrait relief sits within a pointed recess of the small projecting brick gable. Its light horizontal inscription stone contrasts with the surrounding banded wall.",
+      "localImage": "assets/references/north-campus/memorial-sanders-demosthenes.webp",
+      "adaptation": "Whole frame resized and converted to WebP. The derivative retains the source license.",
+      "modelTextureDerivatives": [
+        {
+          "path": "assets/textures/memorial-orator.webp",
+          "adaptation": "Stone portrait medallion cropped from the named Demosthenes gable and registered to a Sanders gable. Its individual facet position is approximate.",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "gable",
+      "type": "photograph",
+      "view": "Transept gable masonry",
+      "title": "Details of Memorial Hall facade, Harvard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Details_of_Memorial_Hall_facade,_Harvard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Details_of_Memorial_Hall_facade%2C_Harvard.jpg",
+      "credit": "Bestbudbrian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2016-01-06",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "Above the principal pointed window is a stepped red-brick gable, a small circular opening with a dark border and horizontal contrasting light and dark brick courses."
+    },
+    {
+      "id": "memorial-south-entry",
+      "type": "photograph",
+      "view": "South transept, frontal exterior",
+      "title": "Memorial Hall facade, Harvard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Memorial_Hall_facade,_Harvard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Memorial_Hall_facade%2C_Harvard.jpg",
+      "credit": "Bestbudbrian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2016-01-06",
+      "period": "Post-1999 reconstruction. Photos before the 2020s roof project predate portions of the replaced cresting.",
+      "observed": "The central pointed entrance and great tracery window rise between two square turrets with steep little pyramids. The long dining wing is to the left and the lower return toward the faceted Sanders end is at the right.",
+      "localImage": "assets/references/north-campus/memorial-south-entry.webp",
+      "adaptation": "Whole frame resized and converted to WebP. The derivative retains the source license.",
+      "modelTextureDerivatives": [
+        {
+          "path": "assets/textures/memorial-south-glass.webp",
+          "adaptation": "Exterior photograph cropped to the principal glazed aperture and rectified for its registration within the recessed south opening.",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "path": "assets/textures/memorial-lancet-glass.webp",
+          "adaptation": "An individual lower pane cropped from the same exterior photograph and registered to the modeled glazing.",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "roof2021-0",
+      "type": "photograph",
+      "view": "Aerial, looking across Sanders toward the Yard",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2021/09/photographers-take-it-from-the-top-covering-the-campus-below/",
+      "credit": "Stephanie Mitchell / Harvard University",
+      "date": "2021",
+      "period": "Post-1999 reconstruction",
+      "observed": "The small corner pinnacles, wide striped tower shoulders and pierced cresting form a continuous stepped silhouette. Sanders and the long dining roof meet at different heights.",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2021/09/Overview_01.jpg"
+    },
+    {
+      "id": "roof2021-9",
+      "type": "photograph",
+      "view": "Upper west opening, looking out over the plaza",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2021/09/photographers-take-it-from-the-top-covering-the-campus-below/",
+      "credit": "Stephanie Mitchell / Harvard University",
+      "date": "2021",
+      "period": "Post-1999 reconstruction",
+      "observed": "Straight masonry jambs spring into a tall pointed arch. The plaza lies beyond the exterior face of the west end.",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2021/09/Overview_10.jpg"
+    },
+    {
+      "id": "roof2021-10",
+      "type": "photograph",
+      "view": "Annenberg high-level interior",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2021/09/photographers-take-it-from-the-top-covering-the-campus-below/",
+      "credit": "Stephanie Mitchell / Harvard University",
+      "date": "2021",
+      "period": "Post-1999 reconstruction",
+      "observed": "Tables form three longitudinal groups separated by two long walking aisles. The two chandelier lines sit toward the side walls beneath deep timber ribs.",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2021/09/Overview_11.jpg"
+    },
+    {
+      "id": "tour2019-7",
+      "type": "photograph",
+      "view": "Student-led tour in the transept",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2019/12/tagging-along-on-a-student-led-historical-tour-of-harvard/",
+      "credit": "Stephanie Mitchell / Harvard University",
+      "date": "2019",
+      "period": "Post-1999 reconstruction",
+      "observed": "Standing visitors give scale to the full-height side screens, broad floor and very tall glazing. The center doorway fits within a dark projecting Gothic surround.",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2019/11/101819_Tour_Guide_214_2500.jpg"
+    },
+    {
+      "id": "chc-sand-apse",
+      "type": "photograph",
+      "view": "Sanders exterior end",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=77",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "Modern, shown 2023",
+      "period": "Modern, shown 2023",
+      "observed": "The faceted theater has a broad hipped, striped roof with projecting masonry gables and portrait plaques between adjoining faces. The tower rises well behind it.",
+      "locator": "PDF page 77, left image"
+    },
+    {
+      "id": "chc-west-wide",
+      "type": "photograph",
+      "view": "West end, landscape context",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=77",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "Modern, shown 2023",
+      "period": "Modern, shown 2023",
+      "observed": "A broad pointed traceried window occupies the west gable above the low brick portico. Two small openings sit below the gable peak.",
+      "locator": "PDF page 77, right image"
+    },
+    {
+      "id": "chc-early-side",
+      "type": "photograph",
+      "view": "Historic long elevation",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=78",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "Archival, date unconfirmed",
+      "period": "Archival, date unconfirmed",
+      "observed": "The long dining wing reads as a sequence of buttressed glazed bays. Use the historic framing to understand the massing.",
+      "locator": "PDF page 78, full page image"
+    },
+    {
+      "id": "chc-lost-clock",
+      "type": "photograph",
+      "view": "Former clocked tower",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=79",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "Archival, pre-fire",
+      "period": "Archival, pre-fire",
+      "observed": "Large projecting circular clock dials interrupt the steep tower roof. These belong to the 1897 configuration lost in 1956.",
+      "locator": "PDF page 79, left image"
+    },
+    {
+      "id": "chc-fire",
+      "type": "photograph",
+      "view": "1956 tower fire",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=79",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "1956-09-06",
+      "period": "1956-09-06",
+      "observed": "Smoke and flames issue from the tall central tower while the lower striped roofs remain visible.",
+      "locator": "PDF page 79, right image"
+    },
+    {
+      "id": "chc-truncated",
+      "type": "photograph",
+      "view": "Truncated crossing tower after fire",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=80",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "Archival, 1956–1999",
+      "period": "Archival, 1956–1999",
+      "observed": "The brick belfry terminates almost flat, showing the missing roof volume between the 1956 fire and 1999 reconstruction.",
+      "locator": "PDF page 80, full page image"
+    },
+    {
+      "id": "chc-restored-tower",
+      "type": "photograph",
+      "view": "Completed clockless tower",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=81",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "2000",
+      "period": "2000",
+      "observed": "The striped upper roof has narrow dormer openings, fine corner pinnacles and an open horizontal metal crown. The row of open brick lancets is below the roof.",
+      "locator": "PDF page 81, full page image"
+    },
+    {
+      "id": "chc-slate-diagonal",
+      "type": "photograph",
+      "view": "Restored slate at adjoining roof pitches",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=86",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "Roof restoration, shown 2023",
+      "period": "Roof restoration, shown 2023",
+      "observed": "Broad alternating warm red and gray-green bands cross the slope. Their edges follow rows of small individual slates.",
+      "locator": "PDF page 86, left image"
+    },
+    {
+      "id": "chc-finial",
+      "type": "photograph",
+      "view": "Steep minor turret roof",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=87",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "Roof restoration, shown 2023",
+      "period": "Roof restoration, shown 2023",
+      "observed": "Narrow red and pale bands wrap the four faces and converge below a dark metal finial.",
+      "locator": "PDF page 87, middle image"
+    },
+    {
+      "id": "chc-cresting",
+      "type": "photograph",
+      "view": "Ornamental cresting at gable",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=87",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "Roof restoration, shown 2023",
+      "period": "Roof restoration, shown 2023",
+      "observed": "Tall finials and fine open scrollwork project past the stone and brick roof edges.",
+      "locator": "PDF page 87, right image"
+    },
+    {
+      "id": "chc-slate-diamond",
+      "type": "photograph",
+      "view": "Main roof pattern, close",
+      "sourcePage": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=88",
+      "credit": "Cambridge Historical Commission, 2023 Preservation Awards. Individual photographer unlisted on this slide.",
+      "date": "Roof restoration, shown 2023",
+      "period": "Roof restoration, shown 2023",
+      "observed": "Dark slate zigzags down into the pale field. Repeated red triangular peaks alternate across that field beneath striped courses.",
+      "locator": "PDF page 88, right image"
+    },
+    {
+      "id": "vsba-west-face",
+      "type": "photograph",
+      "view": "Restored west exterior",
+      "sourcePage": "https://venturiscottbrown.org/pdfs/HarvardMemorialHall01.pdf#page=1",
+      "credit": "Venturi, Scott Brown and Associates, project sheet. Individual photographer unlisted.",
+      "date": "1996 restoration project documentation; capture dates unlisted",
+      "period": "1996 restoration project documentation",
+      "observed": "A low brick portico with a middle run of pointed open arches projects before the lower part of the tall west glass window.",
+      "locator": "PDF page 1, upper left image"
+    },
+    {
+      "id": "vsba-service",
+      "type": "photograph",
+      "view": "Annenberg, service opening",
+      "sourcePage": "https://venturiscottbrown.org/pdfs/HarvardMemorialHall01.pdf#page=1",
+      "credit": "Venturi, Scott Brown and Associates, project sheet. Individual photographer unlisted.",
+      "date": "1996 restoration project documentation; capture dates unlisted",
+      "period": "1996 restoration project documentation",
+      "observed": "A rectangular serving opening interrupts the high dark wood paneling. Pale busts stand on brackets on both sides.",
+      "locator": "PDF page 1, middle left image"
+    },
+    {
+      "id": "vsba-aisles",
+      "type": "photograph",
+      "view": "Annenberg interior facing west",
+      "sourcePage": "https://venturiscottbrown.org/pdfs/HarvardMemorialHall01.pdf#page=2",
+      "credit": "Venturi, Scott Brown and Associates, project sheet. Individual photographer unlisted.",
+      "date": "1996 restoration project documentation; capture dates unlisted",
+      "period": "1996 restoration project documentation",
+      "observed": "A high oblique view shows three longitudinal blocks of dining tables, corresponding aisles, the paired ranks of brass chandeliers and raised galleries.",
+      "locator": "PDF page 2, full page image"
+    }
+  ],
+  "films": [
+    {
+      "title": "The 29th First Annual Ig Nobel Prize Ceremony (2019)",
+      "credit": "Improbable Research",
+      "date": "2019-09-12 (event); 2019-09-13 (published)",
+      "originalPage": "https://www.youtube.com/watch?v=mfzs8ZIPVIA",
+      "rights": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "scope": "Sanders Theatre stage and auditorium. This event recording shows the inside of the east wing, with event equipment on the stage.",
+      "frames": [
+        {
+          "seconds": 3,
+          "timecode": "00:03",
+          "observation": "Behind the lectern and musicians on stage is dark honey-brown wooden paneling, divided vertically and crossed by a deep horizontal rail. The lectern and music stands are temporary event equipment."
+        },
+        {
+          "seconds": 62,
+          "timecode": "01:02",
+          "observation": "The reverse camera shows a faceted, curving balcony with an open carved wood balustrade. The upper wall alternates tall wood uprights and ochre panels. A stained-glass window is visible high behind the balcony, and aisles cut through the tiered seats beneath it.",
+          "localImage": "assets/references/north-campus/sanders-gallery-film-62s.webp",
+          "adaptation": "Single decoded frame, resized and converted to WebP. CC BY 3.0, Improbable Research."
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:The_29th_First_Annual_Ig_Nobel_Prize_Ceremony_(2019).webm",
+      "mediaUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/The_29th_First_Annual_Ig_Nobel_Prize_Ceremony_(2019).webm"
+    },
+    {
+      "title": "Sung leaves Annenberg, discusses BoardPlus, and walks to Hum10 Class",
+      "credit": "Sung / CampusReel, A Day in the Life with Sung at Harvard University",
+      "date": "Recording date unspecified. The publisher refreshes its tour page year.",
+      "rights": "Publisher-hosted film; no open reuse license identified. Reference viewing only.",
+      "scope": "The recording starts outside the dining hall. It gives a pedestrian view of the surrounding path and a partial exterior, with the presenter and umbrella obscuring parts of the wall.",
+      "frames": [
+        {
+          "seconds": 2,
+          "timecode": "00:02",
+          "observation": "A black picket rail lines the path facing the bus lane. Across the road, a separate red-brick facade with pale arch details is visible."
+        },
+        {
+          "seconds": 2.5,
+          "timecode": "00:02.5",
+          "observation": "The camera passes alongside a projecting, deeply recessed pointed entrance framed in light stone, a shallow flight of entrance steps and black sidewalk lamps. Smaller pointed openings in the brick and dark horizontal bands lead toward the entrance."
+        },
+        {
+          "seconds": 19,
+          "timecode": "00:19",
+          "observation": "At the right edge is a partly obscured red-brick exterior with light projecting stone trim and a partial pointed opening. This tight crop is insufficient to register a specific wall or bay."
+        },
+        {
+          "seconds": 31.5,
+          "timecode": "00:31.5",
+          "observation": "The side wall has shallow blind brick panels, a projecting light stone plinth and two thin dark bands running low above the ground. A black external steel stair stands at the turn, alongside a narrow path through grass."
+        }
+      ],
+      "sourcePage": "https://www.campusreel.org/colleges/harvard-university/videos/sung-leaves-annenberg-discusses-boardplus-and-walks-to-hum10-class",
+      "mediaUrl": "https://content.jwplatform.com/videos/OxXbzaPs-qNuDqLBs.mp4"
+    }
+  ],
+  "panoramas": [
+    {
+      "id": 19520,
+      "view": "Annenberg dining room from the elevated end gallery",
+      "observation": "View above the tables with a central block and two longitudinal aisles. Twin flights of stairs beside the gallery and a carved rail frame the near view. The repeated hammer-beams stand against blue-gray ceiling panels.",
+      "inspectedPixels": [
+        2048,
+        1024
+      ],
+      "imageUrl": "https://www.youvisit.com/media/80618/panoramas/19520/2048.jpg"
+    },
+    {
+      "id": 19525,
+      "view": "Annenberg dining room from the floor",
+      "observation": "Light enters through the stained-glass west window and upper side windows. Dining tables have end spaces and aisles between groups. Dark lower paneling carries widely spaced portraits above a row of busts.",
+      "inspectedPixels": [
+        2048,
+        1024
+      ],
+      "imageUrl": "https://www.youvisit.com/media/80618/panoramas/19525/2048.jpg"
+    },
+    {
+      "id": 19649,
+      "view": "Annenberg dining room from another floor position",
+      "observation": "The far end has stained glass. The other end has a three-arch gallery with colored banners above it. Rectangular service openings sit beneath the windows on the side wall.",
+      "inspectedPixels": [
+        2048,
+        1024
+      ],
+      "imageUrl": "https://www.youvisit.com/media/80618/panoramas/19649/2048.jpg"
+    },
+    {
+      "id": 322009,
+      "view": "Memorial Transept, looking around the entrance to Annenberg",
+      "observation": "A deep rounded dark-timber portal labelled ANNENBERG projects into the tablet-lined side arcade. Each pale tablet is set into a pointed wood surround. Dark floor bands with thin red edging frame pale marble bays.",
+      "inspectedPixels": [
+        6144,
+        1920
+      ],
+      "imageUrl": "https://www.youvisit.com/media/80618/panoramas/322009/easy/6144.jpg"
+    },
+    {
+      "id": 19518,
+      "view": "Sanders Theatre from the auditorium",
+      "observation": "Faceted tiers of curved timber bench seating face the elevated stage and its tall round-arched wooden shell. A large ring chandelier hangs from a polychrome timber ceiling with green panels.",
+      "inspectedPixels": [
+        2048,
+        1024
+      ],
+      "imageUrl": "https://www.youvisit.com/media/80618/panoramas/19518/2048.jpg"
+    },
+    {
+      "id": 19651,
+      "view": "Sanders Theatre from the stage",
+      "observation": "From the stage, a central red aisle separates two blocks of curved pews below the wraparound balcony. Bright ochre wall panels and dark timber uprights repeat above the balcony; white statues stand at both flanks of the stage.",
+      "inspectedPixels": [
+        2048,
+        1024
+      ],
+      "imageUrl": "https://www.youvisit.com/media/80618/panoramas/19651/2048.jpg"
+    }
+  ],
+  "panoramaTour": {
+    "publicTour": "https://www.youvisit.com/tour/harvard/80618",
+    "sourcePage": "https://college.harvard.edu/admissions/explore-harvard/virtual-tour",
+    "credit": "Harvard College Virtual Tour / YouVisit",
+    "rights": "No open redistribution license identified. Study references only.",
+    "method": "One distinct camera panorama per ID. Dining-room, theatre and transept identities checked by the visible room contents. No panorama is counted as a film frame. The labelled dining-hall servery and classroom are excluded."
+  }
+}

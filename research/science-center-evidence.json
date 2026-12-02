@@ -1,0 +1,741 @@
+{
+  "subject": "Harvard Science Center (Zimmer Hall), 1 Oxford Street, Cambridge",
+  "scope": "Building exterior, changes to the courtyard and glazing, rooftop structure, plaza and street approaches.",
+  "summary": {
+    "uniquePhotographicWorks": 41,
+    "architecturalPhotographs": 31,
+    "plazaAndCourtyardContextPhotographs": 10,
+    "newLocalLicensedPhotoDerivatives": 6,
+    "retainedLicensedPhotoDerivatives": 11,
+    "previouslyArchivedPhotographs": 6,
+    "decodedFilms": 1,
+    "inspectedFilmFrames": 5,
+    "reviewedExteriorSphericalPanoramas": 1,
+    "photographsBySourceDomain": {
+      "chaddavis.photography": 2,
+      "commons.wikimedia.org": 11,
+      "dome.mit.edu": 2,
+      "exhibits.lib.ttu.edu": 7,
+      "gsd.harvard.edu": 2,
+      "news.harvard.edu": 1,
+      "scictr.fas.harvard.edu": 1,
+      "stimsonstudio.com": 5,
+      "stoss.net": 5,
+      "usmodernist.org": 5
+    },
+    "method": "Counts cover individually described, visually inspected photographs of the built exterior and its immediate landscape. Period photographs, detail shots and completed expansion plates each appear once. The panorama and decoded film frames have separate counts. Models, drawings, newspaper clippings and indoor-only views are outside the photograph total."
+  },
+  "architecture": {
+    "original": "Sert, Jackson and Associates stepped the long concrete building toward the Yard. Permanent items visible in both period and later photographs include deep sun-shading fins, the low finned block over glazed entrances, weathering-steel gables above the auditoriums and tall opaque mechanical ends.",
+    "laterWork": "Oxford Street’s built addition has three glazed upper bands over a recessed lower story beside a clear glazed stair. The other glass addition pictured above a lower entrance has two stories and a shaded end. The Oxford wing faces a stepped garden on its courtyard side.",
+    "presentFrontage": "2025 photographs of Cabot and the Oxford Street entrance show the red glazing datum, dark door heads, the projecting soffit and speckled opaque lower wall panels. The older SCIENCE CENTER sign remains legible in the April 2025 view. Harvard building operations now also uses the name Zimmer Hall.",
+    "limits": "The evidence is strongest at plaza, east wing, court and street level. The archival aerial documents original roofs. Current roof plant and every service-side opening are not documented at comparable resolution. Sky reflections and photographic color casts affect glazing color. Event equipment and furniture move."
+  },
+  "documents": [
+    {
+      "title": "Zimmer Hall (formerly Science Center), building history",
+      "sourcePage": "https://scictr.fas.harvard.edu/history",
+      "use": "Harvard building operations reproduces Sert, Jackson and Associates’ period account of the prefabricated structural system and southward terraces. The construction-site clipping, historic model photographs and duplicate of the Klack view are excluded from the exterior-photograph count."
+    },
+    {
+      "title": "Science Center, Harvard Property Information Resource Center",
+      "sourcePage": "https://harvardplanning.emuseum.com/sites/357/science-center",
+      "use": "Harvard’s building record identifies the 1984 Tanner Fountain by Peter Walker and Joan Brigham and the 2004 expansion along Oxford Street and at the west end."
+    },
+    {
+      "title": "Leers Weinzapfel Associates, Science Center Expansion",
+      "sourcePage": "https://www.lwa-architects.com/project/harvard-science-center-expansion/",
+      "use": "The architect describes three additions and the eastern instrument collection. The Architectural Record photographs locate the different wings."
+    },
+    {
+      "title": "Harvard University Science Center Expansion, Architectural Record, August 2005",
+      "sourcePage": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=90",
+      "use": "Deborah Snoonian identifies the computer science wing, separate history-of-science addition and rooftop statistics addition. The credit block dates completion to April 2004. The plan and physical model are excluded from the photograph count."
+    },
+    {
+      "title": "STIMSON, Harvard Science Center",
+      "sourcePage": "https://www.stimsonstudio.com/harvard-science",
+      "use": "The landscape architect describes the raised accessible approach on Oxford Street, stair toward north campus and terraced, planted courtyard. Charles Mayer is the credited photographer."
+    },
+    {
+      "title": "Harvard Plaza, Stoss Landscape Urbanism",
+      "sourcePage": "https://www.stoss.net/projects/campus-institutional/harvard-plaza",
+      "use": "Landscape architect’s project photographs document the public plaza’s paving, seating and nighttime lighting. Tents and temporary installations change over time."
+    },
+    {
+      "title": "Tanner Fountain, Cambridge Historical Commission",
+      "sourcePage": "https://cambridgehistoricalcommission.blog/2019/04/10/tanner-fountain/",
+      "use": "The published site plan shows individual boulder symbols relative to the four nearby trees. The commission reports 159 installed boulders and 32 central mist nozzles."
+    },
+    {
+      "title": "Tanner Fountain, Harvard University, Peter Walker and Partners",
+      "sourcePage": "https://www.pwpla.com/projects/tanner-fountain-harvard-university",
+      "use": "The landscape architect describes the 60-foot diameter, smooth-side-up fieldstones and the intersection of two trees, paving and lawn."
+    }
+  ],
+  "photographs": [
+    {
+      "id": "science-original-aerial",
+      "type": "photograph",
+      "view": "Oblique aerial, original building",
+      "category": "architecture",
+      "sourcePage": "https://www.gsd.harvard.edu/2026/09/josep-lluis-sert-harvard-graduate-school-of-design/",
+      "imageUrl": "https://www.gsd.harvard.edu/wp-content/uploads/2026/09/Sert-_Science-Center_aerial_web.jpg",
+      "credit": "Landslides – Alex S. MacLean, courtesy of Visual Collections, Frances Loeb Library, Harvard Graduate School of Design.",
+      "license": "No open reuse license identified.",
+      "date": "The Harvard GSD caption identifies the building as 1973. The precise camera date is unconfirmed.",
+      "observed": "The stepped central spine, open rectangular courtyard, two large outer mechanical volumes, pale circular roof elements and the fanned auditorium roof all appear in one frame. The Cambridge Street underpass and tree-lined paths establish the orientation.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-original-plaza-front",
+      "type": "photograph",
+      "view": "Original plaza elevation, near axial",
+      "category": "architecture",
+      "sourcePage": "https://www.gsd.harvard.edu/2026/09/josep-lluis-sert-harvard-graduate-school-of-design/",
+      "imageUrl": "https://www.gsd.harvard.edu/wp-content/uploads/2026/09/Sert-Science-Center-exterior_web.jpg",
+      "credit": "Frances Loeb Library, Harvard Graduate School of Design. Photographer uncredited in the caption.",
+      "license": "No open reuse license identified.",
+      "date": "The Harvard GSD caption identifies the building as 1973. The precise camera date is unconfirmed.",
+      "observed": "Dark vertically ribbed tower ends stand on each side of a long horizontal roof band. A white stack rises behind it. The finned library block overhangs the shade at ground level.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-sert-front-walk",
+      "type": "photograph",
+      "view": "Original pedestrian approach",
+      "category": "architecture",
+      "sourcePage": "https://dome.mit.edu/entities/picture/d70bf0d2-d5b8-4939-9e98-9a5523f8807b",
+      "imageUrl": "https://dome.mit.edu/bitstreams/9c1d2988-02f1-4f34-b3d2-0225bf8533f2/download",
+      "credit": "(c) Massachusetts Institute of Technology, photograph by G. E. Kidder Smith",
+      "license": "CC BY-NC 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "date": "Circa 1974, per the photograph description.",
+      "observed": "A broad path and clipped planting lead to a glazed recessed entrance. A low rust-colored structure with paired triangular upper members sits beside the taller concrete classroom terraces.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-sert-raised-approach",
+      "type": "photograph",
+      "view": "Original plaza from a second position",
+      "category": "architecture",
+      "sourcePage": "https://dome.mit.edu/entities/picture/5622320d-be08-40c2-ac64-517dd4dacf6a",
+      "imageUrl": "https://dome.mit.edu/bitstreams/3523aa68-c049-4f2f-bb16-0b6d4dce9c65/download",
+      "credit": "(c) Massachusetts Institute of Technology, photograph by G. E. Kidder Smith",
+      "license": "CC BY-NC 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "date": "Circa 1974, per the photograph description.",
+      "observed": "Open steel triangles sit above a low textured wall. The photo shows a sunken foreground edged by a rail and a projecting block on the left ending in a tall blank panel.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-original-court",
+      "type": "photograph",
+      "view": "Original courtyard and east wing",
+      "category": "architecture",
+      "sourcePage": "https://scictr.fas.harvard.edu/history",
+      "imageUrl": "https://scictr.fas.harvard.edu/sites/g/files/omnuum10106/files/styles/hwp_21_9__1920x825/public/scictr/files/sertfromcourtyardandeastwing.jpg?itok=dVrJhJG2",
+      "credit": "Harvard Faculty of Arts and Sciences. Photographer uncredited.",
+      "license": "No open reuse license identified.",
+      "date": "Original court shown. The source caption does not date the photograph.",
+      "observed": "A planted recessed court is bounded by glass lean-tos with inclined upper panes. An elevated viewpoint reveals the planted beds and glass corridors together.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-cambridge-underpass",
+      "type": "photograph",
+      "view": "Cambridge Street, driving level",
+      "category": "architecture",
+      "sourcePage": "https://exhibits.lib.ttu.edu/s/archlib/item/16074",
+      "imageUrl": "https://exhibits.lib.ttu.edu/files/large/ddab93d0f10a6d826fd6f7940dc9dc188b0e793e.jpg",
+      "credit": "© Saif Haq",
+      "license": "Users must request permission from the copyright holder for all use in publications, including theses and dissertations.",
+      "date": "Capture date unspecified.",
+      "observed": "The building's upper fins rise beyond a high straight retaining wall. Traffic enters a dark tunnel below the pedestrian level. Bare trees obscure parts of the base.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-winter-approach",
+      "type": "photograph",
+      "view": "Full approach in winter",
+      "category": "architecture",
+      "sourcePage": "https://exhibits.lib.ttu.edu/s/archlib/item/16082",
+      "imageUrl": "https://exhibits.lib.ttu.edu/files/large/45b4744fff6c21d1864fe267e1a2da84c907a76f.jpg",
+      "credit": "© Saif Haq",
+      "license": "Users must request permission from the copyright holder for all use in publications, including theses and dissertations.",
+      "date": "Capture date unspecified.",
+      "observed": "The low triangular steelwork, cylindrical white flue, dark service box, higher stepped central run and a deep shadow under the finned frontage are all visible.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-east-approach",
+      "type": "photograph",
+      "view": "East approach from Cambridge Street",
+      "category": "architecture",
+      "sourcePage": "https://exhibits.lib.ttu.edu/s/archlib/item/41687",
+      "imageUrl": "https://exhibits.lib.ttu.edu/files/large/829cc96c287b3322dc8dc572653a6efb56e6c93a.jpg",
+      "credit": "© Michael Peters / © Texas Tech University Libraries",
+      "license": "Users must request permission from the copyright holder for all use in publications, including theses and dissertations.",
+      "date": "Capture date unspecified.",
+      "observed": "The street surface curves down from the tree-lined sidewalk. The terraces and the slender horizontal frontage are visible well above the car roofs.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-archive-court-upper",
+      "type": "photograph",
+      "view": "Courtyard looking up",
+      "category": "architecture",
+      "sourcePage": "https://exhibits.lib.ttu.edu/s/archlib/item/41690",
+      "imageUrl": "https://exhibits.lib.ttu.edu/files/large/b86e99ad147d0ce34cc212c9fe0aaa9ab9563514.jpg",
+      "credit": "© Michael Peters / © Texas Tech University Libraries",
+      "license": "Users must request permission from the copyright holder for all use in publications, including theses and dissertations.",
+      "date": "Capture date unspecified.",
+      "observed": "A fine rectilinear glass skin and bright concrete floor bands sit beneath a tall near-blank ribbed parapet. A low sloping glazed roof covers the ground-floor edge.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-archive-sunshade",
+      "type": "photograph",
+      "view": "Close-up along exterior fenestration",
+      "category": "architecture",
+      "sourcePage": "https://exhibits.lib.ttu.edu/s/archlib/item/41973",
+      "imageUrl": "https://exhibits.lib.ttu.edu/files/large/79fc2718308bf51fb415c59c56aaf0b200b4dee4.jpg",
+      "credit": "© Michael Peters / © Texas Tech University Libraries",
+      "license": "Users must request permission from the copyright holder for all use in publications, including theses and dissertations.",
+      "date": "Capture date unspecified.",
+      "observed": "White vertical fins taper in oblique view. Closely spaced slats project perpendicular to the glazing above the rows of dark panes, with a thin red line visible low in a window.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-south-yard-gate",
+      "type": "photograph",
+      "view": "South approach through the Yard gate",
+      "category": "architecture",
+      "sourcePage": "https://exhibits.lib.ttu.edu/s/archlib/item/41975",
+      "imageUrl": "https://exhibits.lib.ttu.edu/files/large/b1845150d928aab2272476a37ffbe3a79a2f6b64.jpg",
+      "credit": "© Michael Peters / © Texas Tech University Libraries",
+      "license": "Users must request permission from the copyright holder for all use in publications, including theses and dissertations.",
+      "date": "Capture date unspecified.",
+      "observed": "The finned low frontage and stepped classrooms are framed by ornate black iron and pale gate piers. The gate belongs to the Yard approach.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-court-lean-tos",
+      "type": "photograph",
+      "view": "Inside the original courtyard",
+      "category": "architecture",
+      "sourcePage": "https://exhibits.lib.ttu.edu/s/archlib/item/44876",
+      "imageUrl": "https://exhibits.lib.ttu.edu/files/large/bd3d430239ecf433eb4e60ab926ffc7f3ea0fc59.jpg",
+      "credit": "© Michael Peters / © Texas Tech University Libraries",
+      "license": "Users must request permission from the copyright holder for all use in publications, including theses and dissertations.",
+      "date": "Capture date unspecified.",
+      "observed": "Two attached small lean-to glass halls turn a corner. Each has closely spaced pale mullions and an inclined glazed upper part. Red lines cross clear panes in the short wall below.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-expansion-overview",
+      "type": "photograph",
+      "view": "Post-expansion overview",
+      "category": "architecture",
+      "sourcePage": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=90",
+      "imageUrl": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=90",
+      "credit": "Architectural Record, August 2005. Individual photographer unconfirmed.",
+      "license": "No open reuse license identified.",
+      "panel": "Printed page 124, overview at upper right",
+      "date": "Published August 2005, after the 2004 expansion.",
+      "observed": "Pale blue glass, original concrete terraces, low pitched steelwork and deep opaque rooftop service towers are visible together. The photo accompanies a separately printed plan.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-west-glass-computing-wing",
+      "type": "photograph",
+      "view": "Computer science wing over a lower entry",
+      "category": "architecture",
+      "sourcePage": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=91",
+      "imageUrl": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=91",
+      "credit": "Architectural Record, August 2005. Individual photographer unconfirmed.",
+      "license": "No open reuse license identified.",
+      "panel": "Printed page 125, full page",
+      "date": "Published August 2005, after the 2004 expansion.",
+      "observed": "A translucent two-story light box turns into a clear end wall. Its tall dark ribbed service neighbor has a blank end above a pale belt. A lower courtyard-level wall has full-height clear panes.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-oxford-history-wing",
+      "type": "photograph",
+      "view": "History of science wing from Oxford Street",
+      "category": "architecture",
+      "sourcePage": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=92",
+      "imageUrl": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=92",
+      "credit": "Architectural Record, August 2005. Individual photographer unconfirmed.",
+      "license": "No open reuse license identified.",
+      "panel": "Printed page 126, full page",
+      "date": "Published August 2005, after the 2004 expansion.",
+      "observed": "Three pale channel-glass bands are pierced by groups of narrow vertical clear windows. A more transparent glazed structure meets the end. A concrete retaining wall and stepped rail mark the grade change below.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-east-oxford-approach",
+      "type": "photograph",
+      "view": "East addition along the north-campus walk",
+      "category": "architecture",
+      "sourcePage": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=93",
+      "imageUrl": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=93",
+      "credit": "Architectural Record, August 2005. Individual photographer unconfirmed.",
+      "license": "No open reuse license identified.",
+      "panel": "Printed page 127, top left",
+      "date": "Published August 2005, after the 2004 expansion.",
+      "observed": "The streetward view shows the end and the long glass face together. A ribbed plant tower and pale circular roof projection rise behind the glass, above planting along the walkway.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-history-wing-court-elevation",
+      "type": "photograph",
+      "view": "West face of the east addition, viewed across the courtyard",
+      "category": "architecture",
+      "sourcePage": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=93",
+      "imageUrl": "https://www.usmodernist.org/AR/AR-2005-08.pdf#page=93",
+      "credit": "Architectural Record, August 2005. Individual photographer unconfirmed.",
+      "license": "No open reuse license identified.",
+      "panel": "Printed page 127, bottom",
+      "date": "Published August 2005, after the 2004 expansion.",
+      "observed": "The irregular narrow vertical openings continue across the three upper levels. Trees rise in front of a darker green ground-level band. Broad low steps lead up to red picnic tables.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-court-glazed-base",
+      "type": "photograph",
+      "view": "Court looking straight at the original lean-to",
+      "category": "architecture",
+      "sourcePage": "https://www.stimsonstudio.com/harvard-science",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/675318540e180f1801c6421e/5968e571-e699-408a-afbf-68f9b697b1c4/Harvard+Science+2.jpg?format=1000w",
+      "credit": "Charles Mayer / STIMSON",
+      "license": "No open reuse license identified.",
+      "date": "Completed 2004 project. Capture date unspecified.",
+      "observed": "Regular pale-framed glazed doors face the planting. The glazed wall slopes back above them, then turns vertical at the upper stories.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-court-east-terrace",
+      "type": "photograph",
+      "view": "Oblique view across the planted terrace",
+      "category": "architecture",
+      "sourcePage": "https://www.stimsonstudio.com/harvard-science",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/675318540e180f1801c6421e/ffaedc6b-cf81-46a7-a245-d42ed8258bad/Harvard+Science+1.jpg?format=1000w",
+      "credit": "Charles Mayer / STIMSON",
+      "license": "No open reuse license identified.",
+      "date": "Completed 2004 project. Capture date unspecified.",
+      "observed": "Young trees line the distinctly pale green-blue wing. Straight paving meets a low stair whose pale treads extend across the edge of the planting terrace.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-court-step-corner",
+      "type": "photograph",
+      "view": "Court corner between original and added wings",
+      "category": "architecture",
+      "sourcePage": "https://www.stimsonstudio.com/harvard-science",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/675318540e180f1801c6421e/52520cba-02c3-4738-8ba6-044266fd8d12/Harvard+Science+3.jpg?format=1000w",
+      "credit": "Charles Mayer / STIMSON",
+      "license": "No open reuse license identified.",
+      "date": "Completed 2004 project. Capture date unspecified.",
+      "observed": "Four pale step edges wrap at a right angle around a broad square planting bed. Reflective strip glazing and recessed doors face the translucent east wing across the court.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-court-low-return",
+      "type": "photograph",
+      "view": "Looking toward the low court return",
+      "category": "architecture",
+      "sourcePage": "https://www.stimsonstudio.com/harvard-science",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/675318540e180f1801c6421e/bb9c3e65-8c60-4f9b-b2ba-408e74472b7a/Harvard+Science+4.jpg?format=1000w",
+      "credit": "Charles Mayer / STIMSON",
+      "license": "No open reuse license identified.",
+      "date": "Completed 2004 project. Capture date unspecified.",
+      "observed": "The low horizontal, relatively opaque end of the court bridges the translucent addition and original glasswork. A glazed ground-level passage opens beside the planted terrace.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-courtyard-seating",
+      "type": "photograph",
+      "view": "Within the planted courtyard",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://www.stimsonstudio.com/harvard-science",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/675318540e180f1801c6421e/20b9716d-f340-4c42-9956-ac908dc92e51/Harvard+Science_O.jpg?format=1000w",
+      "credit": "Charles Mayer / STIMSON",
+      "license": "No open reuse license identified.",
+      "date": "Completed 2004 project. Capture date unspecified.",
+      "observed": "Ferns and tree trunks break up the pale retaining walls. Red tables and chairs face the low ground-floor windows.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-oxford-entrance-2025",
+      "type": "photograph",
+      "view": "Oxford Street entrance, close oblique",
+      "category": "architecture",
+      "sourcePage": "https://chaddavis.photography/science-center-entrance-harvard-university/",
+      "imageUrl": "https://chaddavis.photography/wp-content/uploads/2025/04/science-center-entrance-harvard-university.jpg",
+      "credit": "Chad Davis",
+      "license": "No open reuse license identified.",
+      "date": "April 2025, per the photographer.",
+      "observed": "Deep white projecting frames carry horizontal slatted shades. Below the broad pale overhang, dark-framed glazed doors carry a SCIENCE CENTER lintel. A thick speckled gray pier separates this entrance from further clear glazing.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-cabot-long-face-2025",
+      "type": "photograph",
+      "view": "Long face beside Cabot Science Library",
+      "category": "architecture",
+      "sourcePage": "https://chaddavis.photography/cabot-science-library-harvard-university/",
+      "imageUrl": "https://chaddavis.photography/wp-content/uploads/2024/04/cabot-science-library-harvard-university-1200x800.jpg",
+      "credit": "Chad Davis",
+      "license": "No open reuse license identified.",
+      "date": "April 2025, per the photographer.",
+      "observed": "The strip of glazing has projecting white fins and a thin cherry-red horizontal line. The soffit projects over recessed ground-floor glass with individual solid gray-brown piers between wider openings.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-plaza-approach-2004",
+      "type": "photograph",
+      "view": "Walking toward the front, 2004",
+      "category": "architecture",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harvard_college_-_science_center.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Harvard_college_-_science_center.jpg",
+      "credit": "Jacob Rus",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "date": "2004, per the photographer.",
+      "observed": "Two pale domes rise above a succession of square concrete shoulders. The foreground wing is deeper than one fin bay and casts a dark shadow beneath.",
+      "localImage": "assets/references/north-campus/science-center-entry-2004.webp",
+      "adaptation": "Whole photograph resized and converted to WebP. The original license applies.",
+      "archiveStatus": "new local derivative"
+    },
+    {
+      "id": "science-stepped-roof-detail",
+      "type": "photograph",
+      "view": "Close-up looking up at the terraces and domes",
+      "category": "architecture",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harvard_University_(7180415520).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Harvard_University_%287180415520%29.jpg",
+      "credit": "InSapphoWeTrust from Los Angeles, California, USA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "date": "4 May 2012, 10:02",
+      "observed": "Warm gray horizontal bands turn down the stepped ends. Dark brown infill and a deep window recess sit behind pale slender fins. Both domes are visible against the sky.",
+      "localImage": "assets/references/tour-views/wm-24266811.webp",
+      "adaptation": "Previously archived WebP derivative. The original license applies.",
+      "archiveStatus": "previously archived"
+    },
+    {
+      "id": "science-plaza-wide-2010",
+      "type": "photograph",
+      "view": "Wide stitched view of building and its public approach",
+      "category": "architecture",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harvard_University_Science_Center_-_panorama.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Harvard_University_Science_Center_-_panorama.jpg",
+      "credit": "Daderot",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Harvard_University_Science_Center_-_panorama.jpg#Licensing",
+      "date": "24 April 2010",
+      "observed": "The stepped block, shaded glazed base and low gabled structure are visible together. A temporary event truss in front obscures part of the service frontage.",
+      "localImage": "assets/references/north-campus/science-center-plaza-wide.webp",
+      "adaptation": "Whole photograph resized and converted to WebP. The original license applies.",
+      "archiveStatus": "new local derivative"
+    },
+    {
+      "id": "science-roof-to-plaza",
+      "type": "photograph",
+      "view": "Top-floor view across a lower roof at night",
+      "category": "architecture",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harvard_Yard_at_Night_01.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Harvard_Yard_at_Night_01.jpg",
+      "credit": "Meihe Chen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "30 July 2017, 21:50:19",
+      "observed": "Dark radial members divide the fan-like roof planes around a small raised polygonal center. Beyond the roof the lit walk curves away from the plaza.",
+      "localImage": "assets/references/north-campus/science-center-roof-to-plaza.webp",
+      "adaptation": "Whole photograph resized and converted to WebP. The original license applies.",
+      "archiveStatus": "new local derivative"
+    },
+    {
+      "id": "science-glass-and-gables",
+      "type": "photograph",
+      "view": "Broad plaza approach, 2014",
+      "category": "architecture",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harvard-Science-Center-Josep-Lluis-Sert-Apr-2014.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Harvard-Science-Center-Josep-Lluis-Sert-Apr-2014.jpg",
+      "credit": "Gunnar Klack",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2 April 2014",
+      "observed": "The steel triangles stand in front of low textured walls, with a glazed addition, dark rectangular service tower, a light-colored flue and the stepped concrete spine layered behind.",
+      "localImage": "assets/references/north-campus/science-center-terraces-and-gables.webp",
+      "adaptation": "Whole photograph resized and converted to WebP. The original license applies.",
+      "archiveStatus": "new local derivative"
+    },
+    {
+      "id": "science-low-lit-bench",
+      "type": "photograph",
+      "view": "Plaza at night",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Science_Center_Plaza_bench.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Science_Center_Plaza_bench.jpg",
+      "credit": "Meihe Chen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2 July 2017, 22:42:48",
+      "observed": "A bright light strip runs just above the ground beneath a slatted bench. The open paving, canopy and ground-level building lights are visible behind it.",
+      "localImage": "assets/references/north-campus/science-center-plaza-bench.webp",
+      "adaptation": "Whole photograph resized and converted to WebP. The original license applies.",
+      "archiveStatus": "new local derivative"
+    },
+    {
+      "id": "science-tanner-fountain",
+      "type": "photograph",
+      "view": "Tanner Fountain in operation",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tanner_Fountain,_Harvard_University_-_IMG_9014-1.JPG",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Tanner_Fountain%2C_Harvard_University_-_IMG_9014-1.JPG",
+      "credit": "Daderot",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tanner_Fountain,_Harvard_University_-_IMG_9014-1.JPG#Licensing",
+      "date": "19 June 2010",
+      "observed": "Separate rounded boulders sit around mist rising directly at pavement level. People can cross the space between the stones.",
+      "localImage": "assets/references/north-campus/science-center-tanner-fountain.webp",
+      "adaptation": "Whole photograph resized and converted to WebP. The original license applies.",
+      "archiveStatus": "new local derivative"
+    },
+    {
+      "id": "science-winter-finned-front",
+      "type": "photograph",
+      "view": "Winter approach to entrance",
+      "category": "architecture",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harvard_University_Science_Center_(28389222795).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Harvard_University_Science_Center_%2828389222795%29.jpg",
+      "credit": "Tony Webster from Minneapolis, Minnesota",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "date": "2014-12-07 08:47",
+      "observed": "Two strongly projecting white-finned levels span a darker glazed entrance at the base. Two pale domes rise above the stair-stepped block behind.",
+      "localImage": "assets/references/tour-views/wm-54799955.webp",
+      "adaptation": "Previously archived WebP derivative. The original license applies.",
+      "archiveStatus": "previously archived",
+      "surfaceStudy": {
+        "file": "assets/science-center/plaza-glazing.webp",
+        "sourceManifest": "assets/science-center/sources.json",
+        "use": "Eight registered glazing crops from this photograph share one texture atlas. Fins, shade blades, doors and window recesses are modeled separately. This is the same photographic work already counted in this row."
+      }
+    },
+    {
+      "id": "science-plaza-paving",
+      "type": "photograph",
+      "view": "Looking across the plaza in winter",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harvard_University_-_The_Plaza_(23506100110).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Harvard_University_-_The_Plaza_%2823506100110%29.jpg",
+      "credit": "Tony Webster from Portland, Oregon",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "date": "2014-12-07 08:47",
+      "observed": "Long low angular stone edges divide broad areas of open paving. Trees line the edges. This view supports the plaza layout.",
+      "localImage": "assets/references/tour-views/wm-46133568.webp",
+      "adaptation": "Previously archived WebP derivative. The original license applies.",
+      "archiveStatus": "previously archived"
+    },
+    {
+      "id": "science-plaza-roofline-2025",
+      "type": "photograph",
+      "view": "Contemporary full plaza approach",
+      "category": "architecture",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harvard_Science_Center_(54941166095).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Harvard_Science_Center_%2854941166095%29.jpg",
+      "credit": "ajay_suresh",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "date": "2025-11-07 08:44",
+      "observed": "The dark brown service end, pale flue and terraces rise behind a projecting white-framed strip. The trees and low gables conceal parts of the base.",
+      "localImage": "assets/references/tour-views/wm-178860710.webp",
+      "adaptation": "Previously archived WebP derivative. The original license applies.",
+      "archiveStatus": "previously archived"
+    },
+    {
+      "id": "science-cabot-base-2025",
+      "type": "photograph",
+      "view": "Library entrance at pavement level",
+      "category": "architecture",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Electric_scooter_rack_outside_Cabot_Science_Library_Harvard_Feb_2025.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Electric_scooter_rack_outside_Cabot_Science_Library_Harvard_Feb_2025.jpg",
+      "credit": "4300streetcar",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "date": "2025-02-11 19:58:37",
+      "observed": "The doorway sits well back beneath the concrete canopy. A red glazing stripe and tall speckled gray wall panels are visible behind the scooter rack.",
+      "localImage": "assets/references/tour-views/wm-159843118.webp",
+      "adaptation": "Previously archived WebP derivative. The original license applies.",
+      "archiveStatus": "previously archived"
+    },
+    {
+      "id": "science-bench-profiles",
+      "type": "photograph",
+      "view": "Plaza furniture, pedestrian height",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://www.stoss.net/projects/campus-institutional/harvard-plaza",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5ae4926236099b34d8f79912/1549836265017-4S9I14VE0YJD1LOWZ5CL/Stoss_Harvard+Plaza-026_barrettdoherty.jpg?format=1000w",
+      "credit": "Stoss Landscape Urbanism / Barrett Doherty",
+      "license": "No open reuse license identified.",
+      "date": "Capture date unspecified.",
+      "observed": "Long seated forms have narrow lengthwise slats, folded polygonal ends and a solid end panel. White café chairs and umbrellas occupy the same paved area.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-plaza-walk",
+      "type": "photograph",
+      "view": "Tree-lined approach to the plaza",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://www.stoss.net/projects/campus-institutional/harvard-plaza",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5ae4926236099b34d8f79912/1552505558775-8LSXG9X8T51DNZBJO6J2/Stoss_IMG_9598_original-gradient_edit-2+copy.jpg?format=1000w",
+      "credit": "Stoss Landscape Urbanism / photographer unspecified",
+      "license": "No open reuse license identified.",
+      "date": "Capture date unspecified.",
+      "observed": "A narrow tree-lined approach opens onto the paved seating area. Low planted strips, movable chairs and planting interrupt the edges of the walk.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-plaza-memorial-view",
+      "type": "photograph",
+      "view": "From the plaza toward Memorial Hall",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://www.stoss.net/projects/campus-institutional/harvard-plaza",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5ae4926236099b34d8f79912/1552505620860-N1UF9KG6KVPMEBUD0ZAJ/Stoss_Harvard+Plaza-000_barrettdoherty.jpg?format=1000w",
+      "credit": "Stoss Landscape Urbanism / Barrett Doherty",
+      "license": "No open reuse license identified.",
+      "date": "Capture date unspecified.",
+      "observed": "An event canopy, longitudinal gray benches and a reddish paved route lead toward the Memorial Hall tower. The canopy is temporary event equipment.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-bench-material",
+      "type": "photograph",
+      "view": "Plaza bench, detail",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://www.stoss.net/projects/campus-institutional/harvard-plaza",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5ae4926236099b34d8f79912/1526408699099-FVCMOXY3UCZ8OF3IYHTU/Stoss_Harvard+Plaza-005_barrettdoherty_web.jpg?format=1000w",
+      "credit": "Stoss Landscape Urbanism / Barrett Doherty",
+      "license": "No open reuse license identified.",
+      "date": "Capture date unspecified.",
+      "observed": "Thin pale timber slats turn around the top and down the side of an angular bench over a solid end cap. Concrete paving has fine exposed aggregate.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-bench-lighting",
+      "type": "photograph",
+      "view": "Plaza furniture, after dusk",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://www.stoss.net/projects/campus-institutional/harvard-plaza",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5ae4926236099b34d8f79912/1549837418842-FA4UJVXJOPEVAO10G30H/Stoss_HarvardPlaza_20130724_2450_Mayer.jpg?format=1000w",
+      "credit": "Stoss Landscape Urbanism / Mayer (filename credit)",
+      "license": "No open reuse license identified.",
+      "date": "Capture date unspecified.",
+      "observed": "Warm light washes the paving directly under each long faceted bench. The illuminated underside is much brighter than the seated surface.",
+      "archiveStatus": "external research reference"
+    },
+    {
+      "id": "science-autumn-market",
+      "type": "photograph",
+      "view": "Elevated view toward the Yard",
+      "category": "plaza and courtyard context",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2023/12/photos-of-harvard-in-autumn/",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2023/11/102423_Features_SM_23.jpg",
+      "credit": "Stephanie Mitchell / Harvard University",
+      "license": "No open reuse license identified.",
+      "date": "Published December 2023.",
+      "observed": "Temporary stalls occupy broad open plaza paving. Mature trees edge the open space and Memorial Church is visible beyond the Yard. Used for canopy and context.",
+      "archiveStatus": "previously archived"
+    }
+  ],
+  "films": [
+    {
+      "id": "science-sung-campus-walk",
+      "title": "Sung talks about Cambridge Weather, the Harvard Law School's 200th Anniversary, & Science Center",
+      "sourcePage": "https://www.campusreel.org/colleges/harvard-university/videos/sung-talks-about-cambridge-weather-the-harvard-law-school-s-200th-anniversary-science-center",
+      "mediaUrl": "https://content.jwplatform.com/videos/zsKEGT4s-qNuDqLBs.mp4",
+      "credit": "Sung, Harvard student tour on CampusReel",
+      "license": "No open reuse license identified. Link only.",
+      "durationSeconds": 140.504,
+      "method": "H.264 moving video decoded at 320 × 180, 30 fps. Reviewed a full-duration five-second contact sheet, then sought directly to each listed timestamp. The date shown on the site is an upload date.",
+      "frames": [
+        {
+          "seconds": 45,
+          "timecode": "0:45",
+          "observed": "The building and its two pale rooftop domes are visible above a temporary white tent, seen from the Yard gate."
+        },
+        {
+          "seconds": 88,
+          "timecode": "1:28",
+          "observed": "The moving camera turns toward the low face. White glazed bay frames project beyond the line of trees and a partly shaded base."
+        },
+        {
+          "seconds": 99,
+          "timecode": "1:39",
+          "observed": "As the camera approaches, thin pale vertical members project beyond glazing with a low red horizontal stripe. The glass base is set back beneath the upper floor."
+        },
+        {
+          "seconds": 120,
+          "timecode": "2:00",
+          "observed": "A nearly frontal view shows the distinct upper fin grid, dark horizontal glazing band, continuous lower canopy, and parked bicycles."
+        },
+        {
+          "seconds": 132,
+          "timecode": "2:12",
+          "observed": "The lower face fills the frame: gray opaque panels below glass, thin mullions, a continuous red glazing stripe and bicycles at pavement level."
+        }
+      ]
+    }
+  ],
+  "panoramas": [
+    {
+      "id": "science-plaza-youvisit",
+      "type": "spherical panorama",
+      "title": "Science Center & Plaza",
+      "sourcePage": "https://www.youvisit.com/tour/ada/64032/80618?pl=w",
+      "imageUrl": "https://www.youvisit.com/media/80618/panoramas/320992/4096.jpg",
+      "credit": "Harvard College / YouVisit",
+      "license": "No open reuse license identified.",
+      "archiveStatus": "previously archived",
+      "observed": "The full equirectangular panorama shows the projecting fin grid facing the paved plaza, large trees, food trucks, angular benches and umbrellas. One static viewpoint; the tour API lists no video for this stop."
+    }
+  ],
+  "fountainRegistration": {
+    "model": "src/tanner-fountain.js",
+    "publishedInstalledStones": 159,
+    "distinguishablePlanStones": 151,
+    "renderedStones": 151,
+    "centerWgs84": {
+      "latitude": 42.375987,
+      "longitude": -71.1163715
+    },
+    "mapSource": "https://www.openstreetmap.org/way/936540252",
+    "orthoSource": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+    "treeSource": "https://www.cambridgema.gov/GIS/gisdatadictionary/Environmental/ENVIRONMENTAL_StreetTrees",
+    "registeredCityTreesLocalMeters": [
+      [
+        49.5,
+        -558.6
+      ],
+      [
+        61.3,
+        -562.4
+      ],
+      [
+        59.7,
+        -548.5
+      ],
+      [
+        69.6,
+        -546.9
+      ]
+    ],
+    "method": "The plan scale and orientation were fitted to four municipal tree positions. That independent fit placed the inferred fountain center within 0.37 m of the mapped center. Individual plan centers were aligned to visible outer boulders in the georeferenced 2025 MassGIS orthophoto. Branches and shadows obscure several inner boulders there.",
+    "limitations": "The published schematic has 151 distinguishable stone symbols. Eight more are documented in the installation total but have no resolved positions in these sources. Individual heights and dry/wet tones are approximated from photographs. Mist is a continuous rendering of the central spray field. The entire installation is traversable."
+  }
+}
