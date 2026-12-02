@@ -1,3 +1,5 @@
+import {configureJefesRoomMaterial} from './el-jefes-light.js'
+import {addJefesRoom,carveJefesShell,jefesMeasuredMesh} from './jefes-room-shell.js'
 import {memorialHallTriangle, addMemorialHall} from './memorial-hall.js'
 import { replacesEastRiverWall } from './river-east-audit.js'
 import {drawScienceCenterMesh} from './science-center.js'
@@ -100,7 +102,7 @@ function makeBuilder(T, scene) {
   function getMaterial(key) {
     if (materials.has(key)) return materials.get(key)
     const yardGlass=key.startsWith('yard-pane|')?key.split('|'):null
-    const surface=key==='science-clear'?'solid':yardGlass?yardGlass[3]:key
+    const surface=key==='science-clear'||key==='jefes-room'?'solid':yardGlass?yardGlass[3]:key
     const data = {vertexColors:true, side:T.DoubleSide}
     if (key==='science-sunshade')data.alphaTest=.46
     if (key === 'street-fronts') Object.assign(data, {transparent:true, depthWrite:false})
@@ -113,6 +115,7 @@ function makeBuilder(T, scene) {
       data.map = texture
     }
     const material = windowDepth.material(key,new T.MeshLambertMaterial(data))
+    if(key==='jefes-room')configureJefesRoomMaterial(material)
     if(key==='science-clear')configureStreetPane(T,scene,material,'new-yard',true)
     if(yardGlass)configureStreetPane(T,scene,material,yardGlass[1],false,yardGlass[2]==='lit')
     materials.set(key,material)
@@ -582,6 +585,14 @@ function simpleWalls(T,B,b,s) {
     const phase=tiling?(s.seed%4)*.25:0
     const wall=[f.p(-f.len/2,0),f.p(f.len/2,0),f.p(f.len/2,wallHeight),f.p(-f.len/2,wallHeight)]
     if(rebuiltStreetWall(b.id,wall)||(b.id==='333-1'&&isFoggWestWall(wall)))continue
+    if(b.id==='376-1'){
+      const uv=p=>[phase+((p[0]-wall[0][0])*f.tx+(p[2]-wall[0][2])*f.tz)*U/f.len,p[1]*V/wallHeight]
+      for(const part of carveJefesShell(T,wall,true))for(let k=1;k+1<part.length;k++){
+        const tri=[part[0],part[k],part[k+1]]
+        B.tri(s.facade,s.wallColor,...tri,...tri.map(uv))
+      }
+      continue
+    }
     B.quad(s.facade,s.wallColor,...wall,[phase,0],[phase+U,0],[phase+U,V],[phase,V])
   }
   const shape=rings.map(r=>r.map(([x,z])=>new T.Vector2(x,z)))
@@ -869,7 +880,7 @@ export async function addBuildings(THREE,scene,world) {
       const record=world.meshes[i], values=measuredRoofVertices(b.id,readMesh(geometry,record))
       builder.measure(b.id)
       const shell=b.id==='266-18'?drawScienceCenterMesh(builder,values,record.objectId):values
-      pushMeasured(builder,shell,s,b,record.center||center,world.meta.bounds)
+      pushMeasured(builder,b.id==='376-1'?jefesMeasuredMesh(THREE,shell):shell,s,b,record.center||center,world.meta.bounds)
       builder.measure(null)
       if(!main||main.length<values.length)main=values
     }
@@ -881,6 +892,7 @@ export async function addBuildings(THREE,scene,world) {
     if(main&&b.id==='266-20'){
       builder.measure(b.id);addMemorialHall(builder);builder.measure(null)
     }
+    if(b.id==='376-1')addJefesRoom(THREE,builder)
     streetFace(builder,b)
     if(s.landmark==='widener')widener(builder,b)
     if(s.landmark==='church')church(builder,b)

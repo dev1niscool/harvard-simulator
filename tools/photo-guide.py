@@ -54,8 +54,9 @@ for name,slug in [('Pinocchio’s Pizza & Subs','pinocchios'),('Grendel’s Den'
 for r in records('assets/references/storefronts/sources.json'):
     for name in r['names']:
         photo(name,r['photo'],r['source'],r['caption']+' '+r['credit']+'.')
-for name in ['Playa Bowls','El Jefe’s Taqueria']:
-    entries[name]['comparison']='research/storefront-comparison.webp'
+entries['Playa Bowls']['comparison']='research/storefront-comparison.webp'
+for name, side in [('El Jefe’s Taqueria','brattle'), ('El Jefe’s Taqueria · JFK entrance','jfk')]:
+    entries[name]['comparison']=f'research/el-jefes-comparisons/{side}.webp'
 for r in records('research/street-photo-archive.json'):
     photo(r['address'], r['file'], r['source'], r['address']+' · Cambridge Assessing Department')
 for r in records('research/campus-map-crosscheck.csv'):

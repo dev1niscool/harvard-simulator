@@ -82,3 +82,4 @@ jobs:
           node tools/check-live-house-passages.cjs
           node tools/check-live-campus-elevations.cjs
           node tools/check-live-north-campus.cjs
+          node tools/check-live-el-jefes.cjs

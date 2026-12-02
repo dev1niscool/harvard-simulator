@@ -103,24 +103,20 @@ function brattle(B) {
   B.panel(east,'abbot-street-glass',7.86,.15,.15,15.73,4.21,0xffffff,[3,1])
   for(const u of [.13,5.25,10.49,15.58]) B.block(east,u,.12,.29,.32,4.26,.38,0xaa9e88)
   B.block(east,7.86,4.28,.34,15.73,.17,.36,0xc4bbaa)
-  B.panel(center,'brattle-center',8.86,4.32,.17,17.72,11.28)
-  B.panel(center,'jefe-granite',8.86,.08,.21,17.72,4.30,0xffffff,[15,4])
-  B.block(center,8.86,4.26,.30,17.72,.11,.39,0x504f4b)
+  // Keep the neighboring bank's portion of the original registered photograph.
+  // The restaurant has its own recessed shopfront and upper window geometry.
+  const bankLeft=9.70, bankRight=17.72, bankWidth=bankRight-bankLeft
+  const l=bankLeft/bankRight
+  const bl=center.at(bankLeft,4.32,.17), br=center.at(bankRight,4.32,.17)
+  const tl=center.at(bankLeft,15.60,.17), tr=center.at(bankRight,15.60,.17)
+  B.tri('brattle-center',0xffffff,[bl,br,tl],[[l,0],[1,0],[l,1]])
+  B.tri('brattle-center',0xffffff,[br,tr,tl],[[1,0],[1,1],[l,1]])
+  B.panel(center,'jefe-granite',bankLeft+bankWidth/2,.08,.21,bankWidth,4.30,0xffffff,[15*bankWidth/bankRight,4])
+  B.block(center,bankLeft+bankWidth/2,4.26,.30,bankWidth,.11,.39,0x504f4b)
   for(const [a,b] of [[[-238.93,-258.26],[-240.52,-257.66]],[[-257.85,-254.02],[-259.42,-253.25]]]) {
     const reveal=wall(a,b),width=Math.hypot(b[0]-a[0],b[1]-a[1])
     B.panel(reveal,'mount-brick',width/2,.09,.22,width,15.55,0x805856,[.8,6])
   }
-  const puerta=1.10
-  B.panel(center,'jefe-door',puerta,.10,.225,1.00,3.48)
-  casing(B,center,puerta,.12,1.21,3.53,.40,dark,.08)
-  // The 14 Brattle door is separate from the pair of brass-framed windows.
-  for (const [u,tex] of [[3.85,'jefe-left-display'],[7.74,'jefe-right-display']]) {
-    B.panel(center,tex,u,.28,.238,3.23,3.31)
-    casing(B,center,u,.21,3.36,3.47,.37,bronze,.058)
-    B.block(center,u,.20,.36,3.37,.09,.20,0x645d50)
-  }
-  B.panel(center,'jefe-letters',5.79,3.64,.355,5.74,.57)
-  blade(B,center,1.95,2.26,.73,'jefe-blade',false)
   B.panel(center,'brattle-chase',13.58,3.65,.34,6.80,.58)
   B.panel(center,'jefe-bank-entry',11.59,.13,.23,3.15,3.42)
   casing(B,center,11.59,.12,3.22,3.46,.45,dark)
@@ -141,8 +137,6 @@ function brattle(B) {
     }
   }
   B.block(west,7.54,.12,.23,15.06,.11,.25,0x746f68)
-  // The licensed second dining-room entrance is on JFK. A location photo
-  // has not been registered there; the address is documented in the guide.
 }
 
 export function addStorefronts(THREE,scene) {

@@ -1,0 +1,68 @@
+{
+  "place": "El Jefe’s Taqueria, The Abbot, Cambridge, Massachusetts",
+  "unit": "125",
+  "publicAddresses": ["14 Brattle Street", "7 JFK Street"],
+  "sources": [
+    {
+      "author": "Regency Centers",
+      "title": "The Abbot, Street Level, Unit 125",
+      "url": "https://www.regencycenters.com/property/detail/80098/The-Abbot",
+      "detail": "https://visualplansapi.regencycenters.com/api/marketing/80098/Image/1",
+      "observation": "The owner identifies the tenant, gives a 2,621 ft² leasing area and draws a continuous irregular unit between the two frontages. The street-level drawing does not locate furniture or tenant door swings."
+    },
+    {
+      "author": "Prellwitz Chilinski Associates for Regency Centers; Cambridge Historical Commission",
+      "date": "2018-04-10",
+      "title": "The Abbot Buildings, Revised Floor Plans, printed sheet 3, Level 1, Planning Board version at right",
+      "url": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case3678_plans_04102018.pdf#page=9",
+      "observation": "The drawing shows a 5′3″ floor transition from the Brattle slab at −2′8″ to the JFK area at +2′7″ in the architect’s local datum. These are design levels for the redevelopment."
+    },
+    {
+      "author": "Cambridge Board of License Commissioners",
+      "date": "2022-07-28",
+      "title": "Application 185789, JDA Group LLC doing business as El Jefe’s Taqueria of Harvard Square, item 5",
+      "url": "https://www.cambridgema.gov/-/media/files/licensecommission/meetingminutes/minutes2022/072822lcminutes.pdf#page=2",
+      "agenda": "https://www.cambridgema.gov/-/media/files/licensecommission/agendas/2022/072822lcagenda.pdf#page=1",
+      "observation": "The restaurant describes 791 ft² on JFK, including seating, and 1,830 ft² on Brattle, including the public food service line and additional seating. It confirms a stair and lift between the two levels."
+    }
+  ],
+  "localFrame": {
+    "units": "metres in the simulator’s Cambridge coordinate system",
+    "originXZ": [-240.52, -257.66],
+    "uAlongBrattleXZ": [-0.97864555, 0.20555509],
+    "vInwardXZ": [0.20555509, 0.97864555],
+    "registration": "Four-point projective fit to the owner's schematic and the two photographed storefronts. The Brattle ties hold the 9.70 m frontage between its east corner and the Chase boundary. The JFK ties hold both ends of the more streetward Cambridge 376-1 wall, 3.815 m outside the parallel upper setback.",
+    "tiesPlanToWorldXZ": [
+      [[1488.4, 387.16], [-240.52, -257.66]],
+      [[1216.15, 387.16], [-250.0129, -255.6661]],
+      [[1368.54, 1093.85], [-236.133, -229.345]],
+      [[1521.44, 934.95], [-231.713, -236.505]]
+    ]
+  },
+  "leaseOutlineUV": [[0.0,0.0],[9.7,0.0],[8.69,13.57],[5.74,13.89],[5.21,19.88],[2.68,22.66],[4.76,24.88],[1.53,28.61],[-4.27,22.51],[2.11,16.02],[0.66,14.44],[-0.19,13.52],[-1.91,15.18]],
+  "publicDoorCenters": {
+    "14BrattleUV": [1.1, 0],
+    "7JFKUV": [0.08, 27.09],
+    "basis": "Door centers come from the supplied storefront views registered to the surveyed frontages. The JFK center is approximately 2.10 m along its 8.41 m face, measured from the viewer’s left. The modeled Brattle frontage occupies approximately 9.70 m."
+  },
+  "levelTransition": {
+    "riseFromBrattleToJFKMetres": 1.6002,
+    "approximateLineUV": [[2.11,16.02],[5.59,15.60]],
+    "basis": "The redevelopment drawing locates the change at the corner of the diagonal stair block beside JFK Street. The registered line estimates its position across the newer lease outline. The 2022 license confirms the connection. The as-built positions and dimensions of the restaurant’s individual treads and lift remain unverified."
+  },
+  "gameElevation": {
+    "thresholdMetresAboveSidewalk": 0.0,
+    "brickSidewalkMetresAboveGameDatum": 0.104,
+    "upperLandingMetresAboveSidewalk": 1.60,
+    "centralConnection": "The model has eight 0.20 m risers over 5.20 m with an adjoining sloped walking surface. Their design, width and placement are estimates informed by the floor plan.",
+    "streetGradeAdaptation": "Both game streets use a common flat datum. The JFK front dining floor and its tables sit at sidewalk height. Beyond the entry apron, an additional 3.55 m indoor slope leads to the elevated interior. The level front apron extends 2.20 m at the doorway and 5.90 m along the window seating. This ramp is a game adaptation. The sources locate the actual stair and lift between the Brattle and JFK levels.",
+    "cityShell": "Cambridge model 376-1, object 17234, has an outer JFK wall beginning above grade and a parallel partition 3.815 m behind it. The simulator cuts the registered tenant volume through the survey mesh below its room ceiling, replaces only the two restaurant frontage spans, and continues the neighboring outer brick to the virtual sidewalk."
+  },
+  "streetApproaches": {
+    "photographs": ["../assets/references/storefronts/jefe-brattle-supplied.webp", "../assets/references/storefronts/jefe-jfk-supplied.webp"],
+    "survey": "The Cambridge world.surfaces brick sidewalk east of JFK spans about 1.21–1.25 m to 3.81 m out from the corrected restaurant wall, leaving a break at its inner edge in the older GIS geometry. At Brattle the mapped brick strip is approximately 2.9–3.1 m wide and lies behind the modeled wall. The adjusted apron continues the brick to the entrance thresholds. The ends taper into adjacent paving.",
+    "observed": "Reddish running-bond brick at both doorways. A darker granite curb, two iron utility covers and one blue wheeled recycling cart beside the pier between the entrance and display appear in the supplied JFK photograph.",
+    "reconstruction": "The utility-cover sizes, paving joins, curb profile and cart dimensions are estimated from the photographs. The model reuses the campus paver texture."
+  },
+  "accuracy": "The mapped outline encloses approximately 216.6 m², compared with the published commercial area of 243.5 m². Frontage ties hold both ends of each photographed storefront. The resulting interior depths are estimates from the schematic, and rental and model areas use different measurement conventions. Use the outline to reproduce the bend and relative room arrangement."
+}

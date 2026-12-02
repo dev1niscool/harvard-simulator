@@ -1,3 +1,4 @@
+import {jefesSupportHeight} from './jefes-room-shell.js';
 import {memorialWestPorchHeight} from './memorial-west-porch.js';
 import {passageFloorHeight} from './passages.js';
 import {carpenterRampHeight} from './carpenter-ramp.js';
@@ -6,6 +7,8 @@ import {EYE_HEIGHT,PLAYER_RADIUS} from './collision.js';
 
 function walkGround(x,z){return carpenterRampHeight(x,z)??puseyGround(x,z);}
 export function standingHeight(x,z){
+  const room=jefesSupportHeight(x,z,PLAYER_RADIUS);
+  if(room!==null)return room+EYE_HEIGHT+.003;
   const surface=carpenterRampHeight(x,z)!==null?carpenterRampHeight:
     memorialWestPorchHeight(x,z)!==null?memorialWestPorchHeight:passageFloorHeight;
   const center=surface(x,z);

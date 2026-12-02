@@ -44,7 +44,7 @@
     "photo": "assets/references/storefronts/jefe-architect.webp",
     "source": "https://www.studiotyak.com/el-jefes-taqueria-hs",
     "caption": "Brattle Street elevation with the narrow entrance at 14, twin display windows, pale letters, and adjacent bank entrance.",
-    "credit": "Studio Tyak, project architect"
+    "credit": "Melissa Ostrow for Studio Tyak"
   },
   {
     "names": [
@@ -93,5 +93,24 @@
     "source": "https://www.thecrimson.com/article/2023/5/21/cava-opens-harvard-square/",
     "caption": "The curved glass display windows and brass-colored column of CAVA at its May 2023 opening.",
     "credit": "Paton D. Roberts, The Harvard Crimson"
+  },
+  {
+    "names": [
+      "El Jefe’s Taqueria"
+    ],
+    "photo": "assets/references/storefronts/jefe-brattle-supplied.webp",
+    "source": "https://dev1niscool.github.io/harvard-simulator/research/el-jefes-frontages.json",
+    "caption": "14 Brattle Street. The separate entrance is at the far left. Two tall brass-framed display windows sit beneath the raised lettering, with Chase at the right.",
+    "credit": "User-supplied photograph, photographer unidentified"
+  },
+  {
+    "names": [
+      "El Jefe’s Taqueria",
+      "El Jefe’s Taqueria · JFK entrance"
+    ],
+    "photo": "assets/references/storefronts/jefe-jfk-supplied.webp",
+    "source": "https://dev1niscool.github.io/harvard-simulator/research/el-jefes-frontages.json",
+    "caption": "7 John F. Kennedy Street. Brass double doors sit behind the left bay and a tall display window fills the right. A small El Jefe’s blade projects from the middle pier. The Comedy Studio sign hangs farther right.",
+    "credit": "User-supplied photograph, photographer unidentified"
   }
 ]

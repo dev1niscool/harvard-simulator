@@ -1,3 +1,6 @@
+import {addElJefesExterior} from './el-jefes-exterior.js';
+import {addElJefesSidewalk} from './el-jefes-sidewalk.js';
+import {addJefesInterior} from './el-jefes-interior.js';
 import {addCrimsonFront} from './crimson-front.js';
 import {addBookshopFronts} from './bookshop-fronts.js';
 import {addGarageFronts} from './garage-fronts.js';
@@ -87,6 +90,9 @@ export async function addStreetscape(T, scene, world) {
   addBookshopFronts(T,group,world);
   addGarageFronts(T,group,world);
   addStorefronts(T,group);
+  addElJefesSidewalk(T,group);
+  addJefesInterior(T,group);
+  scene.userData.updateElJefesDoors=addElJefesExterior(T,group);
   addSquareShops(T,group);
   addFoodStorefronts(T,group,world);
   streetSigns(T,group,material('signs',T.FrontSide));

@@ -1,4 +1,5 @@
 import {insideScienceCanopy} from './science-center.js';
+import {jefesFronts,jefesSurfaceHeight} from './jefes-layout.js';
 import {addCanopy} from './canopy.js';
 import {addYardRopes} from './yard-lawns.js';
 import {isTheatreLawn,isOldYardLawn} from './yard-arrival.js';
@@ -276,7 +277,19 @@ function addFurniture(THREE, group, world, geography) {
     object.updateMatrix();
     bucket.push({matrix:object.matrix.clone()});
   }
+  // The Cambridge footprint and the registered street walls differ here.
+  // Keep procedural street furniture out of the restaurant and its two
+  // photographed approaches, which have their own sidewalk fixtures.
+  function onRestaurantFront(x,z) {
+    if(x< -257||x> -225||z< -265||z> -220)return false;
+    if(jefesSurfaceHeight(x,z)!==null)return true;
+    return Object.values(jefesFronts).some(front=>{
+      const [along,depth]=front.local(x,z);
+      return along>=-.4&&along<=front.width+.4&&depth>=-4&&depth<.15;
+    });
+  }
   function lamp(x,z) {
+    if(onRestaurantFront(x,z))return;
     piece(feet,x,.19,z,.16,.25,.16);
     piece(feet,x,.52,z,.115,.40,.115);
     piece(stems,x,1.96,z,.06,2.86,.06);
@@ -287,7 +300,7 @@ function addFurniture(THREE, group, world, geography) {
   }
   function bench(x,z,angle) {
     // Synthetic path furniture must leave the photographed glass vestibule clear.
-    if(insideScienceCanopy(x,z))return;
+    if(insideScienceCanopy(x,z)||onRestaurantFront(x,z))return;
     function local(bucket,lx,y,lz,sx,sy,sz,tilt=0) {
       piece(bucket,x+Math.cos(angle)*lx+Math.sin(angle)*lz,y,z-Math.sin(angle)*lx+Math.cos(angle)*lz,sx,sy,sz,angle,tilt);
     }

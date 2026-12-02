@@ -1,3 +1,4 @@
+import {jefesMappedOpen} from './jefes-layout.js';
 import {insideScienceCanopy} from './science-center.js';
 import {matherEntryOpen} from './mather-entry.js';
 import {memorialWestPorchOpen} from './memorial-west-porch.js';
@@ -19,6 +20,7 @@ export function inside(x,z,ring) {
 }
 
 function inPassage(x,z,building) {
+  if(building.id==='376-1')return jefesMappedOpen(x,z);
   if(building.id==='266-18')return insideScienceCanopy(x,z);
   if(building.id==='513-3')return matherEntryOpen(x,z);
   if(building.id==='318-13')return memorialWestPorchOpen(x,z);

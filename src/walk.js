@@ -1,3 +1,4 @@
+import {jefesCeiling,jefesLocal,jefesSurfaceHeight} from './jefes-layout.js';
 import {loadMasonryRelief,setMasonryRelief} from './masonry-relief.js';
 import {addRoofEquipment} from './roof-equipment.js';
 import {addRoofCaps} from './architectural-roofs.js';
@@ -185,6 +186,10 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     // Beneath a roof, require a body-width exit into daylight. This also
     // admits the documented open arcades and covered campus passages.
     if(!collision.raycast(pos,upDirection,140))return true;
+    // This verified through-shop turns between its two exits, so a straight
+    // cardinal daylight ray cannot validate a seat in the middle of the room.
+    const floor=jefesSurfaceHeight(pos.x,pos.z);
+    if(floor!==null&&pos.y>=floor+EYE_HEIGHT-.03&&pos.y<jefesCeiling(jefesLocal(pos.x,pos.z)[1]))return true;
     for(let j=0;j<12;j++){
       const angle=j*Math.PI/6;exitDirection.set(Math.cos(angle),0,Math.sin(angle));
       const wall=collision.raycast(pos,exitDirection,28);
@@ -321,9 +326,11 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
               const sq=(ax+k*vx-x)**2+(az+k*vz-z)**2;if(sq<nearest){nearest=sq;label=road.name;}}
           }
         }
+        if(jefesSurfaceHeight(x,z)!==null&&camera.position.y<jefesCeiling(jefesLocal(x,z)[1]))label='El Jefe’s Taqueria';
         sound.update(x,camera.position.y,z,-yaw,mode,!!scene.userData.dusk);
         onPosition(label,['N','NE','E','SE','S','SW','W','NW'][((Math.round(-yaw/(Math.PI/4))%8)+8)%8],x,z,-yaw);lastStatus=t;
       }
+      if(scene.userData.updateElJefesDoors?.(x,z,dt,camera.position.y))dirty=true;
       const moved=lastDraw&&(camera.position.y!==lastDraw.y||x!==lastDraw.x||z!==lastDraw.z||yaw!==lastDraw.yaw||pitch!==lastDraw.pitch);
       const quality=budget.setting(t,moved);
       if(renderer.getPixelRatio()!==quality.ratio){renderer.setPixelRatio(quality.ratio);dirty=true}

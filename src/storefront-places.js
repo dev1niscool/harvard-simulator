@@ -8,9 +8,15 @@ export const storefrontPlaces = [
   },
   {
     id:'el-jefes', name:'El Jefe’s Taqueria', group:'Harvard Square shops',
-    lat:42.3733800, lon:-71.1200633, heading:153, pitch:9,
-    description:'The doorway marked 14 is just left of two brass-framed windows on Brattle Street. El Jefe’s moved here from The Garage in August 2022. A second entrance at 7 JFK Street serves the adjoining dining room.',
+    lat:42.37345744, lon:-71.11988855, heading:204, pitch:8,
+    description:'Enter at 14 Brattle Street beside the two brass-framed display windows. The serving counter and dining room form one restaurant with an entrance on JFK Street.',
     source:'https://eljefestaqueria.com/locations/',
+  },
+  {
+    id:'el-jefes-jfk', name:'El Jefe’s Taqueria · JFK entrance', group:'Harvard Square shops',
+    lat:42.37300884, lon:-71.11965656, heading:301.5, pitch:8,
+    description:'The recessed double doors at 7 JFK Street open into El Jefe’s dining room. Look for the white lettering over the dark stone and the Comedy Studio sign next door. The passage through the restaurant leads out to Brattle Street.',
+    source:'https://www.studiotyak.com/el-jefes-taqueria-hs',
   },
   {
     id:'cava', name:'CAVA', group:'Harvard Square shops',

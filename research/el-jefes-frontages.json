@@ -1,0 +1,119 @@
+{
+  "place": "El Jefe’s Taqueria at The Abbot, Cambridge, Massachusetts",
+  "cambridgeModelId": "376-1",
+  "frontages": [
+    {
+      "street": "14 Brattle Street",
+      "use": "Kitchen, service line and seating. The restaurant entrance sits next to the two display windows.",
+      "suppliedPhoto": "assets/references/storefronts/jefe-brattle-supplied.webp"
+    },
+    {
+      "street": "7 John F. Kennedy Street",
+      "use": "Dining and restrooms. The two floors connect by a stair and lift. The neighboring doorway toward the Harvard Square corner leads down to The Comedy Studio.",
+      "suppliedPhoto": "assets/references/storefronts/jefe-jfk-supplied.webp"
+    }
+  ],
+  "photographCounts": {
+    "newSuppliedExteriors": 2,
+    "newLinkedArchitectInteriors": 4,
+    "previouslyArchivedArchitectExterior": 1,
+    "previouslyArchivedNewsAndBlockViews": 2,
+    "distinctModelReferencePhotosForThisRestaurant": 9,
+    "countingMethod": "Count each distinct photographic exposure once, independent of image sizes and the number of mapped entrances. The street-level tenancy diagram and licensing records are documentary sources."
+  },
+  "suppliedPhotographs": [
+    {
+      "originalAttachment": "1-Pasted-Image-1.jpg",
+      "originalSha256": "523270c4322c05df577d2074910b1e14446d86240a8a4ef0db532b91c5f22cfa",
+      "width": 312,
+      "height": 230,
+      "localImage": "assets/references/storefronts/jefe-brattle-supplied.webp",
+      "credit": "User-supplied photograph, photographer unidentified",
+      "captureDate": null,
+      "registration": "14 Brattle Street. The separate entrance is at the far left. Two tall brass-framed display windows sit beneath the raised lettering, with Chase at the right."
+    },
+    {
+      "originalAttachment": "2-Pasted-Image-2.jpg",
+      "originalSha256": "e57db639b193175eb34ff4e68c9e9d41e8ff39a272fe755613e980953e19ecb2",
+      "width": 800,
+      "height": 1067,
+      "localImage": "assets/references/storefronts/jefe-jfk-supplied.webp",
+      "credit": "User-supplied photograph, photographer unidentified",
+      "captureDate": null,
+      "registration": "7 John F. Kennedy Street. Brass double doors sit behind the left bay and a tall display window fills the right. A small El Jefe’s blade projects from the middle pier. The Comedy Studio sign hangs farther right."
+    }
+  ],
+  "architectGallery": {
+    "source": "https://www.studiotyak.com/el-jefes-taqueria-hs",
+    "credit": "Melissa Ostrow, photographer. Studio Tyak, project architect and gallery publisher.",
+    "photographs": [
+      {
+        "view": "Brattle frontage photographed with two passing cyclists. This is the existing archive image.",
+        "imageUrl": "https://static.wixstatic.com/media/99052b_d7c004eb1767433eb037afe106d441a4~mv2.jpg",
+        "existingLocalImage": "assets/references/storefronts/jefe-architect.webp"
+      },
+      {
+        "view": "Service counter, red supports, white TAQUERIA fascia, stainless pans, window-height tables and green stools.",
+        "imageUrl": "https://static.wixstatic.com/media/99052b_559d3b3d8e1d4768831372c699401246~mv2.jpg"
+      },
+      {
+        "view": "Green condiment cabinet, row of sauce bottles, wall lamps and washed brick.",
+        "imageUrl": "https://static.wixstatic.com/media/99052b_87d3cacf216a464ea18f55df9464a914~mv2.jpg"
+      },
+      {
+        "view": "Counter along the Brattle display glass, green stools and round branding on yellow boards.",
+        "imageUrl": "https://static.wixstatic.com/media/99052b_3e29916213284bcb83ad6c932ceec400~mv2.jpg"
+      },
+      {
+        "view": "Higher dining room with red chairs, red stair rails and the TAQUERIA wordmark. A black scorpion mural and exposed pale green ducts cross the stair area.",
+        "imageUrl": "https://static.wixstatic.com/media/99052b_d0ba25a5204d47ee9dec3703b892b873~mv2.jpg"
+      }
+    ]
+  },
+  "additionalExistingReferences": [
+    {
+      "photo": "assets/references/storefronts/jefe-sign.webp",
+      "source": "https://www.thecrimson.com/article/2022/9/2/el-jefes-relocation-reactions/",
+      "credit": "Truong L. Nguyen, The Harvard Crimson",
+      "view": "The square projecting sign, stone piers and gold window frames photographed in August 2022."
+    },
+    {
+      "photo": "assets/references/storefronts/abbot-brattle.webp",
+      "source": "https://invest.jll.com/at/en/listings/retail/the-abbot-harvard-square",
+      "credit": "JLL, The Abbot Harvard Square",
+      "view": "The three connected Brattle Street elevations at the Abbot. El Jefe’s and Chase occupy the center section. CAVA faces the plaza on the right."
+    }
+  ],
+  "documentarySources": [
+    {
+      "name": "El Jefe’s Taqueria, location directory",
+      "url": "https://eljefestaqueria.com/locations/",
+      "evidence": "The operator lists the Harvard Square flagship at 14 Brattle Street."
+    },
+    {
+      "name": "Cambridge Board of License Commissioners, July 28, 2022, application 185789, pages 2–3",
+      "url": "https://www.cambridgema.gov/-/media/files/licensecommission/meetingminutes/minutes2022/072822lcminutes.pdf#page=2",
+      "evidence": "Identifies both street entrances, 1,830 sq ft on the Brattle side and 791 sq ft at JFK, connected by stairs and a lift. The city places the service counter on the Brattle level."
+    },
+    {
+      "name": "Regency Centers, The Abbot street-level tenant plan, page 2",
+      "url": "https://www.regencycenters.com/pdfdocuments/GetPropertyPdf/80098#page=2",
+      "evidence": "Unit 125 runs from Brattle to JFK, beside Chase unit 120. Its JFK frontage ends at the separate stair down to the adjoining premises. The landlord identifies the drawing as a site diagram. Its partition outline is approximate."
+    },
+    {
+      "name": "The Comedy Studio, venue",
+      "url": "https://www.thecomedystudio.com/",
+      "evidence": "Lists 5¾ John F. Kennedy Street, immediately beside the taqueria’s JFK entrance."
+    },
+    {
+      "name": "Chase, Harvard Square branch",
+      "url": "https://www.chase.com/locator/banking/us/ma/cambridge/9-jfk-st",
+      "evidence": "The adjacent bank lists its principal street address as 9 JFK Street. Its unit also fronts Brattle Street."
+    },
+    {
+      "name": "The Harvard Crimson, August 18, 2022",
+      "url": "https://www.thecrimson.com/article/2022/8/18/jefes-brattle-st/",
+      "evidence": "Contemporary account of the relocation from The Garage to The Abbot, with entrances on JFK and Brattle."
+    }
+  ]
+}
