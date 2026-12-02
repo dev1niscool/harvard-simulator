@@ -1,4 +1,5 @@
 import { replacesEastRiverWall } from './river-east-audit.js'
+import {cutMatherFacade} from './mather-entry.js'
 import {matherAccessories,matherShell,matherStairFootprints} from './mather-complex.js'
 import {addLowellTerrace,lowellCourtLanding} from './lowell-terrace.js'
 import {measuredRoofVertices} from './lidar-ridges.js'
@@ -141,6 +142,13 @@ function makeBuilder(T, scene) {
     try{paint()}finally{yardLayer=previous}
   }
   function tri(mat, color, a,b,c, uvA=[0,0],uvB=[1,0],uvC=[0,1]) {
+    if(measuredId==='513-3'){
+      const pieces=cutMatherFacade([a,b,c],[uvA,uvB,uvC])
+      if(pieces){for(const [pts,uv] of pieces)storeTriangle(mat,color,...pts,...uv);return}
+    }
+    storeTriangle(mat,color,a,b,c,uvA,uvB,uvC)
+  }
+  function storeTriangle(mat,color,a,b,c,uvA,uvB,uvC){
     if(yardTrimZone){yardGeometry(mat,color,[a,b,c],[uvA,uvB,uvC]);return}
     const id=zone+'/'+mat
     let bucket=batches.get(id)
@@ -858,7 +866,11 @@ export async function addBuildings(THREE,scene,world) {
       builder.measure(null)
       if(!main||main.length<values.length)main=values
     }
-    if(!main && (!geometry || !b.meshes?.length))simpleWalls(THREE,builder,b,s)
+    if(!main && (!geometry || !b.meshes?.length)){
+      if(b.id==='513-3')builder.measure(b.id)
+      simpleWalls(THREE,builder,b,s)
+      builder.measure(null)
+    }
     streetFace(builder,b)
     if(s.landmark==='widener')widener(builder,b)
     if(s.landmark==='church')church(builder,b)

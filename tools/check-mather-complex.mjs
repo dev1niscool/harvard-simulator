@@ -58,6 +58,6 @@ const westEnd=matherWallFrame(elevationFrame,[94.08,337.14],[96.97,329.02],[-.94
 assert.match(sample(westEnd,0,3.2).key,/mather-brick/,'the archival west end wall is solid brick');
 const flaggBlock=matherWallFrame(elevationFrame,[124.31,351.19],[128.54,351.19],[0,1]);
 const cowperthwaiteBlock=matherWallFrame(elevationFrame,[139.80,252.3],[144.50,254.0],[.34,-.94]);
-for(const accessory of [flaggBlock,cowperthwaiteBlock])
-  assert.match(sample(accessory,0,1.25).key,/board-concrete/,'surveyed accessory retains its plain exterior');
+assert.match(sample(flaggBlock,0,1.25).key,/board-concrete/,'river-side accessory has a solid exterior');
+assert.equal(sample(cowperthwaiteBlock,.45,1.25).key,'mather/solid-glass','the street entrance booth has glazing under a projecting cap');
 console.log('Verified paired Mather curtain walls, asymmetric tower belts, dining-hall glazing and survey shell registration.');

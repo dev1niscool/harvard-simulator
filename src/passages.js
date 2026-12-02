@@ -1,3 +1,4 @@
+import {matherPavementHeight} from './mather-entry.js';
 import {lowellTerraceHeight,lowellCourtLanding} from './lowell-terrace.js';
 // Street and courtyard mouths measured on the Cambridge buildings. The same
 // axes drive the holes in the survey mesh, the vaulted lining, and map drops.
@@ -34,6 +35,8 @@ export function passageOpen(x,z,id){
 // Floors inside the covered arches sit above the flat street datum. Map and
 // shared-link arrivals use their actual tops for headroom and clearance.
 export function passageFloorHeight(x,z){
+  const mather=matherPavementHeight(x,z);
+  if(mather!==null)return mather;
   const terrace=lowellTerraceHeight(x,z);
   if(terrace!==null)return terrace;
   for(const {id,street,nx,nz,len,radius} of allPassages){

@@ -48,9 +48,9 @@ export const places = [
   },
   {
     id: 'mather', name: 'Mather House', group: 'River Houses',
-    lat: 42.3673881, lon: -71.1160653, heading: 47, pitch: 14,
-    description: 'Look across Flagg Street toward Mather’s concrete tower. Rows of recessed windows climb its river-facing side, with low courtyard wings beyond.',
-    source: 'https://www.thecrimson.com/article/2017/5/22/mather-house-construction-1967/',
+    lat: 42.36874534, lon: -71.11520909, heading: 199.7013, pitch: 3,
+    description: 'Enter from Cowperthwaite Street through the open iron gate. Follow the paving beneath the concrete residential wing into the courtyard, where mature zelkovas shade the lawn.',
+    source: 'https://www.thecrimson.com/flyby/article/2024/3/6/harvard-mather-housing-day-2024/',
   },
   {
     id: 'quincy', name: 'Quincy House', group: 'River Houses',

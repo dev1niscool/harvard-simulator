@@ -33,7 +33,19 @@ function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photo
     try { draw() } finally { detailLevel = previous }
   }
   meshes.name = groupName
-  function tri(material, color, points, uv = [[0, 0], [1, 0], [0, 1]]) {
+  let cut = null
+  function withCut(filter, draw) {
+    const previous=cut
+    cut=filter
+    try { draw() } finally { cut=previous }
+  }
+  function tri(material,color,points,uv=[[0,0],[1,0],[0,1]]) {
+    const pieces=cut && cut(points,uv)
+    if (pieces) {
+      for(const [vertices,coords] of pieces) storeTriangle(material,color,vertices,coords)
+    } else storeTriangle(material,color,points,uv)
+  }
+  function storeTriangle(material,color,points,uv) {
     const key = house + '/' + material
     if (!groups.has(key)) groups.set(key, {material, position: [], color: [], uv: [], fineRanges: [], distant: null})
     const data = groups.get(key)
@@ -103,7 +115,7 @@ function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photo
     }
     scene.add(meshes)
   }
-  return { tri, quad, panel, block, fine: draw => atLevel('fine',draw), distant: draw => atLevel('distant',draw), setHouse: id => { house = id }, finish }
+  return { tri, quad, panel, block, withCut, fine: draw => atLevel('fine',draw), distant: draw => atLevel('distant',draw), setHouse: id => { house = id }, finish }
 }
 
 function trimLine(B, f, a, b, thickness, depth, color) {

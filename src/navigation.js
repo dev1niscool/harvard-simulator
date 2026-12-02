@@ -1,3 +1,4 @@
+import {matherEntryOpen} from './mather-entry.js';
 import {memorialWestPorchOpen} from './memorial-west-porch.js';
 import {isBlythPorchOpen} from './blyth-porch.js';
 import {passageOpen} from './passages.js';
@@ -17,6 +18,7 @@ export function inside(x,z,ring) {
 }
 
 function inPassage(x,z,building) {
+  if(building.id==='513-3')return matherEntryOpen(x,z);
   if(building.id==='318-13')return memorialWestPorchOpen(x,z);
   if(building.id==='437-7')return isBlythPorchOpen(x,z);
   if(building.id==='299-6')return gundArcadeOpen(x,z);

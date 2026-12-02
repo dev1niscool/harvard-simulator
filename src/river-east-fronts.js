@@ -1,3 +1,4 @@
+import {cutMatherFacade,drawMatherEntry,drawEntryBooth} from './mather-entry.js';
 import {addMatherTower,addMatherWings,matherCourtEdges} from './mather-complex.js';
 import { addEastHouseDetails } from './house-east-refinements.js';
 import { leverettLanding, leverettSteps } from './passages.js';
@@ -16,7 +17,12 @@ export function addRiverEastFronts(THREE, scene, world) {
   ]) {
     if(!footprints.has(id))continue;
     batch.setHouse(house);
-    draw(batch, world);
+    if(id==='513-3'){
+      batch.withCut(cutMatherFacade,()=>draw(batch,world));
+      drawMatherEntry(batch,elevationFrame);
+      const booth=world.buildings.find(b=>b.id==='999-398');
+      if(booth)drawEntryBooth(batch,elevationFrame,booth.ring);
+    }else draw(batch,world);
   }
   batch.finish();
   addEastHouseDetails(THREE, scene, world);

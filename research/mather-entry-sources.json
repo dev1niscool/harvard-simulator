@@ -1,0 +1,83 @@
+{
+  "subject": "Mather House, Cowperthwaite Street pedestrian entrance and courtyard",
+  "route": {
+    "address": "10 Cowperthwaite Street, Cambridge, Massachusetts",
+    "municipalBuildingId": "513-3",
+    "placement": "The passage crosses the northern low-rise wing from its Cowperthwaite Street frontage into the courtyard. The building continues overhead. A visitor crosses the open court before reaching the gallery and the tower-side doors.",
+    "geometry": "Use the published first-floor plan and its graphic scale to place the clear passage, the adjoining solid walls and the individual piers. Retain the dark, recessed soffit and the upper floors across the opening. Make the photographed open gate span and paving continuous with the exterior walk.",
+    "limits": "The plan is a drawing, and the photographs are perspective views taken in different seasons and years. They do not establish a surveyed soffit height, lamp spacing, exact paving dimensions or the current position of a movable gate."
+  },
+  "sources": [
+    {
+      "type": "University floor plan",
+      "title": "Mather House floor plans, first floor",
+      "publisher": "Harvard University, Mather House",
+      "page": "https://mather.harvard.edu/floor-plans",
+      "file": "https://mather.harvard.edu/sites/g/files/omnuum3581/files/2024-11/floor1.pdf",
+      "evidence": "The ground-floor plan shows the open space and freestanding support footprints between two enclosed portions of the low-rise wing. The 0–30 ft graphic scale allows horizontal measurements."
+    },
+    {
+      "type": "Architectural case study",
+      "title": "Shepley Bulfinch Richardson Abbott: 4 Projects, Mather House, pp. 36–40",
+      "credit": "Spiro N. Pollalis / Harvard Design School, 2006",
+      "page": "https://www.gsd.harvard.edu/wp-content/uploads/2016/06/pollalis-case-SBRA-May5-2006.pdf#page=36",
+      "evidence": "The case study identifies the low-rise courtyard as the entry to the House common spaces and reproduces sample working drawings. The small illustrative sections are insufficient to survey the present-day pedestrian passage."
+    },
+    {
+      "type": "Frontal entrance photograph",
+      "title": "Mather entrance, looking from the street into the courtyard",
+      "credit": "Mirac M. Suzgun / The Harvard Crimson",
+      "page": "https://www.thecrimson.com/article/2020/10/5/harvard-sends-three-freshmen-home/",
+      "image": "https://thumbnails.thecrimson.com/photos/2018/03/01/231217_1328629.jpg.2000x1333_q95_crop-smart_upscale.jpg",
+      "evidence": "A clear span lies right of center between black vertical pickets. Beyond the threshold, square pale concrete piers support a flat soffit with recessed rectangular panels and dark light fittings. Gray paving runs in without a visible step. A tree, grass and the opposite wing are visible from the street."
+    },
+    {
+      "type": "Oblique street photograph",
+      "title": "Low-rise section of Mather House",
+      "credit": "Gladys M. Kisela / The Harvard Crimson",
+      "page": "https://www.thecrimson.com/article/2017/3/7/mather-2017/",
+      "image": "https://thumbnails.thecrimson.com/photos/2017/03/06/165718_1321277.jpg.2000x1333_q95_crop-smart_upscale.jpg",
+      "evidence": "The opening is embedded within an occupied wing. Solid pale concrete rooms and low dark glazing flank the opening, and reddish-brown upper floors continue above it."
+    },
+    {
+      "type": "First-person student tour",
+      "title": "Mather House, Housing Day 2024",
+      "publisher": "The Harvard Crimson",
+      "page": "https://www.thecrimson.com/flyby/article/2024/3/6/harvard-mather-housing-day-2024/",
+      "evidence": "The authors describe entering directly into the courtyard, crossing it, then entering Three Columns Gallery. This establishes the sequence from outside to inside."
+    },
+    {
+      "type": "Courtyard photograph, winter",
+      "title": "Mather 2022 Courtyard",
+      "credit": "Angela Dela Cruz / The Harvard Crimson",
+      "page": "https://www.thecrimson.com/flyby/image/2022/3/7/mather-2022-courtyard/",
+      "image": "https://thumbnails.thecrimson.com/photos/2022/03/06/122617_1354740.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+      "evidence": "The main paved walk heads toward the tower-side doors. A branch turns right across the court. Mature deciduous trees flank the main path beside grass, seating and a banner pole."
+    },
+    {
+      "type": "Courtyard photograph, autumn",
+      "title": "Harvard Through My Eyes, Mather House Courtyard",
+      "publisher": "Harvard College",
+      "page": "https://college.harvard.edu/student-life/student-stories/harvard-through-my-eyes",
+      "image": "https://college.harvard.edu/sites/default/files/styles/max_800_x_985/public/2026-08/IMG_0321.jpeg.webp?itok=z4sW9dra",
+      "evidence": "A resident's photograph shows tree canopies arching across the path and distinct grass edges leading toward the glazed lobby, beyond the outdoor courtyard."
+    },
+    {
+      "type": "University building information",
+      "title": "Building & Maintenance Info",
+      "publisher": "Harvard University, Mather House",
+      "page": "https://mather.harvard.edu/facilities-maintenance-info",
+      "evidence": "The House identifies its Cowperthwaite Street address and refers expressly to its main entrance gate."
+    }
+  ],
+  "filmReview": {
+    "catalog": "house-film-archive.json",
+    "inspected": "Three publicly available preview frames per film were inspected for 15 Mather videos in the campus film archive. They include the Harvard College House profile and student Housing Day films. The reviewed frames did not give a sufficiently clear view of the Cowperthwaite threshold to place the gate or piers.",
+    "examples": [
+      "https://www.youtube.com/watch?v=7jguP3sC3ig",
+      "https://www.youtube.com/watch?v=eEw5_s29Kao",
+      "https://www.youtube.com/watch?v=fCuhKi96Zgc"
+    ],
+    "timing": "Full film playback was unavailable during review. The preview slots have no verified timestamps."
+  }
+}
