@@ -88,7 +88,13 @@ async function run(){
     const close={x:-334.9544408704522,y:1.80,z:-11.271559889604879,mode:'walk',heading:23,pitch:0};
     const restored=await page.evaluate(spot=>{game.setMode('fly');return game.restoreView(spot)},close);
     assert.deepEqual(restored,[close.x,close.z],'Shared viewpoint beside the JFK jamb');
-    console.log('Verified eleven keyboard routes, ten exact map arrivals, and a shared walking view beside the JFK jamb.');
+    const landing={x:91.61,y:-.254,z:-294.42,mode:'walk',heading:283.32,pitch:0};
+    const start=await page.evaluate(spot=>game.restoreView(spot),landing);
+    assert.deepEqual(start,[landing.x,landing.z],'Start between the Pusey entrance rails');
+    await hold('Pusey stair exit to Harvard Yard','w',7.204/3.1,[84.60,-296.08]);
+    const sidewalk=await page.evaluate(()=>game.viewState());
+    assert(Math.abs(sidewalk.y-1.76)<.04,'Pusey exit must reach the Yard sidewalk elevation');
+    console.log('Verified twelve keyboard routes, including the Pusey stairs, ten exact map arrivals and a shared walking view beside the JFK jamb.');
   }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

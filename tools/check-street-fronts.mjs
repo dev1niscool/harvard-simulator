@@ -4,6 +4,8 @@ import * as T from '../vendor/three.module.min.js'
 import {addBuildings} from '../src/buildings.js'
 import {addStreetscape} from '../src/streetscape.js'
 import {addCorridorLandmarks} from '../src/corridor-landmarks.js'
+import {createCampusCollision,EYE_HEIGHT} from '../src/collision.js'
+import {createGroundMotion} from '../src/ground-motion.js'
 import {loadMasonryRelief,setMasonryRelief} from '../src/masonry-relief.js'
 import {rebuiltStreetWall} from '../src/rebuilt-street-walls.js'
 import {isFoggWestWall} from '../src/fogg-front.js'
@@ -109,3 +111,19 @@ for(const id of ['harvard-crimson','harvard-book-store','harvard-coop','the-gara
   assert.deepEqual(nav.spawn(place),point)
 }
 console.log('Verified 41 replacement survey faces, four sidewalk arrivals and unobstructed sightlines to street glass',Object.fromEntries(accessible))
+
+// The north sidewalk meets the side of Malkin's lower Holyoke Street flight.
+// These two points are in the open lane outside the iron handrails.
+const northSidewalk=new T.Vector3(-181.17147,EYE_HEIGHT,-7.52103)
+const stoneTread=new T.Vector3(-178.99501,EYE_HEIGHT+.507,-12.463)
+const stride=stoneTread.clone().sub(northSidewalk)
+stride.y=0
+const collision=createCampusCollision(T,scene,world)
+const land=makeNavigator({...world,buildings:[]})
+for(const [speed,fps] of [[3.1,60],[8.4,15]]){
+  const player=northSidewalk.clone(),motion=createGroundMotion(T,collision,land)
+  const steps=Math.ceil(stride.length()*fps/speed)
+  for(let i=0;i<steps;i++)motion.update(player,stride.x/steps,stride.z/steps,1/fps)
+  assert(player.distanceTo(stoneTread)<.03,'Malkin stair approach stopped at '+player.toArray())
+}
+console.log('Verified walking and running from Holyoke Street onto the Malkin stair.')

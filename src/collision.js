@@ -5,6 +5,7 @@ import {presentTree,treeSize,trunkPoint} from './canopy.js';
 export const EYE_HEIGHT=1.76;
 export const PLAYER_RADIUS=.32;
 const walkingRadius=PLAYER_RADIUS-.035,halfHeight=.97,eyeOffset=EYE_HEIGHT-halfHeight;
+const minWalkingNormalY=Math.cos(65*Math.PI/180);
 const cellSize=8,skin=.002,epsilon=1e-8;
 const key=(x,z)=>(x+4096)*8192+z+4096;
 
@@ -142,8 +143,9 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
   const remaining=new T.Vector3();
   const hits={grounded:false,ceiling:false,wall:false};
   const [west,north,east,south]=world.meta.bounds;
-  function move(pos,delta,velocity,bodyRadius=PLAYER_RADIUS){
+  function move(pos,delta,velocity,bodyRadius=PLAYER_RADIUS,followSlope=false,stopAtContact=false){
     radius=bodyRadius;remaining.copy(delta);hits.grounded=hits.ceiling=hits.wall=false;
+    const supportY=bodyRadius===walkingRadius?minWalkingNormalY:.57;
     for(let pass=0;pass<5&&remaining.lengthSq()>1e-13;pass++){
       center.copy(pos);center.y-=eyeOffset;movement.copy(remaining);stationary=false;
       let best=Infinity;
@@ -156,12 +158,22 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
       const travel=Math.max(0,best-skin/Math.max(approach,epsilon));
       pos.addScaledVector(remaining,travel);
       remaining.multiplyScalar(1-travel);
-      remaining.addScaledVector(normal,Math.max(0,-remaining.dot(normal)));
+      const inward=Math.max(0,-remaining.dot(normal));
       if(velocity)velocity.addScaledVector(normal,Math.max(0,-velocity.dot(normal)));
-      if(normal.y>.57){
+      if(normal.y>=supportY){
         hits.grounded=true;
         if(delta.y<0&&delta.x===0&&delta.z===0)break;
       }else if(normal.y<-.57)hits.ceiling=true;else hits.wall=true;
+      if(stopAtContact)break;
+      if(followSlope&&normal.y>=supportY){
+        // Keep the requested stride along the map and rise with the tread.
+        remaining.y+=inward/normal.y;
+      }else if(followSlope&&normal.y>0){
+        // A steep face can deflect a walking player sideways along the wall.
+        const horizontal=normal.x*normal.x+normal.z*normal.z;
+        const push=Math.max(0,-remaining.x*normal.x-remaining.z*normal.z)/horizontal;
+        remaining.x+=normal.x*push;remaining.z+=normal.z*push;
+      }else remaining.addScaledVector(normal,inward);
     }
     const x=T.MathUtils.clamp(pos.x,west+1,east-1),z=T.MathUtils.clamp(pos.z,north+1,south-1);
     if(velocity){if(x!==pos.x)velocity.x=0;if(z!==pos.z)velocity.z=0}
@@ -170,7 +182,9 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
     if(pos.y<=floor+.00001){pos.y=floor;hits.grounded=true;if(velocity&&velocity.y<0)velocity.y=0}
     return hits;
   }
-  function moveOnFoot(pos,delta){return move(pos,delta,null,walkingRadius)}
+  function moveOnFoot(pos,delta,followSlope=false){return move(pos,delta,null,walkingRadius,followSlope)}
+  const vertical=new T.Vector3();
+  function sweepFootHeight(pos,dy){return move(pos,vertical.set(0,dy,0),null,walkingRadius,false,true)}
   function clear(pos,onFoot=false){
     radius=onFoot?walkingRadius:PLAYER_RADIUS;let result=true;center.copy(pos);center.y-=eyeOffset;movement.set(0,0,0);stationary=true;
     visit(pos.x-radius,pos.x+radius,pos.z-radius,pos.z+radius,()=>{if(intersects()){result=false;return false}});
@@ -202,5 +216,5 @@ export function createCampusCollision(T,scene,world,ground=()=>0){
     }
     return found?{point:found,distance:best,webAnchor}:null;
   }
-  return {move,moveOnFoot,clear,raycast,triangleCount};
+  return {move,moveOnFoot,sweepFootHeight,clear,raycast,triangleCount};
 }

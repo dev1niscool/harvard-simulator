@@ -20,6 +20,7 @@ function sameWalkingSurface(x,z,xx,zz){
   return before===null&&after===null||Math.abs((after??0)-(before??0))<.55;
 }
 
+const maxStep=.50,landingMargin=.015;
 export function createGroundMotion(T,collision,land){
   const moveDelta=new T.Vector3(),start=new T.Vector3(),stepped=new T.Vector3();
   let fallSpeed=0,supported=true;
@@ -36,15 +37,26 @@ export function createGroundMotion(T,collision,land){
       }
       start.copy(pos);
       const rise=nearGround?Math.max(0,walkGround(pos.x+mx,pos.z+mz)-base):0;
-      const blocked=collision.moveOnFoot(pos,moveDelta.set(mx,rise,mz)).wall;
+      const blocked=collision.moveOnFoot(pos,moveDelta.set(mx,rise,mz),supported).wall;
       if(blocked&&supported&&(mx||mz)){
-        // Small risers can be climbed only if the whole body also clears the
-        // overhead space. Compare progress to avoid hopping against flat walls.
-        stepped.copy(start);collision.moveOnFoot(stepped,moveDelta.set(0,.32,0));
-        if(stepped.y>start.y+.30){
+        // A lintel may allow just enough lift for the actual riser. Sweep
+        // the whole body at that available height, then find the tread.
+        stepped.copy(start);collision.sweepFootHeight(stepped,maxStep);
+        const lift=stepped.y-start.y;
+        if(lift>landingMargin){
           collision.moveOnFoot(stepped,moveDelta.set(mx,0,mz));
-          const landed=collision.moveOnFoot(stepped,moveDelta.set(0,-.36,0)).grounded;
-          if(landed&&(stepped.x-pos.x)*mx+(stepped.z-pos.z)*mz>1e-6)pos.copy(stepped);
+          const landed=collision.sweepFootHeight(stepped,-lift-landingMargin).grounded;
+          if(landed&&(stepped.x-pos.x)*mx+(stepped.z-pos.z)*mz>1e-6){
+            pos.copy(stepped);continue;
+          }
+        }
+      }
+      if(supported){
+        // Follow the next tread downhill. Only commit a snap if it finds
+        // support; walking off a higher ledge begins an ordinary fall.
+        stepped.copy(pos);
+        if(collision.sweepFootHeight(stepped,-maxStep-landingMargin).grounded){
+          pos.copy(stepped);continue;
         }
       }
       fallSpeed=Math.max(-46,fallSpeed-19*h);

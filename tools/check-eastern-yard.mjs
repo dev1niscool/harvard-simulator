@@ -5,7 +5,7 @@ import * as THREE from '../vendor/three.module.min.js'
 import {easternYardFace} from '../src/eastern-yard.js'
 import {collectYardFaces,prepareYardWalls} from '../src/yard-survey-walls.js'
 import {addPusey,puseyGround,puseyOpen} from '../src/pusey.js'
-import {createCampusCollision} from '../src/collision.js'
+import {createCampusCollision,EYE_HEIGHT} from '../src/collision.js'
 import {createGroundMotion} from '../src/ground-motion.js'
 import {makeNavigator} from '../src/navigation.js'
 import {inPuseyCourt,courtFloor,inventoryTreeBase} from '../src/pusey-court.js'
@@ -82,6 +82,21 @@ function walk(from,to){
 // cross the west approach at grade, then try walking straight into the lightwell.
 const threshold=walk([83.01,-296.17],[91.28,-294.21])
 assert(Math.hypot(threshold.x-91.28,threshold.z+294.21)<.30 && threshold.y<.05,'walking descent must reach the recessed doors')
+// Leave the underground entrance on the clear lane between the center and side
+// handrails. Give the visitor a normal walk/run input for the length of the
+// thirteen-tread flight; an unscaled gravity or step response can stall here.
+const bottom=pusey.localToWorld(new THREE.Vector3(-.8,0,-1.68))
+const outside=pusey.localToWorld(new THREE.Vector3(-8,0,-1.68))
+const length=Math.hypot(outside.x-bottom.x,outside.z-bottom.z)
+for(const [fps,speed] of [[30,3.1],[120,3.1],[60,8.4],[24,25.2]]){
+  const visitor=new THREE.Vector3(bottom.x,puseyGround(bottom.x,bottom.z)+EYE_HEIGHT,bottom.z)
+  const motion=createGroundMotion(THREE,physics,navigator)
+  const frames=Math.ceil(length*fps/speed)
+  for(let i=0;i<frames;i++)motion.update(visitor,(outside.x-bottom.x)/frames,(outside.z-bottom.z)/frames,1/fps)
+  const shortfall=Math.hypot(outside.x-visitor.x,outside.z-visitor.z)
+  assert(shortfall<.16&&Math.abs(visitor.y-EYE_HEIGHT)<.04,
+    `Pusey ascent at ${speed} m/s and ${fps} fps fell ${shortfall.toFixed(2)} m short, eye height ${visitor.y.toFixed(2)} m`)
+}
 const crossing=walk([105,-248],[104,-234])
 assert(Math.hypot(crossing.x-104,crossing.z+234)<.13 && crossing.y>1.6,'the Houghton entrance approach remains accessible')
 const railStop=walk([108,-238],[117.52,-236.78])

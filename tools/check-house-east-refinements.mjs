@@ -87,6 +87,16 @@ const motion=createGroundMotion(T,collision,land);
 for(let j=0;j<100;j++)motion.update(walker,qube.nx*stairLength/100,qube.nz*stairLength/100,1/30);
 const landing=qube.at(-6.55,EYE_HEIGHT+3.11,stairEnd);
 assert(walker.distanceTo(new T.Vector3(...landing))<.12,'Qube stair reaches the terrace '+walker.toArray());
+// The slightly angled approach from the Qube court stays inside this flight at
+// both ends. A fast runner must clear the narrow treads at a low frame rate.
+const angledStart=new T.Vector3(...qube.at(-7.2,EYE_HEIGHT,stairStart));
+const diagonal=new T.Vector3(...landing).sub(angledStart);
+const frames=Math.ceil(Math.hypot(diagonal.x,diagonal.z)*24/25.2);
+const runner=createGroundMotion(T,collision,land);
+for(let i=0;i<frames;i++)runner.update(angledStart,diagonal.x/frames,diagonal.z/frames,1/24);
+// A runner can slide sideways against the stair edging while reaching the deck.
+assert(Math.hypot(angledStart.x-landing[0],angledStart.z-landing[2])<.25 && Math.abs(angledStart.y-landing[1])<.04,
+  'Angled run up the Qube staircase should reach the terrace: '+angledStart.toArray());
 // Across the Yard the crown openings, terrace and stairs are still modeled.
 // Walking back must restore the exact full-detail geometry used by collision.
 const update=scene.userData.updateHouseDetail;
