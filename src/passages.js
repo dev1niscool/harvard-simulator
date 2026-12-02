@@ -1,3 +1,4 @@
+import {lowellTerraceHeight,lowellCourtLanding} from './lowell-terrace.js';
 // Street and courtyard mouths measured on the Cambridge buildings. The same
 // axes drive the holes in the survey mesh, the vaulted lining, and map drops.
 const ends={
@@ -33,9 +34,14 @@ export function passageOpen(x,z,id){
 // Floors inside the covered arches sit above the flat street datum. Map and
 // shared-link arrivals use their actual tops for headroom and clearance.
 export function passageFloorHeight(x,z){
+  const terrace=lowellTerraceHeight(x,z);
+  if(terrace!==null)return terrace;
   for(const {id,street,nx,nz,len,radius} of allPassages){
     const dx=x-street[0],dz=z-street[1],d=dx*nx+dz*nz,lateral=Math.abs(dz*nx-dx*nz);
     if(d< -len-.12||d>4)continue;
+    if(id==='424-3'&&d<=.12&&lateral<=radius){
+      return .035+(lowellCourtLanding-.035)*Math.min(1,Math.max(0,(.12-d)/(len+.24)));
+    }
     if(id==='498-3'){
       const {count,run,rise,landingEnd}=leverettSteps;
       if(d>=-.05&&d<=landingEnd+count*run+.018&&lateral<=2.25){

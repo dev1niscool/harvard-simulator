@@ -128,11 +128,13 @@ async function guide(query=''){
   let archive={};
   function entry(p){
     const photos=archive[p.name]?.photos||[];
+    const houseStudy=['River Houses','Quad Houses'].includes(p.category)
+      ? '<a href="research/house-exterior-audit.html#'+escape(p.id)+'" target="_blank" rel="noopener">Exterior photo study ↗</a>' : '';
     const small=photos.length?' · '+photos.length+(photos.length===1?' photograph':' photographs'):'';
     return '<details><summary>'+escape(p.name)+'</summary><small>'+escape(p.category+small)+'</small><p>'+escape(p.description||'')+'</p>'+
       (p.limits?'<p class="note">'+escape(p.limits)+'</p>':'')+
       (p.id?'<button class="guide-walk" data-walk="'+escape(p.id)+'">Walk here →</button>':'')+
-      '<div class="reference-gallery"></div><div class="reference-links"><a href="'+escape(p.source)+'" target="_blank" rel="noopener">Source record ↗</a></div></details>';
+      '<div class="reference-gallery"></div><div class="reference-links"><a href="'+escape(p.source)+'" target="_blank" rel="noopener">Source record ↗</a>'+houseStudy+'</div></details>';
   }
   function render(){
     const q=input.value.trim().toLowerCase();

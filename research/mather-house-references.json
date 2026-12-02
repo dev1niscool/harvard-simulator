@@ -1,0 +1,378 @@
+{
+  "subject": "Mather House, Harvard University, Cambridge, Massachusetts",
+  "cityFootprints": {
+    "513-3": "Low-rise complex",
+    "513-4": "Residential tower"
+  },
+  "counts": {
+    "distinctPhotographs": 26,
+    "groundOrObliquePhotographs": 25,
+    "overheadOrthophotoMosaics": 1,
+    "sourcePages": 20,
+    "previouslyArchivedImages": 9,
+    "previouslyCatalogedExternalImages": 3,
+    "newlyDocumentedPhotographs": 14,
+    "newlyArchivedOpenImages": 2
+  },
+  "method": {
+    "scope": "Visual review of photographs of the built exterior, one construction-stage photograph and one georeferenced aerial mosaic. Includes photographs of archival prints and photographs embedded in publications.",
+    "counting": "A photograph republished in multiple editions is counted once. Different photographs from nearby camera positions are retained and identified. One period aerial and one modern overhead mosaic are distinct acquisitions. No illustration, model, interior or working drawing is included in the photo count. The source-page count groups pages within the same PDF publication.",
+    "geometry": "Photos establish surface patterns, relative differences, colors under the recorded light and which edge has the banded elevation. The metric footprint and tower height come from municipal geometry. Render depth, glass roughness and the amount of recess may need approximation. Photo notes do not provide surveyed dimensions.",
+    "rights": "Links and observations are included for study. A local image path is supplied only for existing openly reusable assets.",
+    "previousInventory": "Compared individual media identifiers and embedded photographs to reference files and source ledgers at Git revision 3e7425cff3eb7766dd7de9458cae1443a17e6bf6. “Archived” means the prior build contained an image or a derivative of it. “Cataloged” means the specific photograph was already identified in a ledger. “Newly documented” means no earlier individual photo match was found. A familiar publication, a thumbnail size change or a second crop does not establish a new photograph."
+  },
+  "photos": [
+    {
+      "id": "river-skyline",
+      "part": "tower",
+      "sourcePage": "https://www.thecrimson.com/article/2023/12/5/saturday-night-live-actors-comedians-monologue-famous/",
+      "imageUrl": "https://thumbnails.thecrimson.com/photos/2023/11/30/141633_1367349.jpg.1500x1147_q95_crop-smart_upscale.jpg",
+      "credit": "Roberto C. Quesada, courtesy of The Harvard Crimson",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published December 2023.",
+      "observation": "From across the river the broad face has a pale perimeter framing brown panels. Pale horizontal strips interrupt the broad face. The left return is mostly solid with a narrow inset stair strip.",
+      "previousStatus": "cataloged",
+      "priorEvidence": "research/river-houses.csv"
+    },
+    {
+      "id": "daderot-dsc03006",
+      "part": "tower",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03006.JPG",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Mather_House_-_Harvard_University_-_DSC03006.JPG",
+      "credit": "Daderot",
+      "license": "CC0",
+      "dateEvidence": "Photographed December 6, 2012, per the Commons file record.",
+      "observation": "River-bank telephoto framing shows the relation of the recessed brown openings to the uninterrupted light-colored structural edge. Bare foreground trees conceal the lowest levels.",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "localFile": "assets/references/houses/mather0.webp",
+      "previousStatus": "archived",
+      "priorEvidence": "assets/references/houses/mather0.webp"
+    },
+    {
+      "id": "daderot-dsc03004",
+      "part": "tower",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03004.JPG",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Mather_House_-_Harvard_University_-_DSC03004.JPG",
+      "credit": "Daderot",
+      "license": "CC0",
+      "dateEvidence": "Photographed December 6, 2012, per the Commons file record.",
+      "observation": "A second camera position from the same photographer shows a wider strip of riverbank grass and the darkened narrow end wall. It is a close variation of DSC03006 and supplies little independent coverage.",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "localFile": "assets/references/houses/mather10.webp",
+      "previousStatus": "archived",
+      "priorEvidence": "assets/references/houses/mather10.webp"
+    },
+    {
+      "id": "court-through-trees",
+      "part": "tower",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:MatherHouse.JPG",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/MatherHouse.JPG",
+      "credit": "user123123",
+      "license": "Public domain",
+      "dateEvidence": "Photographed October 2003, according to the Commons file record.",
+      "observation": "Looking up between leafy courtyard trees, tall slender supports frame the shaded entrance beneath the tower. The residential openings above align in vertical columns.",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "localFile": "assets/references/houses/mather11.webp",
+      "previousStatus": "archived",
+      "priorEvidence": "assets/references/houses/mather11.webp"
+    },
+    {
+      "id": "stair-end-from-below",
+      "part": "tower",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Mather_01.jpg",
+      "credit": "Rose Lincoln / Harvard University",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published March 2021.",
+      "observation": "Looking up between roofs and bare trees shows staggered groups of small openings in the middle of a broad pale end wall. Sloping returns interrupt this window strip.",
+      "previousStatus": "archived",
+      "priorEvidence": "assets/references/river-house-ornament/sources.json"
+    },
+    {
+      "id": "court-tower-grid",
+      "part": "tower",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2024/03/what-makes-a-house-a-home/",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2024/03/030424_Mather_HoCos_010-3.jpg",
+      "credit": "Jon Chase / Harvard University",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Photographed March 2024 according to the publication filename.",
+      "observation": "Behind two residents, the courtyard elevation is visible almost straight on. The window grid alternates between an asymmetric pair of panes and an adjacent bay with two narrow panes around a projecting rust-colored center.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "tower-and-house-banner",
+      "part": "tower",
+      "sourcePage": "https://www.thecrimson.com/flyby/article/2020/3/6/housing-market-2020-mather-house/",
+      "imageUrl": "https://media.thecrimson.com/photos/2020/03/05/213040_1343205.jpg",
+      "credit": "Pei Chao Zhuo / The Harvard Crimson",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published March 2020.",
+      "observation": "Oblique ground view of the courtyard elevation with a red Mather banner in front. Projecting dark reddish frames cast shadows over the gray window glass.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "residential-wing-street",
+      "part": "street wing",
+      "sourcePage": "https://harvardplanning.emuseum.com/sites/991/mather-house",
+      "imageUrl": "https://harvardplanning.emuseum.com/internal/media/dispatcher/147076/preview",
+      "credit": "Harvard Planning and Project Management, Property Information Resource Center. Photographer unspecified.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Harvard Planning catalog photograph, capture date unspecified.",
+      "observation": "The long street wing has reddish upper cladding, pairs of narrow vertical windows and larger horizontally glazed openings. Broad pale piers, a recessed lower strip of glazing and a low brick street wall are visible below.",
+      "previousStatus": "cataloged",
+      "priorEvidence": "assets/references/river-east-fronts/views.json"
+    },
+    {
+      "id": "deans-residence-corner",
+      "part": "faculty dean residence",
+      "sourcePage": "https://harvardplanning.emuseum.com/sites/details/991A/mather-house-faculty-dean-residence",
+      "imageUrl": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182990/preview",
+      "credit": "Harvard Planning and Project Management, Property Information Resource Center. Photographer unspecified.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Harvard Planning catalog photograph, capture date unspecified.",
+      "observation": "The low residence at the street corner has broad stretches of unbroken brickwork, subtle roofline steps and a dark roof edge. The tall slab seen behind belongs to the separate tower.",
+      "previousStatus": "cataloged",
+      "priorEvidence": "research/river-houses.csv"
+    },
+    {
+      "id": "deans-residence-gate",
+      "part": "faculty dean residence",
+      "sourcePage": "https://harvardplanning.emuseum.com/sites/details/991A/mather-house-faculty-dean-residence",
+      "imageUrl": "https://harvardplanning.emuseum.com/internal/media/dispatcher/182989/preview",
+      "credit": "Harvard Planning and Project Management, Property Information Resource Center. Photographer unspecified.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Harvard Planning catalog photograph, capture date unspecified.",
+      "observation": "Two low brick masses bound a narrow shaded opening with a projecting canopy. A small red slatted gate sits flush with the lower boundary wall.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "inner-court-straight",
+      "part": "courtyard",
+      "sourcePage": "https://www.thecrimson.com/article/2017/5/22/mather-house-construction-1967/",
+      "imageUrl": "https://thumbnails.thecrimson.com/photos/2017/03/06/165538_1321276.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+      "credit": "Gladys M. Kisela / The Harvard Crimson",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published May 2017.",
+      "observation": "The lower court wall changes between low dark glazing, large pale opaque panels and tall full-height entrance glass. The upper two visible tiers carry narrow paired windows with a broad horizontal opening between the tiers.",
+      "previousStatus": "archived",
+      "priorEvidence": "assets/references/river-east-fronts/views.json"
+    },
+    {
+      "id": "clock-and-both-wings",
+      "part": "courtyard",
+      "sourcePage": "https://www.thecrimson.com/flyby/article/2020/3/6/housing-market-2020-mather-house/",
+      "imageUrl": "https://media.thecrimson.com/photos/2020/03/05/212958_1343204.jpg",
+      "credit": "Pei Chao Zhuo / The Harvard Crimson",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published March 2020.",
+      "observation": "A pale upright containing the dark circular clock projects between two reddish wings. A tall narrow window runs down that upright below the clock.",
+      "previousStatus": "archived",
+      "priorEvidence": "assets/references/river-house-ornament/sources.json"
+    },
+    {
+      "id": "clock-and-upper-court",
+      "part": "courtyard",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Mather_02.jpg",
+      "credit": "Rose Lincoln / Harvard University",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published March 2021.",
+      "observation": "Upward wide view of one court wall emphasizes the projecting clock case and the long, narrower run of glazing interrupted by vertical divisions in the reddish wing.",
+      "previousStatus": "archived",
+      "priorEvidence": "assets/references/river-house-ornament/sources.json"
+    },
+    {
+      "id": "clock-closeup",
+      "part": "courtyard detail",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Mather_03.jpg",
+      "credit": "Rose Lincoln / Harvard University",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published March 2021.",
+      "observation": "The clock has a projecting round metal case, raised Roman numerals and a radially textured dial. Joints and form-tie holes remain visible in the pale mounting wall.",
+      "previousStatus": "archived",
+      "priorEvidence": "assets/references/river-house-ornament/sources.json"
+    },
+    {
+      "id": "winter-tower-entry",
+      "part": "courtyard",
+      "sourcePage": "https://www.thecrimson.com/flyby/article/2023/3/7/mather-hm-2023/",
+      "imageUrl": "https://thumbnails.thecrimson.com/photos/2023/03/05/223804_1361796.jpg.1500x1000_q95_crop-smart_upscale.jpg",
+      "credit": "Angela Dela Cruz / The Harvard Crimson",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published March 2023.",
+      "observation": "A path leads straight to the recessed entrance at the tower foot. Slender pale piers stand in front of dark glazing. On either side, reddish low wings continue around the courtyard.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "autumn-tower-entry",
+      "part": "courtyard",
+      "sourcePage": "https://www.thecrimson.com/flyby/article/2026/3/25/harvard-mather-housing-market-2026/",
+      "imageUrl": "https://thumbnails.thecrimson.com/photos/2026/03/25/130750_1384843.png.1131x1500_q95_crop-smart_upscale.png",
+      "credit": "Mirika J. Jambudi / The Harvard Crimson",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published March 2026.",
+      "observation": "An oblique court view shows the tree canopy, pale supports at the tower entrance, a lit horizontal strip in the lower wing and narrow glass below the broad light panels.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "under-the-colonnade",
+      "part": "courtyard",
+      "sourcePage": "https://www.thecrimson.com/flyby/image/2025/4/16/mather-house-courtyard-angle-shot-2007/",
+      "imageUrl": "https://thumbnails.thecrimson.com/photos/2025/04/15/230425_1378252.jpg.1500x997_q95_crop-smart_upscale.jpg",
+      "credit": "The Harvard Crimson, page byline Kara A. Culligan, Eric A. Reavis and Raquel Rodriguez. Original photographer unspecified.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Titled 2007. Reproduced by The Crimson in April 2025.",
+      "observation": "The pedestrian route continues under a broad shaded soffit between pale squared supports. Horizontal panel joints and small circular marks are visible against the planted court.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "construction-print",
+      "part": "courtyard under construction",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2011/10/the-creation-of-mather/",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2011/10/101811_mather_209_500.jpg",
+      "credit": "Jon Chase / Harvard University, photograph of exhibition print. Original photographer unspecified.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Construction-period print exhibited in October 2011. Original capture date unspecified.",
+      "observation": "The unfinished court wing already has its paired and horizontal upper openings. Scaffolding, exposed structure and stairs are visible at the base.",
+      "imageFormat": "Photograph reproduced in a 2011 photograph of a gallery print",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "landscaped-court-print",
+      "part": "courtyard",
+      "sourcePage": "https://news.harvard.edu/gazette/story/2011/10/the-creation-of-mather/",
+      "imageUrl": "https://news.harvard.edu/gazette/wp-content/uploads/2011/10/101811_mather_191_500.jpg",
+      "credit": "Jon Chase / Harvard University, photograph of exhibition print. Original photographer unspecified.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Photograph of an exhibition print, published October 2011. Original capture date unspecified.",
+      "observation": "A ground-level view through a row of trees shows the relationship between paving, changes in level, pale lower panels and recessed glass.",
+      "imageFormat": "Photograph reproduced in a 2011 photograph of a gallery print",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "archive-tower-and-commons",
+      "part": "river-side commons",
+      "sourcePage": "https://www.gsd.harvard.edu/wp-content/uploads/2016/06/pollalis-case-SBRA-May5-2006.pdf#page=36",
+      "imageUrl": "https://www.gsd.harvard.edu/wp-content/uploads/2016/06/pollalis-case-SBRA-May5-2006.pdf#page=36",
+      "imageFormat": "Photograph embedded in PDF",
+      "imagePosition": "Top right, beside the appendix heading.",
+      "credit": "Published by Spiro N. Pollalis, Harvard Design School. Photographer unspecified.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published in the 2006 SBRA case study. Capture date unspecified.",
+      "observation": "At pedestrian height, the tower rises behind a lower volume. Within a pale frame the low river-side wall has large dark glazed bays with pale vertical dividers. Three roof projections rise above this wall.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "archive-court-entrance",
+      "part": "courtyard",
+      "sourcePage": "https://www.gsd.harvard.edu/wp-content/uploads/2016/06/pollalis-case-SBRA-May5-2006.pdf#page=37",
+      "imageUrl": "https://www.gsd.harvard.edu/wp-content/uploads/2016/06/pollalis-case-SBRA-May5-2006.pdf#page=37",
+      "imageFormat": "Photograph embedded in PDF",
+      "imagePosition": "Upper left, under the opening paragraph.",
+      "credit": "Published by Spiro N. Pollalis, Harvard Design School. Photographer unspecified.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published in the 2006 SBRA case study. Capture date unspecified.",
+      "observation": "A diagonal view across the open paved and planted court shows deep shadow below the upper rooms and the tall narrow bays of glazing between the entrance supports.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "aia-river-oblique",
+      "part": "river-side commons",
+      "sourcePage": "https://www.usmodernist.org/AJ/AJ-1979-01.pdf#page=48",
+      "imageUrl": "https://www.usmodernist.org/AJ/AJ-1979-01.pdf#page=48",
+      "imageFormat": "Photograph embedded in PDF",
+      "imagePosition": "Lower left, the large aerial with Dunster House at left and Mather House at right.",
+      "credit": "AIA Journal, January 1979, printed p. 46. Photographer unspecified on the page.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published January 1979.",
+      "observation": "The oblique aerial puts the tall slab and low glazed commons side by side. Three projecting roof features read clearly above the glazed frontage. The banded broad face of the tower is on this side.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "architect-court-threshold",
+      "part": "courtyard detail",
+      "sourcePage": "https://mather.harvard.edu/sites/g/files/omnuum3581/files/mather/files/increasemather_e-book_web.pdf#page=24",
+      "imageUrl": "https://mather.harvard.edu/sites/g/files/omnuum3581/files/mather/files/increasemather_e-book_web.pdf#page=24",
+      "imageFormat": "Photograph embedded in PDF",
+      "imagePosition": "Rear cover.",
+      "credit": "Courtesy of Shepley Bulfinch, credited on the exhibition catalog title page.",
+      "license": "No open image license identified in the publication.",
+      "dateEvidence": "Published in the 2017 Mather gallery catalog. Original capture date unspecified.",
+      "observation": "A person descending steps gives scale to a deep shaded passage, angular return and a pier supporting the residential wing. Recessed windows above cast clear shadows.",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "massgis-2025-overhead",
+      "part": "roofscape",
+      "sourcePage": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+      "imageUrl": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer/tile/19/193900/158574",
+      "imageFormat": "Orthophoto mosaic, link to one contributing public map tile. Local area crop spans adjacent tiles.",
+      "credit": "MassGIS, Bureau of Geographic Information, Commonwealth of Massachusetts EOTSS",
+      "license": "The ArcGIS item states that no restrictions apply. Attribution to MassGIS is requested.",
+      "dateEvidence": "Spring 2025 aerial campaign.",
+      "localFile": "assets/references/roof-survey/513-3.webp",
+      "observation": "The north-up area crop locates roof strips, discontinuities between low wings, the open courtyard, its paths and the relative positions of tower and commons. The several crops of the same mosaic count as one source image.",
+      "previousStatus": "archived",
+      "priorEvidence": "assets/references/roof-survey/513-3.webp"
+    },
+    {
+      "id": "river-commons-and-tower",
+      "part": "river-side commons",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03001.JPG",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Mather_House_-_Harvard_University_-_DSC03001.JPG",
+      "credit": "Daderot",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "dateEvidence": "Photographed December 6, 2012.",
+      "observation": "The sunlit brown-and-pale tower rises behind the river-side lawn. At the lower left are the brick end, light inclined roof forms and light-framed glazing of the much lower dining commons. These are lost in tighter river views.",
+      "localFile": "assets/references/houses/mather-river-commons.webp",
+      "previousStatus": "newly documented"
+    },
+    {
+      "id": "weeks-bridge-panorama",
+      "part": "river skyline",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:John_W._Weeks_bridge.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/John_W._Weeks_bridge.jpg",
+      "credit": "Pundit",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "dateEvidence": "Photographed November 21, 2016, per EXIF in the source record.",
+      "observation": "Looking along the Charles, the narrow pale Mather tower end is in the middle of the skyline beyond Weeks Bridge. Dunster’s cupola lies to its left and Peabody Terrace rises farther to the right. This is a river-context view.",
+      "localFile": "assets/references/houses/mather-river-skyline.webp",
+      "previousStatus": "newly documented"
+    }
+  ],
+  "additionalEvidence": [
+    {
+      "title": "SBRA architectural working drawings reproduced by Harvard Design School",
+      "url": "https://www.gsd.harvard.edu/wp-content/uploads/2016/06/pollalis-case-SBRA-May5-2006.pdf#page=39",
+      "kind": "Original design evidence",
+      "observation": "Page 39 reproduces two tower floor plans and four elevations. Seven bays span the two broad residential elevations. Three pale bands interrupt the river-facing side. The two narrow elevations contain corresponding grouped openings with opposite sloping returns. Page 40 reproduces wall sections and details."
+    },
+    {
+      "title": "Harvard Planning and Project Management building inventory",
+      "url": "https://harvardplanning.emuseum.com/sites/991/mather-house",
+      "kind": "Building identification",
+      "observation": "The campus inventory lists Flagg Street and Banks Street addresses, the original firm and a separate related faculty dean residence record."
+    },
+    {
+      "title": "Mather House, Harvard College",
+      "url": "https://mather.harvard.edu/about-mather",
+      "kind": "Program and layout",
+      "observation": "The House describes the low-rise court as the entry to dining and house facilities. The separate tower contains residential suites."
+    },
+    {
+      "title": "The Creation of Mather, Harvard Gazette",
+      "url": "https://news.harvard.edu/gazette/story/2011/10/the-creation-of-mather/",
+      "kind": "Contemporary architectural description",
+      "observation": "The article describes two-story dining-room windows with a river view. Photographs in the retrospective show earlier courtyard conditions."
+    },
+    {
+      "title": "Cambridge 3D GIS building models",
+      "url": "https://www.cambridgema.gov/gis/3d/3ddata/scenelayerpackage",
+      "kind": "Government geometry",
+      "observation": "Measured footprint and height are independent of perspective in the image references. The tower is linked to simulator footprint 513-4 and the low-rise to 513-3."
+    }
+  ]
+}

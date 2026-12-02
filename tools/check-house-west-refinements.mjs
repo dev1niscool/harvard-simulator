@@ -4,7 +4,7 @@ import * as T from '../vendor/three.module.min.js';
 import {createCampusCollision} from '../src/collision.js';
 import {createGroundMotion,standingHeight} from '../src/ground-motion.js';
 import {makeNavigator} from '../src/navigation.js';
-import {elevationFrame} from '../src/house-upgrades.js';
+import {addHouseUpgrades,elevationFrame} from '../src/house-upgrades.js';
 
 const {addHouseWestRefinements,isBlythPorchWall}=await import('../src/house-west-refinements.js').catch(()=>({}));
 assert.equal(typeof addHouseWestRefinements,'function','The five surveyed residential elevations must be available to the game');
@@ -69,3 +69,21 @@ for(const m of group.children){
   assert(m.geometry.attributes.uv.array.every(Number.isFinite));
 }
 console.log('Verified five surveyed residential facades, window and door recesses, six removed porch wall triangles and open porch clearance.');
+
+// Probe the Quad entrance at the measured plane, including its photographed upper storey.
+globalThis.fetch = async url => {
+  try { return new Response(await readFile(url)); }
+  catch { return new Response(null, {status:404}); }
+};
+const entrances=new T.Scene();
+await addHouseUpgrades(T,entrances,{...world, meshes:[], buildings:[]});
+entrances.updateMatrixWorld(true);
+const upper=entrances.getObjectByName('currier/currier-glass');
+const front=elevationFrame(-693.9445,-1204.918,11.912,-7.269);
+function paneDepth(u) {
+  ray.set(new T.Vector3(...front.at(u,7.1,2)),new T.Vector3(-front.nx,0,-front.nz));
+  return 2-(ray.intersectObject(upper,false)[0]?.distance??Infinity);
+}
+for(const left of [-6.975,-2.325,2.325]){
+  assert(paneDepth(left+2.80)-paneDepth(left+.55)>.16,'Each tall Currier light is inset behind the brick panel');
+}

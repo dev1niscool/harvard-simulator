@@ -1,3 +1,6 @@
+import { replacesEastRiverWall } from './river-east-audit.js'
+import {matherAccessories,matherShell,matherStairFootprints} from './mather-complex.js'
+import {addLowellTerrace,lowellCourtLanding} from './lowell-terrace.js'
 import {measuredRoofVertices} from './lidar-ridges.js'
 import {makeYardBatch,createYardDetailDistance} from './yard-detail-distance.js'
 import {iconYardFace} from './yard-icon-refinements.js'
@@ -55,13 +58,19 @@ function look(building) {
   else if (building.id==='513-4') Object.assign(style, {facade:'facade-concrete',wall:'stone',slate:false,classic:false,bay:3.65,floor:3.05,landmark:'mather',trim:0xa6a08e})
   else if (building.id==='513-3'||/mather hall, quincy/.test(name)) Object.assign(style,{facade:'facade-ribbon',slate:false,classic:false,bay:3.6,floor:3.2})
   else if (/leverett.*tower|tower.*leverett|f-?tower|g-?tower/.test(name)) Object.assign(style,{facade:'facade-grid',wall:'stone',slate:false,classic:false,bay:3.45,floor:3.05,landmark:'leverettTower'})
-  else if (/new quincy|quincy.*new|dewolfe|de wolfe|smith campus|holyoke center|holyoke centre|pusey|lamont|cab(o|ot)|science center|science centre|carpenter|fogg|art museum|canaday|crimson apartments|leverett.*library|quincy.*(library|commons)|littauer/.test(name)) Object.assign(style,{facade:/quincy|dewolfe|de wolfe|lamont|canaday/.test(name)?'facade-ribbon':'facade-grid',slate:false,classic:false,bay:3.8,floor:3.4,trim:0xbdb4a3})
+  else if (/currier house/.test(name)) Object.assign(style,{facade:'brick',wall:'brick',slate:false,classic:false})
+  else if (/cabot house/.test(name)) Object.assign(style,{facade:'facade-brick',wall:'brick',bay:3.1,floor:3.32})
+  else if (/new quincy|quincy.*new|dewolfe|de wolfe|smith campus|holyoke center|holyoke centre|pusey|lamont|cabot science|science center|science centre|carpenter|fogg|art museum|canaday|crimson apartments|leverett.*library|quincy.*(library|commons)|littauer/.test(name)) Object.assign(style,{facade:/quincy|dewolfe|de wolfe|lamont|canaday/.test(name)?'facade-ribbon':'facade-grid',slate:false,classic:false,bay:3.8,floor:3.4,trim:0xbdb4a3})
   else if (/gore hall|gore.*winthrop|winthrop|standish/.test(name)) Object.assign(style,{landmark:/gore/.test(name)?'gore':'winthrop',bay:3.4})
   else if (/adams|randolph|westmorly|claverly/.test(name)) Object.assign(style,{facade:'facade-wide',base:0xc7b9a5,bay:3.9,landmark:'adams'})
   else if (/harvard hall|massachusetts hall|weld hall|matthews hall/.test(name)) Object.assign(style,{facade:'facade-dark',landmark:name.includes('massachusetts')?'massHall':'oldYard',floor:3.25})
   else if (/boylston hall/.test(name)) Object.assign(style,{facade:'facade-granite',wall:'stone',bay:3.4,landmark:'boylston',trim:0xb9b9aa})
   else if (/grays hall/.test(name)) Object.assign(style,{facade:'facade-wide',wallColor:0xffe1d5,landmark:'adams',bay:3.55})
   else if (/houghton|grays hall|grays'|grays’|thayer|hollis|stoughton|hollis|wigglesworth|holworthy|lionel|mower|straus|kirkland|mc.?kinlock|leverett|stone hall|quincy/.test(name)) Object.assign(style,{facade:seed%2?'facade-dark':'facade-brick',landmark:'georgian'})
+  if(matherAccessories.has(building.id)){
+    const material='../east-house-details/board-concrete'
+    return {...style,facade:material,wall:material,wallColor:0xe2ddd0,slate:false,classic:false}
+  }
   if (!name) {
     style.facade = ['facade-brick','facade-wide','facade-dark','facade-brick','facade-granite'][seed%5]
     style.bay = 3+(seed%24)/32
@@ -381,6 +390,11 @@ function vault(B,pass) {
     const landing=dunsterLanding, street=len/2, tread=street+dunsterSteps.topCenter
     B.quad('stone',0xaaa49c,side(-r,0,-depth),side(r,0,-depth),side(r,landing,street),side(-r,landing,street))
     B.quad('stone',0xaaa49c,side(-r,landing,street),side(r,landing,street),side(r,landing,tread),side(-r,landing,tread))
+  }else if(pass.id==='424-3'){
+    addLowellTerrace(B)
+    // The under-arch space has no airborne ground returns. Join its measured
+    // courtyard height to the existing play surface at the opposite mouth.
+    B.quad('stone',0xb6b09f,side(-r,lowellCourtLanding,-depth),side(r,lowellCourtLanding,-depth),side(r,.035,depth),side(-r,.035,depth))
   }else if(pass.id==='498-3'){
     // The raised library's east landing meets the five exterior treads.
     // A walkable deck under the bookstacks joins it to the lower west court.
@@ -407,7 +421,6 @@ function pushMeasured(B,values,s,model,center,bounds) {
   const floor=s.streetFloor || clamp((eave-.7)/floors,s.floor*.88,s.floor*1.15)
   const windowShift=(s.seed%4)*.25
   const cuts=[passageFor(model.id),model.id==='437-1'?passageFor('437-jfk'):null].filter(Boolean)
-  const longSide=s.landmark==='mather'?outwardEdges(model.ring).sort((a,b)=>b.len-a.len)[0]:null
   const special=s.landmark==='widener'?significantFront(model,0,-1,32,50):
     s.landmark==='church'?significantFront(model,0,1,14,18):null
   for(let j=0;j<values.length;j+=9){
@@ -469,6 +482,13 @@ function pushMeasured(B,values,s,model,center,bounds) {
       B.tri(slate?'slate':'solid',slate?s.roofColor:(s.slate?0x666766:0x797873),a,b,c,roof(a),roof(b),roof(c))
       continue
     }
+    const matherSurface=matherShell(model.id,a,b,c)
+    if(matherSurface){
+      const [w,h]=matherSurface.repeat
+      const uv=p=>[(p[0]*nz-p[2]*nx)/(horizontal*w),p[1]/h]
+      B.tri(matherSurface.material,matherSurface.tint,a,b,c,uv(a),uv(b),uv(c))
+      continue
+    }
     if(model.id==='395-5'&&Math.min(a[1],b[1],c[1])>12&&Math.max(a[1],b[1],c[1])>15){
       const along=p=>(p[0]*nz-p[2]*nx)/horizontal
       B.tri('kirk-masonry',0xe2c6b3,a,b,c,...[a,b,c].map(p=>[along(p)/5.6,p[1]/4.9]))
@@ -480,6 +500,7 @@ function pushMeasured(B,values,s,model,center,bounds) {
     if(yardWall?.(B,j,gateCut))continue
     if(rebuiltStreetWall(model.id,streetTriangle)||(model.id==='333-1'&&isFoggWestWall(streetTriangle)))continue
     if(drawStreetPhotoWall(B,model.id,streetTriangle,s))continue
+    if ((model.id==='438-1'||model.id==='498-2'||model.id==='498-6') && replacesEastRiverWall(model.id,streetTriangle)) continue
     // Leverett's serrated rooftop screens enclose mechanical fans. The pale
     // folded faces have no apartment sash above the occupied floors.
     if((model.id==='498-2'||model.id==='498-6')&&Math.min(a[1],b[1],c[1])>=31){
@@ -516,15 +537,14 @@ function pushMeasured(B,values,s,model,center,bounds) {
       for(const poly of gateCut||[streetTriangle])for(let k=1;k+1<poly.length;k++)drawDormWall(B,residence,[poly[0],poly[k],poly[k+1]],tx,tz)
       continue
     }
-    const blankEnd=longSide && Math.abs(nx*longSide.nx+nz*longSide.nz)/horizontal<.55
-    const textured=!blankEnd&&!upper&&!tiny&&!smallRooftop&&s.facade.startsWith('facade-')
+    const textured=!upper&&!tiny&&!smallRooftop&&s.facade.startsWith('facade-')
     const frontageUV=textured && streetWallUV(s,a,tx,tz)
     if (frontageUV && drawStreetShopWall(B,s,[a,b,c],frontageUV))continue
     const uv=frontageUV || (textured?p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/(s.bay*4)+windowShift,(p[1]-.57)/(floor*4)]:
       p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/(s.landmark==='kirkland'?5.6:11),p[1]/(s.landmark==='kirkland'?4.9:9)])
     const bottom=Math.min(a[1],b[1],c[1])
     const paintedRoof=(s.landmark==='church'&&bottom>29)||(model.id==='424-3'&&bottom>33.4)||(model.id==='513-1'&&bottom>27.9)
-    const material=blankEnd?'concrete':paintedRoof?'solid':textured?s.facade:s.wall
+    const material=paintedRoof?'solid':textured?s.facade:s.wall
     const color=paintedRoof?0xe0d8cb:!textured&&s.plainColor?s.plainColor:s.wallColor
     if(cuts.length){
       let polygons=[[a,b,c]]
@@ -618,13 +638,28 @@ function cupolaFace(B,f,u,y,v,width,height,bays=1) {
   }
 }
 
+// The Crimson's March 2014 courtyard photograph shows the dial spanning
+// 62 px of a 175 px tower face. Its pale enamel and narrow gilt rim end at
+// the circular bezel; continuous brick surrounds the clock on all four sides.
+function eliotClock(B,f,size,cy) {
+  const radius=size*.178,segments=48;
+  const point=(angle,r,d)=>f.p(Math.cos(angle)*r,cy+Math.sin(angle)*r,d);
+  const faceUV=a=>[.5-Math.cos(a)*.494,.5+Math.sin(a)*.494];
+  for(let i=0;i<segments;i++){
+    const a=TAU*i/segments,b=TAU*(i+1)/segments;
+    B.quad('solid',0x9c8050,point(a,radius,.036),point(b,radius,.036),point(b,radius,.128),point(a,radius,.128));
+    B.quad('solid',0xd2bd89,point(a,radius,.128),point(b,radius,.128),point(b,radius*.971,.145),point(a,radius*.971,.145));
+    B.tri('eliot-clock-face',0xffffff,f.p(0,cy,.12),point(a,radius*.972,.12),point(b,radius*.972,.12),[.5,.5],faceUV(a),faceUV(b));
+  }
+}
+
 function squareStage(B,center,axis,size,y,h,kind,bays=1) {
   const [x,z]=center
   for(let i=0;i<4;i++){
     const a=axis+i*Math.PI/2,nx=Math.cos(a),nz=Math.sin(a)
     const f=frameAt(x+nx*size/2,z+nz*size/2,-nz,nx,nx,nz)
     if(kind==='arcade')cupolaFace(B,f,0,y,0,size,h,bays)
-    if(kind==='clock')panel(B,f,0,y+h*.18,.035,size*.63,size*.63,'clock-brass')
+    if(kind==='clock')eliotClock(B,f,size,y+h*.58)
     if(kind==='church')panel(B,f,0,y+h*.24,.035,size*.26,size*.45,'arched-window')
   }
 }
@@ -716,16 +751,6 @@ function houseTower(B,b,mesh) {
   }
 }
 
-function mather(B,b) {
-  if(b.id!=='513-4')return
-  for(const f of outwardEdges(b.ring)){
-    if(f.len<22)continue
-    const n=Math.max(2,Math.round(f.len/5.1))
-    for(let i=0;i<=n;i++)box(B,f,-f.len/2+f.len*i/n,0,.19,.48,56.8,.58,0xb6b0a3)
-    for(let y=2.95;y<55.65;y+=2.98)box(B,f,0,y,.16,f.len,.21,.41,0xaaa392)
-  }
-}
-
 function measuredEdges(ring,mesh) {
   const edges=outwardEdges(ring)
   if(!mesh)return edges
@@ -806,7 +831,11 @@ export async function addBuildings(THREE,scene,world) {
   ])
   const geometry=structures ? new Float32Array(structures) : null
   const drawn=new Set()
+  const hasMatherSurvey=!!geometry && world.buildings.some(b=>b.id==='513-3'&&b.meshes?.length)
   for(const b of world.buildings){
+    // Cambridge object 461 already includes both the west stair tower and
+    // its short elevated link; the footprint inventory records them again.
+    if(hasMatherSurvey&&matherStairFootprints.has(b.id))continue
     if(!b.ring||b.ring.length<3||b.id==='424-2'||b.id==='318-8'||b.id==='438-8'||b.id==='999-559'||squareReplacement(b.id))continue
     const center=[average(b.ring.map(p=>p[0])),average(b.ring.map(p=>p[1]))]
     builder.select(center)
@@ -833,7 +862,6 @@ export async function addBuildings(THREE,scene,world) {
     streetFace(builder,b)
     if(s.landmark==='widener')widener(builder,b)
     if(s.landmark==='church')church(builder,b)
-    if(s.landmark==='mather')mather(builder,b)
     if(isYardClassic(b.id))addYardClassic(builder,b,{box,panel,round,roofFace,statue})
     if(isDorm(b.id)){if(!['318-1','318-9','318-10'].includes(b.id))addDormDetails(builder,b,main)}
     else if(s.classic && s.landmark && !isYardInstitution(b.id)&&!isYardClassic(b.id))classicalDetails(builder,b,s,main)

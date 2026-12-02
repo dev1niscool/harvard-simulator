@@ -1,6 +1,7 @@
 import {registerHouseDetail} from './house-detail-lod.js'
 import {configureGlazing} from './window-glazing.js'
 import { loadAsset } from './load-asset.js'
+import { addLeverettTower, addNewQuincyCourt, replacesEastRiverWall } from './river-east-audit.js'
 import { addRiverStreets } from './river-streets.js'
 import { addRiverHouseOrnaments, addOrnamentSurfaces } from './river-house-ornaments.js'
 
@@ -61,21 +62,21 @@ function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photo
     quad(mat, color, f.at(l, bottom, depth), f.at(r, bottom, depth),
       f.at(r, bottom + height, depth), f.at(l, bottom + height, depth), repeat)
   }
-  function block(f, u, y, d, width, height, depth, color) {
+  function block(f, u, y, d, width, height, depth, color, material='solid') {
     const l = u - width / 2, r = u + width / 2, back = d - depth / 2, front = d + depth / 2
     const a = f.at(l, y, front), b = f.at(r, y, front), c = f.at(r, y + height, front), e = f.at(l, y + height, front)
     const aa = f.at(l, y, back), bb = f.at(r, y, back), cc = f.at(r, y + height, back), ee = f.at(l, y + height, back)
-    quad('solid', color, a, b, c, e)
-    quad('solid', color, bb, aa, ee, cc)
-    quad('solid', color, b, bb, cc, c)
-    quad('solid', color, aa, a, e, ee)
-    quad('solid', color, e, c, cc, ee)
+    quad(material, color, a, b, c, e)
+    quad(material, color, bb, aa, ee, cc)
+    quad(material, color, b, bb, cc, c)
+    quad(material, color, aa, a, e, ee)
+    quad(material, color, e, c, cc, ee)
   }
   function finish() {
     for (const [key, data] of groups) {
       if (!materials.has(data.material)) {
         const options = { side: THREE.DoubleSide, vertexColors: true }
-        if (data.material !== 'solid') {
+        if (data.material !== 'solid' && !data.material.startsWith('solid-')) {
           const map = loader.load(new URL(data.material + '.webp', materialRoot).href)
           map.colorSpace = THREE.SRGBColorSpace
           map.wrapS = map.wrapT = THREE.RepeatWrapping
@@ -96,7 +97,7 @@ function makeGeometry(THREE, scene, materialRoot = photoRoot, groupName = 'Photo
       const mesh = new THREE.Mesh(geometry, materials.get(data.material))
       mesh.name = key
       mesh.receiveShadow = true
-      mesh.castShadow = data.material === 'solid' || shadowMaterials.includes(data.material)
+      mesh.castShadow = data.material === 'solid' || data.material==='solid-concrete' || data.material==='solid-aggregate' || shadowMaterials.includes(data.material)
       if (data.fineRanges.length || data.distant) registerHouseDetail(THREE, scene, mesh, data.fineRanges, nearCount)
       meshes.add(mesh)
     }
@@ -146,6 +147,7 @@ function surveyWall(B, data, model, texture, bay, floor, minHeight, maxHeight, t
   const start = model.start * 3, end = (model.start + model.count) * 3
   for (let i = start; i < end; i += 9) {
     const points = [[data[i], data[i+1], data[i+2]], [data[i+3], data[i+4], data[i+5]], [data[i+6], data[i+7], data[i+8]]]
+    if (model.id==='438-1' && replacesEastRiverWall(model.id,points)) continue
     const [a,b,c] = points
     const ax=b[0]-a[0], ay=b[1]-a[1], az=b[2]-a[2], bx=c[0]-a[0], by=c[1]-a[1], bz=c[2]-a[2]
     const nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx, horizontal=Math.hypot(nx,nz)
@@ -194,9 +196,21 @@ function dunsterTower(B,f) {
   stage(B,f,27.69,.35,4.35,4,'solid',ivory)
   stage(B,f,28.02,.43,3.79,8,'solid',ivory)
   stage(B,f,37.17,.45,3.38,8,'solid',ivory)
-  turned(B,f,0,0,[[37.59,3.66],[38.08,3.59],[38.57,3.37],[39.08,2.92],[39.62,2.13],[40.20,1.26],[40.87,.66],[41.36,.24]],0x923b41,16)
-  turned(B,f,0,0,[[41.32,.23],[41.64,.30],[41.86,.17],[42.15,.06],[43.21,.045]],0xbd914c,8)
-  B.block(f,.08,42.80,0,1.13,.075,.075,0xbf9e50)
+  // The eight flat copper faces meet at the red neck. The survey records the
+  // dome apex; the small gilded fittings above it are resolved in the tower photo.
+  turned(B,f,0,0,[[37.59,3.66],[38.08,3.59],[38.57,3.37],[39.08,2.92],[39.62,2.13],[40.20,1.26],[40.87,.49],[41.36,.13]],0x96333c,8)
+  const gold=0xd3a244
+  turned(B,f,0,0,[[41.34,.13],[41.49,.18],[41.57,.12],[41.76,.12],[41.86,.24],[42.03,.36],[42.22,.39],[42.41,.30],[42.52,.12],[42.67,.069],[45.84,.047],[45.98,.105],[46.12,.048],[46.21,0]],gold,12)
+  const vane=(x0,y0,x1,y1,x2,y2)=>B.tri('solid',gold,[f.at(x0,y0,.04),f.at(x1,y1,.04),f.at(x2,y2,.04)])
+  for(const side of [-1,1]){
+    vane(0,42.78,side*.20,43.10,0,43.43)
+    vane(0,43.04,side*.75,43.20,side*.68,42.93)
+    vane(0,43.04,side*.68,42.93,side*.31,42.92)
+  }
+  // Swallowtail vane above the stationary cross and globe.
+  for(const [a,b,c] of [[[0,44.47],[.83,44.49],[.55,44.76]],[[0,44.47],[.55,44.76],[0,45.08]],[[0,45.08],[.55,44.76],[.86,45.12]]]){
+    vane(...a,...b,...c)
+  }
   for(let i=0;i<4;i++){
     const a=Math.atan2(f.nz,f.nx)+i*Math.PI/2
     const side=frame(f.x,f.z,Math.cos(a),Math.sin(a))
@@ -224,7 +238,15 @@ function moors(B,world) {
   stage(B,f,26.10,.40,2.20,4,'solid',ivory)
   stage(B,f,26.49,.78,1.74,4,'solid',ivory)
   turned(B,f,0,0,[[27.22,1.82],[27.47,1.94],[27.69,1.65],[28.00,1.20],[28.44,.86],[29.14,.41],[29.49,.20]],0x4f8183,16)
-  turned(B,f,0,0,[[29.45,.14],[29.73,.18],[29.90,.07],[31.15,.035]],0x8e814f,8)
+  // Moors Hall carries a gilded ball and a dark iron crest above its bell-shaped cap.
+  turned(B,f,0,0,[[29.45,.13],[29.56,.13],[29.61,.24],[29.77,.32],[29.92,.26],[30.04,.10]],0xb89942,12)
+  turned(B,f,0,0,[[30.00,.059],[30.47,.047],[31.16,.018]],0x343a38,8)
+  for(const cross of [f,frame(f.x,f.z,f.nz,-f.nx)]){
+    for(const side of [-1,1]){
+      trimLine(B,cross,[0,30.35],[side*.24,30.52],.043,0,0x343a38)
+      trimLine(B,cross,[side*.24,30.52],[side*.30,30.64],.04,0,0x343a38)
+    }
+  }
   // The ground-floor sunroom follows the city's measured arcs along the foot of the lawn.
   const footprint=world.buildings.find(b=>b.id==='206-10')
   if(footprint){
@@ -259,7 +281,20 @@ function cabot(B) {
 
 function currier(B) {
   const f=frame(-693.6,-1203.9,.85,-.53)
-  B.panel(f,'currier-glass',1.1,4.60,.43,13.32,4.46,0xffffff,[2.8,1])
+  // Set the three tall window strips into the brick above 64 Linnaean Street.
+  // Origin and tangent use the two surveyed upper-story corners of 206-13.
+  const front=frame(-693.9445,-1204.918,11.912,-7.269)
+  const bayWidth=Math.hypot(7.269,11.912)/3
+  for(let bay=0;bay<3;bay++){
+    const corner=(u,y,d)=>front.at((bay-1.5+u)*bayWidth,4.60+y*4.46,d)
+    const strips=[[0,.29],[0,.08],[.247,.08],[.247,.29],[1,.29]]
+    for(let j=1;j<strips.length;j++){
+      const [u,a]=strips[j-1], [v,b]=strips[j]
+      const lo=corner(u,0,a),hi=corner(u,1,a),nextLo=corner(v,0,b),nextHi=corner(v,1,b)
+      B.tri('currier-glass',0xffffff,[lo,nextLo,hi],[[u,0],[v,0],[u,1]])
+      B.tri('currier-glass',0xffffff,[nextLo,nextHi,hi],[[v,0],[v,1],[u,1]])
+    }
+  }
   B.panel(f,'currier-doors',.79,.12,.55,8.48,4.28)
   for(const u of [-4.93,6.46]){
     B.panel(f,'solid',u,.10,.42,2.23,4.34,0x45616a)
@@ -270,91 +305,6 @@ function currier(B) {
   for(const u of [-3.51,5.10])B.block(f,u,.1,.54,.36,4.28,.67,0xb1a894)
   B.panel(f,'currier-sign',.76,3.64,.64,2.18,.40)
   for(let i=0;i<3;i++)B.block(f,.80,i*.11,.95-i*.26,9.26,.11,1.32-i*.33,0xaaa69e)
-}
-
-// The rectified river elevation is a 450 × 265 photograph with seven bays and
-// four rows. Fold its photographed jambs, blinds, sills and concrete fins
-// onto their own surfaces so the deep returns remain visible from the side.
-function matherWindows(B, f, span, bottom, height, count) {
-  const openings=[[5,58],[72,125],[138,191],[204,257],[269,321],[333,384],[396,447]]
-  const step=265/4, floor=height/count
-  const front=.94, glass=.51
-  for(let row=0;row<count;row++){
-    const py=(row%4)*step, ceiling=bottom+height-row*floor
-    const corner=([x,y,depth])=>f.at((x/450-.5)*span,ceiling-(y-py)/step*floor,depth)
-    const uv=([x,y])=>[x/450,1-y/265]
-    function patch(a,b,c,d){
-      for(const triangle of [[a,b,d],[b,c,d]]){
-        B.tri('concrete-bands',0xffffff,triangle.map(corner),triangle.map(uv))
-      }
-    }
-    function strip(x0,x1,top,base,depth){
-      patch([x0,top,depth],[x1,top,depth],[x1,base,depth],[x0,base,depth])
-    }
-    // The same rectified photograph covers these sub-pixel returns in the
-    // distant model, with one quad per floor and the original crop and tint.
-    B.distant(()=>strip(0,450,py,py+step,front))
-    B.fine(()=>openings.forEach(([start,end],i)=>{
-      const x0=i?(openings[i-1][1]+start)/2:0
-      const x1=i===6?450:(end+openings[i+1][0])/2
-      const head=py+6.3+i*1.55, sill=py+60+i*.72
-      strip(x0,start,py,py+step,front)
-      strip(end,x1,py,py+step,front)
-      strip(start,end,py,head,front)
-      strip(start,end,sill,py+step,front)
-
-      const left=start+2.6,right=end-5.2,top=head+2.8,base=sill-9.5
-      patch([start,head,front],[end,head,front],[right,top,glass],[left,top,glass])
-      patch([end,head,front],[end,sill,front],[right,base,glass],[right,top,glass])
-      patch([end,sill,front],[start,sill,front],[left,base,glass],[right,base,glass])
-      patch([start,sill,front],[start,head,front],[left,top,glass],[left,base,glass])
-
-      // Every other bay has a broad concrete fin between two narrow lights.
-      // In the others a slender divider moves to the opposite side of the sash.
-      const fin=i%2===1,division=fin ? .48 : (i%4===0 ? .26 : .70)
-      const mid=left+(right-left)*division
-      const half=fin?9.2:1.8,bevel=fin?2.2:.65,projection=fin?front+.015:.77
-      strip(left,mid-half,top,base,glass)
-      strip(mid+half,right,top,base,glass)
-      patch([mid-half,top,glass],[mid-half+bevel,top,projection],[mid-half+bevel,base,projection],[mid-half,base,glass])
-      strip(mid-half+bevel,mid+half-bevel,top,base,projection)
-      patch([mid+half-bevel,top,projection],[mid+half,top,glass],[mid+half,base,glass],[mid+half-bevel,base,projection])
-      for(const y of [top,base]){
-        B.quad('solid',0x9d856b,...[[mid-half,y,glass],[mid+half,y,glass],
-          [mid+half-bevel,y,projection],[mid-half+bevel,y,projection]].map(corner))
-      }
-    }))
-  }
-}
-
-function modernTowers(B, building, house) {
-  const ring=building.ring
-  for(let i=0;i<ring.length;i++){
-    const a=ring[i],b=ring[(i+1)%ring.length],dx=b[0]-a[0],dz=b[1]-a[1],width=Math.hypot(dx,dz)
-    if(width<8)continue
-    const area=ring.reduce((s,p,j)=>s+p[0]*ring[(j+1)%ring.length][1]-p[1]*ring[(j+1)%ring.length][0],0)
-    const sign=area>0?1:-1
-    const f=frame((a[0]+b[0])/2,(a[1]+b[1])/2,sign*dz,-sign*dx)
-    if(house==='leverett'){
-      B.panel(f,'leverett-grid',0,.22,.24,width,31.34,0xffffff,[width>22?1.02:.55,5.25])
-      for(let j=1;j<=10;j++) B.block(f,0,.29+j*3.12,.28,width,.12,.21,0xaaa596)
-      B.block(f,0,31.39,.24,width+.18,.24,.33,stone)
-      continue
-    }
-    if(width<20)continue
-    const span=width-2.85
-    for(const side of [-1,1])B.panel(f,'solid',side*(width+span)/4,.06,.82,(width-span)/2,56.31,0xc7bda0)
-    let previous=.06
-    for(const [bottom,height,rows] of [[.65,14.15,5],[16.95,14.88,5],[34.02,11.24,4],[47.22,7.43,3]]){
-      B.panel(f,'solid',0,previous,.82,span,bottom-previous,0xc7bda0)
-      if(bottom>.7)B.panel(f,'concrete-vent',0,bottom-1.85,.84,span,1.65)
-      matherWindows(B,f,span,bottom,height,rows)
-      previous=bottom+height
-    }
-    B.panel(f,'solid',0,previous,.82,span,56.37-previous,0xc7bda0)
-    for(const u of [-width/2+.16,width/2-.16])B.block(f,u,.07,.75,.30,56.22,.31,0xb3aa92)
-    B.block(f,0,55.63,.76,width,.64,.28,0xc7bda4)
-  }
 }
 
 function archedSash(B, f, u, base, depth, width, height) {
@@ -383,14 +333,6 @@ function eliot(B) {
   for(let i=0;i<4;i++){
     const angle=Math.atan2(f.nz,f.nx)+i*Math.PI/2
     const side=frame(f.x,f.z,Math.cos(angle),Math.sin(angle))
-    relief(B,side,0,24.05,5.08,1.86,1.86,stone,36)
-    relief(B,side,0,24.05,5.10,1.66,1.66,0xeee8cc,36)
-    for(let j=0;j<12;j++){
-      const a=j*Math.PI/6
-      trimLine(B,side,[1.38*Math.sin(a),24.05+1.38*Math.cos(a)],[1.52*Math.sin(a),24.05+1.52*Math.cos(a)],.052,5.115,0x67604d)
-    }
-    trimLine(B,side,[0,24.05],[-.79,24.48],.083,5.13,0x555344)
-    trimLine(B,side,[0,24.05],[.36,25.23],.067,5.14,0x555344)
     B.panel(side,'eliot-lantern',0,29.70,3.62,7.10,5.89)
   }
 
@@ -525,21 +467,7 @@ function lowell(B){
 }
 
 function quincy(B) {
-  // The New Quincy court has deep horizontal galleries while the street elevation
-  // uses the asymmetric sequence of red infill and sash visible in its reference.
-  const f=frame(22.40,47.00,-.92,-.40)
-  for(let j=0;j<6;j++){
-    const y=2.6+j*3.02
-    B.block(f,0,y,.40,46.89,.20,.83,0xc4bbab)
-    for(let i=0;i<8;i++){
-      const u=(i-3.5)*5.71
-      B.panel(f,'new-quincy-gallery',u,y+.25,.13,4.21,1.45)
-      B.block(f,u,y+.58,.73,4.31,.10,.13,0x807a70)
-      B.block(f,u,y+.87,.73,4.31,.07,.11,0x8c8276)
-      for(const offset of [-1.68,0,1.68])B.block(f,u+offset,y+.21,.72,.05,.68,.09,0x867a6b)
-    }
-  }
-  for(let i=0;i<9;i++)B.block(f,(i-4)*5.71,2.45,.48,.26,18.27,.67,0xaca494)
+  addNewQuincyCourt(B,frame)
 }
 
 export async function addHouseUpgrades(THREE, scene, world) {
@@ -563,11 +491,7 @@ export async function addHouseUpgrades(THREE, scene, world) {
   for(const b of world.buildings){
     if(b.id==='498-2'||b.id==='498-6'){
       B.setHouse('leverett')
-      modernTowers(B,b,'leverett')
-    }
-    if(b.id==='513-4'){
-      B.setHouse('mather')
-      modernTowers(B,b,'mather')
+      addLeverettTower(B,b,frame)
     }
   }
   for(const [id,model] of Object.entries({adams,cabot,currier,dunster,eliot,lowell,pforzheimer:moors,quincy})){

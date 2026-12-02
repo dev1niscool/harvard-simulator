@@ -54,7 +54,7 @@ Cambridge roof surveys, measured footprints, street polygons, MassGIS imagery, O
 
 The field guide covers 17 first-year dorms, 12 undergraduate Houses, and the verified clubhouses. Open a building to compare its reference photos with the modeled exterior. Harvard College's 360° photographs can be examined from inside the guide. The street audit records verified photo matches and the remaining gaps for 358 corridor footprints. Sources include city assessing photographs, GPS-recorded KartaView sequences, Harvard College film, archival footage and the College’s official virtual tour. Captures span several dates. [Field guide](https://dev1niscool.github.io/harvard-simulator/?guide=Matthews%20Hall) · [Photo audit](research/corridor-photo-audit.csv) · [Credits](https://dev1niscool.github.io/harvard-simulator/credits.html)
 
-[Kirkland annex study](https://dev1niscool.github.io/harvard-simulator/research/kirkland-annex.html) · [Five reference games](research/peer-walkthroughs.md) · [Walks and photographic archive](research/campus-walks.md)
+[Mather reconstruction and twelve-House exterior audit](https://dev1niscool.github.io/harvard-simulator/research/house-exterior-audit.html) · [Kirkland annex study](https://dev1niscool.github.io/harvard-simulator/research/kirkland-annex.html) · [Five reference games](research/peer-walkthroughs.md) · [Walks and photographic archive](research/campus-walks.md)
 
 ## Run locally
 

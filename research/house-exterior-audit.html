@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef"><title>House exterior audit · Harvard Simulator</title>
+  <style>
+    @font-face{font-family:Instrument;src:url('../assets/fonts/instrument.ttf')}@font-face{font-family:DM;src:url('../assets/fonts/dm-sans.ttf')}
+    :root{color-scheme:light;--paper:#f7f5ef;--ink:#242722;--muted:#53584c;--line:#cccac0;--red:#832d3b}*{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 DM,system-ui,sans-serif}main,.nav{max-width:1060px;margin:auto;padding:0 26px}
+    header{border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}.brand{font:26px Instrument,Georgia,serif;color:var(--ink);text-decoration:none}
+    h1,h2,h3{font-family:Instrument,Georgia,serif;font-weight:400;line-height:1.06;text-wrap:balance}h1{font-size:clamp(44px,7vw,78px);margin:50px 0 12px}h2{font-size:clamp(35px,4.8vw,52px);margin:0 0 16px}h3{font-size:28px;margin:0 0 9px}
+    a{color:var(--red);text-underline-offset:.19em}a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+    p{max-width:79ch;margin:.6rem 0 1rem}.lede{font-size:clamp(18px,2.1vw,22px);max-width:72ch}.links{display:flex;flex-wrap:wrap;gap:.55em 1.3em}.links a,.nav>a:last-child{font-weight:600}
+    section{margin:44px 0 0;padding:31px 0 0;border-top:1px solid var(--line);scroll-margin-top:28px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}figure{margin:0}figure img{display:block;width:100%;height:auto;background:#deded6}.duo img{height:clamp(210px,27vw,316px);object-fit:contain;background:#e4e3db}
+    figcaption{color:var(--muted);font-size:14px;margin-top:7px}.plate{margin:22px 0}.plate img{border:1px solid var(--line)}
+    details{margin:.8em 0;padding:.7rem 1rem;background:#efeee7;border:1px solid var(--line);border-radius:3px}summary{cursor:pointer;font-weight:600}.photo-index{padding-left:1.4em}.photo-index li{padding:.45rem 0}.photo-index small{display:block;color:var(--muted)}
+    .houses{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.houses article{border-top:1px solid var(--line);padding:23px 0;scroll-margin-top:16px}.houses p{margin:.4em 0 .6em}.houses .links{font-size:14px}.house-nav{margin:20px 0;display:flex;flex-wrap:wrap;gap:6px 16px}.muted{color:var(--muted)}footer{padding:30px 0;border-top:1px solid var(--line);margin-top:28px}
+    @media(max-width:650px){main,.nav{padding:0 17px}.houses,.duo{grid-template-columns:1fr}.duo img{height:auto;max-height:350px}.brand{font-size:22px}}
+  </style>
+</head>
+<body><header><nav class="nav" aria-label="Project"><a class="brand" href="../">Harvard Simulator</a><a href="../stats.html">Sources &amp; statistics</a></nav></header>
+<main><h1>House exterior audit</h1>
+<p class="lede">Mather’s tower looks different from the river and from its courtyard. Its original drawings and exterior photographs explain where the windows, concrete belts and brick wings belong. The same review covers all twelve undergraduate Houses.</p>
+<nav class="links" aria-label="On this page"><a href="#mather">Mather reconstruction</a><a href="#photos">Photo records</a><a href="#houses">House-by-House findings</a></nav>
+<section id="mather"><h2>Mather House</h2>
+<p>The city survey locates a 56.85-metre tower. On the river side, three pale concrete belts break up seven bays of residential windows. On the courtyard side, sixteen rows rise continuously to a taller row of windows. Sloped concrete surrounds cast shadows across the recessed glass. Each narrow end has its own sequence of stair windows.</p>
+<div class="duo"><figure><a href="../assets/references/houses/mather-river-commons.webp"><img src="../assets/references/houses/mather-river-commons.webp" alt="Mather from across the Charles River, with the dining commons at the lower left and three light belts across the tower."></a><figcaption>River elevation photographed by Daderot. <a href="https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03001.JPG">Original photograph, CC0</a></figcaption></figure>
+<figure><a href="campus-elevations/mather.webp"><img src="campus-elevations/mather.webp" alt="In-game oblique view from above Flagg Street showing the tower’s narrow end and banded river elevation."></a><figcaption>Tower from a closer, oblique camera in the walkthrough. <a href="architecture.html#campus/mather">Open the model viewpoint</a></figcaption></figure></div>
+<p>At ground level, the residential wings have brown brick, horizontal glazing and exposed concrete piers. The glazed dining commons and its roof monitors, the stepped brick corner and the open courtyard give the low-rise its different silhouettes. The window recesses and finishes are estimated from photographs. The tower and courtyard footprints come from Cambridge’s measured 3D model.</p>
+<p class="links"><a href="../?start=mather&amp;play=1">Walk to Mather</a><a href="architecture.html#mather">See the low-rise courtyard</a><a href="https://www.gsd.harvard.edu/wp-content/uploads/2016/06/pollalis-case-SBRA-May5-2006.pdf#page=39">Original tower elevations and sections, pp. 39–40</a></p>
+<figure class="plate"><a href="mather/walkthrough-before-after.webp"><img loading="lazy" src="mather/walkthrough-before-after.webp" alt="Before-and-after views of the Mather tower and low-rise from matching cameras in the walkthrough."></a><figcaption>Same-camera comparisons in Harvard Simulator. Select the image for full resolution. <a href="https://github.com/dev1niscool/Book-Warfare/blob/main/Docs/Images/mather-before-after.webp">View Mather in Book Warfare</a>.</figcaption></figure>
+</section>
+
+<section id="photos"><h2>Photographs used to check Mather</h2>
+<p>The review identifies 26 distinct photographs across 20 source pages. These include 25 ground-level or oblique views and one overhead mosaic. Of these, 14 are newly documented here. Two newly archived open-license photographs are available in the in-game field guide. Reprints and resized copies count once. The architectural drawings are listed separately.</p>
+<details><summary>Browse the 26 photographic records</summary><ol class="photo-index">
+<li>From across the river the broad face has a pale perimeter framing brown panels. Pale horizontal strips interrupt the broad face. The left return is mostly solid with a narrow inset stair strip.<small>Roberto C. Quesada, courtesy of The Harvard Crimson · <a href="https://thumbnails.thecrimson.com/photos/2023/11/30/141633_1367349.jpg.1500x1147_q95_crop-smart_upscale.jpg">Image or plate</a> · <a href="https://www.thecrimson.com/article/2023/12/5/saturday-night-live-actors-comedians-monologue-famous/">Publication</a></small></li>
+<li>River-bank telephoto framing shows the relation of the recessed brown openings to the uninterrupted light-colored structural edge. Bare foreground trees conceal the lowest levels.<small>Daderot · <a href="https://upload.wikimedia.org/wikipedia/commons/d/d7/Mather_House_-_Harvard_University_-_DSC03006.JPG">Image or plate</a> · <a href="https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03006.JPG">Publication</a></small></li>
+<li>A second camera position from the same photographer shows a wider strip of riverbank grass and the darkened narrow end wall. It is a close variation of DSC03006 and supplies little independent coverage.<small>Daderot · <a href="https://upload.wikimedia.org/wikipedia/commons/0/06/Mather_House_-_Harvard_University_-_DSC03004.JPG">Image or plate</a> · <a href="https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03004.JPG">Publication</a></small></li>
+<li>Looking up between leafy courtyard trees, tall slender supports frame the shaded entrance beneath the tower. The residential openings above align in vertical columns.<small>user123123 · <a href="https://upload.wikimedia.org/wikipedia/commons/0/0f/MatherHouse.JPG">Image or plate</a> · <a href="https://commons.wikimedia.org/wiki/File:MatherHouse.JPG">Publication</a></small></li>
+<li>Looking up between roofs and bare trees shows staggered groups of small openings in the middle of a broad pale end wall. Sloping returns interrupt this window strip.<small>Rose Lincoln / Harvard University · <a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Mather_01.jpg">Image or plate</a> · <a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">Publication</a></small></li>
+<li>Behind two residents, the courtyard elevation is visible almost straight on. The window grid alternates between an asymmetric pair of panes and an adjacent bay with two narrow panes around a projecting rust-colored center.<small>Jon Chase / Harvard University · <a href="https://news.harvard.edu/gazette/wp-content/uploads/2024/03/030424_Mather_HoCos_010-3.jpg">Image or plate</a> · <a href="https://news.harvard.edu/gazette/story/2024/03/what-makes-a-house-a-home/">Publication</a></small></li>
+<li>Oblique ground view of the courtyard elevation with a red Mather banner in front. Projecting dark reddish frames cast shadows over the gray window glass.<small>Pei Chao Zhuo / The Harvard Crimson · <a href="https://media.thecrimson.com/photos/2020/03/05/213040_1343205.jpg">Image or plate</a> · <a href="https://www.thecrimson.com/flyby/article/2020/3/6/housing-market-2020-mather-house/">Publication</a></small></li>
+<li>The long street wing has reddish upper cladding, pairs of narrow vertical windows and larger horizontally glazed openings. Broad pale piers, a recessed lower strip of glazing and a low brick street wall are visible below.<small>Harvard Planning and Project Management, Property Information Resource Center. Photographer unspecified. · <a href="https://harvardplanning.emuseum.com/internal/media/dispatcher/147076/preview">Image or plate</a> · <a href="https://harvardplanning.emuseum.com/sites/991/mather-house">Publication</a></small></li>
+<li>The low residence at the street corner has broad stretches of unbroken brickwork, subtle roofline steps and a dark roof edge. The tall slab seen behind belongs to the separate tower.<small>Harvard Planning and Project Management, Property Information Resource Center. Photographer unspecified. · <a href="https://harvardplanning.emuseum.com/internal/media/dispatcher/182990/preview">Image or plate</a> · <a href="https://harvardplanning.emuseum.com/sites/details/991A/mather-house-faculty-dean-residence">Publication</a></small></li>
+<li>Two low brick masses bound a narrow shaded opening with a projecting canopy. A small red slatted gate sits flush with the lower boundary wall.<small>Harvard Planning and Project Management, Property Information Resource Center. Photographer unspecified. · <a href="https://harvardplanning.emuseum.com/internal/media/dispatcher/182989/preview">Image or plate</a> · <a href="https://harvardplanning.emuseum.com/sites/details/991A/mather-house-faculty-dean-residence">Publication</a></small></li>
+<li>The lower court wall changes between low dark glazing, large pale opaque panels and tall full-height entrance glass. The upper two visible tiers carry narrow paired windows with a broad horizontal opening between the tiers.<small>Gladys M. Kisela / The Harvard Crimson · <a href="https://thumbnails.thecrimson.com/photos/2017/03/06/165538_1321276.jpg.1500x1000_q95_crop-smart_upscale.jpg">Image or plate</a> · <a href="https://www.thecrimson.com/article/2017/5/22/mather-house-construction-1967/">Publication</a></small></li>
+<li>A pale upright containing the dark circular clock projects between two reddish wings. A tall narrow window runs down that upright below the clock.<small>Pei Chao Zhuo / The Harvard Crimson · <a href="https://media.thecrimson.com/photos/2020/03/05/212958_1343204.jpg">Image or plate</a> · <a href="https://www.thecrimson.com/flyby/article/2020/3/6/housing-market-2020-mather-house/">Publication</a></small></li>
+<li>Upward wide view of one court wall emphasizes the projecting clock case and the long, narrower run of glazing interrupted by vertical divisions in the reddish wing.<small>Rose Lincoln / Harvard University · <a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Mather_02.jpg">Image or plate</a> · <a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">Publication</a></small></li>
+<li>The clock has a projecting round metal case, raised Roman numerals and a radially textured dial. Joints and form-tie holes remain visible in the pale mounting wall.<small>Rose Lincoln / Harvard University · <a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Mather_03.jpg">Image or plate</a> · <a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">Publication</a></small></li>
+<li>A path leads straight to the recessed entrance at the tower foot. Slender pale piers stand in front of dark glazing. On either side, reddish low wings continue around the courtyard.<small>Angela Dela Cruz / The Harvard Crimson · <a href="https://thumbnails.thecrimson.com/photos/2023/03/05/223804_1361796.jpg.1500x1000_q95_crop-smart_upscale.jpg">Image or plate</a> · <a href="https://www.thecrimson.com/flyby/article/2023/3/7/mather-hm-2023/">Publication</a></small></li>
+<li>An oblique court view shows the tree canopy, pale supports at the tower entrance, a lit horizontal strip in the lower wing and narrow glass below the broad light panels.<small>Mirika J. Jambudi / The Harvard Crimson · <a href="https://thumbnails.thecrimson.com/photos/2026/03/25/130750_1384843.png.1131x1500_q95_crop-smart_upscale.png">Image or plate</a> · <a href="https://www.thecrimson.com/flyby/article/2026/3/25/harvard-mather-housing-market-2026/">Publication</a></small></li>
+<li>The pedestrian route continues under a broad shaded soffit between pale squared supports. Horizontal panel joints and small circular marks are visible against the planted court.<small>The Harvard Crimson, page byline Kara A. Culligan, Eric A. Reavis and Raquel Rodriguez. Original photographer unspecified. · <a href="https://thumbnails.thecrimson.com/photos/2025/04/15/230425_1378252.jpg.1500x997_q95_crop-smart_upscale.jpg">Image or plate</a> · <a href="https://www.thecrimson.com/flyby/image/2025/4/16/mather-house-courtyard-angle-shot-2007/">Publication</a></small></li>
+<li>The unfinished court wing already has its paired and horizontal upper openings. Scaffolding, exposed structure and stairs are visible at the base.<small>Jon Chase / Harvard University, photograph of exhibition print. Original photographer unspecified. · <a href="https://news.harvard.edu/gazette/wp-content/uploads/2011/10/101811_mather_209_500.jpg">Image or plate</a> · <a href="https://news.harvard.edu/gazette/story/2011/10/the-creation-of-mather/">Publication</a></small></li>
+<li>A ground-level view through a row of trees shows the relationship between paving, changes in level, pale lower panels and recessed glass.<small>Jon Chase / Harvard University, photograph of exhibition print. Original photographer unspecified. · <a href="https://news.harvard.edu/gazette/wp-content/uploads/2011/10/101811_mather_191_500.jpg">Image or plate</a> · <a href="https://news.harvard.edu/gazette/story/2011/10/the-creation-of-mather/">Publication</a></small></li>
+<li>At pedestrian height, the tower rises behind a lower volume. Within a pale frame the low river-side wall has large dark glazed bays with pale vertical dividers. Three roof projections rise above this wall.<small>Published by Spiro N. Pollalis, Harvard Design School. Photographer unspecified. · Top right, beside the appendix heading. · <a href="https://www.gsd.harvard.edu/wp-content/uploads/2016/06/pollalis-case-SBRA-May5-2006.pdf#page=36">Image or plate</a></small></li>
+<li>A diagonal view across the open paved and planted court shows deep shadow below the upper rooms and the tall narrow bays of glazing between the entrance supports.<small>Published by Spiro N. Pollalis, Harvard Design School. Photographer unspecified. · Upper left, under the opening paragraph. · <a href="https://www.gsd.harvard.edu/wp-content/uploads/2016/06/pollalis-case-SBRA-May5-2006.pdf#page=37">Image or plate</a></small></li>
+<li>The oblique aerial puts the tall slab and low glazed commons side by side. Three projecting roof features read clearly above the glazed frontage. The banded broad face of the tower is on this side.<small>AIA Journal, January 1979, printed p. 46. Photographer unspecified on the page. · Lower left, the large aerial with Dunster House at left and Mather House at right. · <a href="https://www.usmodernist.org/AJ/AJ-1979-01.pdf#page=48">Image or plate</a></small></li>
+<li>A person descending steps gives scale to a deep shaded passage, angular return and a pier supporting the residential wing. Recessed windows above cast clear shadows.<small>Courtesy of Shepley Bulfinch, credited on the exhibition catalog title page. · Rear cover. · <a href="https://mather.harvard.edu/sites/g/files/omnuum3581/files/mather/files/increasemather_e-book_web.pdf#page=24">Image or plate</a></small></li>
+<li>The north-up area crop locates roof strips, discontinuities between low wings, the open courtyard, its paths and the relative positions of tower and commons. The several crops of the same mosaic count as one source image.<small>MassGIS, Bureau of Geographic Information, Commonwealth of Massachusetts EOTSS · <a href="https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer/tile/19/193900/158574">Image or plate</a> · <a href="https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00">Publication</a></small></li>
+<li>The sunlit brown-and-pale tower rises behind the river-side lawn. At the lower left are the brick end, light inclined roof forms and light-framed glazing of the much lower dining commons. These are lost in tighter river views.<small>Daderot · <a href="https://upload.wikimedia.org/wikipedia/commons/f/f6/Mather_House_-_Harvard_University_-_DSC03001.JPG">Image or plate</a> · <a href="https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03001.JPG">Publication</a></small></li>
+<li>Looking along the Charles, the narrow pale Mather tower end is in the middle of the skyline beyond Weeks Bridge. Dunster’s cupola lies to its left and Peabody Terrace rises farther to the right. This is a river-context view.<small>Pundit · <a href="https://upload.wikimedia.org/wikipedia/commons/1/1a/John_W._Weeks_bridge.jpg">Image or plate</a> · <a href="https://commons.wikimedia.org/wiki/File:John_W._Weeks_bridge.jpg">Publication</a></small></li>
+</ol></details>
+<p class="links"><a href="mather-house-references.json">Full photo ledger with credits, rights and source notes</a></p>
+</section>
+<section id="houses"><h2>All twelve Houses</h2><p>Each entry identifies the elevation reviewed and where the photographic coverage ends. Open a House to visit its in-game viewpoint.</p>
+<nav aria-label="House findings" class="house-nav">
+<a href="#adams">Adams</a>
+<a href="#cabot">Cabot</a>
+<a href="#currier">Currier</a>
+<a href="#dunster">Dunster</a>
+<a href="#eliot">Eliot</a>
+<a href="#kirkland">Kirkland</a>
+<a href="#leverett">Leverett</a>
+<a href="#lowell">Lowell</a>
+<a href="#review-mather">Mather</a>
+<a href="#pforzheimer">Pforzheimer</a>
+<a href="#quincy">Quincy</a>
+<a href="#winthrop">Winthrop</a>
+</nav><figure class="plate"><a href="mather/other-river-houses.webp"><img loading="lazy" src="mather/other-river-houses.webp" alt="The same camera before and after the changes to Dunster’s cupola, Leverett’s towers and New Quincy’s courtyard."></a><figcaption>Matched simulator views at Dunster, Leverett and Quincy. Select the image for full resolution.</figcaption></figure><div class="houses">
+<article id="adams"><h3>Adams House</h3>
+<p>The sash windows now wrap around Claverly’s curved ends at the same heights as the Mount Auburn Street front. Pale keystones, basement lights and small cornice brackets follow the curve. The study also locates Apthorp’s clapboards and Westmorly’s classical entrance.</p>
+<p class="muted">The street and curved-end views give the strongest evidence at Claverly. Renovation dates and planting differ between the published photos.</p>
+<p class="links"><a href="../?start=adams&amp;play=1">Walk here</a><a href="architecture.html#campus/adams">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://i0.wp.com/bostonrealestatetimes.com/wp-content/uploads/2021/07/Adam-House.jpg?fit=1280%2C853&amp;ssl=1">Claverly Hall on Mount Auburn Street</a><small><a href="https://bostonrealestatetimes.com/lee-kennedy-completes-phase-one-of-historic-renovation-of-harvards-adam-house/">bostonrealestatetimes.com</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/3/3a/Claverly_Hall_-_Harvard_University_-_DSC05337.JPG">Claverly Hall</a><small><a href="https://commons.wikimedia.org/wiki/File:Claverly_Hall_-_Harvard_University_-_DSC05337.JPG">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Adam_01.jpg">Painted gold clasp and iron scrollwork on the Plympton Street gate.</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/6/64/Westmorly_Court_entrance%2C_Adams_House%2C_Harvard_University%2C_13-21_Bow_Street%2C_Cambridge%2C_Massachusetts.jpg">Westmorly Court</a><small><a href="https://commons.wikimedia.org/wiki/File:Westmorly_Court_entrance%2C_Adams_House%2C_Harvard_University%2C_13-21_Bow_Street%2C_Cambridge%2C_Massachusetts.jpg">commons.wikimedia.org</a></small></li>
+</ol></details>
+</article>
+<article id="cabot"><h3>Cabot House</h3>
+<p>Cabot and Whitman show red brick and white, regularly spaced sash. The base model now uses residential brick and sash across Cabot’s wings, including areas outside the detailed fronts. The projecting bow, dormer and pale trim remain visible from the lawn.</p>
+<p class="muted">The west front, Briggs and Whitman are documented. The backs of the residential ranges have less coverage.</p>
+<p class="links"><a href="../?start=cabot&amp;play=1">Walk here</a><a href="architecture.html#campus/cabot">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/1/17/Cabot_Hall_2.jpg">Cabot Hall west elevation</a><small><a href="https://commons.wikimedia.org/wiki/File:Cabot_Hall_2.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/0/06/Cabot_House%2C_Radcliffe_Quadrangle_-_IMG_1684.jpg">Cabot Hall in autumn</a><small><a href="https://commons.wikimedia.org/wiki/File:Cabot_House%2C_Radcliffe_Quadrangle_-_IMG_1684.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/0/04/Briggs_Hall.jpg">Briggs Hall</a><small><a href="https://commons.wikimedia.org/wiki/File:Briggs_Hall.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/8/8a/Whitman_Hall%2C_Radcliffe_Quadrangle_-_IMG_1676.jpg">Whitman Hall</a><small><a href="https://commons.wikimedia.org/wiki/File:Whitman_Hall%2C_Radcliffe_Quadrangle_-_IMG_1676.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Cabot_01.jpg">Cabot from the Quad</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Cabot_03.jpg">Cabot door and fanlight</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Cabot_04.jpg">Briggs Hall shield</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+</ol></details>
+</article>
+<article id="currier"><h3>Currier House</h3>
+<p>Currier’s Linnaean Street entrance has gold-framed doors beneath three tall upper windows. The photographed glass strips now sit 21 centimetres behind the brick panels in the model. The residential wings use a modern brick base and the documented Daniels front retains its deep frames.</p>
+<p class="muted">The inset is a model dimension estimated from the photo. The entrance and Daniels drive have the clearest coverage.</p>
+<p class="links"><a href="../?start=currier&amp;play=1">Walk here</a><a href="architecture.html#campus/currier">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/d/d2/Currier_House%2C_Radcliffe_Quadrangle_-_IMG_1693.jpg">Glazed entry pavilion</a><small><a href="https://commons.wikimedia.org/wiki/File:Currier_House%2C_Radcliffe_Quadrangle_-_IMG_1693.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/0/00/Currier_House_-_Harvard_University.jpg">Entry from the Quad roadway</a><small><a href="https://commons.wikimedia.org/wiki/File:Currier_House_-_Harvard_University.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/a/a2/Daniels_Hall.JPG">Daniels Hall window arrangement</a><small><a href="https://commons.wikimedia.org/wiki/File:Daniels_Hall.JPG">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Currier_01.jpg">Enclosed Currier courtyard</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Currier_2.jpg">Gold-framed entrance</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+</ol></details>
+</article>
+<article id="dunster"><h3>Dunster House</h3>
+<p>The five tall arched windows and pediment identify the river pavilion. On the tower, the red crown is now eight-sided and carries the gilded globe, spindle and forked pennant visible in the close photographs.</p>
+<p class="muted">The city model locates the tower. Finial dimensions follow photographic proportions, and the vane is fixed in one direction.</p>
+<p class="links"><a href="../?start=dunster&amp;play=1">Walk here</a><a href="architecture.html#campus/dunster">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/b/b2/Dunster_House.jpg">Dunster river pavilion</a><small><a href="https://commons.wikimedia.org/wiki/File:Dunster_House.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/3/30/Dunster_House_roofline_-_Harvard_University_-_DSC03005.JPG">Roof, chimneys and clock drum</a><small><a href="https://commons.wikimedia.org/wiki/File:Dunster_House_roofline_-_Harvard_University_-_DSC03005.JPG">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Dunster_House_tower.jpg">Clock tower</a><small><a href="https://commons.wikimedia.org/wiki/File:Dunster_House_tower.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Dunster_02.jpg">The three moose heads in the Dunster shield.</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+</ol></details>
+</article>
+<article id="eliot"><h3>Eliot House</h3>
+<p>The river-court photograph shows a small, pale clock with a gold rim, surrounded by brick. The dial now occupies about 36 percent of the stage width and uses the face photographed at Eliot. The white lantern and the copper dome sit above it.</p>
+<p class="muted">The photograph establishes the proportions of one clock face. The reconstruction repeats that face on the other sides.</p>
+<p class="links"><a href="../?start=eliot&amp;play=1">Walk here</a><a href="architecture.html#campus/eliot">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://thumbnails.thecrimson.com/photos/2014/03/11/164121_1294778.jpg.2000x1333_q95_crop-smart_upscale.jpg">Court elevation. Eight round-headed openings, two sets of glazed doors, three metal lanterns and attic balustrades.</a><small><a href="https://www.thecrimson.com/flyby/image/2014/3/12/eliot-house-courtyard-2014/">thecrimson.com</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/c/ce/Eliot_House_-_IMG_1773.JPG">Eliot House courtyard</a><small><a href="https://commons.wikimedia.org/wiki/File:Eliot_House_-_IMG_1773.JPG">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/7/7d/Eliot_House_cupola_-_Harvard_University.jpg">Eliot cupola and bell</a><small><a href="https://commons.wikimedia.org/wiki/File:Eliot_House_cupola_-_Harvard_University.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Eliot_02.jpg">Fluted shell relief set into the brickwork beside the arched entrance.</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+</ol></details>
+</article>
+<article id="kirkland"><h3>Kirkland House</h3>
+<p>The Smith Court view shows shuttered sash, two lanterns beside the recessed red doorway, three narrow windows above it, and the surrounding dormers and chimneys. The model reproduces that arrangement and keeps the passages through the court open.</p>
+<p class="muted">The matched view establishes the Smith Court front. The full fence circuit and planting around the other wings have less photographic coverage.</p>
+<p class="links"><a href="../?start=kirkland&amp;play=1">Walk here</a><a href="architecture.html#campus/kirkland">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://thumbnails.thecrimson.com/photos/2021/11/07/235025_1352726.jpg.2000x1333_q95_crop-smart_upscale.jpg">Dining wing at dusk. Sash variations, glazed fanlights, red six-panel double doors, two lanterns and stairs.</a><small><a href="https://www.thecrimson.com/tag/kirkland/">thecrimson.com</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/1/12/Kirkland_House_Courtyard.jpg">Smith Halls, long courtyard axis</a><small><a href="https://commons.wikimedia.org/wiki/File:Kirkland_House_Courtyard.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/7/7c/Kirkland_House_-_IMG_1777.JPG">Smith Halls, Dunster Street</a><small><a href="https://commons.wikimedia.org/wiki/File:Kirkland_House_-_IMG_1777.JPG">commons.wikimedia.org</a></small></li>
+<li><a href="https://harvardplanning.emuseum.com/sites/details/930A/kirkland-house--bryan-hall">The front elevation faces Dunster. A low planted granite curb ends at the red door. The small two-storey wing has a round-headed stair window and a carved festoon.</a><small><a href="https://harvardplanning.emuseum.com/sites/details/930A/kirkland-house--bryan-hall">harvardplanning.emuseum.com</a></small></li>
+</ol></details>
+</article>
+<article id="leverett"><h3>Leverett House</h3>
+<p>The F and G towers now have eleven residential rows above a recessed ground floor with free-standing concrete piers. The broad faces pair picture windows with narrow casements. McKinlock’s brick court and the screened library have separate models.</p>
+<p class="muted">The tower baselines and parapets are measured. Vegetation obscures part of each lobby, so the glass setbacks and entrance fittings use estimates.</p>
+<p class="links"><a href="../?start=leverett&amp;play=1">Walk here</a><a href="architecture.html#campus/leverett">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://thumbnails.thecrimson.com/photos/2023/03/07/012000_1361898.jpg.1500x1000_q95_crop-smart_upscale.jpg">Towers F and G</a><small><a href="https://www.thecrimson.com/flyby/image/2023/3/7/leverett-towers/">thecrimson.com</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/9/96/F_and_G_towers%2C_Leverett_House%2C_Harvard_University_-_DSC09422.jpg">Leverett tower window grid</a><small><a href="https://commons.wikimedia.org/wiki/File:F_and_G_towers%2C_Leverett_House%2C_Harvard_University_-_DSC09422.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/d/dd/McKinlock_Hall_Leverett_House_2009.jpg">McKinlock Hall</a><small><a href="https://commons.wikimedia.org/wiki/File:McKinlock_Hall_Leverett_House_2009.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Leverett_01.jpg">Courtyard view upward to the tower window grid.</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Leverett_04.jpg">Leverett Library Building</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+</ol></details>
+</article>
+<article id="lowell"><h3>Lowell House</h3>
+<p>The tower has its open white belfry and blue-green dome. Below, 2021 USGS ground returns locate two flights of courtyard steps and a gradual side approach. The modeled grade rises about one metre from the lawn to the terrace and another 30 centimetres to the arch threshold.</p>
+<p class="muted">The primary profile uses 664 classified ground returns. The stair trim and balusters use photographic proportions. The covered passage interpolates the floor between its two surveyed ends.</p>
+<p class="links"><a href="../?start=lowell&amp;play=1">Walk here</a><a href="architecture.html#campus/lowell">Model viewpoint</a></p>
+<p class="links"><a href="https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json">USGS point cloud</a><a href="https://www.fisheries.noaa.gov/inport/item/69417">NOAA survey metadata</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://www.youvisit.com/media/80618/panoramas/294471/4096.jpg">Bell tower entrance from the courtyard</a><small><a href="https://www.youvisit.com/tour/64032">youvisit.com</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/4/46/Lowell_House_bell_tower%2C_Harvard_University%2C_Cambridge%2C_Massachusetts_IMG_4044.jpg">Lowell triple belfry, octagonal lantern and gilded vane</a><small><a href="https://commons.wikimedia.org/wiki/File:Lowell_House_bell_tower%2C_Harvard_University%2C_Cambridge%2C_Massachusetts_IMG_4044.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/c/c3/Lowell_House_-_IMG_1760.JPG">Lowell courtyard and belfry</a><small><a href="https://commons.wikimedia.org/wiki/File:Lowell_House_-_IMG_1760.JPG">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Lowell_01.jpg">Crowned initials in the transom over the gate.</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+</ol></details>
+</article>
+<article id="review-mather"><h3>Mather House</h3>
+<p>The tower, courtyard, dining commons and street wings are described above. Both maps use the same reconstructed exterior.</p>
+<p class="muted">The city survey sets the building envelopes. The glazing, recess depths, blind positions and finishes use photographic estimates.</p>
+<p class="links"><a href="../?start=mather&amp;play=1">Walk here</a><a href="architecture.html#campus/mather">Model viewpoint</a></p>
+<p><a href="#photos">View Mather photo records</a></p>
+</article>
+<article id="pforzheimer"><h3>Pforzheimer House</h3>
+<p>The Quad photograph shows a gilded ball and a fine iron crest on the Moors cupola. The model now includes both above the bell-shaped cap. The wide sunroom, white pilasters and Holmes Hall’s blue door are separate features.</p>
+<p class="muted">Photos document the lawn and Holmes entrance. The color of the cupola cap varies markedly between the daylight and sunset views.</p>
+<p class="links"><a href="../?start=pforzheimer&amp;play=1">Walk here</a><a href="architecture.html#campus/pforzheimer">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/2/29/Moors_Hall_2.jpg">Moors Hall and its cupola</a><small><a href="https://commons.wikimedia.org/wiki/File:Moors_Hall_2.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/7/76/Moors_Hall%2C_Radcliffe_Quadrangle_-_IMG_1686.jpg">Moors Hall pilasters</a><small><a href="https://commons.wikimedia.org/wiki/File:Moors_Hall%2C_Radcliffe_Quadrangle_-_IMG_1686.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/1/1a/Holmes_Hall.jpg">Holmes Hall doorway</a><small><a href="https://commons.wikimedia.org/wiki/File:Holmes_Hall.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Pfo_Ho_01.jpg">Faculty Row court</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Pfo_Ho_02.jpg">Bell tower detail</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Pfo_Ho_03.jpg">Faculty Row townhouses</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+</ol></details>
+</article>
+<article id="quincy"><h3>Quincy House</h3>
+<p>New Quincy’s 47.5-metre courtyard wall now has six levels of red-brick infill and grouped glazing. The projecting balconies occupy a narrow stack at its north end. Stone Hall and the column-supported Qube retain their separate forms.</p>
+<p class="muted">The matched photograph covers the central court and balcony stack. Other parts of the slab retain their existing surveyed wall surfaces.</p>
+<p class="links"><a href="../?start=quincy&amp;play=1">Walk here</a><a href="architecture.html#campus/quincy">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://thumbnails.thecrimson.com/photos/2021/03/11/005006_1349097.JPG.1500x1000_q95_crop-smart_upscale.jpg">New Residence Hall (New Quincy)</a><small><a href="https://www.thecrimson.com/flyby/article/2021/3/11/Quincy-house-2021/">thecrimson.com</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/0/0f/Harvard_NewQuincyHouse.jpg">New Quincy street elevation</a><small><a href="https://commons.wikimedia.org/wiki/File:Harvard_NewQuincyHouse.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/f/fc/Stone_Hall_2.jpg">Stone Hall entrance</a><small><a href="https://commons.wikimedia.org/wiki/File:Stone_Hall_2.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Quincy_02.jpg">Arched entry and third-storey windows of Stone Hall.</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Quincy_01.jpg">Qube and Stone Hall courtyard</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+</ol></details>
+</article>
+<article id="winthrop"><h3>Winthrop House</h3>
+<p>Gore Hall’s Davis Courtyard elevation shows seven axes, four freestanding columns, oval openings, iron rails and stair flights. They are present in the model. The separate Blyth House frontage retains its clapboard porch.</p>
+<p class="muted">The closest comparisons cover Gore and its courtyard. Tree cover and photographs of individual ornaments give less evidence for Standish’s other elevations.</p>
+<p class="links"><a href="../?start=winthrop&amp;play=1">Walk here</a><a href="architecture.html#campus/winthrop">Model viewpoint</a></p>
+<details><summary>Reference photographs</summary><ol class="photo-index">
+<li><a href="https://winthrop.harvard.edu/sites/g/files/omnuum9706/files/styles/hwp_1_1__960x960_scale/public/winthrop-house/files/gorecourtyard.892.jpg?itok=oPpRh2WC">Davis Courtyard. Seven principal stone bays, three central ovals, the door, flanking flights of steps and terrace balustrade.</a><small><a href="https://winthrop.harvard.edu/courtyards">winthrop.harvard.edu</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Winthrop_09.jpg">Close view of the three oval windows, draped carving, Corinthian capitals and GORE HALL lettering.</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/f/f8/US_Boston_0107_002_%2817248667491%29.jpg">Winthrop street elevation</a><small><a href="https://commons.wikimedia.org/wiki/File:US_Boston_0107_002_%2817248667491%29.jpg">commons.wikimedia.org</a></small></li>
+<li><a href="https://news.harvard.edu/gazette/wp-content/uploads/2021/02/Winthrop_1.jpg">Flame finial, carved hanging swags, lower flutes and collar on a gate urn.</a><small><a href="https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/">news.harvard.edu</a></small></li>
+</ol></details>
+</article>
+</div></section><footer class="links"><a href="../">Harvard Simulator</a><a href="https://dev1niscool.github.io/Book-Warfare/">Book Warfare</a><a href="../credits.html">Credits</a></footer></main></body></html>

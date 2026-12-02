@@ -1,3 +1,4 @@
+import {addMatherTower,addMatherWings,matherCourtEdges} from './mather-complex.js';
 import { addEastHouseDetails } from './house-east-refinements.js';
 import { leverettLanding, leverettSteps } from './passages.js';
 import { createElevationBatch, elevationFrame } from './house-upgrades.js';
@@ -9,6 +10,7 @@ export function addRiverEastFronts(THREE, scene, world) {
   const batch = createElevationBatch(THREE, scene, materialRoot, groupName);
   const footprints = new Set(world.buildings.filter(b=>b.ring?.length).map(b=>b.id));
   for (const [house, id, draw] of [
+    ['mather','513-4',B=>addMatherTower(B,elevationFrame)],
     ['adams','389-15',claverly], ['leverett','498-3',library], ['mather','513-3',matherCourt],
     ['quincy','438-6',stoneHall], ['lowell','424-3',lowellCourt]
   ]) {
@@ -138,16 +140,67 @@ function claverly(B,world) {
     const a=b.ring[i],c=b.ring[i+1],dx=c[0]-a[0],dz=c[1]-a[1],len=Math.hypot(dx,dz);
     const f=elevationFrame((a[0]+c[0])/2,(a[1]+c[1])/2,dz/len,-dx/len);
     if(len<.20)continue;
-    B.panel(f,'claverly-brick',0,.04,.21,len+.025,18.74,0xffffff,[len/.50,38]);
-    B.block(f,0,.02,.255,len+.035,4.76,.13,limestone);
-    for(const [y,height,dep] of [[4.70,.24,.30],[9.11,.13,.26],[14.32,.17,.28],[18.56,.26,.40],[18.92,.17,.47]])
-      B.block(f,0,y,dep,len+.08,height,.27,limestone);
-    if(i===13||i===23||i===26||i===16)for(const y of [2.02,6.02,10.22,14.83]){
-      const ww=Math.min(1.0,len*.83);
-      B.block(f,0,y,.31,ww+.12,1.48,.14,ivory);
-      B.block(f,0,y+.07,.36,ww,1.35,.06,0x545a59);
-      B.block(f,0,y+.70,.41,ww,.06,.08,ivory);
+    const windowBay=[12,17,22,26].includes(i),half=len/2+.085;
+    const glassW=Math.min(1.08,len*.76),l=-glassW/2,r=glassW/2;
+    // Keep the sill heights on the two bows aligned to the photographed flat
+    // front. The lower limestone has a basement light beneath its ground sash.
+    const levels=[[.25,.70,null],[2.02,1.22,.862],[5.32,1.71,.675],
+      [8.94,1.71,.485],[12.35,1.71,.305],[15.88,1.69,.12]];
+    const masonry=(u0,u1,y0,y1,d,base)=>{
+      if(u1<=u0||y1<=y0)return;
+      const p=[[u0,y0],[u1,y0],[u1,y1],[u0,y1]];
+      for(const idx of [[0,1,2],[0,2,3]])B.tri(base?'solid':'claverly-brick',base?limestone:0xffffff,
+        idx.map(k=>f.at(...p[k],d)),idx.map(k=>[p[k][0]/.50,p[k][1]*2]));
+      if(base)B.fine(()=>{
+        for(let seam=.34;seam<y1-.009;seam+=.54){
+          if(seam>=y0)B.panel(f,'solid',(u0+u1)/2,seam,d+.003,u1-u0,.014,0xbfae94);
+        }
+      });
+    };
+    for(const [base,low,high,d] of [[true,.02,4.77,.36],[false,4.77,18.75,.29]]){
+      let bottom=low;
+      if(windowBay)for(const [y,height,cy] of levels){
+        if(y<low||y>=high)continue;
+        const top=y+height,back=d-.14;
+        masonry(-half,half,bottom,y,d,base);
+        masonry(-half,l,y,top,d,base);masonry(r,half,y,top,d,base);
+        for(const u of [l,r])B.quad('solid',0x897d6e,f.at(u,y,d),f.at(u,y,back),f.at(u,top,back),f.at(u,top,d));
+        B.quad('solid',0x807768,f.at(l,top,d),f.at(r,top,d),f.at(r,top,back),f.at(l,top,back));
+        if(cy===null){
+          B.panel(f,'solid',0,y,back,glassW,height,0x343b3d);
+          B.fine(()=>{for(const u of [-.24,0,.24])B.block(f,u*glassW,y,back+.034,.025,height,.036,iron);});
+        }else{
+          // Re-use the matching floor's actual double-hung sash from Claverly.
+          const cx=.080,cu=cy===.862?.020:.023,cv=cy===.862?.027:.039;
+          const uv=[[cx-cu,1-cy-cv],[cx+cu,1-cy-cv],[cx+cu,1-cy+cv],[cx-cu,1-cy+cv]];
+          const pp=[f.at(l,y,back),f.at(r,y,back),f.at(r,top,back),f.at(l,top,back)];
+          for(const idx of [[0,1,2],[0,2,3]])B.tri('claverly',0xffffff,idx.map(k=>pp[k]),idx.map(k=>uv[k]));
+          B.block(f,0,y+height*.48,back+.032,glassW,.046,.04,0xd5ccbb);
+        }
+        B.block(f,0,y-.075,d-.025,glassW+.16,.092,.29,limestone);
+        if(cy===.12){
+          B.block(f,0,top,d+.025,glassW+.17,.115,.12,ivory);
+          for(const u of [l,r])B.block(f,u,y,d+.014,.071,height,.095,ivory);
+        }else if(!base){
+          for(const [left,right,topLeft,topRight,tint] of [[l,-.077,l-.13,-.123,0xb07f67],[-.077,.077,-.123,.123,limestone],[.077,r,.123,r+.13,0xb07f67]]){
+            B.quad('solid',tint,f.at(left,top,d+.008),f.at(right,top,d+.008),f.at(topRight,top+.24,d+.047),f.at(topLeft,top+.24,d+.047));
+          }
+        }
+        bottom=top;
+      }
+      masonry(-half,half,bottom,high,d,base);
     }
+    for(const [y,height,dep,tint] of [[4.69,.24,.36,limestone],[8.70,.12,.29,0x996b59],
+      [15.58,.18,.34,0xa08370],[18.46,.15,.36,limestone],[18.59,.34,.31,limestone],[18.92,.17,.53,ivory]])
+      B.block(f,0,y,dep,len+.17,height,.28,tint);
+    B.fine(()=>{
+      const n=Math.max(1,Math.round(len/.65));
+      for(let j=0;j<n;j++){
+        const u=((j+.5)/n-.5)*len;
+        B.block(f,u,18.59,.48,.14,.19,.27,limestone);
+        B.block(f,u,18.78,.52,.22,.13,.36,ivory);
+      }
+    });
   }
   // Linden is the long, plainer elevation, with regularly spaced sash windows
   // and a pale basement continuing around from the corner.
@@ -247,12 +300,12 @@ function library(B,world){
   }
 }
 
-function matherCourt(B,world){
-  const ring=world.buildings.find(b=>b.id==='513-3').ring;
+function matherCourt(B){
+  addMatherWings(B,elevationFrame);
   // Northeast, northwest and southwest walls of the central lawn. The
   // perpendicular eastern wing has a different (lower) surveyed parapet.
   for(const [edge,count,height] of [[56,4,15.80],[57,6,15.80],[58,4,15.80],[52,6,13.32]]){
-    const a=ring[edge],b=ring[edge+1],dx=b[0]-a[0],dz=b[1]-a[1],w=Math.hypot(dx,dz);
+    const [a,b]=matherCourtEdges[edge],dx=b[0]-a[0],dz=b[1]-a[1],w=Math.hypot(dx,dz);
     const f=elevationFrame((a[0]+b[0])/2,(a[1]+b[1])/2,dz/w,-dx/w),bay=w/count;
     const base=edge===52?4.48:5.65;
     B.panel(f,'solid',0,.04,.22,w-.12,height-.06,0x575751);

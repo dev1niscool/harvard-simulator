@@ -188,7 +188,31 @@ const projectGlass=`
   }
 `
 
+// These panes occupy their own recessed mesh. They use the same measured
+// district panorama as photographic sash without an unnecessary aperture mask.
+function configureDeepPane(T,scene,material){
+  const optics=windowOptics(T,scene),oldHook=material.onBeforeCompile.bind(material),oldKey=material.customProgramCacheKey()
+  material.onBeforeCompile=(shader,renderer)=>{
+    oldHook(shader,renderer)
+    shader.uniforms.campusSurroundings={value:optics.surroundings}
+    shader.uniforms.campusDusk=optics.dusk
+    shader.vertexShader=positionVarying+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>'+vertexWorld)
+    shader.fragmentShader=positionVarying+reflectionFunction+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec3 paneEye=normalize(cameraPosition-campusGlassWorld);
+      vec3 paneNormal=inverseTransformDirection(normal,viewMatrix);
+      vec3 reflectedRay=reflect(-paneEye,paneNormal);
+      // The tree horizon drops below upper-storey windows in a tall tower.
+      reflectedRay.y+=smoothstep(11.,50.,campusGlassWorld.y)*.22;
+      vec3 surroundings=campusOutside(campusGlassWorld,normalize(reflectedRay));
+      float grazing=1.-clamp(abs(dot(paneNormal,paneEye)),0.,1.);
+      outgoingLight=mix(outgoingLight,surroundings*vec3(.82,.90,.97),.23+.51*grazing*grazing);
+      #include <opaque_fragment>`)
+  }
+  material.customProgramCacheKey=()=>oldKey+'-independent-river-pane-v1'
+  return material
+}
 export function configureGlazing(T,scene,key,material){
+  if(key==='solid-glass')return configureDeepPane(T,scene,material)
   const street=streetPaneDistrict(key)
   if(street)return configureStreetPane(T,scene,material,street,street==='garage'||key.endsWith('-clear'))
   const layout=glazingLayout(key)

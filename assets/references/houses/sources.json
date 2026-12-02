@@ -320,9 +320,10 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Harvard_NewQuincyHouse.jpg",
     "original": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Harvard_NewQuincyHouse.jpg",
-    "adaptation": "Resized and converted to WebP.",
+    "adaptation": "Resized and converted to WebP. The facade and brick materials were cropped and rectified. The brick tile was mirrored for seamless repetition.",
     "rectified_materials": [
-      "../../houses/quincy-windows.webp"
+      "../../houses/quincy-windows.webp",
+      "../../houses/new-quincy-brick.webp"
     ]
   },
   {
@@ -477,6 +478,30 @@
     "source": "https://www.loc.gov/resource/det.4a24775/",
     "original": "https://tile.loc.gov/storage-services/service/pnp/det/4a20000/4a24000/4a24700/4a24775r.jpg",
     "adaptation": "Converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "mather",
+    "subject": "Tower and dining commons from across the Charles (CC0)",
+    "image": "mather-river-commons.webp",
+    "creator": "Daderot",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Mather_House_-_Harvard_University_-_DSC03001.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Mather_House_-_Harvard_University_-_DSC03001.JPG",
+    "adaptation": "Resized and converted to WebP.",
+    "rectified_materials": []
+  },
+  {
+    "house": "mather",
+    "subject": "Mather, Weeks Bridge and the river skyline (CC BY-SA 3.0, resized)",
+    "image": "mather-river-skyline.webp",
+    "creator": "Pundit",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:John_W._Weeks_bridge.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1a/John_W._Weeks_bridge.jpg",
+    "adaptation": "Resized and converted to WebP.",
     "rectified_materials": []
   }
 ]

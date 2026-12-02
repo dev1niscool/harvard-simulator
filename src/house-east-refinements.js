@@ -1,3 +1,4 @@
+import {matherTowerRing,matherWallFrame} from './mather-complex.js';
 // Exterior shapes measured against the Cambridge survey. Source photographs and
 // camera positions for each House are indexed in research/east-house-details.md.
 import {createElevationBatch, elevationFrame as frame} from './house-upgrades.js';
@@ -342,21 +343,22 @@ function mckinlock(B){
   }
 }
 
-function mather(B,b){
+function mather(B){
   // The narrow stair tower is poured concrete flanking one deeply shadowed
   // vertical slot. Sloping concrete returns interrupt the slot at plant levels.
   for(const i of [1,3]){
-    const f=wallFrame(b,i),width=13.39,face=i===1?1.00:.86,back=i===1?.49:.29;
-    const l=.03,r=2.86,mid=(l+r)/2;
+    const f=matherWallFrame(frame,matherTowerRing[i],matherTowerRing[(i+1)%4]);
+    const width=f.width,face=.56,back=.07;
+    const mid=i===1?1.38:-1.38,l=mid-1.41,r=mid+1.41;
     for(const [left,right] of [[-width/2,l],[r,width/2]]){
-      B.panel(f,'../east-house-details/board-concrete',(left+right)/2,.03,face,right-left,56.30,0xffffff,[(right-left)/4.2,56.30/3.1]);
+      B.panel(f,'../east-house-details/board-concrete',(left+right)/2,.03,face,right-left,56.82,0xffffff,[(right-left)/4.2,56.82/3.1]);
       const n=Math.round((right-left)/1.23);
       for(let j=1;j<n;j++)B.panel(f,'solid',left+j*(right-left)/n,.04,face+.008,.035,56.20,0xa7a393);
     }
     function concrete(y,h){
       B.block(f,mid,y,face-.14,r-l,h,.28,0xbab6a5);
     }
-    const bands=[[.58,14.80,5],[16.95,31.83,5],[34.02,45.26,4],[47.22,54.65,3]];
+    const bands=[[.08,10.35,1],[11.98,28.67,6],[30.38,41.70,4],[43.52,52.18,3]];
     let previous=.035;
     for(const [bottom,top,rows] of bands){
       concrete(previous,bottom-previous);
@@ -366,7 +368,7 @@ function mather(B,b){
       }
       const floor=(top-bottom)/rows;
       for(let j=0;j<rows;j++){
-        const y=bottom+(j+.30)*floor,winH=floor*.45;
+        const y=rows===1?top-2.36:bottom+(j+.36)*floor,winH=rows===1?1.38:floor*.46;
         B.block(f,mid,y,back+.036,2.20,winH,.075,0x393a36);
         const xy=[[-1.02,.06],[1.02,.06],[1.02,winH-.06],[-1.02,winH-.06]];
         // Two glazed lights photographed inside the west-end shadow reveal.
@@ -374,10 +376,11 @@ function mather(B,b){
         for(const tri of [[0,1,2],[0,2,3]]) B.tri('../houses/concrete-end',0xffffff,tri.map(k=>f.at(mid+xy[k][0],y+xy[k][1],back+.086)),tri.map(k=>uv[k]));
         B.fine(()=>B.block(f,mid+.08,y+.06,back+.10,.071,winH-.12,.065,0x464942));
       }
-      extrusion(B,f,[[l,top-.88],[l+.96,top],[l,top]],back,face,0xb3b1a2);
+      const foot=i===1?l:r,other=i===1?r:l;
+      extrusion(B,f,[[foot,bottom],[other,bottom],[foot,bottom+1.49]],back,face,0xb3b1a2);
       previous=top;
     }
-    concrete(previous,56.36-previous);
+    concrete(previous,56.85-previous);
     for(let y=.65;y<55;y+=2.95)for(const [left,right] of [[-width/2,l],[r,width/2]]){
       B.panel(f,'solid',(left+right)/2,y,face+.012,right-left,.026,0x9d9b8c);
     }
