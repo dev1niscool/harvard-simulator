@@ -29,10 +29,9 @@ import {addYardMonuments} from './yard-monuments.js';
 import {addStreetscape} from './streetscape.js';
 import {addEnvironment} from './environment.js';
 import {localPoint,makeNavigator} from './navigation.js';
-import {buildSightseeingBarriers} from './sightseeing-barriers.js';
 import {addPusey,puseyGround,puseyOpen} from './pusey.js';
 
-export async function createWalk(view,world,places,onPosition,onProgress,boundary=null) {
+export async function createWalk(view,world,places,onPosition,onProgress) {
   const compact=(matchMedia('(pointer: coarse)').matches&&innerWidth<850)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
   if(compact){
     const assets=new URL('../assets/',import.meta.url).href;
@@ -118,10 +117,9 @@ export async function createWalk(view,world,places,onPosition,onProgress,boundar
   setMasonryRelief(scene,surfaceStudy);
   materials.onProgress=undefined;
   const navigation=makeNavigator(world),keys=new Set(),sound=createCampusSound(world);
-  if(boundary)scene.add(buildSightseeingBarriers(THREE,navigation.open));
   const section=document.querySelector('#walk'),hint=document.querySelector('#hint'),modeLabel=document.querySelector('#mode-label');
   const collision=createCampusCollision(THREE,scene,world,puseyGround);
-  const player=createPlayer(THREE,scene,camera,collision,boundary),peers=new Map(),lamps=createEveningLights(THREE,scene);
+  const player=createPlayer(THREE,scene,camera,collision),peers=new Map(),lamps=createEveningLights(THREE,scene);
   const pedestrians=campusLife(THREE,scene,world,navigation,collision);
   const visibleFurniture=surveyFurniture(THREE,scene);
   let showPeople=true,liveTime=false,lightMinute=-1;
@@ -129,9 +127,9 @@ export async function createWalk(view,world,places,onPosition,onProgress,boundar
   const swing=createSwing(THREE,scene,world,null,message=>{hint.textContent=message},collision);
   const flight=createFlight(THREE,collision);
   const land=makeNavigator({...world,buildings:[]});
-  const grounded=createGroundMotion(THREE,collision,land,boundary);
+  const grounded=createGroundMotion(THREE,collision,land);
   const moveDelta=new THREE.Vector3(),probe=new THREE.Vector3();
-  const modes=boundary?['walk','run']:['walk','run','fly','web'];
+  const modes=['walk','run','fly','web'];
   const modeLabels={walk:'WALK',run:'RUN',fly:'FLY',web:'WEB SWING'};
   const hints={walk:'WASD to walk · Drag to look',run:'WASD to run · Drag to look',fly:'WASD to fly · Space to rise · Q to descend',web:'Aim at a building · Hold Space to swing · Release to coast'};
   let mode='walk',groundMode='walk',safeGround=[0,0],speed=1,sensitivity=1;
@@ -218,10 +216,10 @@ export async function createWalk(view,world,places,onPosition,onProgress,boundar
     return [x,z];
   }
   function teleportPoint(x,z,heading,tilt,arrivalMode=mode){
-    if(!Number.isFinite(x)||!Number.isFinite(z)||(boundary&&!boundary.contains(x,z)))return null;
+    if(!Number.isFinite(x)||!Number.isFinite(z))return null;
     const onFoot=arrivalMode==='walk'||arrivalMode==='run';
     const valid=(xx,zz)=>{
-      if((boundary&&!boundary.contains(xx,zz))||!navigation.open(xx,zz)||!puseyOpen(xx,zz))return false;
+      if(!navigation.open(xx,zz)||!puseyOpen(xx,zz))return false;
       probe.set(xx,standingHeight(xx,zz)+.008,zz);return collision.clear(probe,onFoot)&&openToOutside(probe,onFoot);
     };
     const [west,north,east,south]=world.meta.bounds;
@@ -240,7 +238,7 @@ export async function createWalk(view,world,places,onPosition,onProgress,boundar
   function restoreView(spot){
     if(!spot||!Number.isFinite(spot.x)||!Number.isFinite(spot.z))return null;
     const {x,z,y,heading,pitch:tilt}=spot,[west,north,east,south]=world.meta.bounds;
-    if(x<west+1||z<north+1||x>east-1||z>south-1||(boundary&&!boundary.contains(x,z)))return null;
+    if(x<west+1||z<north+1||x>east-1||z>south-1)return null;
     const knownMode=modes.includes(spot.mode),onFoot=spot.mode==='walk'||spot.mode==='run';
     const minimum=puseyGround(x,z)+EYE_HEIGHT;
     // Reject unrepresentable extreme heights before they enter camera math.
@@ -248,8 +246,6 @@ export async function createWalk(view,world,places,onPosition,onProgress,boundar
       for(const clearance of [0,.04]){
         const eye=Math.max(minimum,y)+clearance;probe.set(x,eye,z);
         if(!collision.clear(probe,onFoot)||!openToOutside(probe,onFoot))continue;
-        // A shared walking view may be on a raised stair or arcade landing.
-        if(boundary&&!collision.sweepFootHeight(exitProbe.copy(probe),-.24).grounded)continue;
         if(eye<=minimum+.10&&!land.open(x,z)&&spot.mode!=='fly')continue;
         setMode(spot.mode);
         if(navigation.open(x,z)&&puseyOpen(x,z))safeGround=[x,z];
@@ -358,7 +354,7 @@ export async function createWalk(view,world,places,onPosition,onProgress,boundar
   return {
     enter(place){
       if(!destinations.some(d=>d.place.id===place.id))destinations.push({place,point:localPoint(place)});
-      const [x,z]=boundary?localPoint(place):navigation.spawn(place);
+      const [x,z]=navigation.spawn(place);
       setMode('walk');
       const spawn=teleportPoint(x,z,place.heading,place.pitch??2.3);
       if(!spawn)throw Error('No safe starting point near '+place.name);
@@ -367,9 +363,8 @@ export async function createWalk(view,world,places,onPosition,onProgress,boundar
       resize();if(!active){active=true;frame=requestAnimationFrame(tick);}
       view.focus({preventScroll:true});
     },
-    sound,modes,
+    sound,
     setPeers(roster){
-      if(boundary)roster=roster.filter(peer=>boundary.contains(peer.x,peer.z));
       if(!roster.length&&!peers.size)return;
       const present=new Set(roster.map(p=>p.key));
       for(const [key,avatar] of peers)if(!present.has(key)){avatar.dispose();peers.delete(key);dirty=true}

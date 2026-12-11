@@ -8,7 +8,6 @@ const outdoor=new URLSearchParams(location.search);
 if(readLocation(outdoor)){
   const back=new URL('../',location.href);
   for(const key of ['spot','light','camera'])if(outdoor.has(key))back.searchParams.set(key,outdoor.get(key));
-  if(outdoor.get('tour')==='freewalk')back.searchParams.set('tour','freewalk');
   back.searchParams.set('play','1');
   document.querySelector('#back-to-campus').href=back.href;
 }

@@ -12,7 +12,7 @@ function cleanPose(v){
   const {tag,coat,hair,pants,skin}=cleanProfile(v);
   return {x:round(v.x),y:round(v.y),z:round(v.z),heading:round(v.heading%360),mode:['fly','web','walk','run'].includes(v.mode)?v.mode:'walk',tag,coat,hair,pants,skin};
 }
-export function createRoom(readPosition,readProfile,display,tour=false){
+export function createRoom(readPosition,readProfile,display){
   const invitation=roomInvitation(location.hash);
   let session=null,panelBody=null,play=null,status='';
   function say(msg){status=msg;if(panelBody?.querySelector('#room-status'))render()}
@@ -134,8 +134,7 @@ export function createRoom(readPosition,readProfile,display,tour=false){
     if(s){
       if(!s.busy&&s.host){
         const url=new URL(location.pathname,location.origin),fragment=new URLSearchParams({room:s.cipher.invitation});
-        const position=readPosition();if(position)fragment.set('spot',[position.x,position.z,position.heading,position.pitch].map((n,i)=>n.toFixed(tour&&i<2?6:1)).join(','));
-        if(tour)url.searchParams.set('tour','freewalk');
+        const position=readPosition();if(position)fragment.set('spot',[position.x,position.z,position.heading,position.pitch].map(n=>n.toFixed(1)).join(','));
         url.hash=fragment;
         const link=document.createElement('input');link.className='room-link';link.readOnly=true;link.setAttribute('aria-label','Room invitation link');link.value=url.href;state.after(link);
         button('Copy invitation',async()=>{try{await navigator.clipboard.writeText(link.value);state.textContent='Invitation copied.'}catch{link.select()}});
