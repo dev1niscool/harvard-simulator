@@ -1,5 +1,4 @@
 // The chapter viewpoints and pavement centerlines use the same east/south metres as the game.
-const journalKey='harvard-walk-journal-v1';
 const nearStop=(stop,x,z,y)=>y<9 && Math.hypot(stop.point[0]-x,stop.point[1]-z)<=12;
 const gap=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const formatDistance=n=>n>=1000?(n/1000).toFixed(1)+' km':Math.max(1,Math.round(n))+' m';
@@ -60,12 +59,13 @@ function picture(file,alt,cls=''){
   const img=node('img',cls);img.src=new URL('../'+file,import.meta.url).href;img.alt=alt;return img;
 }
 
-export function campusWalks({open,close,travel,guide,here,body,prompt}){
+export function campusWalks({open,close,travel,guide,here,body,prompt,boundary=null}){
+  const journalKey=boundary?'harvard-sightseeing-journal-v1':'harvard-walk-journal-v1';
   let routes=[],journal={active:null,index:0,seen:[]},closest=null;
   let lastX=0,lastZ=0,lastY=1.78,lastHeading=0,loaded=false;
   const ready=()=>fetchWalks().then(data=>{
     if(!loaded){
-      routes=data;
+      routes=boundary?data.filter(route=>route.stops.every(s=>boundary.contains(...s.point))&&route.legs.every(line=>line.every(p=>boundary.contains(...p)))):data;
       let stored;try{stored=localStorage.getItem(journalKey)}catch{}
       journal=loadJournal(routes,stored);loaded=true;
     }

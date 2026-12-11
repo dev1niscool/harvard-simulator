@@ -43,8 +43,28 @@ function playerDot(ctx,x,y,heading=0){
   ctx.fillStyle='#157f93';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.fill();ctx.stroke();ctx.restore();
 }
 
-export function createMap(canvas,world,places,{selected,player,visited,choose,trail}){
+function drawBoundary(ctx,outline,toScreen,w,h){
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0,0,w,h);
+  outline.forEach((point,i)=>{const [x,y]=toScreen(point);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});
+  ctx.closePath();
+  ctx.fillStyle='rgba(43,40,40,.25)';
+  ctx.fill('evenodd');
+  ctx.beginPath();
+  outline.forEach((point,i)=>{const [x,y]=toScreen(point);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});
+  ctx.closePath();ctx.lineJoin='round';
+  ctx.strokeStyle='#fff2df';ctx.lineWidth=4;ctx.stroke();
+  ctx.strokeStyle='#9a3040';ctx.lineWidth=2;ctx.stroke();
+  ctx.restore();
+}
+
+export function createMap(canvas,world,places,{selected,player,visited,choose,trail,outline,contains}){
   const [west,north,east,south]=world.meta.bounds;
+  const fit=outline?[
+    Math.min(...outline.map(p=>p[0])),Math.min(...outline.map(p=>p[1])),
+    Math.max(...outline.map(p=>p[0])),Math.max(...outline.map(p=>p[1]))
+  ]:world.meta.bounds;
   const bounds=world.meta.bounds,atlas=mapAtlas(world),ctx=canvas.getContext('2d');
   const points=places.map(place=>({place,point:localPoint(place)}));
   let undiscovered=false;
@@ -65,6 +85,7 @@ export function createMap(canvas,world,places,{selected,player,visited,choose,tr
     const [left,top]=camera.toScreen(west,north),s=camera.scale;
     ctx.drawImage(atlas,left,top,(east-west)*s,(south-north)*s);
     if(photo&&aerial.naturalWidth){ctx.drawImage(aerial,left,top,(east-west)*s,(south-north)*s)}
+    if(outline)drawBoundary(ctx,outline,p=>camera.toScreen(...p),w,h);
     if(trail)drawTrail(ctx,trail,p=>camera.toScreen(...p));
     const labels=[];
     function label(text,x,y,important){
@@ -110,10 +131,10 @@ export function createMap(canvas,world,places,{selected,player,visited,choose,tr
       case 'plus':camera.zoomAt(w/2,h/2,1.6);break;
       case 'minus':camera.zoomAt(w/2,h/2,1/1.6);break;
       case 'locate':camera.focus(initial,1.2);break;
-      case 'campus':camera.focus([(west+east)/2,(north+south)/2],Math.min(w/(east-west),h/(south-north))*.98);break;
+      case 'campus':camera.focus([(fit[0]+fit[2])/2,(fit[1]+fit[3])/2],Math.min(w/(fit[2]-fit[0]),h/(fit[3]-fit[1]))*.95);break;
       case 'cameras':{
         cameras=!cameras;button.setAttribute('aria-pressed',String(cameras));const status=controls.parentElement.querySelector('.map-feedback');
-        if(cameras)try{status.textContent='Loading street photographs…';rows=await streetCameras();if(!active)return;status.textContent=cameras?'Tap a teal point to see a street photograph.':''}catch{cameras=false;button.setAttribute('aria-pressed','false');status.textContent='Street photographs could not load. Tap Street photos to retry.'}else status.textContent='';break;
+        if(cameras)try{status.textContent='Loading street photographs…';rows=await streetCameras();if(contains)rows=rows.filter(p=>contains(p.x,p.z));if(!active)return;status.textContent=cameras?'Tap a teal point to see a street photograph.':''}catch{cameras=false;button.setAttribute('aria-pressed','false');status.textContent='Street photographs could not load. Tap Street photos to retry.'}else status.textContent='';break;
       }
       case 'aerial':photo=!photo;if(photo&&!aerial.src)aerial.src=new URL('../assets/ground.jpg',import.meta.url);button.setAttribute('aria-pressed',String(photo));break;
     }
@@ -123,14 +144,16 @@ export function createMap(canvas,world,places,{selected,player,visited,choose,tr
   return {filterUnvisited(on){undiscovered=on;draw()},select(place){if(!points.some(v=>v.place.id===place.id))points.push({place,point:localPoint(place)});selectedId=place.id;camera.focus(localPoint(place),Math.max(camera.scale,interacted?1:1.2));draw()},destroy(){active=false;observer.disconnect();pointers.clear()}};
 }
 
-export function createMinimap(canvas,world){
+export function createMinimap(canvas,world,outline){
   const atlas=mapAtlas(world),[west,north,east,south]=world.meta.bounds,sx=atlas.width/(east-west),sz=atlas.height/(south-north);
   const out=canvas.getContext('2d'),side=168,extent=220;
   canvas.width=canvas.height=side*2;out.scale(2,2);
   return (x,z,heading,trail)=>{
     out.fillStyle='#e7e5d7';out.fillRect(0,0,side,side);
     out.drawImage(atlas,(x-west-extent/2)*sx,(z-north-extent/2)*sz,extent*sx,extent*sz,0,0,side,side);
-    if(trail)drawTrail(out,trail,p=>[side/2+(p[0]-x)*side/extent,side/2+(p[1]-z)*side/extent]);
+    const project=p=>[side/2+(p[0]-x)*side/extent,side/2+(p[1]-z)*side/extent];
+    if(outline)drawBoundary(out,outline,project,side,side);
+    if(trail)drawTrail(out,trail,project);
     playerDot(out,side/2,side/2,heading);
   };
 }

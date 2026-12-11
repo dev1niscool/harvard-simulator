@@ -22,6 +22,10 @@ The 2021 airborne survey helped align 39 rooftop photographs and recover the two
 
 ## Campus walks
 
+**Sightseeing tour** starts in Harvard Yard. Choose your own route on foot, hold Shift to run, and open the map with **M** to see the tour perimeter. It encloses about 0.40 km², including all nine River House arrivals. On a phone, use the left thumb to walk and the right thumb to look around. [Enter the free walking tour](https://dev1niscool.github.io/harvard-simulator/?tour=freewalk&play=1) · [How the boundary was traced](research/sightseeing-boundary.md)
+
+To open the tour while CS2 is running on desktop, press **Shift+Tab**, open the Steam overlay’s web browser, and paste the tour link. The walk runs in the browser using WebGL. Use the arrow keys to turn or click and drag to look around.
+
 **Campus walks** on the title screen offers three photo-led routes. Near a stop, select **Look closer** or press **E** on foot. The route follows the pavements on the minimap. **From the archive** opens a dated historical view where one is available. The completed stops are saved locally. [Through the Old Yard](https://dev1niscool.github.io/harvard-simulator/?walk=old-yard) · [Gates of the River Houses](https://dev1niscool.github.io/harvard-simulator/?walk=river-gates) · [Signs of Harvard Square](https://dev1niscool.github.io/harvard-simulator/?walk=harvard-square)
 
 **Movement & camera** includes optional spatial campus sound and Cambridge local time. You can listen to the bells near Memorial Church or Lowell, and hear a Harvard Square recording close to the kiosk. Pedestrians walk along surveyed paths. Their visibility is adjustable.

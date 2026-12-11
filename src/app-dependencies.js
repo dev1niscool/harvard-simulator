@@ -14,3 +14,5 @@ export {readProfile,saveProfile,readVisited,saveVisited,readLocation,locationLin
 export {movementPanel,playerPanel} from './game-panels.js';
 export {campusWalks} from './campus-walks.js';
 export {createRoom} from './room.js';
+export {sightseeingOutline} from './sightseeing-outline.js';
+export {createSightseeingBoundary} from './sightseeing-movement.js';

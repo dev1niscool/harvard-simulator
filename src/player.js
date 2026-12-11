@@ -1,5 +1,5 @@
 // A chase camera follows the collision-tested eye position. The boom shortens near masonry.
-export function createPlayer(T,scene,eye,collision){
+export function createPlayer(T,scene,eye,collision,boundary=null){
   const avatar=new T.Group(),body=new T.Group();avatar.add(body);avatar.name='Explorer';scene.add(avatar);
   const cloth=new T.MeshStandardMaterial({color:'#8e3043',roughness:.9});
   const skin=new T.MeshStandardMaterial({color:'#b97e58',roughness:.8});
@@ -57,6 +57,14 @@ export function createPlayer(T,scene,eye,collision){
       rayOrigin.copy(target).addScaledVector(right,side);rayOrigin.y+=height;
       const hit=collision.raycast(rayOrigin,boom,allowed+.22);
       if(hit)allowed=Math.min(allowed,Math.max(.04,hit.distance-.22));
+    }
+    if(boundary){
+      // Keep the photographer's eye inside the perimeter in third person too.
+      const samples=Math.ceil(allowed/.20);
+      for(let i=1;i<=samples;i++){
+        const d=allowed*i/samples;
+        if(!boundary.contains(target.x+boom.x*d,target.z+boom.z*d)){allowed=allowed*(i-1)/samples;break}
+      }
     }
     avatar.visible=allowed>1.0;
     chase.position.copy(target).addScaledVector(boom,allowed);chase.position.y=Math.max(.35,chase.position.y);
