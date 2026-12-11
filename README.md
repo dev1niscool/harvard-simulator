@@ -4,6 +4,8 @@ A browser-based 3D walkthrough of Harvard Yard, Harvard Square, and all 12 under
 
 [Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/) · [Explore source statistics](https://dev1niscool.github.io/harvard-simulator/stats.html) · [Watch the 28-second trailer](https://dev1niscool.github.io/harvard-simulator/assets/trailer/harvard-simulator.mp4)
 
+[Download the full map for Blender and Roblox Studio](tools/map-port/README.md)
+
 Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church. The arrows on the title screen switch between five photographed or modeled starting views. The map lets you pick any destination.
 
 The 2021 airborne survey helped align 39 rooftop photographs and recover the two light courts hidden inside Widener Library’s original city model. In the roof viewer, move the section across Widener to see the original and repaired surfaces beside the laser measurements. [See Widener before and after the repair](https://dev1niscool.github.io/harvard-simulator/research/widener-lidar-comparison.webp)

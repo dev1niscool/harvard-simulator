@@ -1,0 +1,93 @@
+[
+  {
+    "id": "yard",
+    "name": "Harvard Yard",
+    "x": 56.53406000030401,
+    "y": 1.76,
+    "z": -341.30859840009214,
+    "heading": 10,
+    "pitch": 12,
+    "mode": "walk",
+    "speed": 1,
+    "verticalFov": 69,
+    "aspect": 1.7777777777777777
+  },
+  {
+    "id": "widener-library",
+    "name": "Widener Library",
+    "x": 59.73596000038697,
+    "y": 1.76,
+    "z": -351.89947799988465,
+    "heading": 194,
+    "pitch": 12,
+    "mode": "walk",
+    "speed": 1,
+    "verticalFov": 69,
+    "aspect": 1.7777777777777777
+  },
+  {
+    "id": "kirkland",
+    "name": "Kirkland House",
+    "x": -325.4033499998002,
+    "y": 1.76,
+    "z": -3.5451107995775715,
+    "heading": 123,
+    "pitch": 10,
+    "mode": "walk",
+    "speed": 1,
+    "verticalFov": 69,
+    "aspect": 1.7777777777777777
+  },
+  {
+    "id": "mather",
+    "name": "Mather House",
+    "x": 147.03371100090976,
+    "y": 1.76,
+    "z": 250.5648751206129,
+    "heading": 199.70129999999995,
+    "pitch": 3,
+    "mode": "walk",
+    "speed": 1,
+    "verticalFov": 69,
+    "aspect": 1.7777777777777777
+  },
+  {
+    "id": "pforzheimer",
+    "name": "Pforzheimer House",
+    "x": -639.0007199993065,
+    "y": 1.76,
+    "z": -1176.99901199978,
+    "heading": 8,
+    "pitch": 21.999999999999996,
+    "mode": "walk",
+    "speed": 1,
+    "verticalFov": 69,
+    "aspect": 1.7777777777777777
+  },
+  {
+    "id": "el-jefes-jfk",
+    "name": "El Jefe’s on JFK Street",
+    "x": -229.61,
+    "y": 1.76,
+    "z": -227.92,
+    "heading": 319.26240000000007,
+    "pitch": 8,
+    "mode": "walk",
+    "speed": 1,
+    "verticalFov": 69,
+    "aspect": 1.7777777777777777
+  },
+  {
+    "id": "river-to-yard",
+    "name": "Charles River to Harvard Yard",
+    "x": -413,
+    "y": 245,
+    "z": 396,
+    "heading": 31,
+    "pitch": -26.000000000000004,
+    "mode": "fly",
+    "speed": 1,
+    "verticalFov": 69,
+    "aspect": 1.7777777777777777
+  }
+]
