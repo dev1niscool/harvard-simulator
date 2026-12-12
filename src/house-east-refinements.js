@@ -1,3 +1,4 @@
+import {room,glassDoor} from './quincy-details.js';
 import {matherTowerRing,matherWallFrame} from './mather-complex.js';
 // Exterior shapes measured against the Cambridge survey. Source photographs and
 // camera positions for each House are indexed in research/east-house-details.md.
@@ -407,12 +408,14 @@ function qube(B){
       wall((-span/2+l)/2,3.11,l+span/2,4.75);
       wall((span/2+r)/2,3.11,span/2-r,4.75);
       wall((l+r)/2,5.14,r-l,2.72);
-      B.block(side,(l+r)/2,3.11,dep-.15,r-l,2.03,.14,0x414947);
-      for(const u of [l+.48,l+1.49])B.block(side,u,3.23,dep-.06,.80,1.71,.048,0x657c82);
+      glassDoor(B,side,(l+r)/2,3.11,r-l,2.03,dep-.245);
+      for(const u of [l,r])B.quad('solid',darkIron,side.at(u,3.11,dep),side.at(u,3.11,dep-.25),side.at(u,5.14,dep-.25),side.at(u,5.14,dep));
       for(const u of [l,r])B.block(side,u,3.11,dep-.064,.096,2.03,.19,0x5a5142);
       B.block(side,(l+r)/2,5.06,dep-.06,r-l,.085,.24,0x514d46);
     }else wall(0,3.11,span,4.75);
-    B.panel(side,'solid',0,7.86,dep-.11,span,.42,0x677875);
+    room(B,side,0,7.86,span,.42,dep-.11,0x535d56);
+    B.block(side,0,7.821,dep-.031,span,.06,.19,0x4f5048);
+    B.block(side,0,8.294,dep-.02,span,.054,.21,0x4f5048);
     for(let j=1;j<8;j++)B.block(side,span*(j/8-.5),7.86,dep-.054,.068,.42,.11,0x424640);
     B.block(side,0,8.28,dep+.005,span+.16,.81,.34,0xbdb7a4);
   }

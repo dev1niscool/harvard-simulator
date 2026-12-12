@@ -12,6 +12,9 @@ export const landmarkPlaces = [
   detailPoint('science-center','Science Center','North campus',[27.34,-537.5],10.48,12.65,
     'The concrete laboratory floors step back from the plaza. Under the lowest slab, the entrance glass is set behind the columns. The building is also known as Zimmer Hall.',
     'https://www.gsd.harvard.edu/2026/09/josep-lluis-sert-harvard-graduate-school-of-design/'),
+  detailPoint('northwest-building','Northwest Building','North campus',[88.1,-916],15,23,
+    'Follow the path across the south lawn to the glass entrance framed in timber. The laboratory wing behind it stretches north along Oxford Street.',
+    'https://harvardplanning.emuseum.com/sites/04560/northwest-building'),
   detailPoint('meyer-gate','Meyer Gate','Yard',[24.8,-525],181,6,
     'From the Science Center plaza, the gate opens between the brick walls of the northern forecourt.',
     'https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/'),
@@ -39,6 +42,12 @@ export const landmarkPlaces = [
   detailPoint('the-garage','The Garage','Harvard Square',[-176.13,-163.5],287.23,19.56,
     'Approach the arched Dunster Street shops and turn onto Mount Auburn Street at the corner of the former horsecar stable.',
     'https://commons.wikimedia.org/wiki/File:The_Garage_(former_Union_Railway_stable)%2C_September_2026.jpg'),
+  detailPoint('harvard-hillel','Harvard Hillel · Rosovsky Hall','Harvard Square',[-39.80,-61.6],167.15,16,
+    'Look up through the glass dome above Rosovsky Hall’s entrance. Follow the curve of the brick wings around to the courtyard and look for the three vaulted skylights.',
+    'https://www.safdiearchitects.com/projects/harvard-rosovsky-hall'),
+  detailPoint('winthrop-grille','Winthrop Grille','River Houses',[-71.26,93.19],293,-4,
+    'At Mill and Plympton, look through the corner windows of Beren Hall. The Grille’s tables and high counter are on the first floor.',
+    'https://winthrop.harvard.edu/winthrop-grille'),
   detailPoint('kirkland-annex','Kirkland annex fence','River Houses',[-254.75,-.62],301,2,
     'Look along the granite and iron boundary at 87 Dunster Street. The narrow garden path separates the annex from Smith Halls.',
     'https://harvardplanning.emuseum.com/sites/details/930C/kirkland-house--smith-hall'),
@@ -57,7 +66,7 @@ export const landmarkPlaces = [
   {
     id:'lampoon', name:'Harvard Lampoon Castle', group:'Harvard Square',
     lat:42.3715471, lon:-71.1175690, heading:79, pitch:12,
-    description:'From Mount Auburn Street, the Lampoon’s yellow-and-crimson door faces Freedom Square. The copper ibis stands above the restored clay-tile dome. Follow the stepped gables east to the balcony on Plympton Street.',
+    description:'The copper ibis stands on the round tower facing Freedom Square. Approach the painted door or the side entrance on Bow Street on foot, then hold E or tap Enter Lampoon Castle.',
     source:'https://www.artarchitects.com/projects/harvard-lampoon/'
   },
   {

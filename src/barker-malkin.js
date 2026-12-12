@@ -1,6 +1,7 @@
-// Cambridge meshes 333-7 and 405-20, with rectified original exterior photos.
+// Cambridge meshes 333-7 and 405-20.
+import {addMalkin} from './malkin-athletic-center.js';
 import {loadAsset} from './load-asset.js';
-import {groundWalls,entranceFrame,clipHeight,box,gable,shaft,masonryBands} from './yard-upgrades.js';
+import {groundWalls,entranceFrame,clipHeight,box,shaft} from './yard-upgrades.js';
 
 const cream=0xd4cbb6,stone=0xb6aa92,brick=0x986751,iron=0x454740;
 const ids=new Set(['333-7','405-20']);
@@ -15,7 +16,7 @@ function batch(T) {
   }
   function quad(key,tint,a,b,c,d) {tri(key,tint,a,b,c);tri(key,tint,a,c,d);}
   function finish(){
-    const root=new T.Group();root.name='Barker Center and Malkin Athletic Center';
+    const root=new T.Group();root.name='Barker Center';
     for(const [key,data] of buckets){
       const standard={vertexColors:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1};
       if(key!=='solid'){
@@ -34,16 +35,16 @@ function axes(angle){const r=angle*Math.PI/180;return {nx:Math.sin(r),nz:-Math.c
 function facing(n,a){return n[0]*a.nx+n[1]*a.nz;}
 function along(p,a){return p[0]*a.ux+p[2]*a.uz;}
 function outward(p,a){return p[0]*a.nx+p[2]*a.nz;}
-function project(builder,raw,b,isRotunda) {
-  const athletic=b.id==='405-20',axis=axes(athletic?114:192);
+function project(builder,raw,isRotunda) {
+  const axis=axes(192);
   for(let i=0;i<raw.length;i+=9){
     const pts=[[raw[i],raw[i+1],raw[i+2]],[raw[i+3],raw[i+4],raw[i+5]],[raw[i+6],raw[i+7],raw[i+8]]];
     const [a,b,c]=pts,u=b.map((x,j)=>x-a[j]),v=c.map((x,j)=>x-a[j]);
     const nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0],m=Math.hypot(nx,nz);
     if(m<.04||Math.abs(ny)>.12*m)continue;
-    const n=[nx/m,nz/m],h=athletic?22.84:isRotunda?7.62:12.23,low=Math.min(...pts.map(p=>p[1]));
+    const n=[nx/m,nz/m],h=isRotunda?7.62:12.23,low=Math.min(...pts.map(p=>p[1]));
     if(low>=h-.07)continue;
-    const front=facing(n,axis)>.95&&(athletic||outward(a,axis)>-202.10),z=isRotunda?'barker-rotunda':athletic?(front?'malkin-tour-front':'malkin-bay'):(front?'barker-street':'barker-bay');
+    const front=facing(n,axis)>.95&&outward(a,axis)>-202.10,z=isRotunda?'barker-rotunda':(front?'barker-street':'barker-bay');
     let poly=clipHeight(pts,h,false);if(poly.length<3)continue;
     if(isRotunda) {
       const base=clipHeight(poly,1.94,false).map(p=>[p[0]+n[0]*.063,p[1],p[2]+n[1]*.063]);
@@ -57,8 +58,8 @@ function project(builder,raw,b,isRotunda) {
         if(d>Math.PI)d-=Math.PI*2;if(d< -Math.PI)d+=Math.PI*2;
         return [(org+d)*15/(Math.PI*2),(p[1]-1.94)/5.69];
       }
-      if(front)return [Math.max(.001,Math.min(.999,athletic?(67.22-along(p,axis))/46.35:(-130.82-along(p,axis))/53.35)),p[1]/h];
-      return [(-n[1]*p[0]+n[0]*p[2])/(athletic?4.60:3.6),p[1]/h];
+      if(front)return [Math.max(.001,Math.min(.999,(-130.82-along(p,axis))/53.35)),p[1]/h];
+      return [(-n[1]*p[0]+n[0]*p[2])/3.6,p[1]/h];
     };
     // Offset after UV calculation so the textured skin sits on the measured face.
     for(let k=1;k<poly.length-1;k++){
@@ -69,53 +70,6 @@ function project(builder,raw,b,isRotunda) {
 }
 function ledge(B,F,u,y,w,depth,color) {
   box(B,F,u,y,depth*.5,w,.17,depth,color);box(B,F,u,y+.16,depth*.67,w+.07,.14,depth*1.32,cream);
-}
-function malkin(B,b,raw) {
-  const walls=groundWalls(raw),front=entranceFrame(walls,b.ring,114,.5);if(!front)return;
-  for(const dir of [24,114,204,294]){
-    const f=entranceFrame(walls,b.ring,dir,.5);if(!f)continue;
-    const w=(dir===24||dir===204)?47.23:46.15;
-    ledge(B,f,0,21.97,w,.45,stone);
-    for(let j=-w/2+.32;j<w/2;j+=.61)box(B,f,j,21.76,.25,.19,.25,.32,cream);
-  }
-  // The Holyoke Street panorama shows a broad lower flight and a narrower
-  // upper flight, with an intermediate landing across the full lower stair.
-  const upper=29.9,lower=40.6,step=.34,rise=.16,landing=.85;
-  for(let i=0;i<8;i++)box(B,front,0,.025,1.0+(i+.5)*step,upper,(12-i)*rise,step+.018,stone);
-  box(B,front,0,.025,.49,upper,12*rise,1.02,stone);
-  const middle=1+step*8;
-  box(B,front,0,.025,middle+landing/2,lower,4*rise,landing+.025,stone);
-  for(let i=0;i<4;i++)box(B,front,0,.025,middle+landing+(i+.5)*step,lower,(4-i)*rise,step+.018,stone);
-  for(const sign of [-1,1]) {
-    box(B,front,sign*(upper+lower)*.25,.025,middle/2,(lower-upper)/2,4*rise,middle+.02,stone);
-    for(const [u,from,to,top,base] of [[sign*11.3,.8,middle-.12,2.90,1.76],[sign*13.5,middle+.45,middle+landing+4*step-.09,1.68,.96]]){
-      const a=front(u,top,from),b=front(u,base,to);
-      for(const sd of [-.032,.032]){
-        const c=front(u+sd,top,from),d=front(u+sd,base,to);
-        B.quad('solid',iron,c,d,[d[0],d[1]+.065,d[2]],[c[0],c[1]+.065,c[2]]);
-      }
-      for(const [v,y] of [[from,top],[to,base]])box(B,front,u,y-.94,v,.062,.98,.065,iron);
-      B.quad('solid',iron,a,b,front(u+.06,base,to),front(u+.06,top,from));
-    }
-  }
-  for(const offset of [-9.45,-5.13,-.81,3.51,7.83]){
-    const width=2.11,top=5.76,base=1.94;
-    for(const side of [-1,1])box(B,front,offset+side*(width+.14)/2,base,.16,.16,top-base,.23,cream);
-    ledge(B,front,offset,top,width+.53,.34,stone);
-    for(const sign of [-1,1]){
-      const u=offset+sign*(width+.66)/2;
-      const lower=front(u,top+.29,.37),upper=front(offset,top+.98,.37);
-      B.quad('solid',cream,lower,upper,front(offset,top+1.05,.37),front(u,top+.36,.37));
-      B.quad('solid',stone,lower,upper,front(offset,top+.98,.075),front(u,top+.29,.075));
-    }
-  }
-  for(const sign of [-1,1]) {
-    const u=sign*12.55-.70;
-    box(B,front,u,6.84,.20,.25,.46,.4,iron);box(B,front,u,7.10,.43,.12,.19,.50,iron);
-    box(B,front,u,7.16,.63,.34,.54,.30,0xb8ac99);box(B,front,u,7.66,.63,.45,.12,.43,iron);
-    for(const edge of [-1,1])box(B,front,u+.16*edge,7.13,.76,.036,.55,.04,iron);
-  }
-  masonryBands(B,raw,[1.30,9.70,14.22],0xb8a589);
 }
 // Project the sash surrounds back onto the same wall plane and image axes
 // as Harvard Planning's 627 × 245 working view of the Harvard Union.
@@ -228,9 +182,9 @@ export async function addBarkerMalkin(T,scene,world){
   const B=batch(T);
   for(const b of world.buildings.filter(b=>ids.has(b.id))){
     const parts=b.meshes.map(i=>{const r=world.meshes[i];return data.subarray(r.start*3,(r.start+r.count)*3);});
-    parts.forEach((raw,i)=>project(B,raw,b,i===1&&b.id==='333-7'));
+    if(b.id==='333-7')parts.forEach((raw,i)=>project(B,raw,i===1));
     if(b.id==='333-7'&&parts.length>1)barker(B,b,parts[0]);
-    if(b.id==='405-20'&&parts[0])malkin(B,b,parts[0]);
+    if(b.id==='405-20'&&parts[0])addMalkin(T,scene,b,parts[0]);
   }
   const root=B.finish();scene.add(root);return root;
 }

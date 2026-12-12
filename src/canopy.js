@@ -36,6 +36,13 @@ function treeSeed(id,index){
 export function presentTree(record){
   return record.id!=='H1545120'&&record.id!=='H1545121';
 }
+// The Northwest court survey omits five crown measurements. Use the
+// dimensions of the adjacent goldenrain / yellowwood rows here instead of
+// the citywide mature-canopy fallback. Measured heights and radii still win.
+const northwestCourt=new Map([
+  ['H1546345',[8.9,4.4]],['H1546353',[9.4,4.4]],['H1546354',[9.1,4.4]],
+  ['H1546359',[8.0,4.6]],['H1546360',[8.2,4.0]]
+]);
 const gardenBeech='H1543914';
 const beechRoot=[-258.3,-6.5];
 export function trunkPoint(inventoryPoint,data){
@@ -49,10 +56,11 @@ export function treeSize(data,index=0){
   const dbh=Number(data.diameter)||0;
   const referenceHeight=small?6.4:evergreen?12.1:14.6;
   const inferredHeight=dbh?(small?3.8+.37*dbh:5.3+.48*dbh):referenceHeight*(.83+.37*rng());
-  const measuredHeight=Number(data.height);
+  const localSize=northwestCourt.get(data.id);
+  const measuredHeight=Number(data.height)||localSize?.[0];
   const height=measuredHeight>0?measuredHeight:clamp(inferredHeight,2.15,37);
   const aspect=small?.43:evergreen?.24:type==='elm'?.49:.43;
-  const measuredRadius=Number(data.radius);
+  const measuredRadius=Number(data.radius)||localSize?.[1];
   const radius=measuredRadius>0?measuredRadius:clamp(height*aspect*(.89+.22*rng()),.9,21);
   const estimatedRadius=data.id===gardenBeech?.16:clamp((height+(radius*1.9))*.0095,.045,.69);
   const trunkRadius=dbh>0?dbh*.0127:estimatedRadius;

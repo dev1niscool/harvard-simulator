@@ -57,7 +57,14 @@ function arrival(place){
   clearTimeout(arrivalTimer);arrivalTimer=setTimeout(()=>item.classList.remove('show'),3500);
 }
 const world=()=>worldPromise??=loadAsset(new URL('../assets/world.json',import.meta.url),'json').catch(e=>{worldPromise=null;throw e});
+let returnPrint
 function finishModal(){
+  if(returnPrint){
+    returnPrint()
+    returnPrint=null
+    panel.classList.remove('print-view')
+    body.replaceChildren()
+  }
   modalId='';endPanorama?.();endPanorama=null;activeMap?.destroy();activeMap=null;
   engine?.pause(false);
   if(!walk.hidden)$('#viewport').focus({preventScroll:true});
@@ -72,9 +79,34 @@ function modal(type,title){
   endPanorama?.();endPanorama=null;modalId=type;activeMap?.destroy();resetTouch?.();engine?.pause(true);$('#panel-title').textContent=title;
   if(!panel.open)panel.showModal();
 }
+walk.addEventListener('inspectprint',({detail})=>{
+  returnPrint=detail.putBack
+  panel.classList.add('print-view')
+  modal('print','Lampy Halloween')
+  body.innerHTML='<div class="print-paper"><button id="print-zoom" aria-label="Enlarge photo strip" aria-pressed="false"><img alt=""></button></div>'+
+    '<div class="print-caption"><span></span><button type="button">Put back</button></div>'
+  const zoom=$('#print-zoom'),image=zoom.firstChild
+  image.alt='Lampy Halloween photo booth strip, 44 Bow Street, November 1, 2024'
+  image.src=new URL('../assets/lampoon/'+detail.file+'.webp',import.meta.url).href
+  body.querySelector('.print-caption span').textContent='44 Bow St.  ·  Nov 1, 2024'
+  body.querySelector('.print-caption button').onclick=close
+  zoom.onclick=()=>{
+    const enlarge=zoom.getAttribute('aria-pressed')!=='true'
+    zoom.setAttribute('aria-pressed',String(enlarge))
+    zoom.setAttribute('aria-label',enlarge?'Fit whole photo strip':'Enlarge photo strip')
+    zoom.parentElement.scrollTop=0
+  }
+  zoom.focus({preventScroll:true})
+})
+panel.addEventListener('keydown',e=>{
+  if(modalId==='print'&&e.code==='KeyE'){
+    e.stopPropagation();e.preventDefault()
+    if(!e.repeat)close()
+  }
+})
 function showHelp(){
   modal('help','Game controls');
-  const keys=[['Move','W A S D'],['Examine a nearby detail','E on foot'],['Campus walks','J'],['Turn or walk','Arrow keys'],['Look','Drag'],['Walk / Run / Fly / Web','1 / 2 / 3 / 4'],['Run while walking','Shift'],['Toggle web / fly','F / V'],['Swing','Hold Space or right mouse'],['Fly up / down','E or Space / Q'],['Switch camera','C'],['Hide the interface','P'],['Map / Field guide','M / G'],['Exit or close','Esc']];
+  const keys=[['Move','W A S D'],['Enter or leave the Lampoon','Hold E at either door'],['Pick up or put back a photo strip','E'],['Examine a nearby detail','E on foot'],['Campus walks','J'],['Turn or walk','Arrow keys'],['Look','Drag'],['Walk / Run / Fly / Web','1 / 2 / 3 / 4'],['Run while walking','Shift'],['Toggle web / fly','F / V'],['Swing','Hold Space or right mouse'],['Fly up / down','E or Space / Q'],['Switch camera','C'],['Hide the interface','P'],['Map / Field guide','M / G'],['Exit or close','Esc']];
   body.innerHTML=keys.map(([action,key])=>'<div class="keyrow">'+action+'<kbd>'+key+'</kbd></div>').join('')+'<p class="note">Touch and drag anywhere on the left half to move. Use your right thumb to look at the same time. The movement button lets you run, fly, or swing.</p>';
 }
 function applyProfile(persist=true){
@@ -114,7 +146,7 @@ async function showMap(){
       if(!q&&!unvisited.checked){sel.innerHTML=options;sel.value=selected.id}
       else{
         const source=unvisited.checked?places.filter(p=>!visited.has(p.id)):candidates;
-        const matches=source.filter(p=>(p.name+' '+p.group).toLowerCase().includes(q));
+        const matches=source.filter(p=>(p.name+' '+p.group+' '+(destinationAliases[p.id]||'')).toLowerCase().includes(q));
         sel.replaceChildren(...matches.map(p=>new Option(p.name,p.id)));
       }
       sel.disabled=!sel.options.length;$('#map-go').disabled=sel.disabled;$('#copy-spot').disabled=!inWorld&&sel.disabled;
@@ -125,6 +157,13 @@ async function showMap(){
 
   }catch{if(canvas.isConnected)feedback.textContent='Map data could not load. Reopen the map to retry.'}
 }
+const destinationAliases={
+  'winthrop-grille':'Beren Hall Winthrop House Mill Street Plympton Street',
+  'northwest-building':'Northwest Labs Northwest Science Building 52 Oxford Street',
+  'malkin-athletic-center':'MAC gym',
+  smith:'Richard A. and Susan F. Smith Campus Center Holyoke Center',
+  quincy:'Stone Hall Old Quincy New Quincy Qube'
+};
 function nearestPlace(x,z){let best=places[0],distance=Infinity;for(const [id,point] of mapped){const d=Math.hypot(x-point[0],z-point[1]);if(d<distance){distance=d;best=find(id)}}return best}
 function enterPoint(spot){return enter(nearestPlace(spot.x,spot.z).id,spot)}
 let guideData;
@@ -138,19 +177,23 @@ async function guide(query=''){
   function entry(p){
     const photos=archive[p.name]?.photos||[];
     const houseStudy=['River Houses','Quad Houses'].includes(p.category)
-      ? '<a href="research/house-exterior-audit.html#'+escape(p.id)+'" target="_blank" rel="noopener">Exterior photo study ↗</a>' : '';
-    const northStudy=p.group==='North campus'||p.category==='North campus';
+      ? '<a href="research/house-exterior-audit.html#'+escape(p.id==='winthrop-grille'?'winthrop':p.id)+'" target="_blank" rel="noopener">Exterior photo study ↗</a>' : '';
+    const northStudy=['annenberg','memorial-hall','science-center'].includes(p.id);
+    const comparison=({smith:'smith-center','malkin-athletic-center':'malkin','northwest-building':'northwest','harvard-hillel':'hillel',quincy:'stone',winthrop:'beren-hall','winthrop-grille':'grille'})[p.id];
+    const detail=p.id==='lampoon'
+      ?'<a href="https://github.com/dev1niscool/harvard-simulator/blob/main/docs/lampoon/Harvard-Lampoon.md" target="_blank" rel="noopener">Illustrated guide and floor plans ↗</a>'
+      :comparison?'<a href="research/changes.html#'+comparison+'" target="_blank" rel="noopener">Before and after ↗</a>':'';
     const study=northStudy?'<a href="research/north-campus/index.html#'+escape(p.id)+'">Architecture study →</a>':'';
     const dining=['annenberg','memorial-hall'].includes(p.id)?'<a href="research/annenberg.html">Enter Annenberg dining hall →</a>':'';
     const small=photos.length?' · '+photos.length+(photos.length===1?' photograph':' photographs'):'';
     return '<details><summary>'+escape(p.name)+'</summary><small>'+escape(p.category+small)+'</small><p>'+escape(p.description||'')+'</p>'+
       (p.limits?'<p class="note">'+escape(p.limits)+'</p>':'')+
       (p.id?'<button class="guide-walk" data-walk="'+escape(p.id)+'">Walk here →</button>':'')+
-      '<div class="reference-gallery"></div><div class="reference-links"><a href="'+escape(p.source)+'" target="_blank" rel="noopener">Source record ↗</a>'+houseStudy+study+dining+'</div></details>';
+      '<div class="reference-gallery"></div><div class="reference-links"><a href="'+escape(p.source)+'" target="_blank" rel="noopener">Source record ↗</a>'+houseStudy+study+detail+dining+'</div></details>';
   }
   function render(){
     const q=input.value.trim().toLowerCase();
-    const visible=records.filter(p=>(q||!p.address)&&(p.name+' '+p.category+' '+(p.address?p.description:'')+' '+[...(archive[p.name]?.buildingIds||[]),...(archive[p.name]?.aliases||[])].join(' ')).toLowerCase().includes(q));
+    const visible=records.filter(p=>(q||!p.address)&&(p.name+' '+p.category+' '+(destinationAliases[p.id]||'')+' '+(p.address?p.description:'')+' '+[...(archive[p.name]?.buildingIds||[]),...(archive[p.name]?.aliases||[])].join(' ')).toLowerCase().includes(q));
     list.innerHTML=visible.length?visible.map(entry).join(''):'<p>No matching location.</p>';
     [...list.children].forEach((details,i)=>{
       if(details.tagName!=='DETAILS')return;
@@ -262,7 +305,7 @@ panel.addEventListener('cancel',event=>{
   if(modalId==='panorama')backToGuide?.();else close();
 });
 panel.onclose=()=>{if(!panel.open&&modalId)finishModal()};
-window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input, select, textarea'))return;if(e.code==='Enter'&&walk.hidden&&!panel.open&&!e.target.closest('button,a')){e.preventDefault();document.querySelector('.play-game').click()}else if(e.code==='KeyJ'&&!panel.open){e.preventDefault();tours.show()}else if(e.code==='KeyE'&&(!walk.hidden&&!panel.open&&['walk','run'].includes(engine?.getMode()))){tours.inspect()}else if(e.code==='KeyM'&&!panel.open){e.preventDefault();showMap()}else if(e.code==='KeyG'&&!panel.open){e.preventDefault();guide()}else if(!panel.open&&!walk.hidden){if(e.code==='KeyC'){e.preventDefault();switchCamera()}else if(e.code==='KeyP'){e.preventDefault();photoMode()}else if(e.key==='Escape'){if(walk.classList.contains('photo-mode'))photoMode();else home()}}});
+window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input, select, textarea'))return;if(e.code==='Enter'&&walk.hidden&&!panel.open&&!e.target.closest('button,a')){e.preventDefault();document.querySelector('.play-game').click()}else if(e.code==='KeyJ'&&!panel.open){e.preventDefault();tours.show()}else if(e.code==='KeyE'&&!engine?.atCastleDoor?.()&&!engine?.insideCastle?.()&&(!walk.hidden&&!panel.open&&['walk','run'].includes(engine?.getMode()))){tours.inspect()}else if(e.code==='KeyM'&&!panel.open){e.preventDefault();showMap()}else if(e.code==='KeyG'&&!panel.open){e.preventDefault();guide()}else if(!panel.open&&!walk.hidden){if(e.code==='KeyC'){e.preventDefault();switchCamera()}else if(e.code==='KeyP'){e.preventDefault();photoMode()}else if(e.key==='Escape'){if(walk.classList.contains('photo-mode'))photoMode();else home()}}});
 walk.addEventListener('movementmodechange',e=>{const mode=e.detail.mode;for(const b of walk.querySelectorAll('[data-quick-mode]'))b.setAttribute('aria-pressed',String(b.dataset.quickMode===mode));engine?.setSpeed(profile.speeds[mode]);$('#lift-controls').hidden=mode!=='fly';$('#touch-web').hidden=mode!=='web'});
 icons();
 const params=new URLSearchParams(location.search);

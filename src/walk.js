@@ -31,6 +31,8 @@ import {addStreetscape} from './streetscape.js';
 import {addEnvironment} from './environment.js';
 import {trackSun} from './sun-shadow.js';
 import {localPoint,makeNavigator} from './navigation.js';
+import {addLampoonDoor} from './lampoon-door.js';
+import {castleVisit} from './lampoon-room.js';
 import {addPusey,puseyGround,puseyOpen} from './pusey.js';
 
 export async function createWalk(view,world,places,onPosition,onProgress) {
@@ -114,6 +116,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     await new Promise(requestAnimationFrame);
     await addEnvironment(THREE,scene,world,compact);
     addPusey(THREE,scene);
+    addLampoonDoor(THREE,scene);
     addYardPerimeter(THREE,scene);
     const landscape=new Set(scene.children);
     onProgress('Placing buildings and landmarks…',57);
@@ -154,9 +157,19 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   let stickSide=0,stickForward=0,stickUp=0;
   let active=false,paused=false,yaw=0,pitch=0,previous=0,lastStatus=0,frame=0,pointer=null,lastX,lastY;
   const destinations=places.map(p=>({place:p,point:localPoint(p)}));
-  function clearInput(){keys.clear();stickSide=stickForward=stickUp=0;swing.release()}
+  const castle=castleVisit(THREE,section,(p,heading,tilt)=>{
+    setMode('walk');
+    placePlayer(p.x,p.y,p.z,heading,tilt,true);
+    view.focus({preventScroll:true});
+    lastDraw=null;previous=performance.now();budget.resetTiming();
+    hint.textContent=castle.inside?'Follow the stairs to the Great Hall · Return to either door to leave':hints.walk;
+  });
+  function clearInput(){castle.cancel();keys.clear();stickSide=stickForward=stickUp=0;swing.release()}
   function setMode(next){
     if(!modes.includes(next))return false;
+    if(castle.inside&&next!=='walk'&&next!=='run'){
+      hint.textContent='Leave through either door to fly or swing';return false;
+    }
     clearInput();swing.reset();flight.reset();
     mode=next;if(mode==='walk'||mode==='run')groundMode=mode;
     grounded.reset();
@@ -178,6 +191,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   function key(e,down){
     if(!active||paused||e.altKey||e.metaKey||e.target?.closest?.('input, textarea, select, [contenteditable=true], dialog[open]'))return;
     if(e.ctrlKey&&mode!=='fly')return;
+    if(e.code==='KeyE'&&castle.key(down,e.repeat)){e.preventDefault();return}
     const shortcut={Digit1:'walk',Digit2:'run',Digit3:'fly',Digit4:'web',KeyF:mode==='web'?groundMode:'web',KeyV:mode==='fly'?groundMode:'fly'}[e.code];
     if(shortcut){e.preventDefault();if(down&&!e.repeat)setMode(shortcut);return}
     if(mode==='web'&&e.code==='Space'){e.preventDefault();if(!down||!e.repeat)setWebHeld(down);return}
@@ -250,6 +264,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       }
       if(!found)return null;
     }
+    castle.reset();
     safeGround=[x,z];
     return placePlayer(x,standingHeight(x,z),z,heading,tilt,true);
   }
@@ -265,7 +280,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
         const eye=Math.max(minimum,y)+clearance;probe.set(x,eye,z);
         if(!collision.clear(probe,onFoot)||!openToOutside(probe,onFoot))continue;
         if(eye<=minimum+.10&&!land.open(x,z)&&spot.mode!=='fly')continue;
-        setMode(spot.mode);
+        castle.reset();setMode(spot.mode);
         if(navigation.open(x,z)&&puseyOpen(x,z))safeGround=[x,z];
         return placePlayer(x,eye,z,heading,tilt,false);
       }
@@ -313,7 +328,11 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       const magnitude=Math.hypot(side,forward);if(magnitude>1){side/=magnitude;forward/=magnitude}
       yaw+=(Number(keys.has('ArrowLeft'))-Number(keys.has('ArrowRight')))*1.65*dt;
       const boost=keys.has('ShiftLeft')||keys.has('ShiftRight');
-      if(mode==='web')swing.update(camera.position,yaw,forward,side,dt,speed);
+      castle.update(camera.position,t,mode==='walk'||mode==='run');
+      if(castle.inside){
+        const stride=(mode==='run'||boost?4.1:2.46)*speed*dt;
+        camera.position.copy(castle.room.step((-Math.sin(yaw)*forward+Math.cos(yaw)*side)*stride,(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*stride,dt));
+      }else if(mode==='web')swing.update(camera.position,yaw,forward,side,dt,speed);
       else if(mode==='fly'){
         const up=stickUp+Number(keys.has('Space')||keys.has('KeyE'))-Number(keys.has('KeyQ')||keys.has('ControlLeft')||keys.has('ControlRight'));
         flight.update(camera.position,yaw,forward,side,Math.max(-1,Math.min(1,up)),boost,dt,speed);
@@ -322,9 +341,9 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
         grounded.update(camera.position,(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*step,(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*step,dt);
       }
       let {x,z}=camera.position;
-      if(camera.position.y<=EYE_HEIGHT+.1&&!land.open(x,z)&&mode!=='fly'){
+      if(!castle.inside&&camera.position.y<=EYE_HEIGHT+.1&&!land.open(x,z)&&mode!=='fly'){
         teleportPoint(...safeGround);x=camera.position.x;z=camera.position.z;
-      }else if(navigation.open(x,z)&&puseyOpen(x,z))safeGround=[x,z];
+      }else if(!castle.inside&&navigation.open(x,z)&&puseyOpen(x,z))safeGround=[x,z];
       camera.rotation.set(pitch,yaw,0,'YXZ');swing.draw(camera);
       if(liveTime)liveLighting();
       if(updateSun(x,camera.position.y,z,sunlight))renderer.shadowMap.needsUpdate=true;
@@ -342,9 +361,11 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
           }
         }
         if(jefesSurfaceHeight(x,z)!==null&&camera.position.y<jefesCeiling(jefesLocal(x,z)[1]))label='El Jefe’s Taqueria';
+        label=castle.label(camera.position)||label;
         sound.update(x,camera.position.y,z,-yaw,mode,!!scene.userData.dusk);
         onPosition(label,['N','NE','E','SE','S','SW','W','NW'][((Math.round(-yaw/(Math.PI/4))%8)+8)%8],x,z,-yaw);lastStatus=t;
       }
+      if(castle.inside&&castle.room.scene.userData.updateCastle(x,camera.position.y,z,t,budget.peopleInterval))dirty=true;
       if(scene.userData.updateElJefesDoors?.(x,z,dt,camera.position.y))dirty=true;
       const moved=lastDraw&&(camera.position.y!==lastDraw.y||x!==lastDraw.x||z!==lastDraw.z||yaw!==lastDraw.yaw||pitch!==lastDraw.pitch);
       const quality=budget.setting(t,moved);
@@ -356,7 +377,12 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       if(scene.userData.updateRiver?.(t,camera,sky.material.uniforms,budget.peopleInterval))dirty=true;
       if(pedestrians.update(t,x,camera.position.y,z,showPeople,budget.peopleInterval))dirty=true;
       for(const avatar of peers.values())if(avatar.interpolate(t))dirty=true;
-      if(dirty||!lastDraw||moved){
+      if(castle.inside){
+        if(dirty||!lastDraw||moved){
+          timing.begin();renderCampus(castle.room.scene,castle.room.view(camera),quality.compactCrowns);timing.end(t);
+          lastDraw={x,y:camera.position.y,z,yaw,pitch};dirty=false;
+        }
+      }else if(dirty||!lastDraw||moved){
         const renderCamera=player.getCamera(mode,t);
         scene.userData.updateCanopy?.(x,camera.position.y,z,!!scene.userData.dusk,quality.compactCrowns,renderCamera);
         scene.userData.updateHouseDetail?.(x,camera.position.y,z,compact);
@@ -371,6 +397,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   }
   return {
     enter(place){
+      castle.reset();
       if(!destinations.some(d=>d.place.id===place.id))destinations.push({place,point:localPoint(place)});
       const [x,z]=navigation.spawn(place);
       setMode('walk');
@@ -402,6 +429,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       sunlight.set(-122,profile.dusk?51:143,103);lighting(profile.dusk?1:0,0,profile.dusk);
     },
     toggle(){if(active&&!paused)setMode(mode==='web'?groundMode:'web')},
+    atCastleDoor:()=>castle.near,insideCastle:()=>castle.inside,
     setMode,getMode:()=>mode,teleportPoint,restoreView,look,setWebHeld,
     setSensitivity(value){if(Number.isFinite(value))sensitivity=THREE.MathUtils.clamp(value,.3,3);return sensitivity},
     setFov(value){
@@ -414,7 +442,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     raycast:(origin,direction,range)=>collision.raycast(origin,direction,range),
     viewState(){return {x:camera.position.x,y:camera.position.y,z:camera.position.z,heading:(-yaw*180/Math.PI%360+360)%360,pitch:pitch*180/Math.PI,mode,speed}},
     pause(value){paused=value;budget.resetTiming();previous=performance.now();sound.setActive(active&&!value);clearInput();dirty=true},
-    leave(){swing.reset();flight.reset();active=false;sound.setActive(false);clearInput();cancelAnimationFrame(frame)},
+    leave(){castle.reset();swing.reset();flight.reset();active=false;sound.setActive(false);clearInput();cancelAnimationFrame(frame)},
     position(){return [camera.position.x,camera.position.z]}
   };
 }

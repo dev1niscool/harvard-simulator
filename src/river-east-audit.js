@@ -1,3 +1,5 @@
+import {addQuincyStreet} from './quincy-modern.js';
+import {glassDoor,room,masonry} from './quincy-details.js';
 // Exterior wall baselines and parapets from the Cambridge measured mesh.
 // The footprint polygons are displaced by as much as a metre on these faces.
 const towerSurveys = {
@@ -12,20 +14,13 @@ const courtNormal = [-courtDirection[1],courtDirection[0]];
 const stackWidth = 5.88, stackDepth = 1.68, courtTop = 19.95;
 
 export function replacesEastRiverWall(id, points) {
-  if (id !== '438-1' && !towerSurveys[id]) return false;
-  const heights = points.map(p=>p[1]);
-  if (Math.min(...heights) > .04) return false;
-  const top = Math.max(...heights);
-  if (towerSurveys[id]) return Math.abs(top - towerSurveys[id].top) < .02;
-  if (top < 6 || top > courtTop+.03) return false;
-  return points.every(([x,,z])=>{
-    const dx=x-courtStart[0], dz=z-courtStart[1];
-    const u=dx*courtDirection[0]+dz*courtDirection[1];
-    const d=dx*courtNormal[0]+dz*courtNormal[1];
-    const mainWall=Math.abs(d)<.04 && u>=-.04 && u<=courtWidth+.04;
-    const balcony=u>=-stackWidth-.04 && u<=.04 && d>=-.04 && d<=stackDepth+.04;
-    return mainWall || balcony;
-  });
+  const heights=points.map(p=>p[1]),low=Math.min(...heights),top=Math.max(...heights);
+  if(towerSurveys[id])return low<.04 && Math.abs(top-towerSurveys[id].top)<.02;
+  if(id==='438-6')return low<.04;
+  if(id!=='438-1'||top<6||top>20.72)return false;
+  // Preserve penthouse equipment and the irregular roof. A few upper
+  // triangles of the long courtyard wall span the low connection at the Qube.
+  return low<.04||points.every(([x,,z])=>Math.abs((x-courtStart[0])*courtNormal[0]+(z-courtStart[1])*courtNormal[1])<.05);
 }
 
 // Map a rectangle from a photographed panel onto a piece of its 3D surface.
@@ -120,13 +115,9 @@ export function addLeverettTower(B,building,frame) {
 // behind black guards, narrow casements and alternating vented infill panels.
 function quincyGlass(B,f,u,y,width,height,large,variant) {
   const l=u-width/2,r=u+width/2,edge=.37,back=.13;
-  const src=large?[6,78,73,153]:[30,171,46,249], [x0,t,x1,b]=src;
-  const px=x=>l+(x-x0)/(x1-x0)*width, py=p=>(b-p)/(b-t)*height;
   const bronze=0x3b3733,guard=0x2b3033;
   reveal(B,f,l,r,y,y+height,edge,back,0x745e52);
-  if(variant%5===1||variant%5===4){
-    B.panel(f,'solid-glass',u,y,back,width,height,large?0x293035:0x373e42);
-  }else photoPatch(B,f,'quincy-windows',src,y,back,px,py,[280,280]);
+  room(B,f,u,y,width,height,back,variant%3===0?0x91a0a3:0x636a70);
   B.block(f,u,y-.035,edge-.018,width+.10,.075,.15,0xb1a38e);
   for(const side of [-1,1]){
     B.block(f,u+side*(width/2-.035),y,back+.032,.071,height,.08,bronze);
@@ -152,11 +143,12 @@ function quincyGlass(B,f,u,y,width,height,large,variant) {
 }
 
 export function addNewQuincyCourt(B,frame) {
+  addQuincyStreet(B,frame,frame(...courtStart,...courtNormal));
   const f=frame((courtStart[0]+courtEnd[0])/2,(courtStart[1]+courtEnd[1])/2,...courtNormal);
   const left=-courtWidth/2, ground=2.64, floors=6, storey=(courtTop-ground)/floors;
-  const bays=8, bay=courtWidth/bays, brick='new-quincy-brick';
+  const bays=8, bay=courtWidth/bays;
   const brickPanel=(l,r,y,h)=>{
-    if(r-l>.005)B.panel(f,brick,(l+r)/2,y,.37,r-l,h,0xfff0e5,[(r-l)/5.0,h/5.0]);
+    masonry(B,f,l,r,y,y+h,.37,true);
   };
   // Large grouped lights occupy the second and fifth rows. The other rows
   // alternate between one narrow casement and a pair flanking brick infill.
@@ -196,7 +188,7 @@ export function addNewQuincyCourt(B,frame) {
     if(j===bays) break;
     const center=left+(j+.5)*bay;
     if(j===2||j===5) {
-      B.panel(f,'solid-glass',center,.12,-1.015,bay-.61,2.25,0x394145);
+      room(B,f,center,.12,bay-.61,2.25,-1.015,0x566363);
       B.block(f,center,2.05,-.955,bay-.61,.12,.10,0xa49b8a);
       for(const sign of [-1,1])B.block(f,center+sign*.14,.82,-.91,.045,.59,.064,0x928775);
       for(const side of [-1,0,1]) B.block(f,center+side*(bay-.68)/2,.12,-.99,.075,2.25,.07,0x9e998c);
@@ -216,13 +208,13 @@ export function addNewQuincyCourt(B,frame) {
   }
   // The projecting part of the surveyed wall is a single stack of balconies,
   // with daylight at the sides and a continuous recessed back wall.
-  B.panel(f,brick,stack,.025,.04,stackWidth,courtTop,0xf6e5d5,[1.17,4.0]);
+  masonry(B,f,stack-stackWidth/2,stack+stackWidth/2,.025,courtTop,.04,true);
   for(let j=0;j<floors;j++) {
     const y=ground+j*storey;
     B.block(f,stack,y-.17,stackDepth/2,stackWidth,.22,stackDepth,0xb8b09f);
     B.block(f,stack,y+storey-.15,stackDepth/2+.01,stackWidth,.15,stackDepth,0x877f72);
     for(const s of [-1,1])B.block(f,stack+s*1.83,y+.08,.17,.075,storey*.80,.11,0x473f38);
-    B.panel(f,'new-quincy-gallery',stack,y+.08,.09,stackWidth*.65,storey*.80);
+    glassDoor(B,f,stack,y+.08,stackWidth*.65,storey*.80,.089);
     B.block(f,stack,y+.06,stackDepth-.12,stackWidth,.64,.22,0xb3a995);
     B.block(f,stack,y+.96,stackDepth-.10,stackWidth,.056,.07,0x574e43);
     for(let k=0;k<9;k++)B.block(f,stack-stackWidth/2+.13+k*(stackWidth-.26)/8,y+.69,stackDepth-.10,.035,.28,.045,0x61594d);

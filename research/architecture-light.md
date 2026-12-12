@@ -22,7 +22,9 @@ At close range, variations in the masonry respond to the angle of the light. The
 
 ## Daylight and evening
 
-[Compare six in-game views](changes.html) at the same positions and fields of view on either side of the browser update. The earlier images are from revision `06d2ae2`. Follow **Open this view** to start at the matching spot.
+[Compare 14 in-game views](changes.html) in daylight. Both captures in each pair share a camera position, heading, pitch and a 69° vertical field of view. The first six use revision `06d2ae2` for the earlier view. The eight street-level comparisons beginning at [Smith Campus Center](changes.html#smith-center) use revision `148dc4c`. Choose **Open this view** to start at the matching spot in the simulator.
+
+The newer comparisons show how the openings change from building to building. Compare the five fanlights at [Malkin](changes.html#malkin) with the glass atrium of the [Northwest Building](changes.html#northwest) and the open tower of [Rosovsky Hall](changes.html#hillel). At Quincy House, compare the sashes around [Stone Hall’s arch](changes.html#stone) with the broad guarded windows at [New Quincy](changes.html#new-quincy). At [Beren Hall](changes.html#beren-hall), the final view moves up to the [Winthrop Grille windows](changes.html#grille) to show the room beyond the glass.
 
 The sun now covers a wider area as you fly up. On the ground, it uses a smaller area to preserve the detail of shadows from narrow railings, branches and cornices. Distant crowns contribute their overhead or side silhouettes to the shadow map. The tree renderer skips branches outside the camera's view when drawing the scene and restores them for shadows.
 

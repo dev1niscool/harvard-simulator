@@ -19,7 +19,9 @@ export function lampoonTowerFace(B,west,photo,rad){
     B.quad(photo,ivory,point(a,depth),point(b,depth),point(c,depth),point(d,depth),uv(a),uv(b),uv(c),uv(d))
   }
   const holes=[...eyes,small]
-  const horizontal=new Set([0,width]),vertical=new Set([0,height])
+  // The new portal, chairs and staircase replace the photograph below
+  // the flagstaff. End the atlas mesh along the lower window's trim.
+  const horizontal=new Set([0,width]),vertical=new Set([0,small.y+small.ry])
   for(let j=1;j<30;j++)horizontal.add(j*width/30)
   for(const h of holes){
     horizontal.add(h.x-h.rx);horizontal.add(h.x+h.rx)

@@ -2,7 +2,7 @@ import {randolphHall} from './randolph-hall.js'
 import {registerHouseDetail} from './house-detail-lod.js'
 import {configureGlazing} from './window-glazing.js'
 import { loadAsset } from './load-asset.js'
-import { addLeverettTower, addNewQuincyCourt, replacesEastRiverWall } from './river-east-audit.js'
+import { addLeverettTower, addNewQuincyCourt } from './river-east-audit.js'
 import { addRiverStreets } from './river-streets.js'
 import { addRiverHouseOrnaments, addOrnamentSurfaces } from './river-house-ornaments.js'
 
@@ -160,7 +160,6 @@ function surveyWall(B, data, model, texture, bay, floor, minHeight, maxHeight, t
   const start = model.start * 3, end = (model.start + model.count) * 3
   for (let i = start; i < end; i += 9) {
     const points = [[data[i], data[i+1], data[i+2]], [data[i+3], data[i+4], data[i+5]], [data[i+6], data[i+7], data[i+8]]]
-    if (model.id==='438-1' && replacesEastRiverWall(model.id,points)) continue
     const [a,b,c] = points
     const ax=b[0]-a[0], ay=b[1]-a[1], az=b[2]-a[2], bx=c[0]-a[0], by=c[1]-a[1], bz=c[2]-a[2]
     const nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx, horizontal=Math.hypot(nx,nz)
@@ -485,9 +484,6 @@ export async function addHouseUpgrades(THREE, scene, world) {
     } else if(/^206-(3|7|11|15)$/.test(model.id)){
       B.setHouse('currier')
       surveyWall(B,data,model,'currier-bay',5.58,3.33,2.0,18.15)
-    } else if(model.id==='438-1'){
-      B.setHouse('quincy')
-      surveyWall(B,data,model,'quincy-windows',9.27,8.92,2.2,20.7)
     }
   }
   for(const b of world.buildings){

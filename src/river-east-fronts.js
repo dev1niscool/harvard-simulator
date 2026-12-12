@@ -1,3 +1,4 @@
+import {stoneFacades} from './quincy-stone.js';
 import {cutMatherFacade,drawMatherEntry,drawEntryBooth} from './mather-entry.js';
 import {addMatherTower,addMatherWings,matherCourtEdges} from './mather-complex.js';
 import { addEastHouseDetails } from './house-east-refinements.js';
@@ -79,12 +80,8 @@ function photographicWall(B,f,texture,w,h,d,windows,opening,masonry=null) {
       B.tri(masonry,0xf5d9c7,[f.at(r,rb,d),f.at(r,top,d),f.at(l,top,d)],[tile(r,rb),tile(r,top),tile(l,top)]);
       return;
     }
-    // On Stone Hall, only the inset sash retains the exposure from the
-    // photograph. Continuous brickwork lets the actual court trees cast shade.
-    const field=masonry&&depth===d, material=field?masonry:texture;
-    const map=field?(x,y)=>[x/5.6,y/4.9]:uv;
-    B.tri(material,0xffffff,[f.at(l,lb,depth),f.at(r,rb,depth),f.at(l,top,depth)],[map(l,lb),map(r,rb),map(l,top)]);
-    B.tri(material,0xffffff,[f.at(r,rb,depth),f.at(r,top,depth),f.at(l,top,depth)],[map(r,rb),map(r,top),map(l,top)]);
+    B.tri(texture,0xffffff,[f.at(l,lb,depth),f.at(r,rb,depth),f.at(l,top,depth)],[uv(l,lb),uv(r,rb),uv(l,top)]);
+    B.tri(texture,0xffffff,[f.at(r,rb,depth),f.at(r,top,depth),f.at(l,top,depth)],[uv(r,rb),uv(r,top),uv(l,top)]);
   };
   const cuts=new Set([-w/2,w/2]);
   for(const p of windows){cuts.add(p.x-p.w/2);cuts.add(p.x+p.w/2)}
@@ -557,19 +554,9 @@ function matherCourt(B,world){
 }
 
 function stoneHall(B){
-  const court=elevationFrame(-26.45,52.65,.9145,.4046),w=25.78,h=13.64;
-  const windows=[];
-  const xByRow=[[.069,.160,.261,.371,.484,.605,.715,.831,.923],
-    [.052,.144,.251,.363,.482,.605,.720,.831,.929],[.038,.131,.239,.353,.480,.605,.727,.839,.936],
-    [.012,.111,.230,.348,.499,.605,.724,.845,.944]];
-  for(const [row,xs] of xByRow.entries()){
-    for(const [col,x] of xs.entries()){
-      if(row===3&&(col===1||col===4||col===7))continue;
-      const double=[2,4,6].includes(col), pw=double?.077:.041;
-      windows.push(rect(x,[.14,.35,.56,.815][row],pw,[.084,.114,.13,.143][row],.19,w,h));
-    }
-  }
-  photographicWall(B,court,'stone-court',w,h,.47,windows,{r:1.63,spring:2.25},'../textures/kirk-masonry');
+  const court=elevationFrame(-26.45,52.65,.9145,.4046),w=25.78;
+  const street=elevationFrame(-37.20,47.80,-.9145,-.4046);
+  stoneFacades(B,elevationFrame,court,street,strip,arch,cornice);
   const brick=0x794b3d;
   arch(B,court,0,2.25,1.63,.19,.10,.46,brick);
   for(const side of [-1,1]){
@@ -589,15 +576,6 @@ function stoneHall(B){
   for(const s of [-1,1])B.block(court,s*1.725,.03,.48,.18,2.22,.17,brick);
   cornice(B,court,w,10.54,.54,[limestone,ivory]);
   cornice(B,court,w,13.36,.54,[ivory,limestone]);
-  // The seven measured dormer peaks of object 438-6 step behind the
-  // open roof balustrade. Retain their Cambridge pitch and individual setback.
-  for(const [x,d] of [[-7.70,-1.91],[-4.95,-1.84],[-2.33,-1.85],[.63,-1.89],[3.68,-1.75],[6.48,-1.80],[9.12,-1.88]]){
-    B.block(court,x,14.29,d+.07,1.60,1.89,.20,ivory);
-    B.panel(court,'../textures/university-sash',x,14.42,d+.19,1.34,1.61);
-    B.tri('solid',ivory,[court.at(x-.87,16.16,d+.19),court.at(x+.87,16.16,d+.19),court.at(x,16.68,d+.19)]);
-    for(const side of [-1,1])strip(B,court,[x+side*.93,16.11],[x,16.68],.105,d+.225,limestone);
-    B.block(court,x,16.10,d+.13,1.81,.104,.29,limestone);
-  }
   B.block(court,0,14.29,.417,w,.104,.17,ivory);
   for(let j=0;j<=10;j++){
     const x=w*(j/10-.5);
@@ -613,18 +591,21 @@ function stoneHall(B){
   }
   // Red flanking stair doors with radiating glazed fanlights. Neither blocks
   // the public centre passage between the courtyard and Plympton Street.
-  for(const u of [-10.00,8.93]){
-    B.block(court,u,.05,.52,1.44,3.08,.21,ivory);
-    B.block(court,u,.09,.64,1.13,2.20,.085,0x6a2924);
-    B.block(court,u,2.35,.64,1.13,.62,.069,0x2f3230);
-    for(let i=-2;i<=2;i++)strip(B,court,[u,2.35],[u+i*.256,2.95-Math.abs(i)*.064],.031,.702,ivory);
-    arch(B,court,u,2.35,.54,.04,.669,.042,ivory);
+  for(const u of [-9.23,9.23]){
+    for(const side of [-1,1])B.block(court,u+side*.641,.022,.36,.152,3.03,.336,ivory);
+    B.block(court,u,2.93,.36,1.435,.20,.336,ivory);
+    B.block(court,u,3.11,.42,1.54,.10,.31,limestone);
+    B.block(court,u,2.28,.22,1.155,.08,.225,ivory);
+    B.block(court,u,.09,.153,1.15,2.21,.105,0x6a2924);
+    B.block(court,u,2.35,.153,1.15,.62,.103,0x2f3230);
+    for(let i=-2;i<=2;i++)strip(B,court,[u,2.35],[u+i*.256,2.95-Math.abs(i)*.064],.031,.23,ivory);
+    arch(B,court,u,2.35,.54,.04,.218,.042,ivory);
     for(const x of [-.25,.25])for(const [y,rise] of [[.24,.46],[.81,.30],[1.23,.87]]){
-      B.block(court,u+x,y,.697,.41,rise,.029,0x4a2321);
-      B.block(court,u+x,y+.036,.717,.35,rise-.071,.030,0x78312a);
+      B.block(court,u+x,y,.217,.41,rise,.029,0x4a2321);
+      B.block(court,u+x,y+.036,.237,.35,rise-.071,.030,0x78312a);
     }
-    B.block(court,u+.47,.98,.739,.053,.23,.06,0xc2a472);
-    B.block(court,u,.005,.72,1.56,.10,.61,stone);
+    B.block(court,u+.47,.98,.259,.053,.23,.06,0xc2a472);
+    B.block(court,u,.005,.52,1.56,.10,.85,stone);
     // Wall-hung tapered lantern bracket photographed above each fanlight.
     B.block(court,u,3.24,.714,.089,.13,.5,iron);
     B.block(court,u,3.32,.91,.27,.36,.26,0xd4cdae);
@@ -635,25 +616,7 @@ function stoneHall(B){
     B.block(court,u,3.68,.918,.39,.054,.34,iron);
     B.block(court,u,3.28,.918,.24,.06,.23,iron);
   }
-  const street=elevationFrame(-37.20,47.80,-.9145,-.4046);
-  arch(B,street,0,2.25,1.63,.38,.24,.17,limestone);
-  for(const s of [-1,1])for(let j=0;j<7;j++)B.block(street,s*1.82,j*.32+.02,.32,.38,.308,.24,limestone);
-  B.block(street,0,3.97,.41,.43,.30,.19,ivory);
-  for(const p of windows){
-    const top=p.y+p.h,large=p.w>1.6;
-    B.block(court,p.x,p.y+p.h*.5,.34,p.w,.040,.05,ivory);
-    B.block(court,p.x,top,.479,p.w+.14,.157,.07,0x8b4e3f);
-    for(const s of [-1,1]){
-      B.block(court,p.x+s*(p.w-.071)/2,p.y,.346,.071,p.h,.12,ivory);
-      if(large)B.block(court,p.x+s*p.w*.288,p.y,.342,.065,p.h,.095,ivory);
-    }
-    B.fine(()=>{
-      for(const dy of [0,p.h-.07])B.block(court,p.x,p.y+dy,.348,p.w,.07,.11,ivory);
-      const count=large?6:4;
-      for(let j=1;j<count;j++)B.panel(court,'solid',p.x+(j/count-.5)*p.w,p.y,.32,.021,p.h,0xe6dfcf);
-      for(let k=1;k<6;k++)B.panel(court,'solid',p.x,p.y+p.h*k/6,.322,p.w,.021,0xe6dfcf);
-    });
-  }
+
 }
 
 function lowellCourt(B) {

@@ -1,0 +1,20 @@
+[
+  {
+    "place": "Northwest Building",
+    "file": "assets/references/northwest-building/entrance.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_University_Northwest_Building._01.jpg",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/4/47/Harvard_University_Northwest_Building._01.jpg",
+    "caption": "A timber-lined recess frames the tall glass wall above the entrance. April 2012.",
+    "credit": "Monika M. Wahi, CC BY-SA 3.0, converted to WebP",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "place": "Northwest Building",
+    "file": "assets/references/northwest-building/courtyard.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Northwest_Science_Building.JPG",
+    "originalPhoto": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Northwest_Science_Building.JPG",
+    "caption": "Across the lawn, the red brick roofline rises above the silver panels and the glass façade. June 2013.",
+    "credit": "Bostonian13, CC BY-SA 3.0, resized and converted to WebP",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+]

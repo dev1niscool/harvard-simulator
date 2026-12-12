@@ -3,6 +3,7 @@ import {shadeCharles} from './charles-river.js';
 import {bridgeHeight,addRiverBridges} from './river-bridges.js';
 import {insideScienceCanopy} from './science-center.js';
 import {jefesFronts,jefesSurfaceHeight} from './jefes-layout.js';
+import {addSmithPlaza,onSmithPlaza} from './smith-plaza.js';
 import {addCanopy} from './canopy.js';
 import {addYardRopes} from './yard-lawns.js';
 import {isTheatreLawn,isOldYardLawn} from './yard-arrival.js';
@@ -348,7 +349,7 @@ function addFurniture(THREE, group, world, geography, texture) {
         if(geography.blocked([x,z]) || geography.paved([x,z],s=>s.kind==='road' && s.type!=='RD-TRAF-ISLAND')) continue;
         if(occupiedNear(x,z,foot?17:23)) continue;
         const seat=foot && random()<.48;
-        if(bridgeHeight(x,z)!==null)continue;
+        if(bridgeHeight(x,z)!==null||onSmithPlaza(x,z))continue;
         if (seat) {
           const facing=Math.atan2(-tz*side,tx*side)+Math.PI;
           bench(x,z,facing);
@@ -357,6 +358,7 @@ function addFurniture(THREE, group, world, geography, texture) {
       next-=len;
     }
   }
+  if(world.buildings?.some(b=>b.id==='357-2'))addSmithPlaza(THREE,group,(x,y,z)=>piece(globes,x,y,z,.168,.257,.168));
   addRiverBridges(THREE,group,texture,{piece,lamp,bridgeStone,bridgeBrick,balusters});
   const iron=new THREE.MeshStandardMaterial({color:0x354039,metalness:.32,roughness:.7});
   const timber=new THREE.MeshStandardMaterial({color:0x967053,roughness:.85});

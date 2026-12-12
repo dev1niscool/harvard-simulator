@@ -8,6 +8,10 @@ A browser-based 3D walkthrough of Harvard Yard, Harvard Square, and all 12 under
 
 Walk, run, fly or swing between Harvard Yard, Harvard Square, the nine River Houses and the three Quad Houses on a continuous map of Cambridge. Select **Play** to start opposite Memorial Church. The arrows on the title screen switch between five photographed or modeled starting views. The map lets you pick any destination.
 
+**Lampoon Castle** · Start at [Freedom Square](https://dev1niscool.github.io/harvard-simulator/?play=1&camera=first&light=day&spot=-32.396,-70.252,112.5,0,3.17,walk) or [Bow Street](https://dev1niscool.github.io/harvard-simulator/?play=1&camera=first&light=day&spot=-24.60435,-70.3464,202.5,0,3.17,walk). Walk up to either door and hold **E** or tap **Enter Lampoon Castle**. Follow the stone steps to the Great Hall, look into the circular library or go downstairs to Elmer and Lower Starr. Use either door to leave.
+
+[Illustrated architectural guide](docs/lampoon/Harvard-Lampoon.md) · [Lampoon research archive](docs/lampoon/README.md) · [Four original floor plans and eleven period photographs](docs/lampoon/Plans-and-photographs.pdf)
+
 The 2021 airborne survey helped align 39 rooftop photographs and recover the two light courts hidden inside Widener Library’s original city model. In the roof viewer, move the section across Widener to see the original and repaired surfaces beside the laser measurements. [See Widener before and after the repair](https://dev1niscool.github.io/harvard-simulator/research/widener-lidar-comparison.webp)
 
 [Inspect the laser survey roof by roof](https://dev1niscool.github.io/harvard-simulator/research/lidar.html) · [Download the editable Blender study](https://dev1niscool.github.io/harvard-simulator/research/harvard-lidar.blend)

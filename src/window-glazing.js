@@ -185,14 +185,16 @@ const projectGlass=`
 
 // These panes occupy their own recessed mesh. They use the same measured
 // district panorama as photographic sash without an unnecessary aperture mask.
-function configureDeepPane(T,scene,material){
+function configureDeepPane(T,scene,material,furnished=false){
   const optics=windowOptics(T,scene),oldHook=material.onBeforeCompile.bind(material),oldKey=material.customProgramCacheKey()
   material.onBeforeCompile=(shader,renderer)=>{
     oldHook(shader,renderer)
     shader.uniforms.campusSurroundings={value:optics.surroundings}
     shader.uniforms.campusDusk=optics.dusk
-    shader.vertexShader=positionVarying+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>'+vertexWorld)
-    shader.fragmentShader=positionVarying+reflectionFunction+shader.fragmentShader.replace('#include <opaque_fragment>',`
+    if(furnished)shader.uniforms.campusInteriors={value:optics.rooms}
+    const coords=furnished?'varying vec2 roomUV;\n':''
+    shader.vertexShader=positionVarying+coords+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>'+vertexWorld+(furnished?'roomUV=uv;':''))
+    shader.fragmentShader=positionVarying+coords+reflectionFunction+(furnished?roomLighting:'')+shader.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 campusGlassWorld=cameraPosition-campusView;
       vec3 paneEye=normalize(campusView);
       vec3 paneNormal=inverseTransformDirection(normal,viewMatrix);
@@ -200,13 +202,40 @@ function configureDeepPane(T,scene,material){
       vec3 surroundings=campusOutside(campusGlassWorld,reflectedRay);
       float grazing=1.-clamp(abs(dot(paneNormal,paneEye)),0.,1.);
       outgoingLight=mix(outgoingLight,surroundings*vec3(.82,.94,1.),.36+.46*grazing*grazing);
+      ${furnished?`
+        // Uninterrupted glass, local UV and actual wood or metal sashes.
+        // Reconstruct the pane axes once, including on wide modern bays.
+        vec2 du=dFdx(roomUV),dv=dFdy(roomUV);
+        vec3 dx=-dFdx(campusView),dy=-dFdy(campusView);
+        float det=du.x*dv.y-du.y*dv.x;
+        float blend=1.-smoothstep(50.*50.,108.*108.,dot(campusView,campusView));
+        if(abs(det)>1.e-12 && blend>.001){
+          vec3 U=(dx*dv.y-dy*du.y)/det,V=(dy*du.x-dx*dv.x)/det;
+          vec3 centre=campusGlassWorld+U*(.5-roomUV.x)+V*(.5-roomUV.y);
+          float seed=fract(dot(centre,vec3(.123,.217,.335)));
+          float style=fract(dot(centre,vec3(.095,.346,-.173)));
+          vec2 dir=-vec2(dot(U,paneEye),dot(V,paneEye))/(max(1.-grazing,.18)*max(vec2(dot(U,U),dot(V,V)),vec2(.04)));
+          float depth=.81+style*.65;
+          vec2 travel=mix(roomUV,1.-roomUV,step(vec2(0.),dir))/max(abs(dir),vec2(.00001));
+          float hit=min(depth,min(travel.x,travel.y));
+          vec2 back=roomUV+dir*hit;
+          float edge=1.-smoothstep(depth-.05,depth,hit);
+          vec2 side=mix(vec2(back.x,hit/depth),vec2(hit/depth,back.y),step(travel.x,travel.y));
+          float idx=floor(8.*style),lamp=step(.73,seed)*campusDusk;
+          vec3 interior=campusRoomLight(vec2(mod(idx,4.),2.-floor(idx/4.)),mix(back,side,edge),roomUV+dir*.15,
+            abs(du)+abs(dv),edge,seed,style,floor(fract(seed+style)*4.),lamp,campusDusk);
+          vec3 tint=mix(vec3(.61),vec3(1.),diffuseColor.rgb);
+          vec3 glazed=mix(interior*tint,surroundings*vec3(.74,.86,.95),(.31+.52*grazing*grazing)*(1.-.37*lamp));
+          outgoingLight=mix(outgoingLight,glazed,blend);
+        }`:''}
       #include <opaque_fragment>`)
   }
-  material.customProgramCacheKey=()=>oldKey+'-independent-river-pane-v2'
+  material.customProgramCacheKey=()=>oldKey+'-independent-river-pane-v2'+(furnished?'-rooms':'')
   return material
 }
 export function configureGlazing(T,scene,key,material){
-  if(key==='solid-glass')return configureDeepPane(T,scene,material)
+  const furnished=key==='solid-quincy-room'||key==='solid-beren-room'||key==='solid-hillel-room'
+  if(key==='solid-glass'||furnished)return configureDeepPane(T,scene,material,furnished)
   const street=streetPaneDistrict(key)
   if(street)return configureStreetPane(T,scene,material,street,street==='garage'||key.endsWith('-clear'))
   const layout=glazingLayout(key)

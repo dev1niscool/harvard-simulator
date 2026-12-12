@@ -2,9 +2,10 @@ import {smithCourtBays,smithCourtPortal,smithCourtInset} from './smith-court.js'
 import {passages,dunsterSteps} from './passages.js'
 import {lampPatterns,lampPhotoBays,lampWall,lampLowerBay} from './lampoon-bays.js'
 import {addKirklandBoundaries,bryanDeanFront,smithGardenFront} from './kirkland-boundaries.js'
+import {lampoonEntry,lampoonSideEntry} from './lampoon-door.js'
 import {lampoonTowerFace} from './lampoon-oculi.js'
 // The Lampoon elevations follow Wheelwright's wedge plan and the 2025 Cambridge
-// Historical Commission submission (case 5370, sheets EX0.0 and A4.1). Kirkland
+// Historical Commission submission (case 5370, sheets EX0.0 and A3.1). Kirkland
 // uses the municipal wall planes, including both sides of the courtyard.
 // Reference photograph and texture credits are under assets/references/.
 const TAU=Math.PI*2
@@ -61,8 +62,9 @@ function lampoon(B,H){
     const gables=[[4.11,4.44,11.15,true],[9.1,2.55,9.83,false],[13.05,2.55,9.85,false],[17.04,2.55,9.89,false],[22.50,4.68,11.5,true]]
     const lower=s===1?
       [...Array.from({length:6},(_,i)=>[8.28+i*1.64,.64,.73,1.90]),[4.35,1.05,1.69,1.85]]:
-      Array.from({length:9},(_,i)=>[3.3+i*2.42,.75,.56,1.83])
+      Array.from({length:8},(_,i)=>[5.72+i*2.42,.75,.56,1.83])
     const cuts=lower.map(([u,y,w,h])=>[u-w/2,u+w/2,y,y+h])
+    if(s===-1)cuts.push([2.455,3.879,1.39,3.71])
     const roofCuts=[]
     for(const [u,,peak,large] of gables){
       const w=large?2.45:1.72,bottom=large?4.24:6.16
@@ -77,7 +79,10 @@ function lampoon(B,H){
       const eave=u=>f.p(u,roofY+(ridgeY-roofY)*inset/Math.abs(W(u,s)),W(u,s)+s*(.18-inset))
       B.quad(clay,white,eave(a),eave(b),f.p(b,ridgeY,0),f.p(a,ridgeY,0),roofUv(a,inset),roofUv(b,inset),roofUv(b,slope),roofUv(a,slope))
     }
-    box(B,face,end/2,3.10,.015,end,.18,.22,stone)
+    if(s===-1){
+      for(const [l,r] of [[0,2.266],[4.067,end]])box(B,face,(l+r)/2,3.10,.015,r-l,.18,.22,stone)
+      lampoonSideEntry(B,face,box)
+    }else box(B,face,end/2,3.10,.015,end,.18,.22,stone)
     box(B,face,end/2,4.20,.02,end,.10,.16,stone)
     let corniceStart=0
     for(const [u,w] of [...gables,[end,0]]){
@@ -128,14 +133,20 @@ function lampoon(B,H){
       B.quad(wall,white,rpoint(a,y0,rad),rpoint(b,y0,rad),rpoint(b,y1,rad),rpoint(a,y1,rad),[a*.43,y0/5.8],[b*.43,y0/5.8],[b*.43,y1/5.8],[a*.43,y1/5.8])
     }
   }
-  bareTower(.98,TAU-.98,0,8.95,45)
-  bareTower(-.98,.98,0,1.35,24)
-  for(const [y,h,ratio] of [[1.40,.12,1.04],[3.14,.12,1.045],[4.23,.13,1.045],[8.86,.17,1.11]])round(B,west,0,y,0,rad*ratio,rad*ratio,h,y>8?0x604c3c:stone,48)
-  for(let i=0;i<8;i++) {
-    const y=.17*(i+1),width=3.34,depth=.36
-    box(B,west,0,0,2.73+(7-i)*depth,width,y,depth+.01,0xbcb09b)
-    for(const side of [-1,1])box(B,west,side*1.81,0,2.73+(7-i)*depth,.25,y+.34,depth+.01,white,wall)
+  // Only the exposed cap wraps east of the diameter. The curved photo
+  // atlas and lower entry stand 85 mm proud of the plain brick return.
+  const half=Math.PI/2
+  for(const side of [-1,1]){
+    const a=side*.98
+    bareTower(a,side*half,0,8.95,10)
+    B.quad(wall,white,rpoint(a,1.35,rad),rpoint(a,1.35,rad+.085),rpoint(a,8.90,rad+.085),rpoint(a,8.90,rad),
+      [0,0],[.026,0],[.026,7.55/5.8],[0,7.55/5.8])
+    const z=W(0,side)
+    B.quad(wall,white,f.p(0,0,z),f.p(0,0,side*rad),f.p(0,8.95,side*rad),f.p(0,8.95,z))
   }
+  bareTower(half,3*half,7.30,8.95,24)
+  bareTower(-.98,.98,0,1.35,24)
+  lampoonEntry(B,west,box)
   const frontPanel=new URL('../assets/street/lampoon.webp',import.meta.url).href
   lampoonTowerFace(B,west,frontPanel,rad)
   const profile=[[8.97,3.08],[9.19,3.10],[9.56,3.01],[10.04,2.80],[10.57,2.49],[11.07,1.99],[11.49,1.40],[11.70,.75]]

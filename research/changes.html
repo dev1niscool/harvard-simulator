@@ -40,14 +40,17 @@ figcaption p {max-width:670px;font-size:16px;line-height:1.55}
 #locations {display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid var(--line);padding-top:16px}
 #locations a {font-weight:500;padding:3px 0;border-bottom:2px solid transparent}
 #locations a[aria-current],#locations a:hover {color:var(--red);border-color:var(--red)}
-#hint {font-size:13px;color:#68665c;margin-top:16px}
+#hint {font-size:13px;color:#68665c;margin-top:16px;line-height:1.6}
+#hint code {font-size:12px}
+.paging {flex-shrink:0}
 @media(max-width:720px){
   main {width:93vw}
   nav {font-size:12px;padding:12px 0}
   .brand {font-size:22px;gap:7px}
   .brand img {width:25px;height:30px}
   .label {font-size:10px}
-  #count {display:none}
+  #count {position:absolute;bottom:100%;right:0;margin:0 0 5px;font-size:11px}
+  .paging {position:relative;align-self:end}
   .paging {gap:5px}
   .tag {top:8px;font-size:9px;padding:4px 6px}
   #old {left:8px}#new {right:8px}
@@ -81,7 +84,7 @@ figcaption p {max-width:670px;font-size:16px;line-height:1.55}
   <figcaption><p id="detail"></p><a class="enter" id="launch" href="../">Open this view <span aria-hidden="true">→</span></a></figcaption>
 </figure>
 <div id="locations" role="navigation" aria-label="Choose a location"></div>
-<p id="hint">Drag the divider or use the arrow keys to compare simulator captures taken from the same viewpoint in daylight.</p>
+<p id="hint">Drag the divider or use the arrow keys to compare simulator captures taken from the same viewpoint in daylight. The earlier captures are from revision <code>06d2ae2</code> for views 1–6 and <code>148dc4c</code> for views 7–14.</p>
 </main>
 <script type="module" src="changes.js"></script>
 </body>

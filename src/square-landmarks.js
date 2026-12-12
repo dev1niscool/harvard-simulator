@@ -1,4 +1,5 @@
 import {carpenterRampBuilding,carpenterRoutes} from './carpenter-ramp.js';
+import {smithCampusCenter,smithWallCut} from './smith-campus-center.js';
 
 const rootURL=new URL('../assets/square-landmarks/',import.meta.url);
 const smithIds=new Set(['357-2','357-3','357-6','357-10','357-11']);
@@ -6,7 +7,7 @@ export const squareReplacement=id=>id==='357-1'||id==='333-2'||carpenterRampBuil
 export function squareLandmarkStyle(id) {
   if(!smithIds.has(id))return null;
   const tower=id==='357-2';
-  return {facade:new URL(tower?'smith-wall.webp':'smith-glass.webp',rootURL).href,wall:'stone',wallColor:0xffffff,
+  return {facade:'concrete',wall:'concrete',wallColor:0xdddcd9,smithWallCut:smithWallCut(id),
     classic:false,slate:false,bay:tower?7.25:1.65,floor:tower?3.70:3.04,landmark:'',trim:0xbcbab0};
 }
 const concrete=0xc1bbac, weathered=0xaaa796, metal=0x797e7c, charcoal=0x3b413d;
@@ -216,62 +217,12 @@ function carpenter(B,data){
   }
 }
 
-function smith(B,forms){
-  // The municipal model retains the H-shaped tower, its roof machinery and
-  // its four individually surveyed low blocks. Give each exposed wall its
-  // photographed curtain-wall rhythm and projecting slab edges.
-  for(const id of smithIds){
-    const tower=id==='357-2',seen=new Set();
-    for(const [x,z,nx,nz,w,lo,hi] of forms[id].edges){
-      const key=[x,z,nx,nz,lo,hi].join(',');if(seen.has(key))continue;seen.add(key);
-      if(w<1.19||lo>28||hi<4.5)continue;
-      const f=fAt(x,z,nx,nz),base=tower?Math.max(lo,4.60):lo;
-      if(tower&&hi>30){
-        const a=f.pos(-w*.5,base,.083),b=f.pos(w*.5,base,.083),c=f.pos(w*.5,hi-.10,.083),d=f.pos(-w*.5,hi-.10,.083);
-        const uv=p=>[(p[0]*nz-p[2]*nx)/7.1,p[1]/3.63];
-        B.quad(a,b,c,d,0xf6f7f3,'smith-wall',[a,b,c,d].map(uv));
-        for(let y=4.67;y<hi-.35;y+=3.63)B.part(f,0,y,.13,w,.13,.32,0xa2a5a1);
-        const count=Math.max(1,Math.round(w/1.82));
-        for(let i=0;i<=count;i++)B.part(f,w*(i/count-.5),(base+hi)/2,.19,.045,hi-base,.055,0xa4a8a6);
-      }
-      if(lo>.20||w<2.0)continue;
-      const photoPavilion=id==='357-6'&&nz<-.8&&w>23;
-      const low=tower?4.59:hi;
-      if(photoPavilion){
-        B.part(f,0,low*.50,.17,w,low,.035,0xffffff,B.plane,'smith-pavilion');
-        // White vertical roof-level sunshades surround the renovated pavilion.
-        const count=Math.round(w/1.36);
-        for(let i=0;i<=count;i++)B.part(f,w*(i/count-.5),low*.78,.42,.14,low*.40,.65,0xd2d2c7);
-        B.part(f,0,low*.57,.32,w+.08,.26,.73,0x9a9b95);
-      }else{
-        const count=Math.max(1,Math.round(w/2.08));
-        for(let i=0;i<count;i++){
-          const u=w*((i+.5)/count-.5);
-          B.part(f,u,low*.51,.11,w/count-.05,low*.88,.10,i%3?0x96a6a2:0x8d9e9a,undefined,'smith-glass');
-          B.part(f,u-w/count*.5,low*.51,.20,.085,low*.93,.20,0xa0a39d);
-        }
-        B.part(f,0,low*.65,.21,w,.12,.24,metal);B.part(f,0,low*.96,.24,w+.05,.24,.65,0xbbbbb0);
-      }
-    }
-  }
-  const plaza=fAt(-130.45,-222.73,.383,-.924);
-  // The projecting glass vestibule faces the plaza on Massachusetts Avenue.
-  for(const u of [-7.5,-5,-2.5,0,2.5,5,7.5]){
-    B.part(plaza,u,2.16,.92,.11,4.16,.14,charcoal);
-    if(u<7.5)B.part(plaza,u+1.25,2.11,.90,2.36,3.96,.03,0x819993,undefined,'clear');
-  }
-  B.part(plaza,0,4.23,.60,15.36,.26,1.45,0xb9bcb5);B.part(plaza,0,2.98,.99,15.16,.11,.15,charcoal);
-  for(const [u,v] of [[-8.2,6.5],[6.2,6.4],[-2.5,12.5]]){
-    B.part(plaza,u,.29,v,2.08,.58,1.43,0xaaa99d);
-    B.part(plaza,u,.59,v,1.90,.10,1.25,0x6a6b50);
-  }
-}
-
 export async function addSquareLandmarks(T,scene) {
   const response=await fetch(new URL('measured.json',rootURL));
   if(!response.ok)throw Error('Could not load Harvard Square landmark survey');
   const forms=await response.json(),B=toolkit(T);
-  kiosk(B);carpenter(B,forms['333-2']);smith(B,forms);
+  kiosk(B);carpenter(B,forms['333-2']);
   const group=B.finish();group.name='Harvard Square landmark architecture';
+  group.add(smithCampusCenter(T,scene,forms));
   scene.add(group);return group;
 }

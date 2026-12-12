@@ -2,6 +2,9 @@ import {configureJefesRoomMaterial} from './el-jefes-light.js'
 import {addJefesRoom,carveJefesShell,jefesMeasuredMesh} from './jefes-room-shell.js'
 import {memorialHallTriangle, addMemorialHall} from './memorial-hall.js'
 import { replacesEastRiverWall } from './river-east-audit.js'
+import {addRosovskyHall} from './rosovsky-hall.js'
+import {addNorthwest} from './northwest.js'
+import {addBerenHall,berenWall,berenEdge} from './beren-hall.js'
 import {drawScienceCenterMesh} from './science-center.js'
 import {cutMatherFacade} from './mather-entry.js'
 import {matherAccessories,matherShell,matherStairFootprints} from './mather-complex.js'
@@ -219,7 +222,7 @@ function makeBuilder(T, scene, repeatBlocks) {
     try{paint()}finally{windowPanel=null}
     windowDepth.explicit.push(record)
   }
-  return {select,tri,quad,finish,opening,yardFace,yardTrim,yardPane:yardPaneKey,measure:id=>{measuredId=id}}
+  return {select,tri,quad,finish,opening,registerYardDetail,yardFace,yardTrim,yardPane:yardPaneKey,measure:id=>{measuredId=id}}
 }
 
 function frameAt(x,z,tx,tz,nx,nz) {
@@ -451,6 +454,7 @@ function pushMeasured(B,values,s,model,center,bounds) {
     const a=[values[j],values[j+1],values[j+2]]
     const b=[values[j+3],values[j+4],values[j+5]]
     const c=[values[j+6],values[j+7],values[j+8]]
+    if(s.smithWallCut?.(a,b,c))continue
     if(model.id==='266-20'){memorialHallTriangle(B,a,b,c);continue}
     if(model.id==='318-24'){
       const remainder=widenerRoofRemainder(a,b,c)
@@ -511,6 +515,9 @@ function pushMeasured(B,values,s,model,center,bounds) {
       B.tri(slate?'slate':'solid',slate?s.roofColor:(s.slate?0x666766:0x797873),a,b,c,roof(a),roof(b),roof(c))
       continue
     }
+    // Northwest retains the registered roof triangles. Its new curtain wall
+    // replaces only the municipal wall planes, including the recessed atrium.
+    if(model.id==='241-65')continue
     const matherSurface=matherShell(model.id,a,b,c)
     if(matherSurface){
       const [w,h]=matherSurface.repeat
@@ -523,13 +530,23 @@ function pushMeasured(B,values,s,model,center,bounds) {
       B.tri('kirk-masonry',0xe2c6b3,a,b,c,...[a,b,c].map(p=>[along(p)/5.6,p[1]/4.9]))
       continue
     }
+    if(model.id==='437-10'&&berenWall(a,b,c))continue
     const streetTriangle=[a,b,c]
     if(model.id==='437-7'&&isBlythPorchWall(a,b,c))continue
     const gateCut=cuts.length&&(model.id==='318-32'||model.id==='318-36')?carvePassage(streetTriangle,cuts[0]):null
     if(yardWall?.(B,j,gateCut))continue
     if(rebuiltStreetWall(model.id,streetTriangle)||(model.id==='333-1'&&isFoggWestWall(streetTriangle)))continue
     if(drawStreetPhotoWall(B,model.id,streetTriangle,s))continue
-    if ((model.id==='438-1'||model.id==='498-2'||model.id==='498-6') && replacesEastRiverWall(model.id,streetTriangle)) continue
+    if ((model.id==='438-1'||model.id==='438-6'||model.id==='498-2'||model.id==='498-6') && replacesEastRiverWall(model.id,streetTriangle)) continue
+    if(model.id==='438-1'||model.id==='438-6'){
+      // Small gable returns, flues, dormer cheeks and equipment housings
+      // retain the survey shell. Repeating a window photograph here puts
+      // phantom dormitory floors on the penthouse and Qube connections.
+      const modern=model.id==='438-1'
+      const uv=p=>[(p[0]*nz-p[2]*nx)/(5.6*horizontal),p[1]/4.9]
+      B.tri(modern?'stone':'kirk-masonry',modern?0xe0d7cb:0xfff5f0,a,b,c,uv(a),uv(b),uv(c))
+      continue
+    }
     // Leverett's serrated rooftop screens enclose mechanical fans. The pale
     // folded faces have no apartment sash above the occupied floors.
     if((model.id==='498-2'||model.id==='498-6')&&Math.min(a[1],b[1],c[1])>=31){
@@ -811,7 +828,7 @@ function measuredEdges(ring,mesh) {
 }
 
 function classicalDetails(B,b,s,mesh) {
-  const edges=measuredEdges(b.ring,mesh)
+  const edges=measuredEdges(b.ring,mesh).filter(f=>b.id!=='437-10'||!berenEdge(f))
   if(!edges.length)return
   const passage=passageFor(b.id)
   for(const edge of edges){
@@ -861,6 +878,10 @@ export async function addBuildings(THREE,scene,world) {
     if(!b.ring||b.ring.length<3||b.id==='424-2'||b.id==='318-8'||b.id==='438-8'||b.id==='999-559'||squareReplacement(b.id))continue
     const center=[average(b.ring.map(p=>p[0])),average(b.ring.map(p=>p[1]))]
     builder.select(center)
+    if(b.id==='424-7'&&geometry&&b.meshes?.length){
+      addRosovskyHall(THREE,scene,readMesh(geometry,world.meshes[b.meshes[0]]),b.height)
+      continue
+    }
     const s=streetStyle(b,corridorStyle(b,look(b)))
     if(b.id==='401-10'||b.id==='401-11')s.classic=false
     Object.assign(s,squareLandmarkStyle(b.id))
@@ -878,6 +899,7 @@ export async function addBuildings(THREE,scene,world) {
       if(!geometry || drawn.has(i))continue
       drawn.add(i)
       const record=world.meshes[i], values=measuredRoofVertices(b.id,readMesh(geometry,record))
+      if(b.id==='241-65')addNorthwest(THREE,scene,values,builder.registerYardDetail)
       builder.measure(b.id)
       const shell=b.id==='266-18'?drawScienceCenterMesh(builder,values,record.objectId):values
       pushMeasured(builder,b.id==='376-1'?jefesMeasuredMesh(THREE,shell):shell,s,b,record.center||center,world.meta.bounds)
@@ -889,6 +911,7 @@ export async function addBuildings(THREE,scene,world) {
       simpleWalls(THREE,builder,b,s,world.meta?.bounds)
       builder.measure(null)
     }
+    if(main&&b.id==='437-10')addBerenHall(THREE,scene)
     if(main&&b.id==='266-20'){
       builder.measure(b.id);addMemorialHall(builder);builder.measure(null)
     }
@@ -898,7 +921,7 @@ export async function addBuildings(THREE,scene,world) {
     if(s.landmark==='church')church(builder,b)
     if(isYardClassic(b.id))addYardClassic(builder,b,{box,panel,round,roofFace,statue})
     if(isDorm(b.id)){if(!['318-1','318-9','318-10'].includes(b.id))addDormDetails(builder,b,main)}
-    else if(s.classic && s.landmark && !isYardInstitution(b.id)&&!isYardClassic(b.id))classicalDetails(builder,b,s,main)
+    else if(b.id!=='438-6' && s.classic && s.landmark && !isYardInstitution(b.id)&&!isYardClassic(b.id))classicalDetails(builder,b,s,main)
     if(main)houseTower(builder,b,main)
     const passage=passageFor(b.id)
     if(passage)vault(builder,passage)

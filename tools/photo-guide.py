@@ -243,7 +243,7 @@ for item in records('assets/references/yard-perimeter/sources.json'):
     record=photo(item['place'],item['file'],item['source'],item['caption']+' '+item['credit']+'.')
     if item.get('licenseUrl'):
         record['licenseUrl']=item['licenseUrl']
-for collection in ['river-house-ornament', 'yard-architecture-details']:
+for collection in ['river-house-ornament', 'yard-architecture-details', 'northwest-building', 'beren-hall', 'rosovsky-hall']:
     for item in records(f'assets/references/{collection}/sources.json'):
         record=photo(item['place'],item['file'],item['source'],item['caption']+' '+item['credit']+'.')
         if item.get('licenseUrl'):
@@ -286,7 +286,13 @@ for image in former['photos']:
         science['photos'].append(image)
 science['spheres'] = former['spheres']
 science['aliases'] = ['Harvard Science Center', 'Zimmer Hall']
-for name in ('Memorial Hall', 'Annenberg Hall', 'Science Center'):
+entries['Harvard Hillel · Rosovsky Hall'].update(aliases=['Harvard Hillel', '59 Plympton Street'], buildingIds=['424-7'])
+for item in entries['59 Plympton St']['photos']:
+    photo('Harvard Hillel · Rosovsky Hall', item['file'], item['source'], item['caption'])
+entries['Winthrop Grille'].update(aliases=['Beren Hall', 'Plympton Street', 'Mill Street'], buildingIds=['437-10'])
+entries['Northwest Building'].update(
+    aliases=['Northwest Labs', 'Northwest Science Building', '52 Oxford Street'], buildingIds=['241-65'])
+for name in ('Memorial Hall', 'Annenberg Hall', 'Science Center', 'Northwest Building'):
     entries[name]['category'] = 'North campus'
 (root/'research/photo-guide.json').write_text(json.dumps(entries,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(entries),'locations;',len({p['file'] for r in entries.values() for p in r['photos']}),'local photographs')

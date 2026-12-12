@@ -6,7 +6,10 @@ const {execFileSync}=require('node:child_process');
 const {join}=require('node:path');
 
 const yard=process.argv.includes('--yard');
-const probes=yard?[[-54,3.1,-407],[56.53,3.3,-341.31],[109,3.3,-252],[123,3.1,-404]]:[
+// The Northwest stair glass occupies a full four-story wall. A larger
+// octahedral probe is needed to retain the facing tree crowns and brick.
+const northwest=process.argv.includes('--northwest');
+const probes=northwest?[[94,5.4,-931.8]]:yard?[[-54,3.1,-407],[56.53,3.3,-341.31],[109,3.3,-252],[123,3.1,-404]]:[
   [31.2,3.2,-130.2], [47,3.3,-179], [-190.6,4.4,-291.8],
   [-193,4.8,-146], [206,6.0,-354.7]
 ];
@@ -33,7 +36,7 @@ async function capture(){
     const url=process.env.TEST_URL||'http://127.0.0.1:8775/';
     await page.goto(url);await page.locator('.play-game').click();
     await page.waitForFunction(()=>document.querySelector('#home').hidden&&window.streetProbe,null,{timeout:120000});
-    const result=await page.evaluate(async stations=>{
+    const result=await page.evaluate(async ({stations,northwest})=>{
       const {camera,renderer,scene,sky,sun,sunlight,lamps,lighting,visibleFurniture}=streetProbe;
       // World directions for each square camera image; positive Y is up.
       const axes=[[1,0,0],[0,0,1],[-1,0,0],[0,0,-1],[0,1,0],[0,-1,0]];
@@ -41,7 +44,7 @@ async function capture(){
       const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
       const dot=(a,b)=>a.reduce((total,n,i)=>total+n*b[i],0);
       const rights=axes.map((f,i)=>cross(f,ups[i]));
-      const size=192,gutter=2,tile=size+2*gutter;
+      const size=northwest?384:192,gutter=2,samples=northwest?768:size,tile=samples+2*gutter;
       const out=document.createElement('canvas');out.width=tile*stations.length;out.height=tile*2;
       const ctx=out.getContext('2d'),pixels=ctx.createImageData(out.width,out.height);
       const face=document.createElement('canvas');face.width=face.height=size;
@@ -65,8 +68,8 @@ async function capture(){
             faces.push(flat.getImageData(0,0,size,size).data);
           }
           for(let j=0;j<tile;j++)for(let i=0;i<tile;i++){
-            let u=2*(Math.max(0,Math.min(size-1,i-gutter))+.5)/size-1;
-            let v=1-2*(Math.max(0,Math.min(size-1,j-gutter))+.5)/size;
+            let u=2*(Math.max(0,Math.min(samples-1,i-gutter))+.5)/samples-1;
+            let v=1-2*(Math.max(0,Math.min(samples-1,j-gutter))+.5)/samples;
             const h=1-Math.abs(u)-Math.abs(v);
             if(h<0){const old=u;u=(1-Math.abs(v))*Math.sign(old);v=(1-Math.abs(old))*Math.sign(v);}
             const d=[u,h,v],distances=axes.map(a=>dot(a,d));
@@ -79,8 +82,8 @@ async function capture(){
         }
       }
       ctx.putImageData(pixels,0,0);return out.toDataURL('image/png').split(',')[1];
-    },probes);
-    const output=join(__dirname,'../assets/environment/',(yard?'yard':'street')+'-window-surroundings.webp');
+    },{stations:probes,northwest});
+    const output=join(__dirname,'../assets/environment/',(northwest?'northwest':yard?'yard':'street')+'-window-surroundings.webp');
     const encode='import io,sys; from PIL import Image; Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGB").save(sys.stdout.buffer, format="WEBP",quality=82,method=6)';
     const encoded=execFileSync('python3',['-c',encode],{input:Buffer.from(result,'base64'),maxBuffer:4e6});
     writeFileSync(output,encoded);console.log('Saved',probes.length,'daytime and dusk reflection probes to',output);

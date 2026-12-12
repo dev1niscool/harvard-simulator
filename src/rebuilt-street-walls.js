@@ -20,6 +20,8 @@ section('357-9',[-246.58661,-177.35907],[-194.61882,-150.05725],16.64)
 section('357-9',[-194.61882,-150.05725],[-178.84428,-187.76984],16.64)
 
 export function rebuiltStreetWall(id,vertices){
+  // MAC has four full-height walls. Keep all 26 municipal roof vents.
+  if(id==='405-20')return vertices.some(p=>p[1]===0)&&vertices.some(p=>Math.abs(p[1]-22.7676)<.01)
   const fronts=sections.get(id)
   if(!fronts)return false
   return fronts.some(edge=>vertices.every(([x,y,z])=>{

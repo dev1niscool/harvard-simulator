@@ -34,3 +34,31 @@ body:has(.title-screen){background:#171821}
 .title-credit{gap:4px}.title-credit button{display:grid;place-items:center;width:36px;height:36px;border:1px solid #fffa;border-radius:50%;background:#191c1c50;color:#fff}.title-credit button:hover,.title-credit button:focus-visible{background:#fff3}.title-credit span{min-width:96px;text-align:center;text-shadow:0 2px 5px #000}.title-credit i{width:15px;height:15px}@media(max-width:560px){.title-bottom{align-items:flex-end}.title-credit{gap:1px}.title-credit button{width:30px;height:32px}.title-credit span{min-width:66px}.title-bottom nav{gap:9px;flex-wrap:wrap;justify-content:flex-end;max-width:52%;padding-bottom:8px}}
 
 #dining-room-link:not([hidden]){display:block;color:inherit;text-decoration:underline;text-underline-offset:.2em;font-size:12px;font-weight:600;margin-top:4px;pointer-events:auto} #dining-room-link[hidden]{display:none}
+
+#castle-door{position:absolute;z-index:9;display:flex;gap:16px;align-items:center;left:50%;bottom:clamp(80px,18%,170px);transform:translateX(-50%);max-width:calc(100vw - 24px);border:1px solid #fff7;box-shadow:0 3px 15px #190c0650;border-radius:9px;background:#211d19eb;color:#fffaf0;padding:12px 18px;text-align:left;overflow:hidden;touch-action:manipulation;white-space:nowrap;font:600 15px var(--sans)}
+#castle-door[hidden],.photo-mode #castle-door,.in-castle #walk-discovery,.in-castle [data-quick-mode="fly"],.in-castle [data-quick-mode="web"]{display:none!important}
+#castle-door:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:4px;background:#efa578;transform:scaleX(var(--hold,0));transform-origin:left}
+#castle-door small{display:block;text-transform:uppercase;font-size:10px;letter-spacing:.1em;margin-bottom:3px;color:#ecc89e}
+#castle-door .hold-cue{font:500 13px var(--sans);border-right:1px solid #fff4;padding:6px 14px 6px 0}
+#castle-door kbd{display:inline-block;font:600 13px var(--sans);color:#211d19;background:#fffaf0;padding:3px 7px;margin-left:2px;border-radius:4px}
+#castle-door:hover{border-color:#fff}
+@media(pointer:coarse),(max-width:490px){#castle-door .hold-cue{display:none}#castle-door{padding:11px 17px;font-size:15px;bottom:24%}}
+#castle-door[data-print] small{color:#f3ce87}
+#panel.print-view{width:min(480px,96vw);height:min(940px,94dvh);max-height:96dvh;display:grid;grid-template-rows:auto 1fr;overflow:hidden;padding:0;background:radial-gradient(ellipse at 57% 46%,#674636,#2a1d1b 74%);color:#fff4de;border-color:#c29d6570}
+#panel.print-view:not([open]){display:none}
+#panel.print-view::backdrop{background:#140d0ad1;backdrop-filter:blur(7px)}
+.print-view .modal-head{margin:0;padding:12px 18px;border:0}
+.print-view .modal-head h2{font:normal clamp(22px,4vh,33px)/1.1 var(--serif);color:inherit;margin:0}
+.print-view .eyebrow{display:none}
+.print-view #close{color:#fff5dc;border-color:#fff5dc5c;background:transparent}
+.print-view #panel-body{min-height:0;display:grid;grid-template-rows:1fr auto;overflow:hidden;margin:0;padding:0}
+.print-paper{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;text-align:center;padding:10px 0 15px}
+#print-zoom{margin:auto;padding:0;display:block;cursor:zoom-in;height:100%;transform:rotate(-2deg);box-shadow:0 9px 18px #1007039c,0 1px 3px #180703cc}
+#print-zoom img{height:100%;display:block;max-width:88vw;object-fit:contain}
+#print-zoom[aria-pressed=true]{cursor:zoom-out;transform:none;height:auto;width:min(395px,88vw)}
+#print-zoom[aria-pressed=true] img{width:100%;height:auto}
+.print-caption{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 18px 14px;color:#e5caac;font-size:13px;font-variant-numeric:tabular-nums}
+.print-caption button{color:#fff8e9;padding:10px 14px;border-radius:6px;border:1px solid #ebcc9e70;background:#341f1980;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.print-view[open] .print-paper{animation:lift-print .28s ease-out}}
+@keyframes lift-print{from{transform:translateY(9%) rotate(-6deg) scale(.86)}to{transform:none}}
+@media(max-height:480px){.print-view .modal-head,.print-caption{padding:4px 14px}}
