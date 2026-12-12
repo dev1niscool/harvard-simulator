@@ -98,6 +98,11 @@ def collect():
     left, top = tile_xy(west, north, 18)
     right, bottom = tile_xy(east, south, 18)
     extent = ground['bounds']
+    # The low-resolution surround uses the same projected extent and margin
+    # as geo_horizon.py. Count the level-16 tiles as their own acquisition.
+    margin = 2048
+    west16, north16 = tile_xy(west - margin / 82100, north + margin / 111132, 16)
+    east16, south16 = tile_xy(east + margin / 82100, south - margin / 111132, 16)
     sample = (extent[2] - extent[0]) / ground['width']
     photographic_corrections = sum('atHeightOffsetM' in r for r in aligned_images)
     excluded = [b for b in world['surveyOnlyBuildings'] if 'spring orthophotos' in b['reason']]
@@ -129,6 +134,8 @@ def collect():
     aerial = [
         row('imagery-ground-tiles', 'Ground and map imagery', (right-left+1)*(bottom-top+1), 'map tiles',
             f'The zoom-18 tiles make a {ground["width"]:,} × {ground["height"]:,} pixel mosaic, about {sample:.2f} m per pixel. The game derives the summer ground texture from it.', ground['item']),
+        row('imagery-horizon-tiles', 'Aerial scenery beyond campus', (east16-west16+1)*(south16-north16+1), 'map tiles',
+            'A separate zoom-16 mosaic extends the view 2,048 metres beyond the playable map. The Charles River follows Cambridge water and bridge outlines.', ground['item']),
         row('imagery-roof-tiles', 'High-resolution roof imagery', len(receipt['roofImageTiles']), 'map tiles',
             f'Separate zoom-20 tiles supply {len(roofs)} north-up building studies and the photographed roof surfaces. The atlas samples the mosaic at 18 cm per pixel.', 'assets/references/roof-survey/sources.json'),
         row('imagery-corridor', 'Overhead views of street buildings', len(corridor), 'footprint crops',

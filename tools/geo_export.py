@@ -64,7 +64,7 @@ def clean_geojson(geo):
     return geo
 
 
-def features(layer, kind, tolerance=0.12):
+def features(layer, kind, tolerance=0.12, *, bounds=BOUNDS):
     cache = CACHE / f'{layer}.geojson'
     if not cache.exists():
         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -74,11 +74,11 @@ def features(layer, kind, tolerance=0.12):
         if not feature.get('geometry'):
             continue
         geometry = shape(clean_geojson(feature['geometry']))
-        if geometry.is_empty or not geometry.intersects(BOUNDS):
+        if geometry.is_empty or not geometry.intersects(bounds):
             continue
         if not geometry.is_valid:
             geometry = make_valid(geometry)
-        geometry = geometry.intersection(BOUNDS)
+        geometry = geometry.intersection(bounds)
         local = affine_transform(geometry, [MX, 0, 0, -MZ, -LON * MX, LAT * MZ])
         for part in unpack(local.simplify(tolerance), kind):
             yield part, feature['properties']

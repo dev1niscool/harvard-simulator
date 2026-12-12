@@ -1,4 +1,5 @@
 import { createElevationBatch, elevationFrame } from './house-upgrades.js'
+import {courtSash,eliotBay,eliotLantern,goreBays} from './river-court-trim.js'
 
 const atlasRoot = new URL('../assets/river-west-fronts/', import.meta.url)
 const brick = '../houses/eliot-brick'
@@ -159,6 +160,48 @@ function storey(B,f,source,wall,options,windows) {
   strip(B,f,material,color,depth,previous,bottom,right,top)
 }
 
+// Dunster's court photograph shows three linked balconies between two
+// isolated ones. The heads have red voussoirs with pale imposts and keys.
+function dunsterArch(B,f,u) {
+  const spring=8.23
+  const arc=(angle,r,d)=>f.at(u+Math.cos(angle)*r,spring+Math.sin(angle)*r,d)
+  for(const side of [-1,1]){
+    B.block(f,u+side*1.24,spring-.14,7.54,.36,.31,.18,limestone)
+    B.block(f,u+side*1.24,spring+.14,7.57,.40,.052,.20,cream)
+  }
+  B.fine(()=>{
+    for(let i=0;i<23;i++){
+      const key=i===11, d=key?7.70:7.485, r=key?1.64:1.37
+      const a=i*Math.PI/23+(key?-.056:.004),b=(i+1)*Math.PI/23+(key?.056:-.004)
+      B.quad('solid',key?cream:[0x925141,0x884a3e,0x995746][i%3],
+        arc(a,1.08,d),arc(b,1.08,d),arc(b,r,d),arc(a,r,d))
+      if(key)for(const angle of [a,b])B.quad('solid',limestone,
+        arc(angle,1.08,7.46),arc(angle,r,7.46),arc(angle,r,d),arc(angle,1.08,d))
+      if(key)for(const radius of [1.08,r])B.quad('solid',limestone,
+        arc(a,radius,7.46),arc(b,radius,7.46),arc(b,radius,d),arc(a,radius,d))
+    }
+    // The photograph still supplies the reflected panes. Set the painted
+    // sash forward of the pane, behind the existing curved stone return.
+    for(const offset of [-.655,-.287,.293,.655]){
+      B.block(f,u+offset,4.54,7.302,.035,3.69,.067,cream)
+    }
+    for(const y of [5.08,5.69,6.31,6.88,7.46,8.18]){
+      B.block(f,u,y,7.31,1.98,.044,.065,cream)
+    }
+    for(const radius of [.18,.56,.92])for(let i=0;i<16;i++){
+      const a=i*Math.PI/16,b=(i+1)*Math.PI/16
+      B.quad('solid',cream,arc(a,radius-.018,7.34),arc(a,radius+.018,7.34),
+             arc(b,radius+.018,7.34),arc(b,radius-.018,7.34))
+    }
+    for(const spoke of [1,2,4,5]){
+      const angle=spoke*Math.PI/6,c=Math.cos(angle),s=Math.sin(angle)
+      const pt=(r,t)=>f.at(u+r*c-t*s,spring+r*s+t*c,7.33)
+      B.quad('solid',cream,pt(.18,.018),pt(.18,-.018),pt(.92,-.018),pt(.92,.018))
+    }
+  })
+  B.distant(()=>B.block(f,u,9.27,7.52,.28,.54,.23,limestone))
+}
+
 function dunster(B) {
   const f=elevationFrame(86.91,254.68,-.914,.406)
   const centers=[-8.34,-3.42,0,3.42,8.34]
@@ -167,18 +210,41 @@ function dunster(B) {
   store(4.07,10.36,brick,0xcfb4a8,centers.map(u=>({u,base:4.54,w:1.98,h:4.68,arch:.99,slot:0})))
   for(const [bottom,top,base,h,slot] of [[10.36,14.03,10.96,2.30,2],[14.03,16.76,14.52,1.63,5]]){
     store(bottom,top,brick,0xcfb4a8,centers.map(u=>({u,base,w:1.64,h,slot})))
+    for(const u of centers)courtSash(B,f,u,base,7.26,1.64,h,4,slot===2?6:4)
   }
   for(const u of centers){
+    courtSash(B,f,u,.81,7.26,1.65,2.17,4,6)
     for(const dx of [-1.14,1.14]){
       B.block(f,u+dx,.23,7.52,.25,2.98,.44,0xb2ab9b)
       B.block(f,u+dx,2.95,7.57,.43,.31,.49,limestone)
       B.block(f,u+dx,3.18,7.60,.49,.15,.65,cream)
+      B.fine(()=>{
+        for(let i=0;i<5;i++)B.block(f,u+dx,2.65+i*.084,7.795+i*.03,.21+.037*i,.076,.16+.052*i,0xb6ad9c)
+      })
     }
     B.block(f,u,3.35,7.68,2.82,.20,.70,limestone)
     B.block(f,u,3.53,7.72,2.92,.09,.76,cream)
     rail(B,f,u-1.29,u+1.29,3.62,7.95,.73,.251,limestone)
-    B.block(f,u,9.14,7.52,.31,.43,.25,limestone)
+    dunsterArch(B,f,u)
   }
+  for(const u of [-1.71,1.71]){
+    B.block(f,u,3.35,7.68,.65,.20,.70,limestone)
+    B.block(f,u,3.55,7.72,.61,.07,.76,cream)
+    B.block(f,u,3.62,7.95,.63,.73,.29,limestone)
+    B.block(f,u,4.24,7.95,.54,.125,.34,cream)
+  }
+  B.fine(()=>{
+    // Projecting modillions and the two dark rain leaders in the court view.
+    for(let k=-24;k<=24;k++)B.block(f,k*.457,16.50,7.63,.14,.15,.32,cream)
+    for(const y of [10.59,13.66])for(const [x,w] of [[-8.34,4.12],[0,10.62],[8.34,4.12]]){
+      B.block(f,x,y,7.483,w,.103,.094,0x8d4d3c)
+    }
+    for(const u of [-10.45,10.45]){
+      B.block(f,u,.12,7.57,.105,16.47,.13,0x4c534c)
+      for(const y of [1.4,4.05,7.5,10.4,13.9,16.4])B.block(f,u,y,7.58,.15,.072,.16,iron)
+    }
+  })
+  B.block(f,0,16.64,7.58,22.81,.135,.60,cream)
   for(const side of [-1,1])lantern(B,f,side*5.99,2.42,7.51,1.32)
   B.block(f,0,.026,8.83,21.94,.045,2.82,0xa77b66)
   // Separate, forward-standing end pavilions form the inner court. Each
@@ -200,11 +266,22 @@ function eliot(B) {
   const centers=Array.from({length:8},(_,i)=>(i-3.5)*3.84)
   const w={left:-15.53,right:15.50,depth:7.58,material:brick,color:0xd7bfae}
   storey(B,f,'eliot',{...w,bottom:.38,top:6.56},{},centers.map((u,i)=>({u,base:.69,w:2.22,h:4.81,arch:1.11,slot:i===1||i===6?1:i%3===1?0:2})))
+  for(const [i,u] of centers.entries())eliotBay(B,f,u,i===1||i===6)
   for(const [bottom,top,base,h,slot] of [[6.56,11.15,7.28,2.23,3],[11.15,15.50,12.26,1.61,4]]){
     storey(B,f,'eliot',{...w,bottom,top},{},centers.map(u=>({u,base,w:1.79,h,slot})))
+    for(const u of centers)courtSash(B,f,u,base,7.38,1.79,h,6,slot===3?6:4)
   }
   B.block(f,0,.07,7.59,31.1,.31,.33,0xb9b2a1)
-  for(const [y,h,d] of [[6.47,.10,.29],[11.22,.10,.26],[15.40,.15,.57],[15.60,.14,.75]])B.block(f,0,y,7.60,31.25,h,d,cream)
+  for(const [y,h,d] of [[6.47,.10,.29],[11.22,.10,.26],[15.40,.15,.57],[15.60,.14,.75]])B.block(f,0,y,7.60,31.25,h,d,y<12?0x995744:cream)
+  for(const sign of [-1,1]){
+    const x=sign*7.68
+    turned(B,f,x,7.74,[[.18,.063],[15.29,.063],[15.44,.152]],0x685e50,7)
+    for(const y of [.48,3.40,6.75,10.8,14.66])B.block(f,x,y,7.73,.176,.052,.20,iron)
+  }
+  B.fine(()=>{
+    for(let i=-38;i<=38;i++)B.block(f,i*.402,15.20,7.73,.162,.21,.25,cream)
+  })
+  eliotLantern(B,elevationFrame,turned)
   for(const u of [-3.84,0,3.84])lantern(B,f,u,2.88,7.70,2.34)
   for(const sign of [-1,1]){
     const u=sign*8.45
@@ -267,12 +344,20 @@ function gore(B) {
   const centers=[-9.33,-6.22,-3.11,0,3.11,6.22,9.33]
   const field={left:-11.25,right:11.25,depth:.56,material:'solid',color:0xbdb6a5}
   storey(B,f,'gore',{...field,bottom:.04,top:3.91},{},centers.map(u=>({u,base:u===0?.99:1.20,w:u===0?1.74:1.19,h:u===0?2.33:1.76,slot:u===0?2:5})))
+  goreBays(B,f)
+  for(const u of centers)if(u!==0)courtSash(B,f,u,1.20,.36,1.19,1.76,4,6,0xaca79a)
   for(const [low,high,base,h,slot] of [[3.91,8.11,4.51,2.62,1],[8.11,12.14,8.75,2.49,0]]){
     storey(B,f,'gore',{...field,bottom:low,top:high},{},centers.map(u=>({u,base,w:1.37,h,slot:u===0&&low<5?6:slot})))
+    for(const u of centers){
+      courtSash(B,f,u,base,.36,1.37,h,4,6,0xb1ac9d)
+      B.block(f,u,base+h+.055,.648,1.81,.11,.365,cream)
+      B.block(f,u,base+h+.165,.679,1.94,.062,.423,limestone)
+    }
   }
   const attic=centers.filter(u=>Math.abs(u)>4)
   storey(B,f,'gore',{...field,bottom:12.14,top:15.40},{},attic.map(u=>({u,base:12.86,w:1.34,h:1.78,slot:0})))
   for(const u of [-3.11,0,3.11])carvedOval(B,f,u)
+  for(const u of attic)courtSash(B,f,u,12.86,.36,1.34,1.78,4,6,0xb1ac9d)
   for(const u of [-4.66,-1.55,1.55,4.66]){
     turned(B,f,u,.91,[[3.78,.44],[4.0,.46],[4.14,.36],[4.27,.39],[4.40,.32],[11.55,.27],[11.66,.32],[11.80,.45],[12.03,.47]],cream)
     for(let i=0;i<8;i++){

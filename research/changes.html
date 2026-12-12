@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6f0">
+<title>Before and after · Harvard Simulator</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/mark.svg">
+<style>
+main {width:min(1120px,92vw,132vh);margin:auto;padding-bottom:30px}
+nav,header,figcaption,.paging,.enter,.label {display:flex;align-items:center;gap:14px}
+nav,header,figcaption {justify-content:space-between}
+nav {padding:18px 0;border-bottom:1px solid var(--line);font-weight:600}
+nav a:last-child:hover {color:var(--red)}
+header {padding:clamp(16px,3vh,32px) 0}
+h1 {font:400 clamp(35px,4.1vw,64px)/1 var(--serif);letter-spacing:-.025em}
+.label,.tag {font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase}
+.label {color:var(--red);margin-bottom:7px}
+.paging {gap:8px;font-weight:550;font-variant-numeric:tabular-nums}
+#count {margin-right:8px;font-size:13px}
+button,.grip {display:grid;place-items:center;border:1px solid #bbb8af;width:42px;height:42px;border-radius:50%}
+button:hover {border-color:var(--ink)}
+svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+figure {margin:0}
+#frame {position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#e7e4dd;user-select:none}
+#frame img,#divider {position:absolute;inset:0;width:100%;height:100%;margin:0}
+#before {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider {cursor:ew-resize;opacity:0;z-index:2;touch-action:pan-y}
+#frame:focus-within {outline:3px solid #b68940;outline-offset:3px}
+.line {position:absolute;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 6px #0005}
+.grip {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--paper);border:none;box-shadow:0 2px 8px #0004}
+.tag {position:absolute;top:16px;color:white;background:#171913c9;padding:7px 11px;border-radius:2px;pointer-events:none}
+#old {left:16px}
+#new {right:16px}
+figcaption {padding:18px 0 24px}
+figcaption p {max-width:670px;font-size:16px;line-height:1.55}
+.enter {background:var(--red);padding:14px 19px;color:white;font-weight:600;white-space:nowrap;border-radius:3px}
+.enter:hover {background:#782830}
+#locations {display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid var(--line);padding-top:16px}
+#locations a {font-weight:500;padding:3px 0;border-bottom:2px solid transparent}
+#locations a[aria-current],#locations a:hover {color:var(--red);border-color:var(--red)}
+#hint {font-size:13px;color:#68665c;margin-top:16px}
+@media(max-width:720px){
+  main {width:93vw}
+  nav {font-size:12px;padding:12px 0}
+  .brand {font-size:22px;gap:7px}
+  .brand img {width:25px;height:30px}
+  .label {font-size:10px}
+  #count {display:none}
+  .paging {gap:5px}
+  .tag {top:8px;font-size:9px;padding:4px 6px}
+  #old {left:8px}#new {right:8px}
+  .grip {width:33px;height:33px}
+  figcaption {align-items:start;flex-direction:column;padding:13px 0 18px}
+  figcaption p {font-size:15px}
+  .enter {width:100%;justify-content:center;padding:12px}
+  #locations {gap:9px 16px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../" class="brand"><img src="../assets/mark.svg" alt="">Harvard Simulator</a><a href="architecture.html">Photo studies ↗</a></nav>
+<header>
+  <div><span class="label">Before and after</span><h1 id="title" aria-live="polite"></h1></div>
+  <div class="paging">
+    <span id="count"></span>
+    <button id="prev" aria-label="Previous view"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg></button>
+    <button id="next" aria-label="Next view"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+  </div>
+</header>
+<figure>
+  <div id="frame">
+    <img id="current" alt="">
+    <img id="before" alt="">
+    <span class="tag" id="old">Before</span><span class="tag" id="new">After</span>
+    <div class="line"><span class="grip"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5 2 10l5 5m6-10 5 5-5 5"/></svg></span></div>
+    <input type="range" id="divider" aria-label="Compare the two versions" aria-describedby="hint" min="0" max="100" value="34">
+  </div>
+  <figcaption><p id="detail"></p><a class="enter" id="launch" href="../">Open this view <span aria-hidden="true">→</span></a></figcaption>
+</figure>
+<div id="locations" role="navigation" aria-label="Choose a location"></div>
+<p id="hint">Drag the divider or use the arrow keys to compare simulator captures taken from the same viewpoint in daylight.</p>
+</main>
+<script type="module" src="changes.js"></script>
+</body>
+</html>

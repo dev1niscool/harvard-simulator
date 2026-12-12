@@ -51,10 +51,34 @@ function surround(B,f,o,w=.19){
   steppedHead(B,f,o.u,o.y+o.h,o.w+w*2)
 }
 function disk(B,f,u,y,r,c,d){
-  for(let i=0;i<24;i++){
-    const a=i*Math.PI/12,b=(i+1)*Math.PI/12
+  const count=r<.30?12:24
+  for(let i=0;i<count;i++){
+    const a=i*2*Math.PI/count,b=(i+1)*2*Math.PI/count
     B.tri('solid',c,f.at(u,y,d),f.at(u+r*Math.cos(a),y+r*Math.sin(a),d),f.at(u+r*Math.cos(b),y+r*Math.sin(b),d))
   }
+}
+
+
+// Limestone medallions, small brackets and incised courses disappear first at
+// distance. Keep the actual openings, piers and silhouettes in both meshes.
+function closeDetail(B,draw){if(B.yardTrim)B.yardTrim('near',draw);else draw()}
+
+function brickColumn(B,f,u,y,h,r,tint){
+  // Wrapped running bond across the engaged cylindrical shafts, using the
+  // same row origins as the brick wall behind each capital.
+  const at=(a,t)=>f.at(u+Math.sin(a)*r*(1-.09*t),y+h*t,.03+Math.cos(a)*r*(1-.09*t))
+  const uv=(a,t)=>[(u+r*a)/2.92,(y+h*t)/4.74]
+  for(let i=-5;i<5;i++){
+    const a=i*Math.PI/10,b=(i+1)*Math.PI/10
+    B.quad(part('loeb-brick'),tint,at(a,0),at(b,0),at(b,1),at(a,1),uv(a,0),uv(b,0),uv(b,1),uv(a,1))
+  }
+}
+
+function entryLantern(B,f,u,y){
+  block(B,f,u,y-.21,.105,.54,.18,bronze,.11)
+  block(B,f,u,y,.21,.30,.23,0xe3c794,.235)
+  for(const height of [y-.045,y+.30])block(B,f,u,height,.29,.063,.28,bronze,.235)
+  for(const s of [-1,1])block(B,f,u+s*.104,y,.021,.30,.044,bronze,.347)
 }
 
 const canadayPortals={
@@ -90,6 +114,19 @@ function canaday(b,f){
   }
   return {openings,decorate(B){
     band(B,f,f.top-.19,.17,.22,0xa7a8a1)
+    // The broad fixed light and shorter ventilator sit in one brick reveal.
+    // Recess the narrow metal casing and pick out the sill beneath the pair.
+    for(const o of openings){
+      if(o.door||o.w<.6)continue
+      block(B,f,o.u,o.y-.064,o.w+.13,.064,.18,0xbcb29f)
+      closeDetail(B,()=>{
+        // The brick return supplies the actual depth. These narrow aluminium
+        // strips line it just in front of the glazing, with no hidden sides.
+        for(const s of [-1,1])picture(B,f,'solid',o.u+s*(o.w/2-.067),o.y,.046,o.h,-.261,0xe3dcc9)
+        picture(B,f,'solid',o.u,o.y+o.h-.070,o.w-.04,.053,-.257,0xded4bb)
+      })
+    }
+    for(const x of [-f.len*.5+.18,f.len*.5-.18])if(f.len>8)block(B,f,x,.12,.068,f.top-.41,.09,0x70665b)
     for(const u of doors){
       doorHardware(B,f,openings.find(o=>o.door&&o.u===u),0x574d3e)
       block(B,f,u,2.91,2.22,.24,.32,0x958c79)
@@ -157,13 +194,33 @@ function emerson(b,f){
     }
     const axes=long?[-20.8,-11.25,-9.18,-3.15,-2.21,2.21,3.15,9.18,11.25,20.8]:[-3.18,3.18]
     for(const u of axes){
-      shaft(B,f.at,u,.03,.92,9.43,long?.40:.60,0x9e6958)
+      brickColumn(B,f,u,.92,9.43,long?.40:.60,0xf0bc9c)
       block(B,f,u,.80,long?.93:1.37,.23,.57,stone)
       block(B,f,u,10.30,long?.98:1.36,.27,.61,light)
-      picture(B,f,part('emerson-capital'),u,10.20,long?.99:1.36,.44,.45)
+      const r=long?.40:.60
+      picture(B,f,part('emerson-capital'),u,10.20,long?.99:1.36,.44,r+.14)
+      block(B,f,u,10.26,r*2.27,.33,r+.18,light,r*.50)
+      block(B,f,u,10.58,r*2.45,.095,r+.59,white)
+      block(B,f,u,1.03,r*2.24,.12,r+.36,light)
+      closeDetail(B,()=>{
+        for(const s of [-1,1]){
+          disk(B,f,u+s*r*.79,10.30,r*.33,stone,r+.17)
+          disk(B,f,u+s*r*.79,10.30,r*.185,white,r+.184)
+        }
+      })
     }
     const entrance=openings.find(o=>o.door)
     surround(B,f,entrance,.25);stairs(B,f.at,long?3.52:3.82,5,.154,.18)
+    for(const s of [-1,1])entryLantern(B,f,s*1.57,3.17)
+    if(long){
+      block(B,f,0,5.10,2.71,.74,.34,light)
+      steppedHead(B,f,0,5.84,2.96)
+      for(let i=-4;i<=4;i++)block(B,f,i*.251,5.19,.132,.52,.11,stone,.276)
+      for(const o of openings.filter(o=>o.y===12.65))block(B,f,o.u,12.53,1.04,.14,.23,light)
+    }
+    closeDetail(B,()=>{
+      for(const u of spaced(Math.floor(f.len/.48),f.len))block(B,f,u,11.28,.18,.17,.35,stone)
+    })
     if(long)for(const o of openings.filter(o=>o.y===2.04&&(Math.abs(o.u)===6.55||Math.abs(o.u)===15.8))){
       surround(B,f,o,.13)
       if(Math.abs(o.u)>10)gable(B,f.at,o.u,o.y+o.h+.26,.15,o.w+.69,.52,.33,light)
@@ -171,38 +228,80 @@ function emerson(b,f){
   }}
 }
 
+// Harvard Planning's two Robinson elevations differ. The court entrance
+// opposite Emerson has paired sculptural reliefs and patinated lamp standards.
+// Its opposite entrance has a quieter centre, without the stone panels.
 function robinson(b,f){
-  const openings=[],long=f.len>30,count=long?7:4
-  const axes=spaced(count,long?38.10:19.70)
-  for(const [j,u] of axes.entries()){
-    if(long&&j===3)openings.push(leaf(0,.56,2.01,4.39,'robinson'))
-    else{
-      openings.push(fill(u,2.18,1.97,3.53,{trim:0x847a66,rows:2,depth:.25}))
-      openings.push(fill(u,.28,1.88,.49,{sash:false,sill:false,depth:.17,glassTint:0x55554c}))
+  const openings=[],long=f.len>30,court=long&&f.nz>0
+  const axes=long?[-19,-16,-13,-9.7,-6.2,-3.14,0,3.14,6.2,9.7,13,16,19]:spaced(4,19.70)
+  for(const u of axes){
+    const single=long&&Math.abs(u)===9.7
+    if(long&&!u)openings.push(leaf(0,.56,2.13,4.31,'robinson'))
+    else if(!long||Math.abs(u)>7){
+      openings.push(fill(u,2.18,single?1.08:1.55,3.53,{trim:0x847a66,rows:2,depth:.25}))
+      openings.push(fill(u,.28,1.39,.49,{sash:false,sill:false,depth:.17,glassTint:0x55554c}))
     }
-    openings.push(fill(u,8.76,2.02,3.88,{trim:0xa7a18d,rows:2,depth:.28}))
+    openings.push(fill(u,8.76,single?1.10:1.76,single?2.85:3.88,{trim:0xb0a68f,rows:2,depth:.28}))
   }
   return {openings,decorate(B){
-    band(B,f,.05,1.35,.17,stone);band(B,f,1.40,.15,.33,light)
+    // A solid full-height plinth used to cross the basement lights and door.
+    for(const [y,h,d] of [[.03,.21,.18],[.81,.59,.18],[1.4,.15,.33]]){
+      for(const s of [-1,1])block(B,f,s*(f.len/4+.56),y,f.len/2-1.12,h,d,stone)
+      if(!long)block(B,f,0,y,2.24,h,d,stone)
+    }
     for(const [y,h,d] of [[7.05,.22,.34],[7.30,.18,.24],[13.11,.27,.33],[13.45,.25,.47],[14.18,.32,.62],[15.28,.17,.44]])band(B,f,y,h,d,light)
     for(const u of axes){
-      block(B,f,u,7.62,2.09,.69,.15,stone)
-      block(B,f,u,7.62,1.81,.48,.17,light)
-      block(B,f,u,8.62,2.38,.18,.35,light)
-      for(const s of [-1,1]){
-        block(B,f,u+s*1.42,7.53,.38,5.48,.31,0xa37763)
-        block(B,f,u+s*1.42,12.97,.58,.25,.46,light)
-      }
+      const w=long&&Math.abs(u)===9.7?1.3:2.09
+      block(B,f,u,7.62,w,.69,.15,stone)
+      block(B,f,u,7.72,w-.18,.47,.19,light,.132)
+      block(B,f,u,8.62,w+.28,.18,.35,light)
+      if(w<1.4)block(B,f,u,11.64,1.35,.89,.26,0x91604c)
     }
-    if(long){
-      surround(B,f,openings.find(o=>o.door),.32);stairs(B,f.at,3.65,4,.14,.18)
-      if(f.nz>0)for(const side of [-1,1]){
-        const u=side*2.54
-        block(B,f,u,0,.77,.55,.78,stone,.73)
-        block(B,f,u,.55,.62,.48,.62,light,.73)
-        for(const [y,h,r] of [[1.03,.17,.28],[1.20,.15,.19],[1.35,1.33,.085],[2.68,.15,.19],[2.83,.29,.13]])
-          shaft(B,f.at,u,.73,y,h,r,y>2.8?0xcccebb:0x718b79)
+    const columns=long?[-17.5,-14.5,-11.5,-7.75,-4.67,-1.53,1.53,4.67,7.75,11.5,14.5,17.5]:[-8.8,-5.55,-3.75,-1.12,1.12,3.75,5.55,8.8]
+    for(const u of columns){
+      brickColumn(B,f,u,7.58,5.34,.32,0xf4d4b9)
+      block(B,f,u,7.48,.72,.22,.46,light)
+      block(B,f,u,12.82,.77,.31,.62,light)
+      closeDetail(B,()=>{
+        for(const s of [-1,1])disk(B,f,u+s*.19,12.83,.123,stone,.49)
+      })
+    }
+    closeDetail(B,()=>{
+      for(const u of spaced(Math.floor(f.len/.65),f.len))block(B,f,u,13.95,.24,.23,.42,stone)
+    })
+    if(!long)return
+    const door=openings.find(o=>o.door)
+    surround(B,f,door,.32);stairs(B,f.at,3.65,4,.14,.18)
+    block(B,f,0,5.16,3.25,.41,.56,light)
+    steppedHead(B,f,0,5.57,3.43)
+    if(!court)return
+    block(B,f,0,7.46,2.55,1.02,.41,light)
+    gable(B,f.at,0,8.46,.30,2.64,.38,.32,light)
+    for(const side of [-1,1]){
+      const x=side*4.73
+      block(B,f,x,2.09,2.95,.67,.19,light)
+      block(B,f,x,3.10,3.05,1.09,.21,stone)
+      for(const s of [-1,1]){
+        block(B,f,x+s*.92,4.74,1.34,.59,.22,light)
+        for(const yy of [2.48,3.89])disk(B,f,x+s*1.98,yy,.28,light,.18)
       }
+      disk(B,f,x,5.03,.266,light,.18)
+      // Low sculpted central band and raised framing. The exact figures
+      // cannot be resolved from the street photograph.
+      closeDetail(B,()=>{
+        for(const y of [3.08,4.14])block(B,f,x,y,3.22,.10,.29,light)
+        for(let j=-4;j<=4;j++){
+          const u=x+j*.313
+          disk(B,f,u,3.65+.12*Math.cos(j*1.4),.184,white,.244)
+          block(B,f,u,3.34,.134,.31,.09,light,.212)
+        }
+        for(const s of [-1,1])for(const y of [2.48,3.89])disk(B,f,x+s*1.98,y,.14,stone,.198)
+      })
+      const u=side*7.71
+      block(B,f,u,0,.96,.82,.95,stone,1.07)
+      block(B,f,u,.82,.99,.14,1.01,light,1.07)
+      for(const [y,h,r] of [[.96,.23,.39],[1.19,.24,.23],[1.43,1.90,.117],[3.33,.16,.24],[3.49,.52,.18],[4.01,.11,.24]])
+        shaft(B,f.at,u,1.07,y,h,r,y===3.49?0xd4d1bc:0x547e70)
     }
   }}
 }
@@ -283,6 +382,10 @@ function loeb(b,f){
       }
       block(B,f,o.u,o.y+o.h,o.w+.20,.16,.24,light)
     }
+    if(full&&!front)band(B,f,9.98,.15,.23,light)
+    if(full)closeDetail(B,()=>{
+      for(const x of spaced(Math.round(f.len/.34),f.len))block(B,f,x,y-.17,.094,.13,.30,light)
+    })
     if(near(f,152.12,-285.48)){
       const o=openings[0];surround(B,f,o,.16);gable(B,f.at,o.u,o.y+o.h+.26,.15,o.w+.63,.43,.33,white)
       block(B,f,o.u,5.54,1.57,1.11,.15,white)
@@ -291,6 +394,13 @@ function loeb(b,f){
       band(B,f,6.05,.10,.18,0xc2b8a4)
       band(B,f,9.98,.15,.23,light)
       loebHedges(B,f)
+      for(const s of [-1,1])entryLantern(B,f,s*1.51,2.36)
+      for(let i=0;i<18;i++){
+        const a=i*Math.PI/18,b=(i+1)*Math.PI/18
+        const p=(r,t)=>f.at(Math.cos(t)*r,8.83+Math.sin(t)*r,.165)
+        B.quad('solid',white,p(.50,a),p(.50,b),p(.625,b),p(.625,a))
+      }
+      for(const s of [-1,1])block(B,f,s*.55,8.43,.13,.45,.21,white)
       for(const u of [-.62,.62])block(B,f,u,6.13,.16,2.51,.26,white)
       block(B,f,0,6.04,2.73,.14,.32,white)
       for(const u of [-.91,.91])block(B,f,u,8.53,.67,.16,.26,light)
@@ -337,6 +447,16 @@ function houghtonHood(B,f,w,t){
   }
   block(B,f,0,t,w+.67,.16,.65,stone,.24)
   block(B,f,0,t+.16,w+.81,.12,.76,light,.27)
+  // Houghton detail photograph: deeply stepped inner fascia, a projecting
+  // cornice cap and fluted brackets set outside the glazing.
+  block(B,f,0,t+.279,w+.86,.069,.81,white,.30)
+  block(B,f,0,t-.081,w+.34,.077,.422,light,.19)
+  for(let i=-6;i<=6;i++)block(B,f,i*w/14,t-.068,.076,.074,.12,stone,.383)
+  for(const s of [-1,1]){
+    block(B,f,s*(w/2+.051),1.10,.071,t-1.17,.072,white,.239)
+    block(B,f,s*(w/2+.199),1.10,.039,t-1.90,.067,stone,.231)
+    block(B,f,s*(w/2+.18),t-.86,.343,.078,.291,light,.202)
+  }
 }
 function bowedOpening(B,{f,w,door}){
   const y=door?.28:1.19,t=7.28,d=door?.48:.36,at=f.at
@@ -354,6 +474,16 @@ function bowedOpening(B,{f,w,door}){
     block(B,f,0,5.87,w-.26,.84,.13,stone,-.31)
     picture(B,f,part('houghton-inscription'),0,5.90,w-.30,.78,-.236)
     block(B,f,0,5.20,w,.14,.39,white)
+    for(const s of [-1,1]){
+      block(B,f,s*(w/2-.078),5.43,.083,1.62,.082,stone,-.213)
+      block(B,f,s*(w/2-.111),5.95,.045,.715,.046,white,-.206)
+    }
+    for(const bottom of [5.42,5.789,6.79,7.02])block(B,f,0,bottom,w-.10,.072,.098,white,-.209)
+    // The doorway is under a deep stone soffit. Close the space above the
+    // door with the shadowed reveal and recessed square ceiling light.
+    block(B,f,0,5.087,w,.113,.69,stone,-.075)
+    block(B,f,0,5.035,.335,.061,.335,bronze,-.077)
+    block(B,f,0,5.022,.227,.018,.227,0xffdf9e,-.077)
     stairs(B,f.at,2.50,2,.14,.18)
   }else{
     reflected(B,f,0,y,w,t-y,-d)
@@ -362,7 +492,8 @@ function bowedOpening(B,{f,w,door}){
     block(B,f,0,y-.13,w+.40,.16,.39,light)
   }
   houghtonHood(B,f,w,t)
-  block(B,f,0,8.36,w*.87,.92,.13,stone)
+  block(B,f,0,8.36,w*.87,.92,.13,light)
+  block(B,f,0,8.426,w*.87-.125,.792,.049,white,.137)
 }
 
 function houghton(b,f){
@@ -390,14 +521,22 @@ function houghton(b,f){
     for(const u of spaced(Math.max(1,Math.round(f.len/.46)),f.len))block(B,f,u,10.07,.15,.13,.26,stone)
     for(const feat of hosts)bowedOpening(B,feat)
     if(!isBow)for(const o of openings){
+      for(const s of [-1,1])block(B,f,o.u+s*(o.w/2+.064),o.y,.137,o.h,.189,light)
+      block(B,f,o.u,o.y-.157,o.w+.45,.17,.32,white)
       block(B,f,o.u,o.y+o.h,o.w+.30,.19,.26,light)
-      disk(B,f,o.u,8.99,.53,stone,.095)
+      block(B,f,o.u,o.y+o.h+.18,o.w+.44,.078,.36,white)
+      disk(B,f,o.u,8.99,.628,stone,.095)
+      disk(B,f,o.u,8.99,.551,light,.113)
     }
     // The intermittent pale balustrade is visible above the cornice on the
     // straight wings. Several short panels follow the curve above the entry.
     const rack=(u,w)=>{
       block(B,f,u,11.76,w,.13,.20,light);block(B,f,u,12.56,w,.13,.20,light)
-      for(const v of spaced(Math.max(2,Math.round(w/.25)),w-.1))block(B,f,u+v,11.87,.08,.69,.11,light)
+      for(const v of spaced(Math.max(2,Math.round(w/.25)),w-.1)){
+        block(B,f,u+v,11.87,.077,.69,.11,white)
+        block(B,f,u+v,11.94,.141,.173,.166,light)
+        block(B,f,u+v,12.42,.123,.118,.136,light)
+      }
     }
     if(!isBow&&f.len>8)for(const u of spaced(Math.max(1,Math.round(f.len/8)),f.len))rack(u,2.46)
     else if(hosts.length)rack(0,f.len*.96)
@@ -420,6 +559,21 @@ function lamont(b,f){
   }
   return {openings,...(cheek?{wall:'stone',tint:0xb6b2a5,uv:[2.4,2.4]}:{}),decorate(B){
     band(B,f,f.top-.26,.23,.38,0xa9a99c)
+    // Harvard Planning, lamont-library-1/2. Pale stone returns frame each
+    // upper light, while one continuous lintel spans the reading-room strip.
+    if(!entry&&!cheek){
+      band(B,f,f.top-.071,.094,.506,light)
+      for(const o of openings){
+        if(main&&o.y<6)continue
+        for(const s of [-1,1])block(B,f,o.u+s*(o.w/2+.054),o.y,.107,o.h,.183,light)
+        block(B,f,o.u,o.y-.107,o.w+.23,.112,.249,light)
+        block(B,f,o.u,o.y+o.h,o.w+.23,.133,.203,white)
+      }
+      if(main){
+        for(const y of [1.015,5.244])block(B,f,13.94,y,21.11,.193,.299,light)
+        for(let j=-4;j<=4;j++)block(B,f,13.94+j*2.58,1.21,.106,4.04,.203,light)
+      }
+    }
     if(!entry)return
     const w=11.97,low=.42,h=6.73,d=2.45,at=f.at
     for(const s of [-1,1])B.quad('stone',stone,at(s*w/2,low,0),at(s*w/2,low,-d),at(s*w/2,low+h,-d),at(s*w/2,low+h,0))
@@ -431,7 +585,12 @@ function lamont(b,f){
       block(B,f,u+bay/2,low,.066,h,.12,bronze,-d+.11)
       if(Math.abs(u)<3.1){
         block(B,f,u,low+.13,bay-.10,.12,.09,bronze,-d+.15)
-        block(B,f,u+.46,low+.99,.05,.34,.095,0xc5bd9d,-d+.24)
+        const pull=u-Math.sign(u)*.491
+        for(const side of [-1,1])block(B,f,u+side*(bay/2-.081),low,.078,2.95,.084,bronze,-d+.175)
+        block(B,f,u,low+2.51,bay-.074,.116,.088,bronze,-d+.178)
+        block(B,f,u,low+.918,bay-.10,.071,.104,bronze,-d+.172)
+        block(B,f,pull,low+.88,.043,.584,.055,0xc5bd9d,-d+.319)
+        for(const y of [.915,1.443])block(B,f,pull,low+y,.046,.043,.178,bronze,-d+.244)
       }
     }
     for(const y of [3.37,5.39])block(B,f,0,y,w,.10,.12,bronze,-d+.11)
@@ -440,8 +599,79 @@ function lamont(b,f){
       block(B,f,s*(w+.38)/2,0,.39,7.52,.43,light)
     }
     block(B,f,0,7.15,w+.85,.38,.50,light)
+    block(B,f,0,7.918,w+1.51,.168,.676,0x514d46,.192)
+    block(B,f,0,8.081,w+1.67,.065,.733,0x716e61,.208)
+    for(const s of [-1,1])for(const y of [1.98,3.72,5.46]){
+      block(B,f,s*(w+.38)/2,y,.381,.026,.045,0x928e80,.226)
+    }
+    for(const u of spaced(4,10)){
+      block(B,f,u,7.087,.498,.063,.498,bronze,-1.22)
+      block(B,f,u,7.073,.404,.027,.404,0xffe7b7,-1.22)
+    }
     stairs(B,f.at,11.95,3,.14,.14)
   }}
+}
+
+// Sever's west pavilion is the one with a triangular tympanum and two
+// bands of carved terracotta. The long east elevation has no such pediment.
+function severMasonry(B,f,center,eastEntry,openings){
+  const clay=0xb56f55,red=0x925441,buff=0xc8886a
+  if(center){
+    const peak=17.81
+    gable(B,f.at,0,15.50,.53,9.18,2.31,.49,0xa55b48)
+    block(B,f,0,15.00,10.33,.17,.39,clay,.64)
+    block(B,f,0,15.59,9.29,.15,.32,buff,.66)
+    // Recess the row of carved tiles under a raised lip. The old photograph
+    // includes a diagonal shadow from the eave that cannot follow the sun.
+    for(let i=-5;i<=5;i++)picture(B,f,part('sever-relief'),i*.845,15.14,.846,.45,.791)
+    B.tri(part('sever-brick'),0xf8d8ca,f.at(-4.13,15.71,.784),f.at(4.13,15.71,.784),f.at(0,17.79,.784),
+      [-1.27,2.17],[1.27,2.17],[0,2.46])
+    for(const s of [-1,1]){
+      const at=(x,y,v)=>f.at(x*s,y,v)
+      const edge=(x,y)=>peak-Math.abs(x)*.496+y
+      for(const [dy,d,c] of [[-.05,.83,buff],[.08,.90,red]]){
+        const l=at(0,edge(0,dy),d),r=at(5.26,edge(5.26,dy),d)
+        B.quad('solid',c,l,r,at(5.26,edge(5.26,dy+.15),d),at(0,edge(0,dy+.15),d))
+        B.quad('solid',clay,l,r,at(5.26,edge(5.26,dy),.41),at(0,edge(0,dy),.41))
+      }
+      for(const y of [5.53,10.03])block(B,f,s*3.81,y,.15,.74,.35,red,.22)
+    }
+    for(const y of [5.53,10.03])block(B,f,0,y+.68,7.81,.116,.51,clay,.212)
+    for(const [y,h] of [[6.22,3.03],[11.22,2.40]]){
+      block(B,f,0,y+h,7.07,.18,.30,clay)
+      block(B,f,0,y+h+.18,7.39,.083,.43,red)
+      for(let i=-2.5;i<=2.5;i++){
+        block(B,f,i*1.388,y,.169,h,.23,clay)
+        block(B,f,i*1.388,y+h-.17,.29,.17,.37,buff)
+      }
+    }
+    closeDetail(B,()=>{
+      for(let j=-13;j<=13;j++){
+        const u=j*.351,y=peak-Math.abs(u)*.496
+        block(B,f,u,y-.17,.14,.145,.18,buff,.80)
+      }
+      for(const s of [-1,1])for(let j=0;j<17;j++)block(B,f,s*3.56,6.25+j*.19,.125,.106,.23,buff,.126)
+      for(let j=-4;j<=4;j++)disk(B,f,j*.61,16.04,.16,clay,.80)
+    })
+  }else if(f.len<2.3){
+    for(const y of [5.58,10.16,14.60])band(B,f,y,.10,.31,red)
+    for(const o of openings)block(B,f,0,o.y+o.h,o.w+.13,.11,.23,buff)
+  }else{
+    // Tooth course below the eaves and a projecting string of diamonds.
+    closeDetail(B,()=>{
+      for(const x of spaced(Math.ceil(f.len/.405),f.len)){
+        block(B,f,x,14.94,.165,.22,.29,red,.136)
+        if(eastEntry&&Math.abs(x)<4)continue
+        B.quad('solid',buff,f.at(x-.137,10.37,.268),f.at(x,10.48,.268),f.at(x+.137,10.37,.268),f.at(x,10.26,.268))
+      }
+    })
+  }
+  closeDetail(B,()=>{
+    for(const o of openings){
+      if(o.door||o.h<1.2)continue
+      picture(B,f,'solid',o.u,o.y+o.h*.705,o.w-.07,.063,-o.depth+.096,0x8a6346)
+    }
+  })
 }
 
 function sever(b,f){
@@ -490,6 +720,7 @@ function sever(b,f){
       openings.push(fill(axis+du,.25,1.33,.57,{depth:.19,sill:false,trim:bronze,rows:1,cols:2}))
   }
   return {openings,decorate(B){
+    severMasonry(B,f,center,eastEntry,openings)
     if(eastEntry){
       const brickRed=0xa26351,sand=0xba856c
       for(const side of [-1,1]){

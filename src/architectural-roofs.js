@@ -11,6 +11,36 @@ export function roofPhotograph(model,a,b,c) {
   return {material:'roof-photo-'+page,uv:[uv(a),uv(b),uv(c)]};
 }
 
+// The surrounding roofs share a single georeferenced image, including small
+// outbuildings for which the city supplies just an eave and a footprint.
+export function contextRoof(B,bounds,a,b,c) {
+  const [west,north,east,south]=bounds;
+  const uv=p=>[(p[0]-west)/(east-west),(south-p[2])/(south-north)];
+  B.tri('aerial',0xffffff,a,b,c,uv(a),uv(b),uv(c));
+}
+
+// Register the fine slate courses to the plane of each pitched roof. Height
+// divided by sin(pitch) gives metres up the rake, even on steep dormers.
+// Only their luminance modulates the original north-up photographic colour.
+export function dressRoofs(material,slate) {
+  const previous=material.onBeforeCompile.bind(material),key=material.customProgramCacheKey();
+  material.customProgramCacheKey=()=>key+'-roof-courses';
+  material.onBeforeCompile=(shader,renderer)=>{
+    previous(shader,renderer);
+    shader.uniforms.roofSlate={value:slate};
+    shader.vertexShader='varying vec3 roofCourse;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      float pitch=length(normal.xz);
+      vec2 across=vec2(normal.z,-normal.x)*sign(normal.y);
+      roofCourse=vec3(vec2(dot(position.xz,across),position.y)/max(.15,pitch)/5.6,
+                      smoothstep(.22,.43,pitch));`);
+    shader.fragmentShader='varying vec3 roofCourse; uniform sampler2D roofSlate;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      #include <map_fragment>
+      float course=texture2D(roofSlate,roofCourse.xy).g;
+      diffuseColor.rgb*=1.+roofCourse.z*clamp((course-.078)*5.2,-.29,.14);`);
+  };
+}
+
 // Only joints that read as distinct seams in the orthophotograph receive caps.
 // The extremely shallow edge dressing follows the measured 3D ridge vector.
 export async function addRoofCaps(T,scene) {

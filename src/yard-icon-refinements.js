@@ -76,7 +76,12 @@ function holden(f){
       porticoHead(B,f,0,3.66,2.61)
       panelledLeaves(B,f,0,.21,1.25,2.35,1,0x2b322e)
       for(const u of bays(7,2.4))block(B,f,u,3.57,.24,.10,.16,.23,pale)
-      fan(B,f,0,2.63,.60,.54,-.11,stone,6)
+      if(f.nx>0){
+        // The winter front shows a blind, pale tympanum and small dark plaque.
+        block(B,f,0,2.59,-.035,1.28,.63,.053,0xd2cbaf)
+        block(B,f,1.44,1.42,.052,.24,.39,.093,bronze)
+        for(const u of [-.94,.94])for(const offset of [-.08,0,.08])block(B,f,u+offset,.47,.226,.026,2.66,.035,stone)
+      }else fan(B,f,0,2.63,.60,.54,-.11,stone,6)
       archBand(B,f.at,0,2.61,.090,.65,.62,.105,.16,pale)
       stairs(B,f.at,2.42,2,.108,.10)
     }
@@ -160,7 +165,7 @@ function phillips(f){
       opening(p,u,5.84,1.32,2.09)
     }
   }
-  const attic=front?[...xs.filter(x=>x!==0),-1.04,1.04]:xs
+  const attic=front?[...xs.filter(x=>x!==0),-1.94,0,1.94]:xs
   for(const u of attic)opening(p,u,10.14,1.37,2.17)
   p.decorate=(B,f)=>{
     band(B,f,.31,f.len,stone,.20);band(B,f,4.67,f.len,pale,.19,.19)
@@ -177,6 +182,12 @@ function phillips(f){
       block(B,f,u,3.19,.39,.43,.22,.43,pale)
     }
     porticoHead(B,f,0,3.42,2.79)
+    block(B,f,0,3.73,.34,3.26,.43,.85,stone)
+    block(B,f,0,4.16,.39,3.45,.13,.99,pale)
+    for(const s of [-1,1]){
+      block(B,f,s*.866,.62,-.043,.185,2.68,.11,0x56605d)
+      for(let i=0;i<7;i++)block(B,f,s*.866,.65+i*.37,.03,.188,.047,.045,timber)
+    }
     panelledLeaves(B,f,0,.55,1.46,2.78,1,0x42554a)
     block(B,f,0,2.08,-.158,.15,.15,.044,0xae9857)
     stairs(B,f.at,3.13,4,.134,.22)
@@ -188,6 +199,12 @@ function phillips(f){
     // The survey records a flat centre cornice. Infill the masonry of the projecting gable.
     B.tri('kirk-masonry',0xf3ddd2,f.at(-3.72,13.56,.026),f.at(3.72,13.56,.026),f.at(0,15.70,.026),[0,0],[1.6,0],[.8,.52])
     dentils(B,f,7.4,13.35,.48,.20)
+    oculus(B,f,0,14.31,.53,.35)
+    for(const side of [-1,1]){
+      for(let i=0;i<8;i++)block(B,f,side*(i+.55)*.44,15.43-(i+.55)*.257,.10,.184,.133,.21,pale)
+      block(B,f,side*3.31,.44,.067,.122,12.49,.17,0x4d4d44)
+      block(B,f,side*3.31,12.54,.072,.275,.41,.22,bronze)
+    }
   }
   return p
 }
@@ -278,6 +295,24 @@ function wadsworth(f){
   return p
 }
 
+// Trim on the measured survey wall. A splayed lintel keeps the end joints
+// radiating out from the reveal, unlike a projecting horizontal sill.
+function flatArch(B,f,o,height,colour){
+  const top=o.y+o.h
+  const x=(s,y,d)=>f.at(o.u+s*(o.w*.5+.11*y),top+y*height,d)
+  B.quad('solid',colour,x(-1,0,.042),x(1,0,.042),x(1,1,.042),x(-1,1,.042))
+  for(const s of [-1,1])B.quad('solid',0xb1aa9b,x(s,0,.042),x(s,1,.042),x(s,1,0),x(s,0,0))
+  B.quad('solid',pale,x(-1,1,.042),x(1,1,.042),x(1,1,0),x(-1,1,0))
+}
+function oculus(B,f,u,y,rx,ry){
+  const pos=(i,d,v)=>f.at(u+(rx+d)*Math.cos(i*Math.PI/12),y+(ry+d)*Math.sin(i*Math.PI/12),v)
+  for(let i=0;i<24;i++){
+    B.tri('solid',0x42504e,f.at(u,y,.072),pos(i,0,.072),pos(i+1,0,.072))
+    B.quad('solid',pale,pos(i,0,.138),pos(i+1,0,.138),pos(i+1,.115,.138),pos(i,.115,.138))
+    B.quad('solid',stone,pos(i,.115,.138),pos(i+1,.115,.138),pos(i+1,.115,0),pos(i,.115,0))
+    if(i%4===0)moulding(B,f.at,u,y,u+rx*Math.cos(i*Math.PI/12),y+ry*Math.sin(i*Math.PI/12),.109,.04,pale)
+  }
+}
 function harvard(f){
   if(f.bottom>12)return null
   const p=layout('kirk-masonry',0xf4d4c8,[4.60,4.1])
@@ -307,7 +342,23 @@ function harvard(f){
         block(B,f,o.u,o.y-.085,.085,o.w+.19,.125,.25,pale)
       }
     }
-    if(centre)gableLines(B,f,f.len,11.99,2.58,0xb6a294,.09)
+    for(const o of p.openings.filter(o=>o.y>7)){
+      flatArch(B,f,o,.21,0xc5bba8)
+      block(B,f,o.u,o.y+o.h,.095,o.w+.36,.114,.31,pale)
+      block(B,f,o.u,o.y-.13,.09,o.w+.21,.12,.31,stone)
+      if(centre){
+        block(B,f,o.u,o.y+o.h+.20,.123,.30,.265,.23,pale)
+        for(const sign of [-1,1])moulding(B,f.at,o.u+sign*.18,o.y+o.h+.29,
+          o.u+sign*.85,o.y+o.h+.22,.146,.076,stone)
+      }
+    }
+    if(centre){
+      gableLines(B,f,f.len,11.99,2.58,0xb6a294,.09)
+      for(const sign of [-1,1])for(let i=0;i<14;i++){
+        const u=sign*(i+.5)*f.len/28
+        block(B,f,u,14.23-Math.abs(u)*.482,.113,.11,.14,.18,stone)
+      }
+    }
     if(upperWing)band(B,f,11.83,f.len,pale,.29,.15)
     if(lowWing||centre){
       const h=lowWing?7.12:7.07
@@ -317,6 +368,15 @@ function harvard(f){
   return p
 }
 function boylston(f){
+  // Long glazed roof monitor visible above the pediment in the evening
+  // photograph. The city has its own 12.5 m wall above the sloping apron.
+  if(f.bottom>20&&f.nz<-.9&&f.len>12&&f.len<13){
+    const p=layout('solid',0x625c50,[1,1])
+    for(const u of bays(15,f.len-.18))opening(p,u,f.bottom+.14,.728,f.top-f.bottom-.32,
+      {depth:.127,cols:1,rows:1,jamb:.034,trim:bronze,glassTint:0xd4d6ce})
+    p.decorate=(B,f)=>band(B,f,f.top-.145,f.len+.34,bronze,.43,.16)
+    return p
+  }
   if(f.bottom>2)return null
   const p=layout(granite,0xbcb7b1,[3.25,2.45]),central=f.nz<-.9&&f.len>12
   const count=central?3:f.nz<-.9?2:f.nz>.9?7:4
@@ -332,6 +392,10 @@ function boylston(f){
     for(const o of p.openings.filter(o=>o.arch)){
       archBand(B,f.at,o.u,o.y+o.h-o.arch,.098,1.025,1.02,.205,.13,0xbeb9ad)
       block(B,f,o.u,o.y-.09,.09,2.35,.14,.33,stone)
+      // The dark meeting rail in the north photograph runs beneath the
+      // semicircular fanlight on the ground and second floors.
+      block(B,f,o.u,o.y+o.h-o.arch-.07,-.226,o.w-.13,.118,.115,bronze)
+      block(B,f,o.u,o.y+o.h-o.arch,-.235,.058,.94,.068,bronze)
       if(o.door){
         for(const sign of [-1,1])block(B,f,o.u+sign*.062,o.y+.07,-.263,.073,2.39,.07,bronze)
         block(B,f,o.u,o.y+2.40,-.253,o.w-.12,.113,.066,bronze)
@@ -340,7 +404,20 @@ function boylston(f){
     }
     for(const [y,h,d] of [[1.1,.15,.26],[6.6,.25,.44],[12.89,.23,.39],[13.21,.26,.60],[13.50,.21,.89]])band(B,f,y,f.len+.08,stone,d,h)
     for(const u of bays(Math.round(f.len/.70), f.len))block(B,f,u,12.93,.19,.21,.31,.44,0x89867d)
-    if(central)stairs(B,f.at,6.42,7,.19,.26)
+    if(central){
+      // yard/boylston-hall.webp shows the entire projecting seven-step
+      // approach and the raised, alternating blocks of the central pavilion.
+      stairs(B,f.at,11.55,7,.19,.26)
+      for(const side of [-1,1]){
+        const edge=side*5.79
+        for(let j=0;j<7;j++)block(B,f,edge,.01,.406+j*.29,.38,1.56-j*.19,.31,0xa9a497)
+        sideRail(B,f,side*5.47,.27,2.23,2.22,1.05)
+        for(let row=0;row<23;row++){
+          const w=row%2?.79:1.09,y=1.35+row*.494
+          block(B,f,side*(f.len-w)*.5,y,.034,w,.47,.118,row%2?0xb3afa7:0xbcb9b1)
+        }
+      }
+    }
   }
   return p
 }
@@ -361,6 +438,17 @@ function university(f){
     }
   }
   p.decorate=(B,f)=>{
+    for(const o of p.openings)if(!o.door&&!o.arch)flatArch(B,f,o,o.y<1?.25:.31,0xd6d2c8)
+    for(const o of p.openings.filter(o=>o.door)){
+      // The dressed blocks below the voussoirs return into each reveal.
+      for(const side of [-1,1]){
+        for(let i=0;i<7;i++)block(B,f,o.u+side*1.04,1.40+i*.419,.069,.376,.405,.156,
+          i%2?0xc6c1b6:0xcdc9bd)
+      }
+      panelledLeaves(B,f,o.u,1.41,o.w-.14,2.86,2,0x3d403b)
+      fan(B,f,o.u,4.34,.744,.69,-.135,stone,7)
+      block(B,f,o.u,4.25,-.189,1.54,.10,.096,stone)
+    }
     for(const o of p.openings.filter(o=>!o.door&&o.y>1)){
       block(B,f,o.u,o.y-.085,.085,o.w+.24,.13,.25,stone)
       if(o.arch){

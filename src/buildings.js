@@ -5,6 +5,7 @@ import { replacesEastRiverWall } from './river-east-audit.js'
 import {drawScienceCenterMesh} from './science-center.js'
 import {cutMatherFacade} from './mather-entry.js'
 import {matherAccessories,matherShell,matherStairFootprints} from './mather-complex.js'
+import {smithCourtInset,kirklandDormers} from './smith-court.js'
 import {addLowellTerrace,lowellCourtLanding} from './lowell-terrace.js'
 import {measuredRoofVertices} from './lidar-ridges.js'
 import {makeYardBatch,createYardDetailDistance} from './yard-detail-distance.js'
@@ -14,10 +15,11 @@ import {easternYardFace} from './eastern-yard.js'
 import {prepareYardWalls} from './yard-survey-walls.js'
 import {isBlythPorchWall} from './house-west-refinements.js'
 import {yardPaneKey,configureStreetPane} from './street-glass.js'
-import {roofPhotograph} from './architectural-roofs.js'
+import {roofPhotograph,contextRoof,dressRoofs} from './architectural-roofs.js'
 import {widenerRoofRemainder} from './widener-roof.js'
 import {johnHarvardMesh} from './john-harvard-statue.js'
 import {createWindowDepth} from './window-depth.js'
+import {dressFacade} from './facade-bays.js'
 import {squareReplacement,squareLandmarkStyle} from './square-landmarks.js'
 import {addYardClassic,addJohnstonGate,isYardClassic,classicSurface} from './yard-classics.js'
 import {passages,passageOpen,dunsterSteps,dunsterLanding,leverettLanding} from './passages.js'
@@ -87,7 +89,7 @@ function look(building) {
 
 // Canvas-free material loading also lets low-powered clients use the same
 // pregenerated, mipmapped textures as the desktop renderer.
-function makeBuilder(T, scene) {
+function makeBuilder(T, scene, repeatBlocks) {
   const loader = new T.TextureLoader()
   const windowDepth=createWindowDepth(T,scene)
   const registerYardDetail=createYardDetailDistance(T,scene),yardBatches=new Map()
@@ -108,16 +110,18 @@ function makeBuilder(T, scene) {
     if (key === 'street-fronts') Object.assign(data, {transparent:true, depthWrite:false})
     if (surface !== 'solid') {
       const roof=key.match(/^roof-photo-(\d+)$/)
-      const texture = loader.load(roof?new URL('roofs/campus-'+roof[1]+'.webp',assetRoot).href:key==='aerial'?new URL('ground.jpg',assetRoot).href:surface.endsWith('.webp')?surface:new URL(surface + '.webp',textureRoot).href)
-      texture.wrapS = texture.wrapT = T.RepeatWrapping
+      const texture = loader.load(roof?new URL('roofs/campus-'+roof[1]+'.webp',assetRoot).href:key==='aerial'?new URL('roofs/context.webp',assetRoot).href:surface.endsWith('.webp')?surface:new URL(surface + '.webp',textureRoot).href)
+      texture.wrapS = texture.wrapT = key==='aerial'?T.ClampToEdgeWrapping:T.RepeatWrapping
       texture.colorSpace = T.SRGBColorSpace
       texture.anisotropy = 4
       data.map = texture
     }
     const material = windowDepth.material(key,new T.MeshLambertMaterial(data))
+    dressFacade(T,key,material)
+    if(key==='aerial'||key.startsWith('roof-photo-'))dressRoofs(material,getMaterial('slate').map)
     if(key==='jefes-room')configureJefesRoomMaterial(material)
     if(key==='science-clear')configureStreetPane(T,scene,material,'new-yard',true)
-    if(yardGlass)configureStreetPane(T,scene,material,yardGlass[1],false,yardGlass[2]==='lit')
+    if(yardGlass)configureStreetPane(T,scene,material,yardGlass[1],false,yardGlass[2]==='lit',yardGlass[3])
     materials.set(key,material)
     return material
   }
@@ -191,7 +195,7 @@ function makeBuilder(T, scene) {
       geometry.computeBoundingSphere()
       const mesh=new T.Mesh(geometry,getMaterial(b.mat))
       b.finalMesh=mesh
-      windowDepth.source(mesh,b.mat,b.windowRuns)
+      windowDepth.source(mesh,b.mat,b.windowRuns,repeatBlocks)
       mesh.name=id
       mesh.castShadow=true
       mesh.receiveShadow=true
@@ -388,6 +392,9 @@ function carvePassage(points,passage) {
 
 function vault(B,pass) {
   const {f,len,radius:r,spring}=pass, depth=len/2+.12
+  // The Smith Court navigation endpoints are out on the walk. Stop the
+  // lining at the actual brickwork, preserving the walking floor below.
+  const court=-depth+(smithCourtInset[pass.id]||0)
   const side=(u,h,v)=>f.p(u,h,v)
   const shape=[[-r,0]]
   if(pass.ceiling)shape.push([-r,pass.ceiling],[r,pass.ceiling])
@@ -398,7 +405,7 @@ function vault(B,pass) {
   shape.push([r,0])
   for(let j=1;j<shape.length;j++){
     const [u,y]=shape[j-1],[u2,y2]=shape[j]
-    B.quad(pass.ceiling?'stone':'brick',pass.ceiling?0xbcb6a6:0xaaa39a,side(u,y,-depth),side(u2,y2,-depth),side(u2,y2,depth),side(u,y,depth),[0,0],[.22,0],[.22,len/9],[0,len/9])
+    B.quad(pass.ceiling?'stone':'brick',pass.ceiling?0xbcb6a6:0xaaa39a,side(u,y,court),side(u2,y2,court),side(u2,y2,depth),side(u,y,depth),[0,0],[.22,0],[.22,len/9],[0,len/9])
   }
   if(pass.id==='437-1'){
     // The passage comes up gently from Smith Court to the head of the
@@ -431,6 +438,7 @@ function pushMeasured(B,values,s,model,center,bounds) {
   const yardWall=model.id.startsWith('318-')?prepareYardWalls(model,values,(b,f)=>easternYardFace(b,f)||westernYardFace(b,f)||iconYardFace(b,f)):null
   const eave=model.eave||model.height||15
   const belfry=houseBelfries[model.id]
+  const dormerFaces=(model.id==='437-1'||model.id==='437-3')?kirklandDormers(B,{box,panel},values):null
   const harvardCupola=model.id==='318-14'
   const residence=yardWall?null:dormWallProfile(model)
   const floors=Math.max(1,Math.round((eave-.7)/s.floor))
@@ -482,16 +490,20 @@ function pushMeasured(B,values,s,model,center,bounds) {
       if(Math.min(...q)>(front?-.28:-1.65) && Math.max(...q)<.75)continue
       if(!front && Math.max(...q)>-1.5 && Math.min(...q)>-11.6 && Math.max(a[1],b[1],c[1])<=13.7)continue
     }
-    if(s.landmark==='church' && Math.min(a[1],b[1],c[1])>29.1)continue
+    // The square stages are modeled with open arches in memorial-church.js.
+    // Keep the city's 16 actual spire facets intact above the belfry roof.
+    if(s.landmark==='church' && Math.min(a[1],b[1],c[1])>29.1){
+      if(Math.max(a[1],b[1],c[1])>56)B.tri('solid',0xf7f6ed,a,b,c)
+      continue
+    }
     if(slope>.34){
       const surveyed=roofPhotograph(model,a,b,c)
       if(surveyed){
         B.tri(surveyed.material,0xffffff,a,b,c,...surveyed.uv)
         continue
       }
-      if(!s.landmark && (slope>.95 || !s.slate)) {
-        const geo=p=>[(p[0]-bounds[0])/(bounds[2]-bounds[0]),1-(p[2]-bounds[1])/(bounds[3]-bounds[1])]
-        B.tri('aerial',0xffffff,a,b,c,geo(a),geo(b),geo(c))
+      if(!s.landmark && Math.max(a[1],b[1],c[1])>2.4) {
+        contextRoof(B,bounds,a,b,c)
         continue
       }
       const slate=s.slate && (slope<.997 || /sever|georgian|oldYard|massHall/.test(s.landmark))
@@ -532,9 +544,11 @@ function pushMeasured(B,values,s,model,center,bounds) {
     const tiny=span<1.15
     const smallRooftop=s.classic && Math.min(a[1],b[1],c[1])>eave*.72 && span<3.0
     const highY=Math.max(a[1],b[1],c[1]),lowY=Math.min(a[1],b[1],c[1])
-    const kirklandDormer=s.landmark==='kirkland' && model.id!=='437-9' && lowY>8 &&
-      highY<(model.id==='437-1'?15.55:13.9) && span>1.26 && span<1.89 && highY-lowY>1.28 && highY-lowY<2.12
-    if(kirklandDormer || (smallRooftop && span>1.12 && span<2.55 && highY-lowY>1.25 && highY-lowY<2.48 && highY<eave+2.6)){
+    if(dormerFaces?.has(j)){
+      B.tri('solid',dormerFaces.get(j),a,b,c)
+      continue
+    }
+    if(smallRooftop && span>1.12 && span<2.55 && highY-lowY>1.25 && highY-lowY<2.48 && highY<eave+2.6){
       const along=p=>p[0]*tx+p[2]*tz,min=Math.min(along(a),along(b),along(c))
       const uv=p=>[(along(p)-min)/span,(p[1]-lowY)/(highY-lowY)]
       B.tri('dormer',0xffffff,a,b,c,uv(a),uv(b),uv(c))
@@ -560,7 +574,7 @@ function pushMeasured(B,values,s,model,center,bounds) {
     const uv=frontageUV || (textured?p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/(s.bay*4)+windowShift,(p[1]-.57)/(floor*4)]:
       p=>[((p[0]-center[0])*tx+(p[2]-center[1])*tz)/(s.landmark==='kirkland'?5.6:11),p[1]/(s.landmark==='kirkland'?4.9:9)])
     const bottom=Math.min(a[1],b[1],c[1])
-    const paintedRoof=(s.landmark==='church'&&bottom>29)||(model.id==='424-3'&&bottom>33.4)||(model.id==='513-1'&&bottom>27.9)
+    const paintedRoof=(model.id==='424-3'&&bottom>33.4)||(model.id==='513-1'&&bottom>27.9)
     const material=paintedRoof?'solid':textured?s.facade:s.wall
     const color=paintedRoof?0xe0d8cb:!textured&&s.plainColor?s.plainColor:s.wallColor
     if(cuts.length){
@@ -574,7 +588,7 @@ function pushMeasured(B,values,s,model,center,bounds) {
   }
 }
 
-function simpleWalls(T,B,b,s) {
+function simpleWalls(T,B,b,s,bounds) {
   const rings=[b.ring,...(b.holes||[])]
   const wallHeight=b.eave || b.height || 12
   for(const [index,ring] of rings.entries()) for(const f of outwardEdges(ring,index>0)){
@@ -600,7 +614,8 @@ function simpleWalls(T,B,b,s) {
   const verts=shape.flat()
   for(const [a,b,c] of triangles){
     const points=[a,b,c].reverse().map(i=>[verts[i].x,wallHeight,verts[i].y])
-    B.tri(s.slate?'slate':'solid',s.slate?s.roofColor:0x77766f,...points,...points.map(p=>[p[0]/7,p[2]/7]))
+    if(bounds && !s.landmark)contextRoof(B,bounds,...points)
+    else B.tri(s.slate?'slate':'solid',s.slate?s.roofColor:0x77766f,...points,...points.map(p=>[p[0]/7,p[2]/7]))
   }
 }
 
@@ -619,17 +634,14 @@ function widener(B,b) {
   box(B,f,0,0,.3,width,level,3.25,0xb9ac98)
   box(B,f,0,.01,-1.7,width,level,2.8,0xb9ac98)
   for(let i=0;i<12;i++)column(B,f,-18.85+i*37.7/11,.42,level,capital-level,.65,true)
-  // A darker set-back wall makes the open colonnade legible from across the lawn.
+  // Backstop behind the cut openings and bronze doors in widener-portico.js.
   box(B,f,0,level,-3.14,width,capital-level,0.28,0xd2c4b7,'brick')
-  for(let i=0;i<9;i++){
-    const u=(i-4)*4.15
-    if(Math.abs(i-4)<2)entry(B,f,u,level,-2.94,1.19,false)
-    else panel(B,f,u,level+.8,-2.95,1.7,3.6,'arched-window')
-    panel(B,f,u,level+7.65,-2.95,1.75,4.42,'arched-window')
-  }
   box(B,f,0,capital,-1.34,width+.6,.44,5.1,0xc7bba7)
   box(B,f,0,capital+.44,-1.29,width+.85,.97,5.25,0xcfc3ac)
-  panel(B,f,0,capital+.48,1.36,width+.49,.84,'widener-frieze')
+  // The survey edge runs leftwards when viewed from the Yard. Start the
+  // inscription at its positive end so the lettering reads left to right.
+  const inscription=frameAt(f.x,f.z,-f.tx,-f.tz,f.nx,f.nz)
+  panel(B,inscription,0,capital+.48,1.36,width+.49,.84,'widener-frieze')
   box(B,f,0,capital+1.4,-1.35,width+1.12,.25,5.62,0xe0d4bc)
   for(let j=0;j<66;j++)box(B,f,-20.4+j*.63,capital+1.65,1.35,.23,.22,.35,0xbdb5a3)
   box(B,f,0,capital+1.86,-1.3,width+1.65,.44,5.85,0xd3c9b6)
@@ -641,11 +653,10 @@ function church(B,b) {
   const width=16.55,level=1.46
   terrace(B,f,width+.9,4.0,level,9,.52)
   box(B,f,0,0,-2,width+.20,level,5.6,0xc8c0b1)
-  for(const x of [-6.38,-2.15,2.15,6.38])column(B,f,x,-.42,level,10.67,0.72)
+  // The unfluted shafts and their capitals are part of the modeled Doric order.
   box(B,f,0,12.1,-2.5,width+.65,.7,5.55,0xd6d0bf)
   box(B,f,0,12.8,-2.48,width+.95,.42,5.9,0xe2dccc)
   roofFace(B,f,0,13.22,-2.55,width+.95,4.42,5.9,0xd0c9b9)
-  B.tri('solid',0xbcb6a7,f.p(-6.85,13.66,.425),f.p(6.85,13.66,.425),f.p(0,17.18,.425))
 }
 
 function cupolaFace(B,f,u,y,v,width,height,bays=1) {
@@ -685,7 +696,6 @@ function squareStage(B,center,axis,size,y,h,kind,bays=1) {
     const f=frameAt(x+nx*size/2,z+nz*size/2,-nz,nx,nx,nz)
     if(kind==='arcade')cupolaFace(B,f,0,y,0,size,h,bays)
     if(kind==='clock')eliotClock(B,f,size,y+h*.58)
-    if(kind==='church')panel(B,f,0,y+h*.24,.035,size*.26,size*.45,'arched-window')
   }
 }
 
@@ -738,7 +748,7 @@ function towerFront(B,type,peak) {
 }
 
 function houseTower(B,b,mesh) {
-  const ids={'437-13':'eliot','424-3':'lowell','513-1':'dunster','318-13':'church'}
+  const ids={'437-13':'eliot','424-3':'lowell','513-1':'dunster'}
   const type=ids[b.id]
   if(!type||!mesh)return
   const peak=summit(mesh)
@@ -760,19 +770,6 @@ function houseTower(B,b,mesh) {
     round(B,f,0,36,0,3.4,3.08,.67,ivory)
     dome(B,f,36.65,3.1,2.58,0x52685b)
     round(B,f,0,39.15,0,.14,.045,2.4,0xa78b4e)
-  } else if(type==='church'){
-    squareStage(B,peak,axis,8.74,16.0,12.8,'church')
-    box(B,f,0,29.05,0,9.05,.54,9.05,ivory)
-    squareStage(B,peak,axis,5.9,29.59,9.1,'arcade',1)
-    box(B,f,0,38.65,0,6.42,.32,6.42,ivory)
-    for(let i=0;i<8;i++){
-      const a=axis+i*TAU/8,nx=Math.cos(a),nz=Math.sin(a)
-      const face=frameAt(x+nx*2.15,z+nz*2.15,-nz,nx,nx,nz)
-      cupolaFace(B,face,0,38.97,0,1.86,6.27)
-    }
-    round(B,f,0,45.25,0,2.91,2.59,.56,ivory,8)
-    round(B,f,0,45.79,0,2.6,.13,10.82,ivory,8)
-    round(B,f,0,56.5,0,.14,.055,1.3,0xb49b62,8)
   }
 }
 
@@ -849,7 +846,7 @@ function classicalDetails(B,b,s,mesh) {
 }
 
 export async function addBuildings(THREE,scene,world) {
-  const builder=makeBuilder(THREE,scene)
+  const repeatBlocks=new Set(),builder=makeBuilder(THREE,scene,repeatBlocks)
   const [structures,statue]=await Promise.all([
     world.meshes?.length ? loadAsset(new URL('structures.bin',assetRoot),'arrayBuffer') : null,
     world.buildings.some(b=>b.id==='318-16') ? loadAsset(johnHarvardMesh,'arrayBuffer') : null
@@ -873,6 +870,9 @@ export async function addBuildings(THREE,scene,world) {
     }
     if(b.id==='395-5')Object.assign(s,{facade:'kirk-clapboard',wall:'kirk-clapboard',wallColor:0xffdfa3,classic:false})
     if(isYardClassic(b.id))Object.assign(s,classicSurface(b.id))
+    // Never re-phase an authored front, a named landmark or a registered
+    // street/corridor profile. Only anonymous fallback blocks need fitting.
+    if(!b.name&&!s.streetProfile&&!s.landmark&&s.wall==='brick'&&s.facade.startsWith('facade-'))repeatBlocks.add(b.id)
     let main=null
     for(const i of b.meshes||[]){
       if(!geometry || drawn.has(i))continue
@@ -886,7 +886,7 @@ export async function addBuildings(THREE,scene,world) {
     }
     if(!main && (!geometry || !b.meshes?.length)){
       if(b.id==='513-3')builder.measure(b.id)
-      simpleWalls(THREE,builder,b,s)
+      simpleWalls(THREE,builder,b,s,world.meta?.bounds)
       builder.measure(null)
     }
     if(main&&b.id==='266-20'){

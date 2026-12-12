@@ -116,13 +116,39 @@ export function addLeverettTower(B,building,frame) {
   }
 }
 
-function quincyGlass(B,f,u,y,width,height,large) {
+// The Crimson's 2021 courtyard view shows the broad horizontal lights
+// behind black guards, narrow casements and alternating vented infill panels.
+function quincyGlass(B,f,u,y,width,height,large,variant) {
   const l=u-width/2,r=u+width/2,edge=.37,back=.13;
   const src=large?[6,78,73,153]:[30,171,46,249], [x0,t,x1,b]=src;
   const px=x=>l+(x-x0)/(x1-x0)*width, py=p=>(b-p)/(b-t)*height;
+  const bronze=0x3b3733,guard=0x2b3033;
   reveal(B,f,l,r,y,y+height,edge,back,0x745e52);
-  photoPatch(B,f,'quincy-windows',src,y,back,px,py,[280,280]);
+  if(variant%5===1||variant%5===4){
+    B.panel(f,'solid-glass',u,y,back,width,height,large?0x293035:0x373e42);
+  }else photoPatch(B,f,'quincy-windows',src,y,back,px,py,[280,280]);
   B.block(f,u,y-.035,edge-.018,width+.10,.075,.15,0xb1a38e);
+  for(const side of [-1,1]){
+    B.block(f,u+side*(width/2-.035),y,back+.032,.071,height,.08,bronze);
+    if(large)B.block(f,u+side*width*.255,y,back+.051,.046,height,.083,bronze);
+  }
+  const base=large?.61:.70;
+  B.block(f,u,y+base,.302,width,.061,.067,guard);
+  B.fine(()=>{
+    B.block(f,u,y+height-.07,back+.045,width,.07,.11,bronze);
+    const n=large?18:5, direction=variant%2?-1:1;
+    for(let j=0;j<n;j++){
+      const x=(j+.5)/n;
+      if(large&&x<.4)continue;
+      B.panel(f,'solid',u+direction*(x-.5)*width,y+.05,.312,.027,base-.05,guard);
+    }
+    if(large||variant%3===0){
+      const ventWidth=large?width*.41:width-.06;
+      const center=u-direction*(width-ventWidth)*.5;
+      B.block(f,center,y+.04,.245,ventWidth,base-.05,.119,0x665e53);
+      for(let j=0;j<5;j++)B.block(f,center,y+.10+j*.1,.310,ventWidth,.028,.04,0x9a9385);
+    }
+  });
 }
 
 export function addNewQuincyCourt(B,frame) {
@@ -140,7 +166,7 @@ export function addNewQuincyCourt(B,frame) {
     for(let j=0;j<bays;j++) {
       const u=left+(j+.5)*bay, min=u-bay/2+.11, max=u+bay/2-.11;
       const broad=row===1||row===4;
-      const lights=broad?[[u,bay*.64]]:(row===2||row===3?[[u,.78]]:[[min+.47,.75],[max-.47,.75]]);
+      const lights=broad?[[u,bay*.715]]:(row===2||row===3?[[u,.79],[max-.43,.78]]:[[min+.43,.78],[max-.43,.78]]);
       let prev=min;
       for(const [center,w] of lights) {
         const l=center-w/2, r=center+w/2;
@@ -148,35 +174,54 @@ export function addNewQuincyCourt(B,frame) {
         const sill=broad?.29:.19, head=.12;
         brickPanel(l,r,y+.17,sill);
         brickPanel(l,r,y+storey-head,head);
-        quincyGlass(B,f,center,y+.17+sill,w,span-head-sill,broad);
+        quincyGlass(B,f,center,y+.17+sill,w,span-head-sill,broad,j*13+row*7+(center<u?2:0));
         prev=r;
       }
       brickPanel(prev,max,y+.17,span);
     }
   }
   for(let j=0;j<=bays;j++)B.block(f,left+j*bay,ground,.39,.22,courtTop-ground,.19,0xcbc1ae);
+  // The thin roof safety rail folds around the gallery. Preserve the
+  // existing Cambridge mechanical penthouse behind this parapet.
+  B.block(f,-stackWidth/2,courtTop-.04,.28,courtWidth+stackWidth,.18,.49,0xc9c2b7);
+  B.fine(()=>{
+    B.block(f,-stackWidth/2,courtTop+.85,.19,courtWidth+stackWidth,.052,.064,0x929187);
+    for(let j=0;j<=27;j++)B.block(f,left-stackWidth+j*(courtWidth+stackWidth)/27,courtTop+.1,.19,.045,.77,.053,0x918e83);
+    for(let i=0;i<6;i++)B.block(f,-courtWidth*.5+1.85+i*2.2,20.21,-2.72,2.18,2.35,.21,0xbdb6ac);
+  });
   const stack=left-stackWidth/2;
-  B.panel(f,'solid',0,.02,-1.04,courtWidth,ground-.02,0x958b7d);
+  B.panel(f,'solid',0,.02,-1.04,courtWidth,ground-.02,0x453f38);
   for(let j=0;j<=bays;j++) {
     B.block(f,left+j*bay,.02,-.08,.43,ground-.02,.72,0xb3a993);
     if(j===bays) break;
     const center=left+(j+.5)*bay;
     if(j===2||j===5) {
-      B.panel(f,'solid',center,.12,-1.015,bay-.61,2.25,0x515151);
+      B.panel(f,'solid-glass',center,.12,-1.015,bay-.61,2.25,0x394145);
+      B.block(f,center,2.05,-.955,bay-.61,.12,.10,0xa49b8a);
+      for(const sign of [-1,1])B.block(f,center+sign*.14,.82,-.91,.045,.59,.064,0x928775);
       for(const side of [-1,0,1]) B.block(f,center+side*(bay-.68)/2,.12,-.99,.075,2.25,.07,0x9e998c);
     } else {
       B.fine(()=>{
-        for(let k=1;k<17;k++) B.block(f,center-bay/2+.23+k*(bay-.46)/17,.18,-1.015,.029,2.08,.03,0x81796f);
+        for(let k=1;k<17;k++) B.block(f,center-bay/2+.23+k*(bay-.46)/17,.18,-1.015,.029,2.08,.03,0x6c6558);
+        B.block(f,center,2.04,-.90,bay-.46,.29,.22,0x312e2b);
+        for(const sign of [-1,1])B.block(f,center+sign*(bay-.51)*.5,.17,-.63,.054,2.16,.83,0x534f46);
       });
     }
   }
   B.block(f,0,ground-.20,-.32,courtWidth,.20,1.39,0xb3a994);
+  B.block(f,0,ground-.10,.21,courtWidth,.23,.50,0xc7bfb3);
+  for(let j=0;j<bays;j++){
+    const x=left+(j+.5)*bay;
+    B.block(f,x,ground-.255,-.39,1.63,.063,.29,0xe6d9b9);
+  }
   // The projecting part of the surveyed wall is a single stack of balconies,
   // with daylight at the sides and a continuous recessed back wall.
   B.panel(f,brick,stack,.025,.04,stackWidth,courtTop,0xf6e5d5,[1.17,4.0]);
   for(let j=0;j<floors;j++) {
     const y=ground+j*storey;
     B.block(f,stack,y-.17,stackDepth/2,stackWidth,.22,stackDepth,0xb8b09f);
+    B.block(f,stack,y+storey-.15,stackDepth/2+.01,stackWidth,.15,stackDepth,0x877f72);
+    for(const s of [-1,1])B.block(f,stack+s*1.83,y+.08,.17,.075,storey*.80,.11,0x473f38);
     B.panel(f,'new-quincy-gallery',stack,y+.08,.09,stackWidth*.65,storey*.80);
     B.block(f,stack,y+.06,stackDepth-.12,stackWidth,.64,.22,0xb3a995);
     B.block(f,stack,y+.96,stackDepth-.10,stackWidth,.056,.07,0x574e43);

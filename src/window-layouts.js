@@ -80,12 +80,15 @@ export function windowLayout(material){
     const stone=material.includes('granite')||material.includes('street-stone')
     const wood=material.includes('wood')||material.includes('clapboard')
     const wide=material.includes('wide'),roman=material.includes('roman')
-    const u=retail?.045:ribbon?.025:modern?.085:wide?.205:wood?.305:.295
-    const bottom=retail?.134:ribbon?.345:modern?(material.includes('concrete')?.235:.115):.225
-    const top=retail?.808:ribbon?.84:modern?(material.includes('concrete')?.77:.90):stone?.78:.885
+    // Outer sash edges in one 256 px bay of the original 1024 px textures.
+    // The street palettes reuse these exact openings. Include the sash but
+    // keep the overhanging sill, lintel and shutters on the wall plane.
+    const [u,bottom,top]=retail?[.047,.129,.809]:
+      (ribbon?[2,98,224]:modern?(material.includes('concrete')?[34,61,198]:[34,42,233]):
+        wide?[60,61,229]:roman?[37,74,214]:wood?[81,69,217]:[78,68,216]).map(n=>n/256)
     const rows=retail?1:4,windows=[]
     for(let y=0;y<rows;y++)for(let x=0;x<4;x++){
-      for(const [l,r] of roman?[[.12,.45],[.55,.88]]:[[u,1-u]])windows.push([(x+l)/4,(y+bottom)/rows,(x+r)/4,(y+top)/rows])
+      for(const [l,r] of roman?[[u,117/256],[139/256,1-u]]:[[u,1-u]])windows.push([(x+l)/4,(y+bottom)/rows,(x+r)/4,(y+top)/rows])
     }
     result={type:retail?'shop':modern?'modern':stone?'stone':wood?'wood':'sash',windows,rows}
   }

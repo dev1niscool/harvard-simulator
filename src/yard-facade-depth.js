@@ -235,7 +235,7 @@ function university(B,frame){
   B.line(west,flagAxis,7.10,.28,flagAxis,11.07,3.35,.077,.072,rail);
   B.item(west,flagAxis,11.08,3.35,.077,.077,.077,0xba9a54,B.ornament);
   const positions=[],colors=[],indices=[],color=new T.Color();
-  const pt=(s,t)=>{const fold=Math.sqrt(t)*(.25*Math.sin(9*t+3*s)+.70*t+.71*s*t+.31*s);return west.p(flagAxis+fold,11.01-1.23*s-t*(3.49+.30*s),3.29-1.00*s-.40*t+.22*Math.sin(7*t+s));};
+  const pt=(s,t)=>{const fold=Math.sqrt(t)*(.145*Math.sin(9*t+4*s)-.44*t+1.51*s);return west.p(flagAxis+fold,11.01-1.23*s-t*(3.49+.30*s),3.29-1.00*s-.40*t+.22*Math.sin(7*t+s));};
   function quad(s,t,ss,tt,c){const i=positions.length/3;color.setHex(c);for(const p of [pt(s,t),pt(ss,t),pt(ss,tt),pt(s,tt)]){positions.push(...p);colors.push(color.r,color.g,color.b)}indices.push(i,i+1,i+2,i,i+2,i+3)}
   // The hoist runs diagonally down the pole. The stripes descend along the fly.
   for(let j=0;j<20;j++)for(let i=0;i<26;i++)quad(i/26,j/20,(i+1)/26,(j+1)/20,(j<8&&i<14)?0x344565:(Math.floor(i/2)%2?0xe7e2d4:0xa74648));

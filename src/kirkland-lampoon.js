@@ -1,3 +1,4 @@
+import {smithCourtBays,smithCourtPortal,smithCourtInset} from './smith-court.js'
 import {passages,dunsterSteps} from './passages.js'
 import {lampPatterns,lampPhotoBays,lampWall,lampLowerBay} from './lampoon-bays.js'
 import {addKirklandBoundaries,bryanDeanFront,smithGardenFront} from './kirkland-boundaries.js'
@@ -168,8 +169,8 @@ function lampoon(B,H){
 
 const portals=[
   {p:passages['437-1'].street,n:[.838,.546],kind:'dunster',w:7.4},
-  {p:passages['437-1'].court,n:[-.838,-.546],kind:'court',w:4.25},
-  {p:passages['437-jfk'].court,n:[.841,.541],kind:'court',w:4.25},
+  {p:passages['437-1'].court,n:[-.838,-.546],kind:'court',pass:'437-1',w:4.25},
+  {p:passages['437-jfk'].court,n:[.841,.541],kind:'court',pass:'437-jfk',w:4.25},
   {p:passages['437-jfk'].street,n:[-.841,-.541],kind:'jfk',w:4.2}
 ]
 function frontOf(port){
@@ -178,7 +179,14 @@ function frontOf(port){
 }
 function mainPortal(B,H,port){
   const {box,panel,round,roofFace}=H,f=frontOf(port),w=port.w
-  const street=port.kind==='dunster',inner=port.kind==='court',stone=street?0xc6b8a0:0xdad2bd
+  B.select(port.p)
+  if(port.kind==='court'){
+    const wall=shifted(f,0,-smithCourtInset[port.pass])
+    wall.passage=passages[port.pass]
+    smithCourtPortal(B,H,wall,port.pass==='437-jfk',bar)
+    return
+  }
+  const street=port.kind==='dunster',stone=street?0xc6b8a0:0xdad2bd
   if(street){
     // Rusticated stone voussoirs leave a genuinely open arched passage.
     for(const side of [-1,1]) {
@@ -232,7 +240,7 @@ function mainPortal(B,H,port){
     B.quad('solid',0x9b3446,...flag)
     B.tri('solid',0xebe0cd,f.p(1.52,8.62,2.46),f.p(2.07,9.39,2.91),f.p(1.86,8.15,2.75))
   } else {
-    const h=inner?11.50:13.75
+    const h=13.75
     for(const side of [-1,1]){
       box(B,f,side*1.81,.07,.22,.31,2.52,.52,stone)
       box(B,f,side*1.81,2.38,.28,.43,.19,.54,cream)
@@ -246,11 +254,6 @@ function mainPortal(B,H,port){
     box(B,f,0,4.82,1.203,w-.14,.14,.17,cream)
     for(let j=0;j<14;j++)box(B,f,-w/2+.16+j*(w-.32)/13,4.15,1.19,.09,.67,.13,cream)
     panel(B,f,0,4.19,.58,w-.89,h-4.58,'kirk-oriel')
-    if(inner){
-      box(B,f,0,h-.30,.10,w+2.4,.23,.73,cream)
-      roofFace(B,f,0,h-.05,.11,w+2.56,1.37,.65,cream)
-      silhouette(B,f,'solid',0xc4beae,[[-2.37,h+.11],[2.37,h+.11],[0,h+1.13]],[0,h+.3],.46)
-    }
   }
 }
 function sash(B,H,f,u,y,v,w,h,shutter=false,dark=false){
@@ -436,11 +439,17 @@ function kirkland(B,H,rows) {
     const endGable=smith&&hole===0&&[0,8,18,25].includes(i)
     const bryanEnd=bryan&&[0,10].includes(i)
     const dining=smith&&hole===1&&i===10
-    const wallH=endGable?11.8:bryanEnd?11.7:h
-    const floors=dining?2:smith&&hole===1&&[0,2,3,5,7,13,15,17].includes(i)?4:Math.max(2,Math.min(4,Math.round(wallH/4.2)))
+    const court=smith&&hole===1&&!dining
+    const jfkCenter=court&&[2,3,5].includes(i)
+    const courtOffset=court&&i===5?fWidth(f,[portals[2].p[0],0,portals[2].p[1]]):holeU
+    const wallH=endGable?11.8:bryanEnd?11.7:jfkCenter?14.705:court&&i<=7?11.73:h
+    const floors=dining?2:jfkCenter?4:Math.max(2,Math.min(4,Math.round(wallH/4.2)))
     const spacing=wallH/floors
     const bays=w<4.9?1:Math.max(2,Math.round(w/3.3))
-    if(dining){
+    let steps=[]
+    if(court){
+      steps=smithCourtBays(B,H,f,i,w,courtOffset,sash,bar)
+    }else if(dining){
       for(let j=0;j<11;j++){
         const u=w*((j+.5)/11-.5),door=j===8
         if(door){
@@ -465,12 +474,12 @@ function kirkland(B,H,rows) {
     }
     // Courses stop at the open arches; quoins articulate the building corners.
     for(let k=1;k<floors;k++){
-      const y=k*spacing
+      const y=k*spacing,course=court?0x754638:cream
       if(protectedPort){
         const left=holeU-protectedPort.w*.52,right=holeU+protectedPort.w*.52
-        if(left>-w/2)box(B,f,(left-w/2)/2,y,.115,left+w/2,.11,.17,cream)
-        if(right<w/2)box(B,f,(right+w/2)/2,y,.115,w/2-right,.11,.17,cream)
-      } else band(0,y,w,.16,.105,'solid',hole?0xb2a08b:cream)
+        if(left>-w/2)box(B,f,(left-w/2)/2,y,.115,left+w/2,.11,.17,course)
+        if(right<w/2)box(B,f,(right+w/2)/2,y,.115,w/2-right,.11,.17,course)
+      } else band(0,y,w,.16,.105,'solid',dining?0xb2a08b:course)
     }
     if(!endGable&&!bryanEnd && h<16){
       band(0,wallH-.17,w,.36,.16,'solid',cream)
@@ -487,6 +496,7 @@ function kirkland(B,H,rows) {
       const half=w*.5
       const nearWall=[[-half+.2,half-.2]]
       const gaps=protectedPort?[[holeU-2.7,holeU+2.7]]:[]
+      gaps.push(...steps)
       if(dining)gaps.push([w*3/11-1.84,w*3/11+1.84])
       gaps.sort((a,b)=>a[0]-b[0])
       for(const [start,end] of nearWall){

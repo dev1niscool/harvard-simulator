@@ -1,4 +1,5 @@
 import {westYardPassageClear,addWestYardRoofWalk,westernYardEntrances} from './yard-west-refinements.js';
+import {collectYardFaces} from './yard-survey-walls.js';
 // First-year residence details drawn from Harvard Planning's exterior photo records.
 // Local space follows Cambridge GIS, with X east and Z south in metres.
 const profiles = {
@@ -180,8 +181,15 @@ function paneledDoor(B,F,u,y,v,w,h,tint=C.door) {
   }
   box(B,F,u+w*.335,y+h*.46,v+.165,.045,.17,.047,C.brass);
 }
-function classic(B,F,kind) {
+function classic(B,F,kind,projection=0) {
   stairs(B,F,2.35,2,.13,.17);const y=.275,h=2.38,w=1.56;
+  if(projection){
+    // The north entry at Hollis straddles the 23 cm return at the pavilion.
+    // Keep its steps fixed, but seat both door leaves beyond the brick return.
+    const wall=F;
+    F=(u,height,v=0)=>wall(u,height,v+projection);
+    box(B,F,0,y,-projection*.5,2.10,h+.07,projection,C.dark);
+  }
   paneledDoor(B,F,0,y,.11,w,h);
   for(const side of [-1,1]){
     box(B,F,side*.97,y,.20,.24,h+.09,.29,C.cream);
@@ -191,6 +199,41 @@ function classic(B,F,kind) {
   box(B,F,0,y+h+.02,.22,2.42,.14,.42,C.shade);
   box(B,F,0,y+h+.14,.25,2.52,.095,.51,C.cream);
   if(kind==='pediment') {gable(B,F,0,y+h+.22,.24,2.48,.42,.45,C.cream);gable(B,F,0,y+h+.24,.48,2.03,.28,.032,C.shade);}
+}
+// The close Yard photograph of Wigglesworth shows a black wall lantern,
+// a deep white pediment and a row of small blocks across the entablature.
+function wigglesworthPorch(B,F){
+  const ivory=0xebe6d9,iron=0x30312f;
+  for(const sign of [-1,1]){
+    box(B,F,sign*.90,.46,.388,.065,2.06,.062,ivory);
+    moulding(B,F,sign*1.21,2.93,0,3.37,.511,.090,ivory);
+  }
+  for(let i=-5;i<=5;i++)box(B,F,i*.206,2.705,.439,.079,.088,.095,ivory);
+  box(B,F,0,2.82,.469,2.60,.083,.104,ivory);
+  const x=1.44;
+  box(B,F,x,1.93,.042,.14,.59,.105,iron);
+  box(B,F,x,2.28,.293,.055,.059,.53,iron);
+  const support=(u,y,d)=>F(x+d,y,u);
+  moulding(B,support,.07,1.97,.52,2.32,0,.043,iron);
+  box(B,F,x,2.346,.507,.288,.42,.288,0xdac191);
+  for(const a of [-.15,.15])for(const d of [.357,.657])box(B,F,x+a,2.329,d,.028,.444,.028,iron);
+  for(const y of [2.306,2.758])box(B,F,x,y,.507,.375,.053,.375,iron);
+  gable(B,F,x,2.809,.507,.412,.208,.400,iron);
+  box(B,F,x,3.008,.507,.062,.121,.063,iron);
+}
+function weldRails(B,F){
+  // Two outer rails and a centre rail divide the double arched landing.
+  for(const x of [-2.54,0,2.54]){
+    const side=(v,y,d)=>F(x+d,y,v);
+    for(let i=0;i<4;i++)box(B,F,x,.52-i*.13,.86+.29*i,.044,.87,.044,0x363630);
+    moulding(B,side,.82,1.415,1.81,.974,0,.059,0x343632);
+    moulding(B,side,.86,1.045,1.74,.65,0,.029,0x343632);
+  }
+  for(const x of [-1.075,1.075]){
+    box(B,F,x,2.68,.668,.18,.242,.18,0xe2ca92);
+    for(const y of [2.65,2.92])box(B,F,x,y,.668,.24,.042,.24,C.iron);
+    box(B,F,x,2.96,.668,.026,.16,.026,C.iron);
+  }
 }
 function arched(B,F,kind) {
   const double=kind==='arcade',gothic=kind==='gothic';
@@ -257,13 +300,23 @@ function fanlight(B,F,x,y,width,height,depth) {
   moulding(B,F,x-width,y,x+width,y,depth+.027,.046,C.cream);
   moulding(B,F,x,y-height,x,y+height,depth+.027,.046,C.cream);
 }
-function gableDetails(B,F,kind) {
+function gableDetails(B,F,kind,face) {
   if(kind==='georgian') {
-    const base=12.17,peak=15.70,half=6.95;
-    moulding(B,F,-half,base,0,peak,.13,.22,C.cream);
-    moulding(B,F,0,peak,half,base,.13,.22,C.cream);
+    // The lot centre misses the centre of these pediments by up to 86 cm.
+    const points=face.parts.flatMap(p=>p.tri);
+    const [apex,peak]=points.reduce((a,b)=>a[1]>b[1]?a:b);
+    const base=Math.max(...points.filter(p=>p[1]<peak-.3).map(p=>p[1]));
+    const half=face.len*.5;
+    moulding(B,F,-half,base,apex,peak,.13,.22,C.cream);
+    moulding(B,F,apex,peak,half,base,.13,.22,C.cream);
     moulding(B,F,-half,base,half,base,.13,.17,C.cream);
-    for(const side of [-1,1])fanlight(B,F,side*3.26,base+.85,.40,.51,.15);
+    for(const side of [-1,1]){
+      fanlight(B,F,side*3.26,base+.85,.40,.51,.15);
+      for(let i=0;i<15;i++){
+        const x=(i+.5)/15;
+        box(B,F,apex+(side*half-apex)*x,peak-x*(peak-base)-.30,.153,.14,.15,.183,C.cream);
+      }
+    }
     for(const side of [-1,1]) {
       box(B,F,side*.30,base+.51,.12,.42,1.79,.09,C.cream);
       box(B,F,side*.30,base+.58,.18,.28,1.62,.03,C.glass);
@@ -281,10 +334,16 @@ function gableDetails(B,F,kind) {
     const edge=[[3.18,16.7],[3.18,17.34],[2.76,17.34],[2.76,17.86],[2.34,17.94],[2.14,18.25],[1.99,18.81],[1.63,19.05],[1.24,19.24],[.74,19.65],[.38,20.07],[.26,20.48],[0,20.78]];
     for(const sign of [-1,1])for(let k=1;k<edge.length;k++){
       const [x1,y1]=edge[k-1],[x2,y2]=edge[k];
-      B.quad('solid',0x92634f,F(sign*x1,16.35,.13),F(sign*x2,16.35,.13),F(sign*x2,y2,.13),F(sign*x1,y1,.13));
+      if(x1!==x2)B.quad('../yard-west/pressed-brick',0xfacbc1,
+        F(sign*x1,16.35,.13),F(sign*x2,16.35,.13),F(sign*x2,y2,.13),F(sign*x1,y1,.13),
+        [sign*x1/2.08,16.35/4.75],[sign*x2/2.08,16.35/4.75],[sign*x2/2.08,y2/4.75],[sign*x1/2.08,y1/4.75]);
+      B.quad('solid',C.shade,F(sign*x1,y1,.19),F(sign*x2,y2,.19),F(sign*x2,y2,-.14),F(sign*x1,y1,-.14));
       moulding(B,F,sign*x1,y1,sign*x2,y2,.17,.12,C.shade);
     }
     fanlight(B,F,0,18.31,.44,.49,.20);
+    for(const [y,w,h] of [[20.59,.43,.136],[20.72,.29,.188],[20.9,.18,.158],[21.05,.096,.182]]){
+      box(B,F,0,y,.09,w,h,.33,C.shade);
+    }
     for(const x of [-2.8,2.8])box(B,F,x,16.89,.18,.20,.53,.21,C.shade);
   }
 }
@@ -381,12 +440,14 @@ function matthewsCourt(B,building,walls,heading) {
 function graysFront(B,building,mesh,walls){
   const face=entranceFrame(walls,building.ring,13,.5);if(!face)return;
   masonryBands(B,mesh,[.61,4.14,8.15,12.06],0xb7b6a9);
-  for(const side of [-1,1]){
-    const edge=entranceFrame(walls,building.ring,13,.5+side*.165);
-    if(!edge)continue;
+  // Register both quoins to the forward plane. Sampling the ring at the
+  // return could otherwise snap one set of stones onto the recessed wing.
+  const pavilion=collectYardFaces(building,mesh).find(f=>f.nz<-.95&&f.bottom<1&&f.top>15.35);
+  if(pavilion)for(const side of [-1,1]){
+    const edge=(u,y,v)=>pavilion.at(side*pavilion.len/2+u,y,v);
     for(let j=0;j<35;j++){
       const y=.61+.437*j,w=j%2?.47:.72;
-      box(B,edge,-side*w*.38,y,.067,w,.374,.20,j%3?0xaead9f:0xbdbbb0);
+      box(B,edge,-side*w*.46,y,.067,w,.374,.20,j%3?0xaead9f:0xbdbbb0);
       box(B,edge,side*.055,y,-.12,.19,.374,j%2?.55:.37,0xa5a698);
     }
   }
@@ -415,11 +476,17 @@ function details(B,building,mesh) {
   if(name==='matthews'||name==='weld'){
     if(name==='matthews')for(const heading of [103,283])matthewsCourt(B,building,walls,heading);
     masonryBands(B,mesh,name==='matthews'?[.60,3.82,7.75,11.67,15.45]:[.80,3.82,7.72,11.57,15.22],0xba9d83);
-    for(const frac of name==='weld'?[.25,.70]:[]){
-      const F=entranceFrame(walls,building.ring,103,frac);if(F)gableDetails(B,F,name);
+    if(name==='weld')for(const face of collectYardFaces(building,mesh)){
+      if(face.bottom>1||face.len<7.7)continue;
+      if(Math.abs(face.nx)>.95&&face.top>19.5)gableDetails(B,face.at,name);
+      if(Math.abs(face.nz)>.95&&face.top>16)gableDetails(B,(u,y,v)=>face.at(u*.83,y-3.38,v),name);
     }
   } else if(name==='hollis'||name==='stoughton'){
-    const F=entranceFrame(walls,building.ring,103,.49);if(F)gableDetails(B,F,'georgian');
+    // Hollis and Stoughton have different ridge heights in the Cambridge
+    // survey. Keep the paired lights and rake aligned with the actual gable.
+    for(const face of collectYardFaces(building,mesh)){
+      if(face.nx>.95&&face.len>12&&face.top>15&&face.bottom<1)gableDetails(B,face.at,'georgian',face);
+    }
   } else if(name==='apley'){
     masonryBands(B,mesh,[3.90,15.58,19.21],C.cream);
     for(const frac of [.022,.975]){
@@ -436,7 +503,9 @@ function details(B,building,mesh) {
     if(kind==='modern')modern(B,F);
     else if(['arcade','gothic','segment','thayer','greenough'].includes(kind))arched(B,F,kind);
     else if(['stone','hurlbut','pennypacker'].includes(kind))portico(B,F,kind);
-    else classic(B,F,name==='straus'&&frac!==.482?'pilaster':kind);
+    else classic(B,F,name==='straus'&&frac!==.482?'pilaster':kind,name==='hollis'&&frac===.259 ? .235 : 0);
+    if(name==='wigglesworth')wigglesworthPorch(B,F);
+    if(name==='weld')weldRails(B,F);
   }
 }
 export function addDormDetails(builder,building,mesh) {details(builder,building,mesh);}

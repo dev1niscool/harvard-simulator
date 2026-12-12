@@ -34,15 +34,22 @@ clockGable.scheme.decorate({tri(){},quad(material,tint,...values){
 }},clockGable.face);
 assert(dialPlane&&dialPlane.every(([u,y,d])=>Math.abs(u)<1.75&&y>9&&d>.2),
   'the dial is mounted above the third floor on the west gable');
-const count = (id,heading,min,max)=>faces.get(id).filter(r=>along(r,heading)).flatMap(r=>r.scheme.openings)
+const count = (id,heading,min,max,accept=()=>true)=>faces.get(id).filter(r=>along(r,heading)&&accept(r.face)).flatMap(r=>r.scheme.openings)
   .filter(o=>o.y>min&&o.y<max&&!o.open&&!o.door&&o.sash!==false).length;
 assert.equal(count('318-6',103,.7,2),1,'Holworthy has one sash on each storey of the east end');
 assert.equal(count('318-7',193,3,5),4,'Stoughton has four sash across the end');
 assert.equal(count('318-18',103,9,11),4,'Four attic lights continue into the Massachusetts gable');
 assert.equal(count('318-12',103,.45,.8),8,'Three Hollis entry doors interrupt the eleven ground bays');
-assert.equal(count('318-26',14,12,14),5,'Only the Grays pavilion contains a fourth wall storey');
+const groundWall=f=>f.bottom<1.5;
+assert.equal(count('318-26',14,12,14,groundWall),5,'Only the Grays pavilion contains a fourth wall storey');
 assert.equal(count('318-12',103,.48,11.5),44,'Hollis retains the complete east elevation');
-assert.equal(count('318-26',14,.8,13.5),47,'Grays retains the complete north elevation');
+assert.equal(count('318-26',14,.8,13.5,groundWall),47,'Grays retains the complete north elevation');
+const graysDormers=faces.get('318-26').filter(r=>r.face.bottom>=12&&r.scheme.openings.length);
+assert.equal(graysDormers.length,18,'Nine projecting dormers on each side of Grays');
+assert.equal(graysDormers.flatMap(r=>r.scheme.openings).length,30,'Grays alternates paired and single dormer sashes');
+const towers=faces.get('318-22').filter(r=>r.face.top>23);
+assert.equal(towers.length,8,'All four faces of both Weld rooftop pavilions');
+assert.equal(towers.flatMap(r=>r.scheme.openings).length,40,'Six lights per long side, four per short side');
 assert.equal(faces.get('318-20').flatMap(r=>r.scheme.openings).filter(o=>o.oval).length,8,'Two round lights flank the middle of each Straus pediment');
 
 const total=[...faces.values()].flat().flatMap(r=>r.scheme.openings).length;

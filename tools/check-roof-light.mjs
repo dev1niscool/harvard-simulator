@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {roofPhotograph} from '../src/architectural-roofs.js';
+import {roofPhotograph,contextRoof,dressRoofs} from '../src/architectural-roofs.js';
+import {MeshLambertMaterial,ShaderLib} from '../vendor/three.module.min.js';
 import {roofRegistration} from '../src/roof-registration.js';
 
 const json=async name=>JSON.parse(await readFile(new URL('../'+name,import.meta.url)));
@@ -26,7 +27,19 @@ for(const id of projected){
   assert.equal(roofPhotograph({id},[x,.5,z],b1,c),null);
 }
 assert(ridges.length>0 && ridges.every(r=>r.length===7 && r.every(Number.isFinite) && r[1]>=4 && r[4]>=4));
-for(const name of ['environment/campus-skylight.webp','environment/masonry-relief.webp','roofs/campus-0.webp','compact/roofs/campus-0.webp']){
+const [west,north,east,south]=world.meta.bounds;
+let face;
+contextRoof({tri:(...args)=>{face=args}},world.meta.bounds,[west,2,north],[east,5,north],[west,3,south]);
+assert.equal(face[0],'aerial');
+assert.deepEqual(face.slice(-3),[[0,1],[1,1],[0,0]],'context atlas shares the ground survey registration');
+const material=new MeshLambertMaterial(),slate={};
+const shader={...ShaderLib.lambert,uniforms:{}};
+material.onBeforeCompile=s=>s.uniforms.coverage={value:true};
+dressRoofs(material,slate);
+material.onBeforeCompile(shader);
+assert(shader.uniforms.coverage.value && shader.uniforms.roofSlate.value===slate);
+assert(shader.vertexShader.includes('roofCourse=') && shader.fragmentShader.includes('texture2D(roofSlate'));
+for(const name of ['environment/campus-skylight.webp','environment/masonry-relief.webp','roofs/campus-0.webp','compact/roofs/campus-0.webp','roofs/context.webp','compact/roofs/context.webp']){
   const b=await readFile(new URL('../assets/'+name,import.meta.url));
   assert.equal(b.subarray(8,12).toString(),'WEBP');
 }

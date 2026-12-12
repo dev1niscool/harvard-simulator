@@ -14,13 +14,13 @@ export function createEveningLights(T,scene){
   group.add(new T.Points(geometry,glow));
   const lights=Array.from({length:2},()=>{const lamp=new T.PointLight(0xffd69d,0,13,2);group.add(lamp);return lamp});
   let lastX=Infinity,lastZ=Infinity,lastY=Infinity;
-  function set(dusk){group.visible=dusk;globes.material.emissive.set(dusk?0xffcf8c:0xa19265);globes.material.emissiveIntensity=dusk?1.15:.25;lastX=Infinity}
+  function set(dusk){group.visible=dusk;scene.userData.setLampField?.(dusk);globes.material.emissive.set(dusk?0xffcf8c:0xa19265);globes.material.emissiveIntensity=dusk?1.15:.25;lastX=Infinity}
   function update(x,y,z,pixels){
     if(!group.visible)return;glow.uniforms.pixels.value=pixels*1.55;
     if(Math.hypot(lastX-x,lastZ-z,lastY-y)<4)return;
     lastX=x;lastY=y;lastZ=z;let first=null,second=null,d1=24**2,d2=24**2;
     for(const p of centers){const d=(x-p.x)**2+(y-p.y)**2+(z-p.z)**2;if(d<d1){d2=d1;second=first;d1=d;first=p}else if(d<d2){d2=d;second=p}}
-    for(const [i,p] of [first,second].entries()){lights[i].intensity=p?25:0;if(p)lights[i].position.copy(p)}
+    for(const [i,p] of [first,second].entries()){lights[i].intensity=p?(p.y>5?25:10):0;if(p)lights[i].position.copy(p)}
   }
   return {set,update};
 }

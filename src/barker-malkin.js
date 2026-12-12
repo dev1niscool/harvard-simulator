@@ -117,7 +117,64 @@ function malkin(B,b,raw) {
   }
   masonryBands(B,raw,[1.30,9.70,14.22],0xb8a589);
 }
-function barker(B,b,raw,porch) {
+// Project the sash surrounds back onto the same wall plane and image axes
+// as Harvard Planning's 627 × 245 working view of the Harvard Union.
+function barkerSashes(B,walls,b,min,width){
+  for(const [x,top,mid,base] of [[40,38,86,184],[81,38,88,185],[122,39,89,186],
+      [512,49,96,195],[552,50,98,197],[591,51,100,199]]){
+    const along=-130.82-x*53.35/627;
+    const face=entranceFrame(walls,b.ring,192,(along-min)/width);
+    if(!face)continue;
+    for(const [l,r] of [[top,mid],[base-55,base]]){
+      const y=(245-r)*12.23/245,h=(r-l)*12.23/245;
+      for(const sign of [-1,1])box(B,face,sign*.757,y,.109,.092,h,.142,cream);
+      box(B,face,0,y,.114,.047,h,.141,stone);
+      box(B,face,0,y+h*.51,.125,1.49,.07,.155,cream);
+      box(B,face,0,y-.113,.103,1.77,.116,.272,stone);
+      box(B,face,0,y+h,.102,1.77,.223,.186,cream);
+      box(B,face,0,y+h+.04,.16,.23,.29,.16,stone);
+    }
+    box(B,face,0,(245-mid-25)*12.23/245,.116,1.44,.29,.151,cream);
+  }
+  // Each gabled end has contrasting stone quoins at both corners.
+  for(const along of [-177.78,-137.40]){
+    const face=entranceFrame(walls,b.ring,192,(along-min)/width);
+    if(!face)continue;
+    for(const s of [-1,1])for(let i=0;i<12;i++){
+      const w=i%2?.70:.91;
+      box(B,face,s*(6.33-w/2),2.04+i*.815,.082,w,.44,.207,cream);
+    }
+    ledge(B,face,0,1.65,12.76,.20,stone);
+    for(let i=-8;i<=8;i++){
+      const x=i*.732;
+      box(B,face,x,15.81-Math.abs(x)*.631,.15,.19,.163,.21,cream);
+    }
+  }
+}
+
+// Continuous projecting stone courses span the joints between the survey
+// facets. Narrow vertical basement lights sit below the curved reading room.
+function rotunda(B,f){
+  const pt=(i,y,r)=>f(r*Math.cos(i*Math.PI/24),y,r*Math.sin(i*Math.PI/24));
+  for(const [y,h,r,c] of [[.17,.17,6.86,stone],[1.88,.26,6.97,cream],[2.14,.14,7.04,stone],
+      [7.29,.12,6.98,stone],[7.41,.31,7.10,cream],[7.72,.135,7.22,stone],[7.85,.06,7.25,iron]]){
+    for(let j=0;j<48;j++){
+      const a=pt(j,y,r),b=pt(j+1,y,r),c1=pt(j+1,y+h,r),d=pt(j,y+h,r);
+      B.quad('solid',c,a,b,c1,d);
+      B.quad('solid',c,c1,d,pt(j,y+h,6.47),pt(j+1,y+h,6.47));
+      B.quad('solid',stone,a,b,pt(j+1,y,6.56),pt(j,y,6.56));
+    }
+  }
+  for(const a of [.41,1.24,2.08,2.92]){
+    const F=(u,y,v)=>f(Math.cos(a)*(6.82+v)-Math.sin(a)*u,y,Math.sin(a)*(6.82+v)+Math.cos(a)*u);
+    box(B,F,0,.37,.00,.81,1.37,.13,0x3a3931);
+    for(const s of [-1,1])box(B,F,s*.424,.35,.015,.061,1.43,.23,stone);
+    for(const y of [.30,1.73])box(B,F,0,y,.036,.97,.09,.28,cream);
+    for(let k=-2;k<=2;k++)box(B,F,k*.143,.39,.085,.021,1.33,.054,iron);
+  }
+}
+
+function barker(B,b,raw) {
   const walls=groundWalls(raw),front=entranceFrame(walls,b.ring,12,.45);
   if(front){
     // Courtyard entrance steps and the paired pale supports beneath the balcony.
@@ -133,13 +190,28 @@ function barker(B,b,raw,porch) {
   }
   const south=axes(192),extent=b.ring.map(([x,z])=>x*south.ux+z*south.uz);
   const min=Math.min(...extent),width=Math.max(...extent)-min;
+  barkerSashes(B,walls,b,min,width);
   for(const along of [-177.78,-137.40]) {
     const F=entranceFrame(walls,b.ring,192,(along-min)/width);if(!F)continue;
-    B.tri('barker-pediment',0xffffff,F(-6.32,12.21,.073),F(6.32,12.21,.073),F(0,16.23,.073),[1,.004],[0,.004],[.50,.995]);
+    // Model the pair of oculi and the four ashlar keys directly. The
+    // registration photograph has a tree across one side of the pediment.
+    B.tri('../eastern-yard/loeb-brick',0xd8b49f,F(-6.32,12.21,.073),F(6.32,12.21,.073),F(0,16.23,.073),[-2,.006],[2,.006],[0,.88]);
     for(const sign of [-1,1]){
-      const p=F(sign*6.32,12.22,.10),q=F(0,16.27,.10);
-      B.quad('solid',cream,p,q,[q[0],q[1]+.13,q[2]],[p[0],p[1]+.13,p[2]]);
+      const p=(x,y,d)=>F(x*sign,12.22+(6.32-x)*.638+y,d);
+      for(const [y,h,d,c] of [[-.30,.28,.258,cream],[-.02,.155,.332,stone]]){
+        B.quad('solid',c,p(6.32,y,d),p(0,y,d),p(0,y+h,d),p(6.32,y+h,d));
+        B.quad('solid',stone,p(6.32,y,d),p(0,y,d),p(0,y,.045),p(6.32,y,.045));
+      }
     }
+    const point=(a,r,d)=>F(Math.cos(a)*r,13.72+Math.sin(a)*r,d);
+    for(let i=0;i<24;i++){
+      const a=(i-.5)*Math.PI/12,b=a+Math.PI/12,key=i%6===0;
+      B.tri('solid',0x454b4a,F(0,13.72,.10),point(a,.52,.10),point(b,.52,.10));
+      B.quad('solid',stone,point(a,.52,.10),point(b,.52,.10),point(b,.52,.20),point(a,.52,.20));
+      B.quad('solid',key?cream:brick,point(a,.52,.20),point(b,.52,.20),point(b,key?.89:.71,.20),point(a,key?.89:.71,.20));
+    }
+    box(B,F,0,13.695,.135,1.03,.044,.05,iron);
+    box(B,F,0,13.20,.135,.044,1.03,.05,iron);
     ledge(B,F,0,12.02,12.9,.20,stone);
   }
   const f=(ux,uy,d)=>[194.11+south.ux*ux+south.nx*d,uy,-155.72+south.uz*ux+south.nz*d];
@@ -149,8 +221,7 @@ function barker(B,b,raw,porch) {
     const F=(u,y,v)=>f(co*(6.82+v)-si*u,y,si*(6.82+v)+co*u);
     box(B,F,0,1.82,.0,.51,.23,.48,stone);shaft(B,F,0,.04,2,5.21,.19,cream);box(B,F,0,7.17,.035,.57,.26,.49,cream);
   }
-  // The ring at the rotunda is visibly lighter than the brick plinth.
-  masonryBands(B,porch,[1.84,2.13,7.26,7.48],cream);
+  rotunda(B,f);
 }
 export async function addBarkerMalkin(T,scene,world){
   const data=new Float32Array(await loadAsset(new URL('../assets/structures.bin',import.meta.url),'arrayBuffer'));
@@ -158,7 +229,7 @@ export async function addBarkerMalkin(T,scene,world){
   for(const b of world.buildings.filter(b=>ids.has(b.id))){
     const parts=b.meshes.map(i=>{const r=world.meshes[i];return data.subarray(r.start*3,(r.start+r.count)*3);});
     parts.forEach((raw,i)=>project(B,raw,b,i===1&&b.id==='333-7'));
-    if(b.id==='333-7'&&parts.length>1)barker(B,b,parts[0],parts[1]);
+    if(b.id==='333-7'&&parts.length>1)barker(B,b,parts[0]);
     if(b.id==='405-20'&&parts[0])malkin(B,b,parts[0]);
   }
   const root=B.finish();scene.add(root);return root;

@@ -1,15 +1,17 @@
 import {jefesSupportHeight} from './jefes-room-shell.js';
 import {memorialWestPorchHeight} from './memorial-west-porch.js';
 import {passageFloorHeight} from './passages.js';
+import {bridgeHeight} from './river-bridges.js';
 import {carpenterRampHeight} from './carpenter-ramp.js';
 import {puseyGround,puseyOpen} from './pusey.js';
 import {EYE_HEIGHT,PLAYER_RADIUS} from './collision.js';
 
-function walkGround(x,z){return carpenterRampHeight(x,z)??puseyGround(x,z);}
+function gradedHeight(x,z){return bridgeHeight(x,z)??carpenterRampHeight(x,z);}
+function walkGround(x,z){return gradedHeight(x,z)??puseyGround(x,z);}
 export function standingHeight(x,z){
   const room=jefesSupportHeight(x,z,PLAYER_RADIUS);
   if(room!==null)return room+EYE_HEIGHT+.003;
-  const surface=carpenterRampHeight(x,z)!==null?carpenterRampHeight:
+  const surface=gradedHeight(x,z)!==null?gradedHeight:
     memorialWestPorchHeight(x,z)!==null?memorialWestPorchHeight:passageFloorHeight;
   const center=surface(x,z);
   if(center===null)return puseyGround(x,z)+EYE_HEIGHT;
@@ -19,7 +21,7 @@ export function standingHeight(x,z){
   return height+EYE_HEIGHT+.003;
 }
 function sameWalkingSurface(x,z,xx,zz){
-  const before=carpenterRampHeight(x,z),after=carpenterRampHeight(xx,zz);
+  const before=gradedHeight(x,z),after=gradedHeight(xx,zz);
   return before===null&&after===null||Math.abs((after??0)-(before??0))<.55;
 }
 

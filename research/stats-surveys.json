@@ -85,6 +85,14 @@
           "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00"
         },
         {
+          "id": "imagery-horizon-tiles",
+          "name": "Aerial scenery beyond campus",
+          "value": 210,
+          "unit": "map tiles",
+          "note": "A separate zoom-16 mosaic extends the view 2,048 metres beyond the playable map. The Charles River follows Cambridge water and bridge outlines.",
+          "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00"
+        },
+        {
           "id": "imagery-roof-tiles",
           "name": "High-resolution roof imagery",
           "value": 343,

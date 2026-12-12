@@ -1,3 +1,4 @@
+import {addWidenerPortico} from './widener-portico.js';
 // Close pedestrian details from the Harvard Library and Memorial Church exterior
 // photographs listed in assets/references/yard-closeup/sources.json.
 const limestone=0xd8cdb8,light=0xe0d5be,shade=0xb9ac96,deepStone=0xa99a84;
@@ -65,45 +66,16 @@ function capitalDetails(B,F) {
     B.item(F,u,18.99,.42,1.68,.105,1.61,light);
   }
 }
-function stairCheek(B,f) {
-  const T=B.T,p=[],uv=[];
-  const quad=(a,b,c,d,uvs)=>{
-    p.push(...a,...b,...c,...a,...c,...d);uv.push(...uvs[0],...uvs[1],...uvs[2],...uvs[0],...uvs[2],...uvs[3]);
-  };
-  const sides=[-1,1],v0=1.57,v1=12.27,top0=5.68,top1=1.00;
-  for(const x of sides){
-    const xx=x*.57;
-    quad([xx,.0,v0],[xx,.0,v1],[xx,top1,v1],[xx,top0,v0],[[0,0],[3.75,0],[3.75,.43],[0,2.4]]);
-    quad([x*.62,top0+.08,v0],[x*.62,top1+.08,v1],[x*.62,top1+.23,v1],[x*.62,top0+.23,v0],[[0,0],[3.75,0],[3.75,.08],[0,.08]]);
-  }
-  quad([-.62,top0+.23,v0],[.62,top0+.23,v0],[.62,top1+.23,v1],[-.62,top1+.23,v1],[[0,0],[.45,0],[.45,3.75],[0,3.75]]);
-  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();
-  for(const x of [-20.94,20.94]) B.item(f,x,0,0,1,1,1,0xf5e8cf,geo,'widener-stone-cheek',true);
-}
 function widenerDetail(B,frame) {
-  const f=frame([51.05,-312.60],[.22850861,-.97354189]);capitalDetails(B,f);stairCheek(B,f);steps(B,f,40.80,10.65,4.78,26,1.60,16);
-  // Rectangular panels on the underside sit high behind the capitals.
+  // Outward normal of the surveyed edge (30.6, -317.4) to (71.5, -307.8).
+  const f=frame([51.05,-312.60],[9.6,-40.9]);
+  capitalDetails(B,f);
+  addWidenerPortico(B,f);
   for(let i=0;i<11;i++){
     const u=(i-5)*3.426;
     B.item(f,u,19.06,-1.05,3.15,.11,2.02,shade);
     B.item(f,u,18.985,-1.05,2.83,.07,1.68,limestone);
-  }
-  for(const u of [-3.426,0,3.426]) {
-    for(const sign of [-1,1]){
-      B.item(f,u+sign*1.28,7.37,-2.153,.135,5.12,.24,limestone);
-      B.item(f,u+sign*1.405,7.37,-2.228,.115,5.21,.145,shade);
-      B.item(f,u+sign*.17,6.15,-2.085,.049,.39,.095,bronze);
-    }
-    B.item(f,u,9.94,-2.15,2.93,.17,.31,light);
-    B.item(f,u,9.79,-2.10,2.56,.094,.26,shade);
-    B.item(f,u,4.82,-2.02,2.53,.12,.52,deepStone);
-  }
-  for(let i=-5;i<=5;i++){
-    const u=i*3.426;
-    // The deep vertical sash and meeting rails cast narrow shadows on the
-    // rectified glazing in the existing gallery wall.
-    B.item(f,u,15.21,-2.217,.052,5.10,.10,0x514b3d);
-    for(const y of [13.99,15.10,16.51])B.item(f,u,y,-2.215,1.70,.063,.095,0x514b3d);
+    B.item(f,u,18.93,-1.05,.11,.043,.11,bronze,B.round);
   }
 }
 function archPath(T,x,y,r,spring) {

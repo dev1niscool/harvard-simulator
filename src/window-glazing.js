@@ -1,4 +1,5 @@
 import {streetPaneDistrict,configureStreetPane} from './street-glass.js'
+import {interiorAtlas,roomLighting} from './window-interiors.js'
 import {glazingLayout} from './glazing-layouts.js'
 
 // The label raster costs one byte per texel. The rectangle table carries the
@@ -58,8 +59,7 @@ export function windowOptics(T,scene){
   const atlas=createApertureAtlas(T),loader=new T.TextureLoader()
   const surroundings=loader.load(new URL('../assets/environment/glass-surroundings.webp',import.meta.url).href)
   surroundings.wrapS=T.RepeatWrapping;surroundings.colorSpace=T.SRGBColorSpace
-  const rooms=loader.load(new URL('../assets/environment/harvard-window-interiors.webp',import.meta.url).href)
-  rooms.colorSpace=T.SRGBColorSpace;rooms.anisotropy=2
+  const rooms=interiorAtlas(T,scene)
   const optics={atlas,surroundings,rooms,dusk:{value:scene.userData.dusk?1:0}}
   scenes.set(scene,optics)
   return optics
@@ -73,27 +73,34 @@ export const reflectionFunction=`
   uniform float campusDusk;
   vec3 campusOutside(vec3 world, vec3 ray) {
     float district=world.z > -185. ? 1. : (world.x>28.?2.:0.);
+    // The canopy's apparent horizon drops as the observer ascends a building.
+    ray.y+=clamp((world.y-3.)*.009,-.025,.22);
     vec2 oct=ray.xz/dot(abs(ray),vec3(1.));
     if(ray.y<0.)oct=(1.-abs(oct.yx))*mix(vec2(-1.),vec2(1.),step(vec2(0.),oct));
     vec2 uv=clamp(oct*.5+.5,.004,.996);
     vec3 recorded=texture2D(campusSurroundings,vec2(uv.x,(2.-district+uv.y)/3.)).rgb;
     float sky=smoothstep(.015,.65,ray.y);
+    // Preserve natural cloud variation in the bright upper hemisphere while
+    // bringing a little diffuse sky light into the tree and brick reflections.
+    recorded=recorded*mix(vec3(.91,1.,1.08),vec3(.72,.86,1.),sky)+vec3(.012,.022,.036);
     vec3 evening=recorded*vec3(.19,.21,.34)+mix(vec3(.006,.008,.014),vec3(.064,.074,.128),sky);
     return mix(recorded,evening,campusDusk);
   }
 `
-const positionVarying='varying vec3 campusGlassWorld;\n'
+// Eye-relative interpolation protects aperture centres from loss of precision
+// on small, distant windows and near the edges of the surveyed district.
+const positionVarying='varying vec3 campusView;\n'
 const vertexWorld=`
   vec4 campusPoint=vec4(transformed,1.);
   #ifdef USE_INSTANCING
     campusPoint=instanceMatrix*campusPoint;
   #endif
-  campusGlassWorld=(modelMatrix*campusPoint).xyz;
+  campusView=cameraPosition-(modelMatrix*campusPoint).xyz;
 `
 const uniforms=`
   uniform sampler2D campusMask;
   uniform sampler2D campusBounds;
-  uniform sampler2D campusInteriors;
+${roomLighting}
   uniform vec4 campusPanel;
   uniform float smithDining;
   uniform vec2 campusGlassRange;
@@ -105,7 +112,8 @@ const uniforms=`
   }
 `
 const projectGlass=`
-  vec3 eyeVector=cameraPosition-campusGlassWorld;
+  vec3 eyeVector=campusView;
+  vec3 campusGlassWorld=cameraPosition-eyeVector;
   float distanceSq=dot(eyeVector,eyeVector);
   float lensWeight=1.-smoothstep(campusGlassRange.x,campusGlassRange.y,distanceSq);
   vec2 tile=fract(vMapUv);
@@ -113,7 +121,7 @@ const projectGlass=`
   int label=lensWeight>.001?int(texelFetch(campusMask,labelPixel,0).r*255.+.5):0;
   // Evaluate screen-space derivatives together, before branching at the aperture.
   vec2 duvX=dFdx(vMapUv),duvY=dFdy(vMapUv);
-  vec3 worldX=dFdx(campusGlassWorld),worldY=dFdy(campusGlassWorld);
+  vec3 worldX=-dFdx(campusView),worldY=-dFdy(campusView);
   float det=duvX.x*duvY.y-duvX.y*duvY.x;
   if(label>0 && abs(det)>1.e-13) {
     vec4 rect=texelFetch(campusBounds,ivec2(label-1,int(campusPanel.x)),0);
@@ -128,47 +136,33 @@ const projectGlass=`
     float seed=float(address&65535u)/65536.;
     float variant=float(address>>16u)/65536.;
     float angle=max(abs(dot(N,toEye)),.165);
+    vec2 panePixel=(abs(duvX)+abs(duvY))/size;
     float draw=floor(variant*12.);
     float roomId=mix(draw<8.?floor(draw*.5):draw-4.,8.+floor(variant*4.),campusPanel.w);
     vec2 roomTile=vec2(mod(roomId,4.),2.-floor(roomId/4.));
     float lamp=step(1.-campusPanel.y,seed)*campusDusk;
     #ifdef CAMPUS_COMPACT_GLASS
-      vec2 insideDir=-vec2(dot(toEye.xz,vec2(N.z,-N.x)),toEye.y)/max(angle,.32);
+      vec2 insideDir=-vec2(dot(toEye,U),dot(toEye,V))*inversesqrt(max(vec2(dot(U,U),dot(V,V)),vec2(.01)))/max(angle,.32);
       vec2 back=pane+insideDir*.38;
       vec2 onWall=clamp(back,0.,1.);
-      vec3 furniture=texture2D(campusInteriors,(roomTile+clamp(onWall,.013,.987))/vec2(4.,3.)).rgb;
-      float jamb=step(.0,min(min(back.x,1.-back.x),min(back.y,1.-back.y)));
-      vec3 backWall=(furniture*mix(vec3(.20,.23,.25),vec3(.95,.65,.35),lamp)
-        +lamp*vec3(.22,.105,.045))*mix(.46,1.,jamb);
+      float edgeHit=1.-step(.0,min(min(back.x,1.-back.x),min(back.y,1.-back.y)));
     #else
-    vec2 viewInPane=vec2(dot(normalize(U),toEye),dot(normalize(V),toEye));
-    vec2 insideDir=-viewInPane/(angle*max(vec2(length(U),length(V))*size,vec2(.24)));
-    // Intersect a three-sided room a metre or so behind the glazing. At an
-    // oblique angle the inside jamb hides the furniture on the far wall.
-    float roomDepth=.72+variant*.86;
-    vec2 travel=mix(-pane,1.-pane,step(vec2(0.),insideDir))/(sign(insideDir+.0000001)*max(abs(insideDir),vec2(.00001)));
-    float sideDistance=min(travel.x,travel.y);
-    float depth=clamp(sideDistance,0.,roomDepth);
-    vec2 back=clamp(pane+depth*insideDir,0.,1.);
-    float edgeHit=1.-smoothstep(roomDepth-.045,roomDepth,depth);
-    vec2 onWall=mix(back,vec2(depth/roomDepth,back.y),step(travel.x,travel.y)*edgeHit);
-    onWall=mix(onWall,vec2(back.x,depth/roomDepth),step(travel.y,travel.x)*edgeHit);
-    vec3 furniture=texture2D(campusInteriors,(roomTile+clamp(onWall,.013,.987))/vec2(4.,3.)).rgb;
-    vec3 backWall=furniture*mix(vec3(.20,.23,.25),vec3(.95,.65,.35),lamp);
-    backWall+=lamp*vec3(.22,.105,.045);
-    backWall*=mix(1.,.43,edgeHit);
+      // Project the sight ray into the measured basis. A reciprocal squared
+      // length gives both the direction and the metres-to-window conversion.
+      vec2 insideDir=-vec2(dot(U,toEye),dot(V,toEye))/(angle*max(vec2(dot(U,U),dot(V,V))*size,vec2(.025)));
+      float roomDepth=.82+float(address%6u)*.14;
+      vec2 travel=mix(pane,1.-pane,step(vec2(0.),insideDir))/max(abs(insideDir),vec2(.00001));
+      float depth=min(min(travel.x,travel.y),roomDepth);
+      vec2 back=clamp(pane+depth*insideDir,0.,1.);
+      float edgeHit=1.-smoothstep(roomDepth-.045,roomDepth,depth);
+      vec2 onWall=mix(back,vec2(depth/roomDepth,back.y),step(travel.x,travel.y)*edgeHit);
+      onWall=mix(onWall,vec2(back.x,depth/roomDepth),step(travel.y,travel.x)*edgeHit);
     #endif
-    // Coarse linen at the sash is in front of the furnishings. Its angular
-    // motion is smaller than the far wall's motion.
-    vec2 curtainUV=pane+insideDir*.17;
-    float drape=step(.66,variant)*step(curtainUV.x,.115+.14*seed);
-    float fold=.63+.22*abs(fract(curtainUV.x*16.)-.5);
-    backWall=mix(backWall,mix(vec3(.13,.126,.11),vec3(.57,.36,.18),lamp)*fold,drape);
-    float blind=step(variant,.255)*step(1.-(.13+.39*seed),curtainUV.y);
-    backWall=mix(backWall,mix(vec3(.155,.159,.153),vec3(.50,.371,.219),lamp),blind*.9);
+    vec3 backWall=campusRoomLight(roomTile,onWall,pane+insideDir*.15,panePixel,
+      edgeHit,seed,variant,float(address&3u),lamp,campusDusk);
     vec3 reflected=campusOutside(campusGlassWorld,reflect(-toEye,N));
-    float fresnel=.24+.50*pow(1.-angle,2.);
-    vec3 glass=mix(backWall,reflected*vec3(.69,.84,.95),fresnel*(1.-.32*lamp));
+    float fresnel=.32+.085*variant+.44*(1.-angle)*(1.-angle);
+    vec3 glass=mix(backWall,reflected*vec3(.76,.88,.99),fresnel*(1.-.41*lamp));
     float border=min(min(pane.x,1.-pane.x),min(pane.y,1.-pane.y));
     float reveal=.70+.30*smoothstep(.0,.09,min(min(pane.x,1.-pane.x),1.-pane.y));
     glass*=reveal;
@@ -179,6 +173,7 @@ const projectGlass=`
     float warmChroma=(diffuseColor.r-diffuseColor.b)/(diffuseColor.r+diffuseColor.b+.044);
     float timber=1.-smoothstep(.19,.48,warmChroma);
     outgoingLight=mix(outgoingLight,glass,lensWeight*(1.-campusPanel.z)*joinery*timber*smoothstep(.012,.043,border));
+    /* CAMPUS_REVEAL */
     // The lower Smith Hall fanlights look into a single lit dining room.
     // Use the photographed amber panes to leave their muntins and reveals dark.
     if(smithDining>.5 && campusDusk>.01 && tile.x<.5 && tile.y>.5){
@@ -198,17 +193,16 @@ function configureDeepPane(T,scene,material){
     shader.uniforms.campusDusk=optics.dusk
     shader.vertexShader=positionVarying+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>'+vertexWorld)
     shader.fragmentShader=positionVarying+reflectionFunction+shader.fragmentShader.replace('#include <opaque_fragment>',`
-      vec3 paneEye=normalize(cameraPosition-campusGlassWorld);
+      vec3 campusGlassWorld=cameraPosition-campusView;
+      vec3 paneEye=normalize(campusView);
       vec3 paneNormal=inverseTransformDirection(normal,viewMatrix);
       vec3 reflectedRay=reflect(-paneEye,paneNormal);
-      // The tree horizon drops below upper-storey windows in a tall tower.
-      reflectedRay.y+=smoothstep(11.,50.,campusGlassWorld.y)*.22;
-      vec3 surroundings=campusOutside(campusGlassWorld,normalize(reflectedRay));
+      vec3 surroundings=campusOutside(campusGlassWorld,reflectedRay);
       float grazing=1.-clamp(abs(dot(paneNormal,paneEye)),0.,1.);
-      outgoingLight=mix(outgoingLight,surroundings*vec3(.82,.90,.97),.23+.51*grazing*grazing);
+      outgoingLight=mix(outgoingLight,surroundings*vec3(.82,.94,1.),.36+.46*grazing*grazing);
       #include <opaque_fragment>`)
   }
-  material.customProgramCacheKey=()=>oldKey+'-independent-river-pane-v1'
+  material.customProgramCacheKey=()=>oldKey+'-independent-river-pane-v2'
   return material
 }
 export function configureGlazing(T,scene,key,material){
@@ -233,6 +227,6 @@ export function configureGlazing(T,scene,key,material){
     shader.vertexShader=positionVarying+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>'+vertexWorld)
     shader.fragmentShader=(compact?'#define CAMPUS_COMPACT_GLASS\n':'')+positionVarying+reflectionFunction+uniforms+shader.fragmentShader.replace('#include <opaque_fragment>',projectGlass+'\n#include <opaque_fragment>')
   }
-  material.customProgramCacheKey=()=>oldKey+'-photo-glazing-v1'+(compact?'-compact':'')
+  material.customProgramCacheKey=()=>oldKey+'-photo-glazing-v2'+(compact?'-compact':'')
   return material
 }

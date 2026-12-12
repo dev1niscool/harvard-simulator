@@ -1,3 +1,6 @@
+import {distantRiver,horizonMargin} from './distant-river.js';
+import {shadeCharles} from './charles-river.js';
+import {bridgeHeight,addRiverBridges} from './river-bridges.js';
 import {insideScienceCanopy} from './science-center.js';
 import {jefesFronts,jefesSurfaceHeight} from './jefes-layout.js';
 import {addCanopy} from './canopy.js';
@@ -140,50 +143,54 @@ function paintKey(surface) {
   return material==='paved' ? 'asphaltPath' : 'path';
 }
 
-function addSurfaces(THREE, group, world, texture, geography, landscape) {
+function addSurfaces(THREE, group, world, texture, geography, landscape, scene) {
   const palette = {
     yardTurf: ['yard-fescue',1.85,.103], theatrePath: ['theatre-aggregate',1.36,.104],
     lawn: ['lawn',5.5,0.013], asphalt: ['asphalt',5.0,0.032],
     sidewalk: ['sidewalk',3.4,0.085], gravel: ['gravel',3.6,0.091],
     pavers: ['pavers',2.5,0.094], path: ['gravel',3.9,0.089],
-    asphaltPath: ['walk',4.4,0.086], soil: ['soil',2.9,0.098], river: ['river',21,0.018],
+    asphaltPath: ['walk',4.4,0.086], soil: ['soil',2.9,0.098], river: ['river',21,.10],
   };
   const batches = Object.fromEntries(Object.keys(palette).map(key=>[key,newBatch()]));
   const curbs = newBatch(), roadLines = newBatch();
-  // Preserve a textured horizon outside the surveyed area. An enormous, nearly
-  // coplanar grass triangle under the street network can win the GPU depth test
-  // against the pavement at pedestrian camera angles, even several meters away.
-  const horizon=4600;
-  function grassExtent(left,top,right,bottom) {
-    polygon(THREE,batches.lawn,[[left,top],[right,top],[right,bottom],[left,bottom]],[],-.12,5.5);
-  }
   if (world.meta?.bounds) {
     const [west,north,east,south]=world.meta.bounds;
-    grassExtent(-horizon,-horizon,horizon,north);
-    grassExtent(-horizon,south,horizon,horizon);
-    grassExtent(-horizon,north,west,south);
-    grassExtent(east,north,horizon,south);
     const w=east-west, h=south-north;
-    const material=new THREE.MeshLambertMaterial({map:texture('terrain',false)});
-    // The north-up MassGIS raster supplies parcel-scale color, while repeating
-    // grass grain gives the terrain a useful resolution at walking height.
-    material.onBeforeCompile=shader=>{
-      shader.uniforms.detailGrain={value:texture('lawn',true)};
-      shader.uniforms.detailRepeat={value:new THREE.Vector2(w/5.5,h/5.5)};
-      shader.fragmentShader=shader.fragmentShader.replace('#include <common>',
-        '#include <common>\nuniform sampler2D detailGrain; uniform vec2 detailRepeat;');
-      shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
-        '#include <map_fragment>\nvec3 detail=texture2D(detailGrain,vMapUv*detailRepeat).rgb; diffuseColor.rgb*=clamp(dot(detail,vec3(.19,.78,.03))/.232,.63,1.37);');
-    };
+    // A single north-up aerial surrounds the survey. Cut out the entire playable
+    // rectangle so large triangles cannot win depth tests against the local streets.
+    const extent=newBatch(), pad=horizonMargin;
+    const rect=d=>[[west-d,north-d],[east+d,north-d],[east+d,south+d],[west-d,south+d]];
+    polygon(THREE,extent,rect(pad),[rect(0)],-.018,1);
+    for(let i=0;i<extent.uv.length;i+=2){
+      extent.uv[i]=(extent.uv[i]-west+pad)/(w+2*pad);
+      extent.uv[i+1]=(extent.uv[i+1]+south+pad)/(h+2*pad);
+    }
+    // Keep the grass grain in register on both aerials to avoid a brightness
+    // seam across the playing fields as the texture mip level changes in flight.
+    function aerial(name,d){
+      const material=new THREE.MeshLambertMaterial({map:texture(name,false)});
+      material.onBeforeCompile=shader=>{
+        shader.uniforms.detailGrain={value:texture('lawn',true)};
+        shader.uniforms.detailRepeat={value:new THREE.Vector3(w+2*d,h+2*d,-d).divideScalar(5.5)};
+        shader.fragmentShader=shader.fragmentShader.replace('#include <common>',
+          '#include <common>\nuniform sampler2D detailGrain; uniform vec3 detailRepeat;');
+        shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
+          '#include <map_fragment>\nvec3 detail=texture2D(detailGrain,vMapUv*detailRepeat.xy+detailRepeat.z).rgb; diffuseColor.rgb*=clamp(dot(detail,vec3(.19,.78,.03))/.232,.63,1.37);');
+      };
+      return material;
+    }
+    meshFromBatch(THREE,group,extent,aerial('horizon',pad),'MassGIS distant terrain');
+    const material=aerial('terrain',0);
     const terrain=new THREE.Mesh(new THREE.PlaneGeometry(w,h,Math.ceil(w/50),Math.ceil(h/50)),material);
     terrain.name='MassGIS terrain imagery';terrain.rotation.x=-Math.PI/2;
     terrain.position.set((west+east)/2,-.018,(north+south)/2);terrain.receiveShadow=true;group.add(terrain);
   } else {
-    grassExtent(-horizon,-horizon,horizon,horizon);
+    polygon(THREE,batches.lawn,[[-4600,-4600],[4600,-4600],[4600,4600],[-4600,4600]],[],-.12,5.5);
   }
-  for (const item of world.water||[]) {
+  const water=world.water||[];
+  for (const item of world.meta?.bounds ? water.concat(distantRiver) : water) {
     const ring = item.ring || item;
-    polygon(THREE,batches.river,ring,item.holes,0.018,21);
+    polygon(THREE,batches.river,ring,item.holes,palette.river[2],palette.river[1]);
   }
   for (const surface of world.surfaces||[]) {
     if (surface.type==='TUNNEL') continue;
@@ -218,6 +225,7 @@ function addSurfaces(THREE, group, world, texture, geography, landscape) {
   }
   for (const [key, [file]] of Object.entries(palette)) {
     const material=new THREE.MeshStandardMaterial({map:texture(file,true), color:key==='lawn'?0x9bd7af:key==='asphaltPath'?0xc7d0d9:0xffffff, roughness:key==='river'?.48:.96, metalness:0,side:THREE.DoubleSide});
+    if(key==='river'&&batches.river.indices.length)shadeCharles(THREE,scene,world,material);
     meshFromBatch(THREE,group,batches[key],material,'Ground · '+key);
   }
   meshFromBatch(THREE,group,curbs,new THREE.MeshLambertMaterial({color:0x8e877c,side:THREE.DoubleSide}),'Pavement curbs');
@@ -256,7 +264,7 @@ function addTreeContactShadows(THREE,group,trees){
   instanceGroup(THREE,group,geometry,shadow,shadows,'Tree contact shadows');
 }
 
-function addFurniture(THREE, group, world, geography) {
+function addFurniture(THREE, group, world, geography, texture) {
   const random=randomSequence(1636), stems=[], feet=[], caps=[], globes=[], seats=[], supports=[];
   const bridgeStone=[], bridgeBrick=[], balusters=[];
   const object=new THREE.Object3D(), occupied=new Map();
@@ -288,15 +296,26 @@ function addFurniture(THREE, group, world, geography) {
       return along>=-.4&&along<=front.width+.4&&depth>=-4&&depth<.15;
     });
   }
-  function lamp(x,z) {
+  function lamp(x,z,base=0,lantern=false) {
     if(onRestaurantFront(x,z))return;
-    piece(feet,x,.19,z,.16,.25,.16);
-    piece(feet,x,.52,z,.115,.40,.115);
-    piece(stems,x,1.96,z,.06,2.86,.06);
-    piece(caps,x,3.42,z,.17,.14,.17);
-    piece(globes,x,3.67,z,.21,.28,.21);
-    piece(caps,x,3.93,z,.15,.11,.15);
-    piece(stems,x,4.02,z,.035,.13,.035);
+    piece(feet,x,base+.19,z,.16,.25,.16);
+    piece(feet,x,base+.52,z,.115,.40,.115);
+    piece(stems,x,base+1.96,z,.06,2.86,.06);
+    piece(caps,x,base+3.42,z,.17,.14,.17);
+    if(lantern) {
+      // Anderson's open iron cages and flared caps, above the curb.
+      piece(globes,x,base+3.57,z,.118,.15,.118);
+      for(const dx of [-.16,.16])for(const dz of [-.16,.16]){
+        piece(stems,x+dx,base+3.68,z+dz,.012,.55,.012);
+      }
+      piece(caps,x,base+3.99,z,.326,.13,.326);
+      piece(caps,x,base+4.10,z,.227,.12,.227);
+      piece(stems,x,base+4.2,z,.034,.18,.034);
+    }else{
+      piece(globes,x,base+3.67,z,.21,.28,.21);
+      piece(caps,x,base+3.93,z,.15,.11,.15);
+      piece(stems,x,base+4.02,z,.035,.13,.035);
+    }
   }
   function bench(x,z,angle) {
     // Synthetic path furniture must leave the photographed glass vestibule clear.
@@ -328,7 +347,9 @@ function addFurniture(THREE, group, world, geography) {
         if(foot && !yard && !river) continue;
         if(geography.blocked([x,z]) || geography.paved([x,z],s=>s.kind==='road' && s.type!=='RD-TRAF-ISLAND')) continue;
         if(occupiedNear(x,z,foot?17:23)) continue;
-        if (foot && random()<.48) {
+        const seat=foot && random()<.48;
+        if(bridgeHeight(x,z)!==null)continue;
+        if (seat) {
           const facing=Math.atan2(-tz*side,tx*side)+Math.PI;
           bench(x,z,facing);
         } else lamp(x,z);
@@ -336,36 +357,7 @@ function addFurniture(THREE, group, world, geography) {
       next-=len;
     }
   }
-  // Straight sections between the surveyed abutments. The Weeks pedestrian
-  // crossing has open limestone balusters. The neighboring Anderson road bridge
-  // has solid brick parapets capped with light stone.
-  const bridges=[
-    {ends:[[-58.9,237.7],[-126.6,323.4]],halfWidth:4.0,open:true},
-    {ends:[[-472.0,173.4],[-528.1,262.8]],halfWidth:9.35,open:false},
-  ];
-  for(const bridge of bridges) {
-    const [a,b]=bridge.ends, dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz), tx=dx/length,tz=dz/length;
-    const heading=Math.atan2(tx,tz);
-    for(const side of [-1,1]) {
-      const x=(a[0]+b[0])*.5+tz*side*bridge.halfWidth,z=(a[1]+b[1])*.5-tx*side*bridge.halfWidth;
-      piece(bridgeStone,x,.205,z,.43,.29,length,heading);
-      piece(bridgeStone,x,1.11,z,.48,.16,length,heading);
-      if(bridge.open) {
-        const count=Math.floor(length/.54);
-        for(let j=0;j<count;j++){
-          const distance=length*((j+.5)/count-.5);
-          piece(balusters,x+tx*distance,.69,z+tz*distance,.16,.74,.16);
-        }
-      } else piece(bridgeBrick,x,.71,z,.37,.76,length,heading);
-      const bays=6;
-      for(let j=0;j<=bays;j++){
-        const distance=length*(j/bays-.5), px=x+tx*distance, pz=z+tz*distance;
-        piece(bridgeStone,px,.69,pz,.64,1.22,.72,heading);
-        piece(bridgeStone,px,1.33,pz,.76,.12,.85,heading);
-        if(j%2===0)lamp(px,pz);
-      }
-    }
-  }
+  addRiverBridges(THREE,group,texture,{piece,lamp,bridgeStone,bridgeBrick,balusters});
   const iron=new THREE.MeshStandardMaterial({color:0x354039,metalness:.32,roughness:.7});
   const timber=new THREE.MeshStandardMaterial({color:0x967053,roughness:.85});
   const glass=new THREE.MeshStandardMaterial({color:0xfff1ca,emissive:0xa19265,emissiveIntensity:.25,roughness:.5});
@@ -411,12 +403,12 @@ export async function addEnvironment(THREE,scene,world,compact=false) {
     landscape.lawns.push(...smith.holes.map(ring=>({ring})));
     addSmithGarden(THREE,group,smith);
   }
-  addSurfaces(THREE,group,world,texture,geography,landscape);
+  addSurfaces(THREE,group,world,texture,geography,landscape,scene);
   addYardRopes(THREE,group,landscape.lawns,world,texture);
   const canopy=addCanopy(THREE,group,world,texture,compact);
   addTreeContactShadows(THREE,group,canopy.data);
   scene.userData.updateCanopy=canopy.update;
-  addFurniture(THREE,group,world,geography);
+  addFurniture(THREE,group,world,geography,texture);
   scene.add(group);
   return group;
 }

@@ -81,10 +81,10 @@
     "source": "https://commons.wikimedia.org/wiki/File:Harvard_Hall_-_Harvard_University_-_DSC00655.jpg",
     "credit": "Daderot",
     "pose": [
-      -73.2,
-      -404.15,
-      317.8,
-      14.9,
+      -80.5,
+      -401.8,
+      326,
+      16,
       1.76
     ],
     "light": "day"
@@ -369,10 +369,10 @@
     "source": "https://commons.wikimedia.org/wiki/File:Sever_Hall_(Harvard_University)_-_west_facade.JPG",
     "credit": "Daderot",
     "pose": [
-      90.3,
-      -381.1,
-      100.722885,
-      11.954264,
+      95.5,
+      -384.1,
+      109,
+      15,
       1.76
     ],
     "light": "day"
@@ -387,10 +387,10 @@
     "source": "https://harvardplanning.emuseum.com/sites/954/stoughton-hall",
     "credit": "Harvard University Planning and Design, Facilities History",
     "pose": [
-      -29.83,
-      -482.98,
-      280.55,
-      10.01,
+      -36.7,
+      -480.4,
+      286,
+      13,
       1.76
     ],
     "light": "day"
@@ -582,16 +582,16 @@
     "id": "kirkland",
     "place": "Kirkland House",
     "group": "River Houses",
-    "title": "The annex walk at Smith Halls",
-    "caption": "The photograph looks along South Street beside Kirkland House. The game turns towards the shuttered brick wall on the Bryan Hall walk. The small lettering on the wall was created for the simulator.",
-    "photo": "assets/references/kirkland/south-street-approach.webp",
-    "source": "https://commons.wikimedia.org/wiki/File:2020_South_Street_in_Cambridge_Massachusetts.jpg",
-    "credit": "M2545",
+    "title": "The Smith Halls courtyard",
+    "caption": "The long path crosses the lawn between two vaulted passages. Look for the white balcony above the Dunster arch and the paired doors beside the dining hall.",
+    "photo": "assets/references/kirkland/smith-court-axis.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Kirkland_House_Courtyard.jpg",
+    "credit": "Ywu01 · CC BY-SA 3.0",
     "pose": [
-      -291,
-      -33,
-      218.183364,
-      6.385072,
+      -320,
+      -0.35,
+      123,
+      9,
       1.76
     ],
     "light": "day"

@@ -4,6 +4,7 @@ import * as T from '../vendor/three.module.min.js';
 import {addBuildings} from '../src/buildings.js';
 import {addHouseUpgrades,elevationFrame} from '../src/house-upgrades.js';
 import {addRiverEastFronts} from '../src/river-east-fronts.js';
+import {addRiverWestFronts} from '../src/river-west-fronts.js';
 import {createCampusCollision,EYE_HEIGHT} from '../src/collision.js';
 import {createGroundMotion,standingHeight} from '../src/ground-motion.js';
 import {makeNavigator} from '../src/navigation.js';
@@ -20,6 +21,7 @@ globalThis.fetch=async url=>{
 await addBuildings(T,scene,sample);
 await addHouseUpgrades(T,scene,sample);
 addRiverEastFronts(T,scene,sample);
+addRiverWestFronts(T,scene);
 scene.updateMatrixWorld(true);
 const ray=new T.Raycaster();
 const first=(objects,f,u,y,offset=1)=>{
@@ -53,9 +55,18 @@ for(let i=0;i<4;i++){
   }
 }
 assert(vertices.count===4*48*3,'Four circular dials, each formed by one 48-triangle disk');
+const eliot=elevationFrame(-331.074,70.655,-.850,.527);
+assert(first(meshes,eliot,.12,31.79,6)?.object.name.endsWith('/eliot-lantern'),
+  'Clock lantern obscured by generic louver slats');
+const gore=elevationFrame(-136.56,79.24,-.32,.948);
+const hand=first(meshes,gore,.105,1.84),door=first(meshes,gore,.26,1.84);
+assert(hand.distance+.05<door.distance,'Gore Hall handles should stand proud of door panels');
 // Walk both ways over lidar-observed features using runtime step handling.
 const collision=createCampusCollision(T,scene,world),land=makeNavigator(world);
 const lowell=elevationFrame(-102.80,-7.81,-.407,.914);
+const arms=first(meshes,lowell,0,16.20),pediment=first(meshes,lowell,1.95,16.20);
+assert(arms.object.name.endsWith('/lowell-arms')&&arms.distance+.14<pediment.distance,
+  'Lowell escutcheon should project from the tympanum');
 const walk=(name,points,speed)=>{
   const at=d=>lowell.at(points[0],0,d);
   const [,start,end]=points,origin=at(start),target=at(end);

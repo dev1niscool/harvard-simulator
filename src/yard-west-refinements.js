@@ -139,7 +139,172 @@ function rangesAt(f,y){
 // The low courtyard ranges have individual survey dormer cheeks and fronts.
 // Recess the sash within each measured head. Side cheeks remain clad in slate.
 const dormerSills={'318-5':9.4,'318-11':7.8,'318-18':10.1,'318-20':10.4,'318-32':8.65,'318-36':7.55};
+// Harvard Planning's Grays Hall 1–2 and Weld Hall 1–3 elevations show the
+// projecting mansard bays and Weld's two glazed rooftop pavilions. The planes
+// already exist in the city mesh. Cut their lights instead of adding roof boxes.
+function southernDormer(f,weld){
+  const {bottom,top,len}=f,height=top-bottom;
+  const tower=weld&&top>23&&top<23.4&&len>5.4&&len<8.6;
+  if(!tower){
+    if(height<1.85||height>3.36)return null;
+    if(weld){
+      if(top<15||top>15.4||Math.abs(f.nx)<.94||len<1.55||len>3.2)return null;
+    }else{
+      if(bottom<12||bottom>15.86||top>18.3)return null;
+      if(Math.abs(f.nz)<.94)return {wall:'slate',tint:0xb0a9a4,uv:[3.4,2.95],openings:[]};
+      if(len<2||len>3.27)return null;
+    }
+  }
+  const count=tower?Math.round(len/1.38):len>2.55?2:1;
+  const pitch=(len-(tower?.30:.42))/count;
+  const y=tower?top-2.59:bottom+.30,h=top-y-.345;
+  const trim=tower?0x593f31:0x594c42,sash=tower?0xb4aaa0:0x928678;
+  const openings=Array.from({length:count},(_,i)=>({
+    u:(i+.5-count/2)*pitch,y,w:pitch-.12,h,depth:.185,cols:2,rows:tower?4:3,
+    jamb:.074,bar:.035,trim,sashTint:sash,glass:material('sash-glass-0'),glassTint:0xc7d1d0
+  }));
+  return {wall:tower?material('pressed-brick'):'solid',tint:tower?0xffceb9:0x726559,
+    uv:tileSize['pressed-brick'],openings,decorate(B,f){
+      const ledge=(extra,b,t,d,c)=>strip(B,f,-len/2-extra,len/2+extra,b,t,d,c);
+      ledge(.03,y-.136,y,.113,trim);
+      ledge(.075,top-.34,top-.16,.173,trim);
+      ledge(.16,top-.163,top-.06,.284,0x8b7665);
+      ledge(.19,top-.059,top+.012,.31,0x4f4942);
+      if(tower){
+        ledge(.08,y-.21,y-.14,.172,sandstone);
+        for(let i=0;i<=count;i++){
+          const u=(i-count/2)*pitch;
+          strip(B,f,u-.065,u+.065,y,y+h,.105,trim);
+        }
+      }
+    }};
+}
+// The exposed roof overhangs in Harvard Planning's dormitory photographs
+// have different depths and colours. Follow each wall return separately.
+// Each profile gives the height of the frieze, the projection and the
+// colours of the fascia, shadow line and downpipe.
+const eaves={
+  holworthy:[.67,.64,0x797365,0x4f473a,0x58483c],
+  hollis:[.28,.45,pale,0xb4aa92,0x524438],
+  stoughton:[.31,.47,pale,0xa99e85,0x514535],
+  thayer:[.93,.89,0x816a4f,0x483a2d,0x523f2d],
+  lionel:[.235,.316,cream,0xb6ab94,0x55483e],
+  mower:[.245,.322,cream,0xb6ab94,0x55483e],
+  massachusetts:[.26,.351,pale,0xb3ab96,0x413b34],
+  matthews:[.52,.39,0xb0a28d,0x786353,0x504437],
+  straus:[.42,.54,pale,0xb7aa94,0x504437]
+};
+
+function rake(B,f,u,y,x,h,d,w,c) {
+  const p=f.at;
+  B.quad('solid',c,p(u,y,d),p(x,h,d),p(x,h+w,d),p(u,y+w,d));
+  B.quad('solid',c,p(u,y+w,d),p(x,h+w,d),p(x,h+w,0),p(u,y+w,0));
+  B.quad('solid',c,p(u,y,0),p(x,h,0),p(x,h,d),p(u,y,d));
+}
+function finishEave(B,f,name,long,eave,openings,keepouts){
+  const spec=eaves[name];
+  if(!spec||f.len<2.8)return;
+  // Massachusetts and the two small mansard dormitories have raking
+  // returns, with no deep horizontal overhang across their end windows.
+  if(!long&&['mower','lionel','massachusetts','matthews'].includes(name)){
+    if(name==='massachusetts'){
+      for(const s of [-1,1]){
+        rake(B,f,s*6.59,9.05,s*3.34,12.67,.104,.121,cream);
+        rake(B,f,s*3.34,12.67,0,13.93,.10,.114,cream);
+      }
+    }
+    return;
+  }
+  const [height,depth,paint,shadow,pipe]=spec;
+  const e=name==='matthews'?15.5:name==='holworthy'?13.96:
+    name==='hollis'?12.36:name==='stoughton'?12.49:eave;
+  if(e>f.top+.05)return;
+  const l=-f.len*.5,r=-l;
+  const enriched=['hollis','stoughton','holworthy','thayer','straus'].includes(name);
+  strip(B,f,l,r,e-height,e-height*.89,depth*.51,shadow);
+  strip(B,f,l,r,e-height*.89,e-height*.38,depth*.30,paint);
+  strip(B,f,l-.06,r+.06,e-height*.38,e-height*.27,depth*.76,shadow);
+  strip(B,f,l-.10,r+.10,e-height*.27,e+.03,depth,paint);
+  strip(B,f,l-.12,r+.12,e+.03,e+.087,depth+.036,name==='thayer'?0x57483b:shadow);
+  if(enriched){
+    const n=Math.round(f.len/(name==='thayer'?.76:.53));
+    for(let i=0;i<n;i++){
+      const u=l+(i+.5)*f.len/n,dx=name==='thayer'?.11:.068;
+      const low=e-height*.86,high=e-height*.34,a=depth*.43,b=depth*.85;
+      const p=f.at;
+      B.quad('solid',paint,p(u-dx,low,a),p(u+dx,low,a),p(u+dx,high,b),p(u-dx,high,b));
+      for(const edge of [u-dx,u+dx])B.quad('solid',shadow,p(edge,low,a),p(edge,high,b),p(edge,high,.06),p(edge,low,.06));
+    }
+  }
+  // Avoid placing mechanical details over the surveyed sash or entry heads.
+  const centralGable=(name==='hollis'||name==='stoughton')&&f.top>14;
+  if(long&&!centralGable&&f.len>(name==='thayer'?10:7.1))for(const s of [-1,1]){
+    const u=s*(r-.235);
+    if(keepouts.some(([a,b])=>u>=a-.28&&u<=b+.28))continue;
+    if(openings.some(o=>Math.abs(u-o.u)<o.w*.5+.103))continue;
+    strip(B,f,u-.056,u+.056,.31,e-height,.148,pipe);
+    strip(B,f,u-.033,u+.006,.32,e-height,.155,0x786958);
+    strip(B,f,u-.103,u+.103,e-height-.24,e-height,.204,pipe);
+    for(let y=.57;y<e-height-.35;y+=3.06)strip(B,f,u-.085,u+.085,y,y+.058,.181,pipe);
+  }
+  if(name==='straus'&&long){
+    for(const [a,b] of rangesAt(f,f.top-.34)){
+      const center=(a+b)*.5;
+      for(const s of [-1,1]){
+        rake(B,f,center+s*5.52,9.936,center,13.75,.20,.16,cream);
+        rake(B,f,center+s*5.52,10.10,center,13.91,.302,.095,pale);
+      }
+    }
+  }
+  if(name==='matthews'&&f.top>21){
+    for(const side of [-1,1]){
+      rake(B,f,side*r,15.49,0,f.top-.13,.20,.148,sandstone);
+      rake(B,f,side*r,15.63,0,f.top+.01,.315,.10,0x867d6e);
+    }
+  }
+}
+function dormerTrim(B,f,id){
+  const half=f.len*.5;
+  strip(B,f,-half-.06,half+.06,f.top-.065,f.top+.02,.143,pale);
+  if(!['318-5','318-11','318-18','318-20'].includes(id))return;
+  strip(B,f,-half-.049,half+.049,f.bottom-.037,f.bottom+.057,.132,cream);
+  for(const side of [-1,1]){
+    const u=side*(half-.056);
+    strip(B,f,u-.052,u+.052,f.bottom+.057,f.top-.061,.086,pale);
+  }
+  if(id==='318-5'||id==='318-20'){
+    const h=f.top+.024,peak=h+.265;
+    B.tri('solid',0xb8b09b,f.at(-half,h,.11),f.at(half,h,.11),f.at(0,peak,.11));
+    for(const s of [-1,1])rake(B,f,s*(half+.058),h,0,peak,.177,.072,pale);
+  }else strip(B,f,-half-.081,half+.081,f.top+.021,f.top+.087,.174,0x9e9a87);
+}
+
+// Between the two towers, the survey represents the attic as a single
+// uninterrupted roof slope. Seat Weld's paired dormers on this slope,
+// returning the side cheeks to the measured break at 18.2 m.
+function weldAttic(B,f){
+  const dark=0x544339,y=f.top+.48,head=18.02,at=f.at;
+  const back=f.nx>0?-2.26:-2.79;
+  for(const u of [-4.18,-1.39,1.39,4.18]){
+    const l=u-1.1,r=u+1.1;
+    for(const x of [l,r]){
+      B.quad('slate',0xb2a89a,at(x,f.top,.01),at(x,head,.01),at(x,head,back),at(x,f.top,back));
+    }
+    B.quad('slate',0x958a7c,at(l,head,back),at(r,head,back),at(r,head,.20),at(l,head,.20));
+    B.quad('solid',dark,at(l,f.top,.015),at(r,f.top,.015),at(r,head,.015),at(l,head,.015));
+    for(const x of [u-.469,u+.469]){
+      const mat=material('sash-glass-0');
+      B.quad(B.yardPane?.(f,{u:x,y},mat)||mat,0xbcc5c3,at(x-.42,y,.032),at(x+.42,y,.032),
+        at(x+.42,head-.17,.032),at(x-.42,head-.17,.032));
+      strip(B,f,x-.018,x+.018,y,head-.17,.054,0x907862);
+      strip(B,f,x-.43,x+.43,y+.71,y+.77,.062,0x95775d);
+    }
+    strip(B,f,l-.06,r+.06,y-.11,y,.16,0x83644f);
+    strip(B,f,l-.11,r+.11,head-.14,head,.226,0x655749);
+  }
+}
 function dormerFace(b,f,frontHeading){
+  if(b.id==='318-22'||b.id==='318-26')return southernDormer(f,b.id==='318-22');
   const sill=dormerSills[b.id],height=f.top-f.bottom;
   if(sill===undefined||Math.abs(f.bottom-sill)>.59||height<.85||height>2.06||f.len<.63||f.len>1.94)return null;
   const a=frontHeading*Math.PI/180,nx=Math.sin(a),nz=-Math.cos(a);
@@ -149,7 +314,7 @@ function dormerFace(b,f,frontHeading){
   const w=f.len*.77,h=height-.22;
   return {wall:'solid',tint:cream,openings:[{u:0,y:f.bottom+.09,w,h,depth:.11,jamb:.046,cols:2,rows:3,
     bar:.025,trim:pale,glass:material('sash-glass-0'),glassTint:0xbfc8c4}],
-    decorate(B,face){strip(B,face,-f.len*.5-.04,f.len*.5+.04,f.top-.066,f.top+.011,.113,pale);}};
+    decorate(B,face){dormerTrim(B,face,b.id);}};
 }
 
 export function westernYardFace(building,face){
@@ -242,6 +407,7 @@ export function westernYardFace(building,face){
     }
     bands.push([3.29,.12,.074,0x8b563f],[6.51,.12,.074,0x8b563f]);
   }else if(name==='grays'){
+    bands.push([.005,.61,.065,granite]);
     floorRows=[[1.0,2.60],[4.63,2.74],[8.61,2.59]];
     if(face.top>15.35&&long)floorRows.push([12.56,2.50]);
     depth=.235;trim=charcoal;head='brick';cols=2;rows=4;width=1.03;
@@ -264,6 +430,7 @@ export function westernYardFace(building,face){
       axes=[.29,.71];pick=()=>({offsets:[-.53,.53],w:.78,arch:.20});
     }
   } else if(name==='weld'){
+    bands.push([.01,.8,.076,granite],[.86,.092,.16,0xbbab96]);
     depth=.235;trim=0x4e4236;head='stone';cols=2;rows=3;width=.93;
     floorRows=[[1.28,2.38],[5.05,2.40],[8.85,2.35]];
     if(face.top>14.9)floorRows.push([12.53,2.13]);
@@ -319,6 +486,15 @@ export function westernYardFace(building,face){
       for(const x of [-.335,0,.335])B.quad('solid',pale,p(u+x-.021,2.27,-.164),p(u+x+.021,2.27,-.164),p(u+x+.021,2.56,-.164),p(u+x-.021,2.56,-.164));
       strip(B,f,u-.72,u+.72,2.21,2.28,.047,pale);
       strip(B,f,u-.90,u+.90,2.64,2.75,.115,pale);
+      for(const side of [-1,1]){
+        const axis=u+side*.349;
+        for(const y of [.25,.95,1.65]){
+          strip(B,f,axis-.267,axis+.267,y,y+.488,-.206,0x303a33);
+          strip(B,f,axis-.226,axis+.226,y+.045,y+.447,-.181,0x233027);
+        }
+      }
+      strip(B,f,u-.033,u+.033,.19,2.20,-.125,0x18241f);
+      strip(B,f,u+.068,u+.112,1.03,1.164,-.073,0x997445);
       const plaque=faceU(.943);
       strip(B,f,plaque-.31,plaque+.31,1.52,2.72,.066,0x514e41);
       B.quad(material('massachusetts-tablet'),0xffffff,p(plaque-.28,1.55,.069),p(plaque+.28,1.55,.069),p(plaque+.28,2.68,.069),p(plaque-.28,2.68,.069),
@@ -329,7 +505,19 @@ export function westernYardFace(building,face){
       const [ax,az]=passages[building.id].court;
       const u=(ax-f.x)*f.tx+(az-f.z)*f.tz;
       interrupts.push([u-2.4,u+2.4]);
+      // Dark downpipes between the white sashes in the north elevation.
+      if(long&&f.len>17){
+        const step=f.len/axes.length;
+        for(let i=2;i<axes.length;i+=4){
+          const x=-f.len/2+i*step;
+          if(interrupts.some(([l,r])=>x>l-.24&&x<r+.24))continue;
+          strip(B,f,x-.051,x+.051,.265,eave-.18,.147,0x383835);
+          for(const h of [.32,2.33,eave*.5,eave-.59])strip(B,f,x-.093,x+.093,h,h+.062,.166,0x292a29);
+          strip(B,f,x-.093,x+.093,eave-.42,eave-.16,.192,0x3b3a36);
+        }
+      }
     }
+    if(name==='weld'&&long&&f.len>11&&f.len<12.5&&f.top>15&&f.top<16)weldAttic(B,f);
     for(const [y,h,d,color] of bands){
       // Explicit windows in the granite plinth remain open beneath the water table.
       const inside=openings.filter(o=>o.y<y+h&&o.y+o.h>y);
@@ -344,7 +532,8 @@ export function westernYardFace(building,face){
         }
       }
     }
-    if(eave&&face.len>2){
+    if(eaves[name])finishEave(B,f,name,long,eave,openings,keepouts);
+    else if(eave&&face.len>2){
       for(const [a,b] of rangesAt(f,eave-.14)){
         const c=name==='thayer'?0x745d46:cream;
         strip(B,f,a,b,eave-.15,eave-.066,.108,c);
@@ -365,6 +554,24 @@ export function westernYardFace(building,face){
     }
     for(const [o,kind] of hoods){
       headStone(B,f,o,kind);
+      if(name==='thayer'){
+        // Distinctive oversized dressed blocks on each side of the attic
+        // lights, visible in the Oxford Street and quadrangle photographs.
+        if(o.y>15)for(const side of [-1,1]){
+          const x=o.u+side*(o.w/2+.113);
+          for(let j=0;j<6;j++){
+            const y=o.y+o.h*j/6,w=j%2?.085:.115;
+            strip(B,f,x-w,x+w,y,y+o.h/6-.021,.065,0xbca487);
+          }
+        }
+        strip(B,f,o.u-o.w*.61,o.u+o.w*.61,o.y-.115,o.y,.133,sandstone);
+      }
+      if(name==='matthews'&&o.arch){
+        strip(B,f,o.u-o.w*.62,o.u+o.w*.62,o.y-.102,o.y,.17,0xad9176);
+        if(o.y>4&&o.y<6){
+          for(const side of [-1,1])rake(B,f,o.u+side*.5,o.y+o.h-o.arch,o.u,o.y+o.h+.16,.113,.075,0x884934);
+        }
+      }
       if(o.rows%2===0){
         const y=o.y+o.h*.5,half=(o.w-2*o.jamb)*.5,d=-o.depth+.036;
         B.quad('solid',o.trim,f.at(o.u-half,y-.027,d),f.at(o.u+half,y-.027,d),f.at(o.u+half,y+.027,d),f.at(o.u-half,y+.027,d));

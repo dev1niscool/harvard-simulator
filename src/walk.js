@@ -3,6 +3,7 @@ import {loadMasonryRelief,setMasonryRelief} from './masonry-relief.js';
 import {addRoofEquipment} from './roof-equipment.js';
 import {addRoofCaps} from './architectural-roofs.js';
 import {applyArchitecturalLight} from './architectural-light.js';
+import {contactLighting} from './contact-light.js';
 import {measureRenderer,surveyFurniture} from './render-budget.js';
 import {campusLife} from './campus-life.js';
 import {cambridgeSun} from './cambridge-light.js';
@@ -28,6 +29,7 @@ import {addClubhouses} from './club-streets.js';
 import {addYardMonuments} from './yard-monuments.js';
 import {addStreetscape} from './streetscape.js';
 import {addEnvironment} from './environment.js';
+import {trackSun} from './sun-shadow.js';
 import {localPoint,makeNavigator} from './navigation.js';
 import {addPusey,puseyGround,puseyOpen} from './pusey.js';
 
@@ -38,7 +40,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     THREE.DefaultLoadingManager.setURLModifier(url=>{
       if(!url.startsWith(assets))return url;
       const path=url.slice(assets.length);
-      if(/^roofs\/campus-\d+\.webp$/.test(path)||path==='ground.jpg'||path==='environment/terrain.webp'||/^environment\/canopy-(bark|boughs|distance)\.webp$/.test(path)||/^textures\/facade-street-[a-z-]+\.webp$/.test(path)){
+      if(/^roofs\/campus-\d+\.webp$/.test(path)||path==='roofs/context.webp'||path==='ground.jpg'||path==='environment/terrain.webp'||/^environment\/canopy-(bark|boughs|distance)\.webp$/.test(path)||/^textures\/facade-street-[a-z-]+\.webp$/.test(path)){
         return assets+'compact/'+path.replace(/\.jpg$/,'.webp');
       }
       return url;
@@ -48,6 +50,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   const maxRatio=Math.min(compact?1.25:1.5,window.devicePixelRatio);
   renderer.setPixelRatio(maxRatio);
   const timing=measureRenderer(renderer,maxRatio),budget=timing.budget;
+  const renderCampus=contactLighting(THREE,renderer,compact);
   renderer.setClearColor(0xb4d5e8);
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -56,12 +59,11 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   view.replaceChildren(renderer.domElement);
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(69,1,.12,2000);
   camera.rotation.order='YXZ';
-  scene.fog=new THREE.FogExp2(0xbfced0,.00112);
-  const ambient=new THREE.HemisphereLight(0xf4f8ff,0x899486,1.78);scene.add(ambient);
-  const sun=new THREE.DirectionalLight(0xffefdb,2.1);
+  scene.fog=new THREE.FogExp2(0xbfcfdc,.00094);
+  const ambient=new THREE.HemisphereLight(0xddeaff,0xc7ab94,1.62);scene.add(ambient);
+  const sun=new THREE.DirectionalLight(0xffebd2,3.28);
   sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-  Object.assign(sun.shadow.camera,{left:-118,right:118,top:118,bottom:-118,near:1,far:490});
-  sun.shadow.normalBias=.045;sun.shadow.bias=-.00016;
+  const updateSun=trackSun(THREE,sun);
   scene.add(sun,sun.target);
   const skyPhotograph=new THREE.TextureLoader().load(new URL('../assets/environment/radcliffe-sky.webp',import.meta.url).href);
   skyPhotograph.wrapS=THREE.RepeatWrapping;
@@ -72,12 +74,28 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       vec3 d=normalize(v); float h=max(d.y,0.); float angle=asin(clamp(h,0.,1.));
       float sun=clamp(sunHeight,.18,1.32), original=1.02;
       float sampleAngle=angle<sun?original*angle/sun:original+(angle-sun)*(1.570796-original)/(1.570796-sun);
-      vec2 uv=vec2(fract(.185+(atan(d.x,-d.z)-azimuth)/6.283185),clamp(sampleAngle/1.570796,0.,1.));
-      vec3 day=texture2D(clouds,uv).rgb;
+      // Let the sampler wrap the sky. A discontinuity in a wrapped longitude
+      // otherwise selects the coarsest mip, leaving a vertical seam in flight.
+      vec2 uv=vec2(.185+(atan(d.x,-d.z)-azimuth)/6.283185,clamp(sampleAngle/1.570796,0.,1.));
+      vec2 dx=dFdx(uv),dy=dFdy(uv);
+      dx.x-=floor(dx.x+.5);
+      dy.x-=floor(dy.x+.5);
+      vec3 day=textureGrad(clouds,uv,dx,dy).rgb;
+      // The lower third of the photographic sky is a vertically stretched
+      // fill left by removing rooflines. Fade into the real cloud band above it.
+      vec3 haze=mix(vec3(.748,.812,.863),vec3(.38,.61,.85),smoothstep(0.,.40,uv.y));
+      day=mix(haze,day,smoothstep(.30,.46,uv.y));
+      // Forward scattering along the solar bearing, including when the
+      // day preset is replaced by the current Cambridge solar position.
+      vec3 solar=vec3(sin(azimuth)*cos(sun),sin(sun),-cos(azimuth)*cos(sun));
+      float alignment=max(dot(d,solar),0.);
+      day=mix(day,vec3(1.,.975,.915),.36*pow(alignment,9.)+.54*pow(alignment,140.));
       float cloud=clamp((day.r-day.b*.82)*4.,0.,1.);
       vec3 evening=mix(vec3(.80,.53,.43),vec3(.092,.125,.26),pow(h,.43))+vec3(.06,.035,.05)*cloud;
+      evening+=vec3(.34,.19,.095)*pow(alignment,11.);
       vec3 midnight=mix(vec3(.19,.205,.27),vec3(.034,.054,.115),pow(h,.36));
-      gl_FragColor=vec4(mix(mix(day,evening,dusk),midnight,night),1.);
+      gl_FragColor=sRGBTransferEOTF(vec4(mix(mix(day,evening,dusk),midnight,night),1.));
+      #include <colorspace_fragment>
     }`
   }));
   scene.add(sky);
@@ -123,7 +141,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   const pedestrians=campusLife(THREE,scene,world,navigation,collision);
   const visibleFurniture=surveyFurniture(THREE,scene);
   let showPeople=true,liveTime=false,lightMinute=-1;
-  const sunlight=new THREE.Vector3(-100,185,115);
+  const sunlight=new THREE.Vector3(-122,143,103);
   const swing=createSwing(THREE,scene,world,null,message=>{hint.textContent=message},collision);
   const flight=createFlight(THREE,collision);
   const land=makeNavigator({...world,buildings:[]});
@@ -134,7 +152,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   const hints={walk:'WASD to walk · Drag to look',run:'WASD to run · Drag to look',fly:'WASD to fly · Space to rise · Q to descend',web:'Aim at a building · Hold Space to swing · Release to coast'};
   let mode='walk',groundMode='walk',safeGround=[0,0],speed=1,sensitivity=1;
   let stickSide=0,stickForward=0,stickUp=0;
-  let active=false,paused=false,yaw=0,pitch=0,previous=0,lastStatus=0,shadowX=Infinity,shadowZ=Infinity,frame=0,pointer=null,lastX,lastY;
+  let active=false,paused=false,yaw=0,pitch=0,previous=0,lastStatus=0,frame=0,pointer=null,lastX,lastY;
   const destinations=places.map(p=>({place:p,point:localPoint(p)}));
   function clearInput(){keys.clear();stickSide=stickForward=stickUp=0;swing.release()}
   function setMode(next){
@@ -267,11 +285,11 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     sky.material.uniforms.sunHeight.value=Math.asin(sunlight.y/sunlight.length());
     sky.material.uniforms.dusk.value=twilight;sky.material.uniforms.night.value=night;
     function mix(color,day,dusk,dark){color.set(day).lerp(lightTint.set(dusk),twilight).lerp(lightTint.set(dark),night)}
-    mix(ambient.color,0xf4f8ff,0xa6b6e1,0x99afe0);mix(ambient.groundColor,0x899486,0x685755,0x514a51);
-    mix(sun.color,0xffefdb,0xffb47b,0xaebce0);mix(scene.fog.color,0xbfced0,0x8f818e,0x414b61);
-    ambient.intensity=(1.78-1.06*twilight)*(1-.24*night);
-    sun.intensity=(2.1-1.04*twilight)*(1-.76*night);
-    shadowX=Infinity;dirty=true;renderer.shadowMap.needsUpdate=true;
+    mix(ambient.color,0xddeaff,0xa6b6e1,0x99afe0);mix(ambient.groundColor,0xc7ab94,0x685755,0x514a51);
+    mix(sun.color,0xffebd2,0xffb47b,0xaebce0);mix(scene.fog.color,0xbfcfdc,0x8f818e,0x414b61);
+    ambient.intensity=(1.62-.90*twilight)*(1-.24*night);
+    sun.intensity=(3.28-2.15*twilight)*(1-.76*night);
+    dirty=true;renderer.shadowMap.needsUpdate=true;
   }
   function liveLighting(){
     const now=new Date(),minute=Math.floor(now.valueOf()/60000);if(minute===lightMinute)return;
@@ -309,10 +327,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       }else if(navigation.open(x,z)&&puseyOpen(x,z))safeGround=[x,z];
       camera.rotation.set(pitch,yaw,0,'YXZ');swing.draw(camera);
       if(liveTime)liveLighting();
-      if(Math.hypot(x-shadowX,z-shadowZ)>45){
-        shadowX=x;shadowZ=z;sun.target.position.set(x,0,z);sun.position.set(x+sunlight.x,sunlight.y,z+sunlight.z);
-        renderer.shadowMap.needsUpdate=true;
-      }
+      if(updateSun(x,camera.position.y,z,sunlight))renderer.shadowMap.needsUpdate=true;
       sky.position.copy(camera.position);
       if(t-lastStatus>250||lastStatus===0){
         if(modeLabel&&(mode==='fly'||mode==='web'))modeLabel.textContent=modeLabels[mode]+' · '+Math.round(camera.position.y-EYE_HEIGHT)+' M';
@@ -334,18 +349,21 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       const moved=lastDraw&&(camera.position.y!==lastDraw.y||x!==lastDraw.x||z!==lastDraw.z||yaw!==lastDraw.yaw||pitch!==lastDraw.pitch);
       const quality=budget.setting(t,moved);
       if(renderer.getPixelRatio()!==quality.ratio){renderer.setPixelRatio(quality.ratio);dirty=true}
-      if(lastCompactCrowns!==quality.compactCrowns){lastCompactCrowns=quality.compactCrowns;dirty=true}
+      if(lastCompactCrowns!==quality.compactCrowns){
+        lastCompactCrowns=quality.compactCrowns;dirty=true;
+      }
       if(updateFountain(t,x,z))dirty=true;
+      if(scene.userData.updateRiver?.(t,camera,sky.material.uniforms,budget.peopleInterval))dirty=true;
       if(pedestrians.update(t,x,camera.position.y,z,showPeople,budget.peopleInterval))dirty=true;
       for(const avatar of peers.values())if(avatar.interpolate(t))dirty=true;
       if(dirty||!lastDraw||moved){
-        scene.userData.updateCanopy?.(x,camera.position.y,z,!!scene.userData.dusk,quality.compactCrowns);
+        const renderCamera=player.getCamera(mode,t);
+        scene.userData.updateCanopy?.(x,camera.position.y,z,!!scene.userData.dusk,quality.compactCrowns,renderCamera);
         scene.userData.updateHouseDetail?.(x,camera.position.y,z,compact);
         scene.userData.updateWindowDetail?.(x,camera.position.y,z);lamps.update(x,camera.position.y,z,view.clientHeight);
-        const renderCamera=player.getCamera(mode,t);
         scene.userData.updateYardDetail?.(renderCamera,renderer.domElement.height);
         visibleFurniture(renderCamera,quality.compactCrowns);
-        timing.begin();renderer.render(scene,renderCamera);timing.end(t);
+        timing.begin();renderCampus(scene,renderCamera,quality.compactCrowns);timing.end(t);
         lastDraw={x,y:camera.position.y,z,yaw,pitch};dirty=false;
       }
     }
@@ -381,7 +399,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       const wasLive=liveTime;liveTime=profile.liveTime===true;
       if(liveTime){if(!wasLive)lightMinute=-1;liveLighting();return}
       if(!wasLive&&scene.userData.dusk===profile.dusk)return;
-      sunlight.set(-100,profile.dusk?49:185,115);lighting(profile.dusk?1:0,0,profile.dusk);
+      sunlight.set(-122,profile.dusk?51:143,103);lighting(profile.dusk?1:0,0,profile.dusk);
     },
     toggle(){if(active&&!paused)setMode(mode==='web'?groundMode:'web')},
     setMode,getMode:()=>mode,teleportPoint,restoreView,look,setWebHeld,

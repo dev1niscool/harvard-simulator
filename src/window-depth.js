@@ -1,6 +1,7 @@
 import {configureGlazing,windowOptics,reflectionFunction,paneSeed} from './window-glazing.js'
 import {glazingLayout} from './glazing-layouts.js'
 import {windowLayout} from './window-layouts.js'
+import {fitFacadeBays} from './facade-bays.js'
 import {clubhouses} from './club-places.js'
 
 // These buildings already have an independently positioned exterior over the surveyed wall.
@@ -86,9 +87,10 @@ export function createWindowDepth(T,scene){
       vec3 incident=normalize(paneWorld-cameraPosition),normalWorld=normalize(paneNormal);
       vec3 r=reflect(incident,normalWorld);
       vec3 outside=campusOutside(paneWorld,r);
-      float fresnel=pow(1.-abs(dot(normalWorld,incident)),2.);
-      outgoingLight=outside*vec3(.69,.84,.95)+vec3(.006,.010,.013);
-      diffuseColor.a=(.34+fresnel*.49)*mix(1.,.70,campusDusk);
+      float grazing=1.-abs(dot(normalWorld,incident));
+      float fresnel=grazing*grazing;
+      outgoingLight=outside*vec3(.76,.88,.99)+vec3(.004,.007,.011);
+      diffuseColor.a=(.38+fresnel*.44)*mix(1.,.64,campusDusk);
       #include <opaque_fragment>`)
   }
   const interiorMap=optics.rooms
@@ -100,7 +102,7 @@ export function createWindowDepth(T,scene){
   const mobile=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches
   const radius=mobile?21:35,reach=mobile?4:8,windowBudget=mobile?36:65,regionSize=36
   const supports=(mat,id)=>id&&!customExteriors.has(id)&&(windowLayout(mat)||(explicitBuildings.has(id)&&explicitWalls.has(mat)))
-  function source(mesh,mat,runs){
+  function source(mesh,mat,runs,repeatBlocks){
     if(!runs?.length)return
     const pos=mesh.geometry.attributes.position,norm=mesh.geometry.attributes.normal,uvs=mesh.geometry.attributes.uv,color=mesh.geometry.attributes.color, grouped=new Map(),layout=windowLayout(mat)
     for(const [id,start,end] of runs){
@@ -131,6 +133,7 @@ export function createWindowDepth(T,scene){
     }
     for(const face of grouped.values()){
       if(face.scaleU*(face.range[2]-face.range[0])<.8||face.scaleV*(face.range[3]-face.range[1])<1.2)continue
+      if(repeatBlocks?.has(face.id)&&mat.startsWith('facade-'))fitFacadeBays(face,uvs)
       faces.push(face)
     }
   }

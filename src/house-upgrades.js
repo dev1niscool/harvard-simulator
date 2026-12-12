@@ -1,3 +1,4 @@
+import {randolphHall} from './randolph-hall.js'
 import {registerHouseDetail} from './house-detail-lod.js'
 import {configureGlazing} from './window-glazing.js'
 import { loadAsset } from './load-asset.js'
@@ -345,7 +346,8 @@ function eliot(B) {
   for(let i=0;i<4;i++){
     const angle=Math.atan2(f.nz,f.nx)+i*Math.PI/2
     const side=frame(f.x,f.z,Math.cos(angle),Math.sin(angle))
-    B.panel(side,'eliot-lantern',0,29.70,3.62,7.10,5.89)
+    // Clear the generic cupola slats (depth 3.67) behind the lantern.
+    B.panel(side,'eliot-lantern',0,29.70,3.705,7.41,5.89)
   }
 
 }
@@ -421,19 +423,7 @@ function plymptonGate(B) {
 }
 
 function adams(B) {
-  const randolph=frame(-25,-85,-.32,.95)
-  // Alternating faceted bays and Flemish gables extend along Bow Street.
-  for(const u of [-7.0,7.16,21.27]){
-    B.panel(randolph,'eliot-brick',u,13.47,.90,4.28,1.48,0xa98b77,[2.7,1.0])
-    const outline=[[-2.14,14.92],[-2.14,15.39],[-1.61,15.39],[-1.61,15.88],[-1.24,15.88],[-1.24,16.31],[0,17.41],[1.24,16.31],[1.24,15.88],[1.61,15.88],[1.61,15.39],[2.14,15.39],[2.14,14.92]]
-    for(let i=1;i<outline.length;i++){
-      const a=outline[i-1],b=outline[i]
-      B.tri('solid',brick,[randolph.at(u,14.88,.90),randolph.at(u+a[0],a[1],.90),randolph.at(u+b[0],b[1],.90)])
-      trimLine(B,randolph,[u+a[0],a[1]],[u+b[0],b[1]],.12,.95,0xb48b71)
-    }
-    archedSash(B,randolph,u,13.98,1.02,1.15,1.71)
-    for(const dy of [3.88,7.15,10.47,13.70])B.block(randolph,u,dy,.91,4.52,.13,.35,0xb39984)
-  }
+  randolphHall(B,frame(-25,-85,-.32,.95),trimLine)
   const west=frame(24.05,-103.6,-.95,-.31)
   B.panel(west,'westmorly-plympton',0,.10,.40,10.48,8.96)
   B.block(west,0,8.94,.41,10.57,.15,.21,0x715349)

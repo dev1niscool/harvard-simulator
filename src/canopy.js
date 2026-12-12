@@ -106,10 +106,15 @@ function crownSpray(buffer,center,angle,reach,height,breadth,tilt,variant,tint,c
     for(let x=0;x<3;x++){
       const u=x/2,ref=add(center,add(scale(along,v-.5),scale(across,(u-.5)*breadth)));
       ref[1]+=.018*(1-2*Math.abs(u-.5))-.012*(y===0||y===2);
-      const n=unit([ref[0]*.74,clamp((ref[1]-.59)*2.15,-.32,.93),ref[2]*.74]);
+      // Curve the normal around both the spray and the tree. This lets the
+      // light pick out clumps of foliage even when the whole canopy is lit.
+      const n=unit([ref[0]*.74+(ref[0]-center[0])*.85,
+        clamp((ref[1]-.59)*2.15,-.32,.93)+(ref[1]-center[1])*2.1,
+        ref[2]*.74+(ref[2]-center[2])*.85]);
       buffer.p.push(...ref);buffer.n.push(...n);
       buffer.uv.push((column+.004+.992*u)/3,(variant+.004+.992*v)/2);
-      buffer.c.push(tint*1.01,tint,tint*.92);
+      const tip=.86+.19*v;
+      buffer.c.push(tint*tip,tint*tip,tint*(.99-.09*v));
       if(x&&y){const j=base+y*3+x;buffer.indices.push(j-4,j-3,j,j-4,j,j-1)}
     }
   }
@@ -124,8 +129,9 @@ function leafTuft(buffer,center,size,count,rng,column){
     const at=add(center,sweep(angle,r,lift));
     const face=angle+rng()*1.8-.9;
     const length=size*(.65+.70*rng()),width=size*(.69+.70*rng());
-    const tilt=(rng()-.5)*2.50,raise=size*(rng()-.44)*1.03;
-    const brightness=(.74+.22*rng())*(.92+.20*at[1])*(1+.14*lift/size);
+    const tilt=(rng()-.5)*2.35,raise=size*(rng()-.44)*.71;
+    const exposed=Math.min(1,Math.hypot(at[0],at[2],(at[1]-.59)*2.3));
+    const brightness=(.72+.30*rng())*(.69+.40*exposed)*(.86+.25*at[1])*(1+.14*lift/size);
     crownSpray(buffer,at,face,length,raise,width,tilt,i%2,brightness,column);
   }
 }
@@ -238,14 +244,16 @@ function distantCamera(shader){
     vec3 horizontalRight = vec3(viewMatrix[0][0], 0.0, viewMatrix[2][0]);
     horizontalRight /= max(.001,length(horizontalRight));
     vec4 treeCenter = modelMatrix * instanceMatrix[3];
-    vec3 towardEye=normalize(cameraPosition-treeCenter.xyz);
-    float overhead=smoothstep(.37,.85,towardEye.y);
+    // In the directional shadow pass every tree faces the same orthographic
+    // light. Sample its overhead portrait when the sun is high.
+    float elevation=isOrthographic ? viewMatrix[1][2] : normalize(cameraPosition-treeCenter.xyz).y;
+    float overhead=smoothstep(.37,.85,elevation);
     vec3 cameraUp=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
     vec3 axisUp=mix(vec3(0.,1.,0.),cameraUp,overhead);
     float displayHeight=mix(instanceMatrix[1][1],instanceMatrix[0][0],overhead);
     vec3 offset = horizontalRight * position.x * instanceMatrix[0][0] + axisUp*position.y*displayHeight;
     #ifdef USE_MAP
-      if(towardEye.y>.66) vMapUv.y+=.5;
+      if(elevation>.66) vMapUv.y+=.5;
     #endif
     vec4 mvPosition = viewMatrix * vec4(treeCenter.xyz+offset,1.);
     gl_Position=projectionMatrix*mvPosition;
@@ -258,6 +266,10 @@ export function addCanopy(T,group,world,texture,compact=false){
   const distantMap=texture('canopy-distance',false);
   const farMat=new T.MeshBasicMaterial({map:distantMap,alphaTest:.34,side:T.DoubleSide});
   farMat.onBeforeCompile=distantCamera;
+  const farDepth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:distantMap,alphaTest:farMat.alphaTest,side:T.DoubleSide});
+  farDepth.onBeforeCompile=distantCamera;
+  const stemDepth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});
+  stemDepth.onBeforeCompile=mats.bark.onBeforeCompile;
   const forms=new Map(),farTiles=new Map(),grid=new Map(),data=[],previous=new Set();
   const dummy=new T.Object3D(),dead=new T.Matrix4().makeScale(0,0,0);
   const farPlane=new T.PlaneGeometry();const tileSize=180;
@@ -288,6 +300,7 @@ export function addCanopy(T,group,world,texture,compact=false){
     const geom=farPlane.clone(),coords=new Float32Array(tile.trees.length*2);
     const mesh=new T.InstancedMesh(geom,farMat,tile.trees.length);tile.mesh=mesh;
     mesh.position.set(tile.cx,0,tile.cz);mesh.name='Distant Cambridge tree crowns';
+    mesh.castShadow=true;mesh.customDepthMaterial=farDepth;
     for(const t of tile.trees){
       mesh.setMatrixAt(t.slot,distantMatrix(t));mesh.setColorAt(t.slot,t.tint);
       coords[t.slot*2]=kinds.indexOf(t.type);coords[t.slot*2+1]=t.variant;
@@ -305,19 +318,16 @@ export function addCanopy(T,group,world,texture,compact=false){
     stemScale.setUsage(T.DynamicDrawUsage);form.geometry.wood.setAttribute('stemScale',stemScale);
     form.meshes=[[form.geometry.wood,mats.bark],[form.geometry.leaves,mats.leaves]].map(([geom,mat],i)=>{
       const m=new T.InstancedMesh(geom,mat,capacity);m.count=0;m.castShadow=true;m.receiveShadow=true;
+      if(!i)m.customDepthMaterial=stemDepth;
       m.frustumCulled=false;m.name='Nearby '+form.type+(i?' foliage':' trunks and branches');
+      // A tree behind the eye can still cast onto visible ground. Shadow
+      // refreshes use the entire local inventory, including the hidden tail.
+      m.onBeforeShadow=()=>{m.count=form.rows.length};
+      m.onAfterShadow=()=>{m.count=form.visible};
       m.instanceMatrix.setUsage(T.DynamicDrawUsage);group.add(m);return m;
     });
   }
-  let lastX=Infinity,lastY=Infinity,lastZ=Infinity,lastDusk=false,lastFast=false;
-  function update(x,y,z,dusk,fast=false){
-    const limit=fast?(compact?30:38):(compact?55:78);
-    if(lastDusk!==dusk){
-      farMat.color.setScalar(dusk?.46:1);lastDusk=dusk;
-    }
-    if(lastFast===fast&&Math.abs(lastX-x)<7&&Math.abs(lastZ-z)<7&&Math.abs(lastY-y)<6)return;
-    lastFast=fast;
-    lastX=x;lastY=y;lastZ=z;
+  function refresh(x,y,z,limit){
     const showing=new Set(),radius=limit+9;
     for(const form of forms.values())form.rows.length=0;
     for(let gx=Math.floor((x-radius)/ring);gx<=Math.floor((x+radius)/ring);gx++){
@@ -334,11 +344,45 @@ export function addCanopy(T,group,world,texture,compact=false){
       t.tile.mesh.setMatrixAt(t.slot,distantMatrix(t));t.tile.mesh.instanceMatrix.needsUpdate=true;
     }
     previous.clear();for(const t of showing)previous.add(t);
+  }
+  let lastX=Infinity,lastY=Infinity,lastZ=Infinity,lastDusk=false,lastFast=false;
+  const frustum=new T.Frustum(),projection=new T.Matrix4(),box=new T.Box3();
+  function update(x,y,z,dusk,fast=false,camera=null){
+    if(lastDusk!==dusk){
+      farMat.color.setScalar(dusk?.46:1);lastDusk=dusk;
+    }
+    const moved=lastFast!==fast||Math.abs(lastX-x)>=7||Math.abs(lastZ-z)>=7||Math.abs(lastY-y)>=6;
+    if(moved){
+      refresh(x,y,z,fast?(compact?30:38):(compact?55:78));
+      lastFast=fast;lastX=x;lastY=y;lastZ=z;
+    }
+    if(camera){
+      camera.updateWorldMatrix(true,false);
+      frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    }
     for(const form of forms.values()){
-      if(!form.rows.length){if(form.meshes)for(const m of form.meshes)m.count=0;continue}
+      if(!form.rows.length){
+        form.visible=0;
+        if(form.meshes)for(const m of form.meshes)m.count=0;
+        continue;
+      }
+      // Test the full survey envelope, padded for flared roots and branches.
+      // Turning in place, changing FOV or switching cameras bypasses the
+      // distance hysteresis, but only changed batches need new GPU buffers.
+      let dirty=moved;
+      for(const t of form.rows){
+        const r=t.radius+2.1*t.trunkRadius, pad=.5+2*t.trunkRadius;
+        box.min.set(t.x-r,t.base-pad,t.z-r);
+        box.max.set(t.x+r,t.base+t.height+pad,t.z+r);
+        const visible=!camera||frustum.intersectsBox(box);
+        if(t.inView!==visible){t.inView=visible;dirty=true}
+      }
+      if(!dirty)continue;
       prepare(form,form.rows.length);
       const [wood,leaf]=form.meshes,ratio=wood.geometry.attributes.stemScale;
-      for(const [i,t] of form.rows.entries()){
+      let first=0,last=form.rows.length;
+      for(const t of form.rows){
+        const i=t.inView?first++:--last;
         dummy.position.set(t.x,t.base+.09,t.z);dummy.scale.set(t.radius,t.height,t.radius);
         dummy.rotation.set(0,t.angle,0);dummy.updateMatrix();
         for(const m of form.meshes)m.setMatrixAt(i,dummy.matrix);
@@ -346,7 +390,8 @@ export function addCanopy(T,group,world,texture,compact=false){
         ratio.setX(i,t.trunkRadius/(t.radius*form.geometry.stemRadius));
       }
       ratio.needsUpdate=true;
-      for(const m of form.meshes){m.count=form.rows.length;m.instanceMatrix.needsUpdate=true}
+      form.visible=first;
+      for(const m of form.meshes){m.count=first;m.instanceMatrix.needsUpdate=true}
       leaf.instanceColor.needsUpdate=true;
     }
   }

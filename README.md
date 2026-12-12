@@ -2,7 +2,7 @@
 
 A browser-based 3D walkthrough of Harvard Yard, Harvard Square, and all 12 undergraduate Houses, built from Cambridge surveys, USGS LiDAR, and more than 2,100 reference photographs.
 
-[Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/) · [Explore source statistics](https://dev1niscool.github.io/harvard-simulator/stats.html) · [Watch the 28-second trailer](https://dev1niscool.github.io/harvard-simulator/assets/trailer/harvard-simulator.mp4)
+[Play Harvard Simulator](https://dev1niscool.github.io/harvard-simulator/) · [Compare before and after](https://dev1niscool.github.io/harvard-simulator/research/changes.html) · [Explore source statistics](https://dev1niscool.github.io/harvard-simulator/stats.html) · [Watch the 28-second trailer](https://dev1niscool.github.io/harvard-simulator/assets/trailer/harvard-simulator.mp4)
 
 [Download the full map for Blender and Roblox Studio](tools/map-port/README.md)
 
