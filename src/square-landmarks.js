@@ -3,7 +3,7 @@ import {smithCampusCenter,smithWallCut} from './smith-campus-center.js';
 
 const rootURL=new URL('../assets/square-landmarks/',import.meta.url);
 const smithIds=new Set(['357-2','357-3','357-6','357-10','357-11']);
-export const squareReplacement=id=>id==='357-1'||id==='999-878'||id==='333-2'||carpenterRampBuilding(id);
+export const squareReplacement=id=>id==='357-1'||id==='999-878'||id==='437-11'||id==='333-2'||carpenterRampBuilding(id);
 export function squareLandmarkStyle(id) {
   if(!smithIds.has(id))return null;
   const tower=id==='357-2';

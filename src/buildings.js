@@ -889,7 +889,6 @@ export async function addBuildings(THREE,scene,world) {
     if(!b.ring||b.ring.length<3||b.id==='424-2'||b.id==='318-8'||b.id==='438-8'||b.id==='999-559'||squareReplacement(b.id))continue
     const center=[average(b.ring.map(p=>p[0])),average(b.ring.map(p=>p[1]))]
     builder.select(center)
-    if(b.id==='437-11')continue
     if(b.id==='424-7'&&geometry&&b.meshes?.length){
       addRosovskyHall(THREE,scene,readMesh(geometry,world.meshes[b.meshes[0]]),b.height)
       continue

@@ -121,6 +121,22 @@ export function castleWorkshop(T,root,model,name){
     if(points.length===4)faces.push(i,i+2,i+3)
   }
   const B={
+    text(x,y,z,w,h,yaw,str,ink,bg=null){
+      if(typeof document==='undefined'||!document.createElement)return
+      const canvas=document.createElement('canvas')
+      canvas.width=Math.max(256,Math.min(1024,Math.round(w/h*160)))
+      canvas.height=Math.max(72,Math.min(512,Math.round(canvas.width*h/w)))
+      const ctx=canvas.getContext('2d'),css=c=>typeof c==='string'?c:'#'+rgb.set(c).getHexString()
+      if(bg!=null){ctx.fillStyle=css(bg);ctx.fillRect(0,0,canvas.width,canvas.height)}
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=css(ink)
+      const lines=String(str).split('\n')
+      const pitch=canvas.height/lines.length
+      ctx.font='600 '+Math.floor(.78*pitch)+'px Arial, sans-serif'
+      lines.forEach((s,i)=>ctx.fillText(s,canvas.width/2,pitch*(i+.53),.976*canvas.width))
+      const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+      const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,alphaTest:.24}))
+      mesh.position.set(x,y,z);mesh.rotation.y=yaw;mesh.name=name+' · '+str;mesh.userData.noPlayerCollision=true;root.add(mesh)
+    },
     box(x,y,z,w,h,d,c,f,yaw=0){rect(x,y,z,w,h,d,yaw);draw(cube,c,f)},
     solid(x,y,z,w,h,d,yaw=0){rect(x,y,z,w,h,d,yaw);draw(cube,0,'plain',true)},
     ball(x,y,z,w,h,d,c,f){rect(x,y,z,w,h,d);draw(sphere,c,f)},

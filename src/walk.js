@@ -1,3 +1,5 @@
+import {houseVisit} from './kirkland-visit.js';
+import {addKirklandEntries} from './kirkland-entries.js';
 import {createTrip,kirklandStop,addStopSolid} from './sec-shuttle.js';
 import {createSecPlan} from './sec-plan.js';
 import {addSquareLanes} from './square-lanes.js';
@@ -139,6 +141,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     await addSquareLanes(THREE,scene,world);
     addSmithInscriptions(THREE,scene,world);
     addRiverWestFronts(THREE,scene);
+    addKirklandEntries(THREE,scene);
     addHouseWestRefinements(THREE,scene,world);
     addRiverEastFronts(THREE,scene,world);
     addRoofEquipment(THREE,scene,world);
@@ -187,14 +190,23 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     lastDraw=null;previous=performance.now();budget.resetTiming();
     hint.textContent=castle.inside?'Follow the stairs to the Great Hall · Return to either door to leave':hints.walk;
   });
-  function clearInput(){castle.cancel();shuttle.cancel();keys.clear();stickSide=stickForward=stickUp=0;swing.release()}
+  const house=houseVisit(THREE,section,(x,z,heading,tilt)=>{
+    setMode('walk');
+    placePlayer(x,EYE_HEIGHT,z,heading,tilt,true);
+    view.focus({preventScroll:true});
+    lastDraw=null;previous=performance.now();budget.resetTiming();
+    hint.textContent=!house.inside?hints.walk:house.room.library?
+      'Turn by the staircase for the JFK door · Find the garden exit in the glazed passage':
+      'Dining hall ahead · Common rooms behind · Red doors lead back to the courtyard';
+  });
+  function clearInput(){house.cancel();castle.cancel();shuttle.cancel();keys.clear();stickSide=stickForward=stickUp=0;swing.release()}
   function setMode(next){
     if(!modes.includes(next)||shuttle.riding)return false;
     if(shuttle.atSec&&next!=='walk'&&next!=='run'){
       hint.textContent='Walk or run at the SEC · Take the shuttle back to fly or swing';return false;
     }
-    if(castle.inside&&next!=='walk'&&next!=='run'){
-      hint.textContent='Leave through either door to fly or swing';return false;
+    if((castle.inside||house.inside)&&next!=='walk'&&next!=='run'){
+      hint.textContent='Step outside to fly or swing';return false;
     }
     clearInput();swing.reset();flight.reset();
     mode=next;if(mode==='walk'||mode==='run')groundMode=mode;
@@ -217,7 +229,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   function key(e,down){
     if(!active||paused||e.altKey||e.metaKey||e.target?.closest?.('input, textarea, select, [contenteditable=true], dialog[open]'))return;
     if(e.ctrlKey&&mode!=='fly')return;
-    if(e.code==='KeyE'&&(shuttle.key(down,e.repeat)||castle.key(down,e.repeat))){e.preventDefault();return}
+    if(e.code==='KeyE'&&(house.key(down,e.repeat)||shuttle.key(down,e.repeat)||castle.key(down,e.repeat))){e.preventDefault();return}
     const shortcut={Digit1:'walk',Digit2:'run',Digit3:'fly',Digit4:'web',KeyF:mode==='web'?groundMode:'web',KeyV:mode==='fly'?groundMode:'fly'}[e.code];
     if(shortcut){e.preventDefault();if(down&&!e.repeat)setMode(shortcut);return}
     if(mode==='web'&&e.code==='Space'){e.preventDefault();if(!down||!e.repeat)setWebHeld(down);return}
@@ -270,7 +282,8 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     if(Number.isFinite(heading))yaw=-(heading%360)*Math.PI/180;
     if(Number.isFinite(tilt))pitch=THREE.MathUtils.clamp(tilt*Math.PI/180,-1.42,1.42);
     camera.rotation.set(pitch,yaw,0,'YXZ');lastStatus=0;dirty=true;
-    sound.update(shuttle.atSec?kirklandStop.x:x,y,shuttle.atSec?kirklandStop.z:z,-yaw,mode,!!scene.userData.dusk);
+    const campus=shuttle.atSec?kirklandStop:house.inside?house.spot:null;
+    sound.update(campus?.x??x,y,campus?.z??z,-yaw,mode,!!scene.userData.dusk);
     return [x,z];
   }
   function teleportPoint(x,z,heading,tilt,arrivalMode=mode){
@@ -290,7 +303,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       }
       if(!found)return null;
     }
-    castle.reset();shuttle.reset();
+    castle.reset();shuttle.reset();house.reset();
     safeGround=[x,z];
     return placePlayer(x,standingHeight(x,z),z,heading,tilt,true);
   }
@@ -306,7 +319,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
         const eye=Math.max(minimum,y)+clearance;probe.set(x,eye,z);
         if(!collision.clear(probe,onFoot)||!openToOutside(probe,onFoot))continue;
         if(eye<=minimum+.10&&!land.open(x,z)&&spot.mode!=='fly')continue;
-        castle.reset();shuttle.reset();setMode(spot.mode);
+        castle.reset();shuttle.reset();house.reset();setMode(spot.mode);
         if(navigation.open(x,z)&&puseyOpen(x,z))safeGround=[x,z];
         return placePlayer(x,eye,z,heading,tilt,false);
       }
@@ -359,26 +372,32 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     }
     timing.begin();renderCampus(shot.allston?shuttle.area.scene:scene,eye,true);timing.end(t);
   }
-  function visitSec(t,dt,forward,side,boost){
-    const step=(mode==='run'||boost?6.6:3.1)*speed*dt;
+  function visitInterior(t,dt,forward,side,boost,area){
+    const step=(mode==='run'||boost?6.6:3.1)*speed*dt*(house.inside ? .74 : 1);
     const pos=camera.position;
-    shuttle.area.motion.update(pos,(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*step,(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*step,dt);
+    area.motion.update(pos,(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*step,(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*step,dt);
     const {x,y,z}=pos;
     camera.rotation.set(pitch,yaw,0,'YXZ');
     const moved=!lastDraw||x!==lastDraw.x||z!==lastDraw.z||y!==lastDraw.y||yaw!==lastDraw.yaw||pitch!==lastDraw.pitch;
     const quality=budget.setting(t,moved);
     if(renderer.getPixelRatio()!==quality.ratio){renderer.setPixelRatio(quality.ratio);dirty=true}
     if(t-lastStatus>180||!lastStatus){
-      const label=z<4?'Western Avenue':z>44?'Engineering Yard':y<0?'Lower Level':y>6&&x>96&&z>28?'Susan Wojcicki Library':
-        x>101&&z<28?'East Atrium':x>95&&z>27?'SEC Café':x>57?'Main Atrium':x>32&&z>25?'Auditorium':'Learning spaces';
-      if(z>4&&hint.textContent.startsWith('Enter straight'))hint.textContent='Return to the shuttle on Western Avenue · Look for the bus on the map';
-      secPlan(pos,yaw);
-      onPosition('SEC · '+label,['N','NE','E','SE','S','SW','W','NW'][((Math.round(-yaw/(Math.PI/4))%8)+8)%8],kirklandStop.x,kirklandStop.z,-yaw);
+      const anchor=house.inside?house.spot:kirklandStop;
+      let current;
+      if(house.inside)current=area.label(pos);
+      else{
+        const label=z<4?'Western Avenue':z>44?'Engineering Yard':y<0?'Lower Level':y>6&&x>96&&z>28?'Susan Wojcicki Library':
+          x>101&&z<28?'East Atrium':x>95&&z>27?'SEC Café':x>57?'Main Atrium':x>32&&z>25?'Auditorium':'Learning spaces';
+        if(z>4&&hint.textContent.startsWith('Enter straight'))hint.textContent='Return to the shuttle on Western Avenue · Look for the bus on the map';
+        secPlan(pos,yaw);
+        current='SEC · '+label;
+      }
+      onPosition(current,['N','NE','E','SE','S','SW','W','NW'][((Math.round(-yaw/(Math.PI/4))%8)+8)%8],anchor.x,anchor.z,-yaw);
       lastStatus=t;
     }
     if(moved||dirty){
-      shuttle.area.updateCamera(camera);
-      timing.begin();renderCampus(shuttle.area.scene,camera,quality.compactCrowns);timing.end(t);
+      area.updateCamera?.(camera);
+      timing.begin();renderCampus(area.scene,camera,quality.compactCrowns);timing.end(t);
       lastDraw={x,y,z,yaw,pitch};dirty=false;
     }
   }
@@ -392,10 +411,15 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       const magnitude=Math.hypot(side,forward);if(magnitude>1){side/=magnitude;forward/=magnitude}
       yaw+=(Number(keys.has('ArrowLeft'))-Number(keys.has('ArrowRight')))*1.65*dt;
       const boost=keys.has('ShiftLeft')||keys.has('ShiftRight');
+      house.update(camera.position,t,!castle.inside&&!shuttle.atSec&&!shuttle.riding&&(mode==='walk'||mode==='run'));
+      if(house.inside){
+        visitInterior(t,dt,forward,side,boost,house.room);
+        frame=requestAnimationFrame(tick);return;
+      }
       const shot=shuttle.update(camera.position,t,elapsed,!castle.inside&&(mode==='walk'||mode==='run'),camera.aspect);
       if(shot||shuttle.atSec){
         if(shot)renderTrip(shot,t);
-        else visitSec(t,dt,forward,side,boost);
+        else visitInterior(t,dt,forward,side,boost,shuttle.area);
         frame=requestAnimationFrame(tick);return;
       }
       castle.update(camera.position,t,mode==='walk'||mode==='run');
@@ -467,7 +491,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   }
   return {
     enter(place){
-      castle.reset();shuttle.reset();
+      castle.reset();shuttle.reset();house.reset();
       if(!destinations.some(d=>d.place.id===place.id))destinations.push({place,point:localPoint(place)});
       const [x,z]=navigation.spawn(place);
       setMode('walk');
@@ -500,6 +524,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     },
     toggle(){if(active&&!paused)setMode(mode==='web'?groundMode:'web')},
     atShuttle:()=>shuttle.near||shuttle.riding||shuttle.atSec,inAllston:()=>shuttle.atSec,
+    atHouse:()=>house.near||house.inside,insideHouse:()=>house.inside,
     atCastleDoor:()=>castle.near,insideCastle:()=>castle.inside,
     setMode,getMode:()=>mode,teleportPoint,restoreView,look,setWebHeld,
     setSensitivity(value){if(Number.isFinite(value))sensitivity=THREE.MathUtils.clamp(value,.3,3);return sensitivity},
@@ -511,9 +536,9 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     setMove(side,forward){if(!active||paused)return;stickSide=THREE.MathUtils.clamp(Number(side)||0,-1,1);stickForward=THREE.MathUtils.clamp(Number(forward)||0,-1,1)},
     setVertical(value){if(active&&!paused)stickUp=THREE.MathUtils.clamp(Number(value)||0,-1,1)},
     raycast:(origin,direction,range)=>collision.raycast(origin,direction,range),
-    viewState(){if(shuttle.atSec||shuttle.riding)return {...kirklandStop,speed};return {x:camera.position.x,y:camera.position.y,z:camera.position.z,heading:(-yaw*180/Math.PI%360+360)%360,pitch:pitch*180/Math.PI,mode,speed}},
+    viewState(){if(house.inside)return {...house.spot,speed};if(shuttle.atSec||shuttle.riding)return {...kirklandStop,speed};return {x:camera.position.x,y:camera.position.y,z:camera.position.z,heading:(-yaw*180/Math.PI%360+360)%360,pitch:pitch*180/Math.PI,mode,speed}},
     pause(value){paused=value;budget.resetTiming();previous=performance.now();sound.setActive(active&&!value);clearInput();dirty=true},
-    leave(){castle.reset();shuttle.reset();swing.reset();flight.reset();active=false;sound.setActive(false);clearInput();cancelAnimationFrame(frame)},
-    position(){if(shuttle.atSec||shuttle.riding)return [kirklandStop.x,kirklandStop.z];return [camera.position.x,camera.position.z]}
+    leave(){castle.reset();shuttle.reset();house.reset();swing.reset();flight.reset();active=false;sound.setActive(false);clearInput();cancelAnimationFrame(frame)},
+    position(){if(house.inside)return [house.spot.x,house.spot.z];if(shuttle.atSec||shuttle.riding)return [kirklandStop.x,kirklandStop.z];return [camera.position.x,camera.position.z]}
   };
 }

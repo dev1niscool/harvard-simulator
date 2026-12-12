@@ -222,6 +222,17 @@ for name in ['Kirkland House','Kirkland annex fence']:
     previous=entries[name].get('panoramaCoverage','')
     entries[name]['panoramaCoverage']=' '.join(filter(None,[previous,boundaries['limits']]))
 entries['Kirkland annex fence']['comparison']='research/kirkland-annex-comparison.webp'
+# The two walkable interiors have their own entrance views. Preserve all
+# source, credit and license fields from the full Kirkland House gallery.
+kirkland_photos={Path(item['file']).name:item for item in entries['Kirkland House']['photos']}
+for name,building,aliases,views in [
+    ('Kirkland House Dining Hall','437-1',['Smith Halls','Kirkland JCR','Finnegan Family Junior Common Room'],
+     ['kirkland-evening.webp','wm-53461841.webp','smith-court-jfk-wing.webp','smith-court-dunster-wing.webp']),
+    ('Hicks House Library','437-9',['John Hicks House','Kirkland House Library'],
+     ['south-street-approach.webp','dc-xg94mh66p.webp','hicks-1907-former-site.webp','437-9.webp','kirkland-ortho-2025.webp']),
+]:
+    entries[name].update(category='River Houses',buildingIds=[building],aliases=aliases,
+                         photos=[kirkland_photos[view] for view in views])
 entries['John Harvard statue']['comparison']='research/john-harvard-comparison.webp'
 for name in ['Eliot House river gate','Winthrop Gate, Mill Street','Fly Club Gate, Memorial Drive']:
     entries[name]['comparison']='research/river-gate-comparison.webp'
