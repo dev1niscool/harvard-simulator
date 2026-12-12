@@ -1,0 +1,1262 @@
+[
+  {
+    "name": "Adams House",
+    "group": "River Houses",
+    "id": "adams",
+    "city": "401-11",
+    "address": "26 Plympton Street",
+    "source": "https://harvardplanning.emuseum.com/sites/details/910C/adams-house--randolph-hall",
+    "note": "Look across Bow Street at Randolph Hall. Shaped brick gables and tall chimneys repeat along its roofline above a grey stone base."
+  },
+  {
+    "name": "Dunster House",
+    "group": "River Houses",
+    "id": "dunster",
+    "city": "513-1",
+    "address": "945 Memorial Drive",
+    "source": "https://news.harvard.edu/gazette/story/2016/03/dunster-house-renewed/",
+    "note": "Dunster’s crimson dome rises above the white clock tower. The brick wings open toward Memorial Drive and the Charles River."
+  },
+  {
+    "name": "Eliot House",
+    "group": "River Houses",
+    "id": "eliot",
+    "city": "437-13",
+    "address": "101 Dunster Street",
+    "source": "https://www.thecrimson.com/flyby/image/2014/3/12/eliot-house-courtyard-2014/",
+    "note": "From the riverside courtyard, look for the round clock set into a square brick tower. A white lantern and small green dome crown it."
+  },
+  {
+    "name": "Kirkland House",
+    "group": "River Houses",
+    "id": "kirkland",
+    "city": "437-1",
+    "address": "95 Dunster Street",
+    "source": "https://harvardplanning.emuseum.com/sites/details/930C/kirkland-house--smith-hall",
+    "note": "A white balcony sits above the Dunster Street passage. The tall arched windows around the corner belong to the dining room."
+  },
+  {
+    "name": "Leverett House",
+    "group": "River Houses",
+    "id": "leverett",
+    "city": "438-2",
+    "address": "28 DeWolfe Street",
+    "source": "https://www.leverett.harvard.edu/house-history",
+    "note": "Two pale concrete towers flank this lawn near the river. The low library stands to the west, with brick McKinlock Hall across DeWolfe Street."
+  },
+  {
+    "name": "Lowell House",
+    "group": "River Houses",
+    "id": "lowell",
+    "city": "424-3",
+    "address": "10 Holyoke Place",
+    "source": "https://college.harvard.edu/about/campus/lowell-house",
+    "note": "From Lowell’s western courtyard, look up to the white arcades and blue dome of the bell tower. A second courtyard lies beyond the dividing wing."
+  },
+  {
+    "name": "Mather House",
+    "group": "River Houses",
+    "id": "mather",
+    "city": "513-3",
+    "address": "10 Cowperthwaite Street",
+    "source": "https://www.thecrimson.com/flyby/article/2024/3/6/harvard-mather-housing-day-2024/",
+    "note": "A tall concrete tower rises behind the low residential wings. From Cowperthwaite Street the entrance passes beneath one wing into a tree-shaded court."
+  },
+  {
+    "name": "Quincy House",
+    "group": "River Houses",
+    "id": "quincy",
+    "city": "438-6",
+    "address": "58 Plympton Street",
+    "source": "https://quincy.harvard.edu/house-life",
+    "note": "New Quincy faces the courtyard with a grid of brick, concrete and recessed windows. Turn around to see Stone Hall’s dormers and arched passage."
+  },
+  {
+    "name": "Winthrop House",
+    "group": "River Houses",
+    "id": "winthrop",
+    "city": "437-10",
+    "address": "32 Mill Street",
+    "source": "https://winthrop.harvard.edu/courtyards",
+    "note": "Gore Hall’s limestone columns face the river across the lawn. Standish Hall encloses a second courtyard to the west."
+  },
+  {
+    "name": "Winthrop Grille",
+    "group": "River Houses",
+    "id": "winthrop-grille",
+    "city": "437-10",
+    "address": "Mill and Plympton streets",
+    "source": "https://winthrop.harvard.edu/winthrop-grille",
+    "note": "At Mill and Plympton, look through the corner windows of Beren Hall. The Grille’s tables and high counter are on the first floor."
+  },
+  {
+    "name": "Kirkland annex fence",
+    "group": "River Houses",
+    "id": "kirkland-annex",
+    "city": "437-3",
+    "address": "87 Dunster Street",
+    "source": "https://harvardplanning.emuseum.com/sites/details/930C/kirkland-house--smith-hall",
+    "note": "Look along the granite and iron boundary at 87 Dunster Street. The narrow garden path separates the annex from Smith Halls."
+  },
+  {
+    "name": "Eliot House river gate",
+    "group": "River Houses",
+    "id": "eliot-river-gate",
+    "city": "437-13",
+    "address": "Memorial Drive at Dunster Street",
+    "source": "https://eliot.harvard.edu/",
+    "note": "Shell-shaped niches flank the stone portal facing Memorial Drive. This was the riverside approach before the renewal work."
+  },
+  {
+    "name": "Winthrop Gate, Mill Street",
+    "group": "River Houses",
+    "id": "winthrop-mill-gate",
+    "city": "437-10",
+    "address": "Mill Street",
+    "source": "https://winthrop.harvard.edu/courtyards",
+    "note": "Stand on the Mill Street side of Winthrop Gate. Beyond its brick piers, the other end of the walk opens onto Memorial Drive."
+  },
+  {
+    "name": "Fly Club Gate, Memorial Drive",
+    "group": "River Houses",
+    "id": "winthrop-fly-gate",
+    "city": "437-10",
+    "address": "Memorial Drive",
+    "source": "https://winthrop.harvard.edu/courtyards",
+    "note": "The wrought-iron crest spans the river entrance between limestone-trimmed brick piers. The side walls curve back toward the courtyard."
+  },
+  {
+    "name": "Kirkland House, JFK entrance",
+    "group": "River Houses",
+    "id": "kirkland-jfk",
+    "city": "437-1",
+    "address": "JFK Street at Kirkland House",
+    "source": "https://commons.wikimedia.org/?curid=26641486",
+    "note": "The western arch passes through Smith Halls into Kirkland’s courtyard. The white bay and balcony distinguish it from the limestone entrance across the court on Dunster Street."
+  },
+  {
+    "name": "Randolph Hall",
+    "group": "River Houses",
+    "id": null,
+    "city": "395-3",
+    "address": "Bow Street",
+    "source": "https://harvardplanning.emuseum.com/sites/details/910C/adams-house--randolph-hall",
+    "note": "The Adams House frontage opposite the Lampoon alternates shaped gables and high chimneys. A gray stone base runs below the brick bays."
+  },
+  {
+    "name": "Westmorly Court",
+    "group": "River Houses",
+    "id": null,
+    "city": "401-10",
+    "address": "Bow Street",
+    "source": "https://www.thecrimson.com/article/2022/4/7/adams-fireplace/",
+    "note": "Two round windows flank the carved entrance. Iron balconies project from the brick bays of this Adams House court."
+  },
+  {
+    "name": "Claverly Hall",
+    "group": "River Houses",
+    "id": null,
+    "city": "389-15",
+    "address": "63 Mount Auburn Street",
+    "source": "https://bostonrealestatetimes.com/lee-kennedy-completes-phase-one-of-historic-renovation-of-harvards-adam-house/",
+    "note": "A broad cornice rounds the corner above iron balconies. Look lower for the stone arch into this part of Adams House."
+  },
+  {
+    "name": "Apthorp House",
+    "group": "River Houses",
+    "id": null,
+    "city": "395-5",
+    "address": "Adams House garden",
+    "source": "https://harvardplanning.emuseum.com/sites/details/910A/adams-house--apthorp-house",
+    "note": "Pale clapboards and dark shutters distinguish this house from the brick halls around it. White columns hold up its triangular pediment."
+  },
+  {
+    "name": "Bryan Hall",
+    "group": "River Houses",
+    "id": null,
+    "city": "437-3",
+    "address": "Dunster Street",
+    "source": "https://harvardplanning.emuseum.com/sites/details/930A/kirkland-house--bryan-hall",
+    "note": "At Kirkland’s annex, look up between two tall chimney stacks for the steep brick gable. Thin bands of stone cross the wall below it."
+  },
+  {
+    "name": "Hicks House",
+    "group": "River Houses",
+    "id": null,
+    "city": "437-9",
+    "address": "JFK Street",
+    "source": "https://harvardplanning.emuseum.com/sites/details/930B/kirkland-house--hicks-house",
+    "note": "Kirkland’s library occupies the low clapboard building behind a white picket fence. The dark shutters follow the slope of the roof."
+  },
+  {
+    "name": "McKinlock Hall",
+    "group": "River Houses",
+    "id": null,
+    "city": "438-2",
+    "address": "DeWolfe Street",
+    "source": "https://harvardplanning.emuseum.com/sites/details/940B/leverett-house--mckinlock-hall",
+    "note": "Three brick ranges enclose the older Leverett court. A white bay projects from the end wall near the gabled entrance."
+  },
+  {
+    "name": "Leverett Library",
+    "group": "River Houses",
+    "id": null,
+    "city": "498-3",
+    "address": "Mill Street",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "note": "The low library stands on piers between the Leverett buildings. Narrow recessed windows alternate with pale patterned panels."
+  },
+  {
+    "name": "Leverett Towers",
+    "group": "River Houses",
+    "id": null,
+    "city": "498-2",
+    "address": "DeWolfe Street",
+    "source": "https://www.thecrimson.com/flyby/image/2023/3/7/leverett-towers/",
+    "note": "Towers F and G frame the lawn across from McKinlock. Their window grids mix broad panels with narrow ones."
+  },
+  {
+    "name": "New Quincy",
+    "group": "River Houses",
+    "id": null,
+    "city": "438-1",
+    "address": "Plympton Street",
+    "source": "https://www.thecrimson.com/flyby/article/2021/3/11/Quincy-house-2021/",
+    "note": "The exposed concrete frame makes a grid across the brick frontage. Look for the stack of projecting bays on the court."
+  },
+  {
+    "name": "Stone Hall",
+    "group": "River Houses",
+    "id": null,
+    "city": "438-6",
+    "address": "Quincy House courtyard",
+    "source": "https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home/",
+    "note": "The white cornice and dormers rise above a central arch. This is the older wing of Quincy House."
+  },
+  {
+    "name": "Standish Hall",
+    "group": "River Houses",
+    "id": null,
+    "city": "437-5",
+    "address": "Memorial Drive",
+    "source": "https://harvardplanning.emuseum.com/sites/details/960C/winthrop-house--standish-hall",
+    "note": "Winthrop’s western courtyard is framed by long brick ranges. Look across the lawn toward the central classical entrance."
+  },
+  {
+    "name": "Beren Hall",
+    "group": "River Houses",
+    "id": null,
+    "city": "437-10",
+    "address": "Mill and Plympton streets",
+    "source": "https://www.thecrimson.com/article/2017/8/30/new-winthrop-opens/",
+    "note": "Winthrop’s 2017 addition turns the corner over a glazed ground floor. The Grille sits just behind the tall street windows."
+  },
+  {
+    "name": "Blyth House",
+    "group": "River Houses",
+    "id": null,
+    "city": "437-7",
+    "address": "Plympton Street",
+    "source": "https://harvardplanning.emuseum.com/sites/details/960B/winthrop-house--blyth-house",
+    "note": "The porch, angled bay and dormers of a clapboard house sit alongside a modern pale addition at Winthrop."
+  },
+  {
+    "name": "The Owl Club",
+    "group": "Clubs and publications",
+    "id": "club-owl",
+    "city": "424-1",
+    "address": "30 Holyoke Street",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "note": "The two-story Holyoke Street facade has a central columned porch and a broken roofline over its Palladian window."
+  },
+  {
+    "name": "The Fox Club",
+    "group": "Clubs and publications",
+    "id": "club-fox",
+    "city": "405-6",
+    "address": "JFK and Mount Auburn streets",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "note": "Dark shutters frame the windows of the pale JFK Street façade. A triangular pediment projects over its center."
+  },
+  {
+    "name": "The Delphic Club",
+    "group": "Clubs and publications",
+    "id": "club-delphic",
+    "city": "389-12",
+    "address": "9 Linden Street",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "note": "A recessed columned entrance separates two brick pavilions. A pale limestone band connects the wings."
+  },
+  {
+    "name": "The A.D. Club",
+    "group": "Clubs and publications",
+    "id": "club-ad",
+    "city": "395-1",
+    "address": "1 Plympton Street",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "note": "The clubhouse occupies the upper floors above the rusticated banking frontage on Massachusetts Avenue. The club entrance faces Plympton Street."
+  },
+  {
+    "name": "The Porcellian Club",
+    "group": "Clubs and publications",
+    "id": "club-porcellian",
+    "city": "389-4",
+    "address": "1324 Massachusetts Avenue",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "note": "A narrow arched doorway beside the shopfront leads upstairs. Look above it for a round-headed window beneath the projecting cornice."
+  },
+  {
+    "name": "The Fly Club",
+    "group": "Clubs and publications",
+    "id": "club-fly",
+    "city": "424-5",
+    "address": "2 Holyoke Place",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "note": "A tall white portico, pediment and four columns project from the brick facade facing Holyoke Place."
+  },
+  {
+    "name": "The Phoenix S.K. Club",
+    "group": "Clubs and publications",
+    "id": "club-phoenix",
+    "city": "424-4",
+    "address": "72 Mount Auburn Street",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "note": "Four round-headed upper windows punctuate the brick front. The entrance sits beneath the first arch, and iron balconies line the others."
+  },
+  {
+    "name": "The Spee Club",
+    "group": "Clubs and publications",
+    "id": "club-spee",
+    "city": "405-15",
+    "address": "76 Mount Auburn Street",
+    "source": "https://www.thecrimson.com/article/2020/4/2/gentlemens-agreement/",
+    "note": "Two neighboring pedimented doorways lead up from the sidewalk. Pale rectangular reliefs alternate along the brick parapet."
+  },
+  {
+    "name": "Hasty Pudding Institute",
+    "group": "Clubs and publications",
+    "id": "club-hasty",
+    "city": "405-9",
+    "address": "45 Dunster Street",
+    "source": "https://www.thecrimson.com/article/2018/9/19/hasty-pudding-clubhouse/",
+    "note": "The Hasty Pudding Institute moved into this former Bee clubhouse in 2018. Its street front has dark shutters and a rounded hood above the door."
+  },
+  {
+    "name": "The Bee Club",
+    "group": "Clubs and publications",
+    "id": "club-bee",
+    "city": "407-4",
+    "address": "12 Bow Street",
+    "source": "https://www.thecrimson.com/article/2021/9/24/bee-purchases-cafe-pamplona/",
+    "note": "The Bee purchased this former home of Café Pamplona in 2021. The narrow red clapboard front has white shutters and a gabled roof."
+  },
+  {
+    "name": "The Sab Club",
+    "group": "Clubs and publications",
+    "id": "club-sab",
+    "city": "439-8",
+    "address": "1130 Massachusetts Avenue",
+    "source": "https://commons.wikimedia.org/wiki/File:1130-MassAve.jpg",
+    "note": "A 2024 photograph identifies the Sab Club at this address. Dark projecting bays rise through the red-brick rowhouse to a steep mansard roof."
+  },
+  {
+    "name": "Harvard Lampoon Castle",
+    "group": "Clubs and publications",
+    "id": "lampoon",
+    "city": "424-2",
+    "address": "44 Bow Street",
+    "source": "https://www.artarchitects.com/projects/harvard-lampoon/",
+    "note": "Two round windows and a lantern give the tower its face. The copper ibis marks the narrow end of the wedge between Bow and Mount Auburn streets."
+  },
+  {
+    "name": "The Harvard Crimson",
+    "group": "Clubs and publications",
+    "id": "harvard-crimson",
+    "city": "401-1",
+    "address": "14 Plympton Street",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Crimson%2C_14_Plympton_Street%2C_Cambridge%2C_Massachusetts.jpg",
+    "note": "At 14 Plympton Street, the red door sits below the newsroom balcony. The name of the paper is carved into the stone above it."
+  },
+  {
+    "name": "The Harvard Advocate",
+    "group": "Clubs and publications",
+    "id": null,
+    "city": "405-22",
+    "address": "21 South Street",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/162-52",
+    "note": "The undergraduate literary magazine occupies a small white clapboard house. Look for the paneled entrance on South Street near the MAC."
+  },
+  {
+    "name": "Harvard Book Store",
+    "group": "Shops and restaurants",
+    "id": "harvard-book-store",
+    "city": "401-2",
+    "address": "1256 Massachusetts Avenue",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Book_Store_(54941056538).jpg",
+    "note": "Stand across from the entrance on Massachusetts Avenue. From the corner you can see the book display continue along Plympton Street."
+  },
+  {
+    "name": "The Harvard Coop",
+    "group": "Shops and restaurants",
+    "id": "harvard-coop",
+    "city": "345-10",
+    "address": "1400 Massachusetts Avenue",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_MIT_Cooperative_Society_(54941056578).jpg",
+    "note": "Look up past the four columns at the entrance to the Coop. The iron balcony and pediment face Harvard Square."
+  },
+  {
+    "name": "The Garage",
+    "group": "Shops and restaurants",
+    "id": "the-garage",
+    "city": "357-9",
+    "address": "36 JFK Street",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Garage_(former_Union_Railway_stable)%2C_September_2026.jpg",
+    "note": "Approach the arched Dunster Street shops and turn onto Mount Auburn Street at the corner of the former horsecar stable."
+  },
+  {
+    "name": "Playa Bowls",
+    "group": "Shops and restaurants",
+    "id": "playa-bowls",
+    "city": "389-11",
+    "address": "71 Mount Auburn Street",
+    "source": "https://www.playabowls.com/location/harvard-square",
+    "note": "Look for the projecting pineapple sign between cream-painted display windows. The shop opened here in 2020."
+  },
+  {
+    "name": "El Jefe’s Taqueria",
+    "group": "Shops and restaurants",
+    "id": "el-jefes",
+    "city": "376-1",
+    "address": "14 Brattle Street",
+    "source": "https://eljefestaqueria.com/locations/",
+    "note": "Enter at 14 Brattle Street beside the two brass-framed display windows. The serving counter and dining room form one restaurant with an entrance on JFK Street."
+  },
+  {
+    "name": "El Jefe’s Taqueria · JFK entrance",
+    "group": "Shops and restaurants",
+    "id": "el-jefes-jfk",
+    "city": "376-1",
+    "address": "7 JFK Street",
+    "source": "https://www.studiotyak.com/el-jefes-taqueria-hs",
+    "note": "The recessed double doors sit under white lettering on dark stone. Pass the hot sauce shelves and descend the red-railed stairs to the counter on Brattle Street."
+  },
+  {
+    "name": "CAVA",
+    "group": "Shops and restaurants",
+    "id": "cava",
+    "city": "376-1",
+    "address": "22 Brattle Street",
+    "source": "https://www.thecrimson.com/article/2023/5/21/cava-opens-harvard-square/",
+    "note": "White lettering faces the Brattle Street plaza. Round brass-colored columns are visible through the tall front windows."
+  },
+  {
+    "name": "HSA Cleaners",
+    "group": "Shops and restaurants",
+    "id": "hsa-cleaners",
+    "city": "389-11",
+    "address": "69 Mount Auburn Street",
+    "source": "https://dormessentials.hsa.net/",
+    "note": "The cream blade sign marks the cleaners at 69 Mount Auburn Street. Next door, a red door and bronze plaques mark the Harvard Student Agencies entrance to Burke-McCoy Hall."
+  },
+  {
+    "name": "Pinocchio’s Pizza & Subs",
+    "group": "Shops and restaurants",
+    "id": "pinocchios",
+    "city": "405-12",
+    "address": "74 Winthrop Street",
+    "source": "https://college.harvard.edu/student-life/student-stories/historic-small-businesses-harvard-square",
+    "note": "A red domed awning marks the little doorway at 74 Winthrop Street. The hanging pizza sign and red-framed window face down Winthrop toward JFK Street."
+  },
+  {
+    "name": "Felipe’s Taqueria",
+    "group": "Shops and restaurants",
+    "id": "felipes",
+    "city": "345-12",
+    "address": "21 Brattle Street",
+    "source": "https://www.felipesboston.com/",
+    "note": "Look for the green Felipe’s sign, three curved lamps and metal canopy at 21 Brattle Street. Four tall display panels stand to the left of its recessed doorway."
+  },
+  {
+    "name": "Cardullo’s Gourmet Shoppe",
+    "group": "Shops and restaurants",
+    "id": "cardullos",
+    "city": "345-16",
+    "address": "6 Brattle Street",
+    "source": "https://cardullos.com/",
+    "note": "The red awning and black valance face the plaza at 6 Brattle Street. The number 6 is on the narrow pier between the shop’s glass entrances."
+  },
+  {
+    "name": "Grendel’s Den",
+    "group": "Shops and restaurants",
+    "id": "grendels",
+    "city": "396-12",
+    "address": "89 Winthrop Street",
+    "source": "https://grendelsden.com/",
+    "note": "The round sign identifies the basement restaurant at 89 Winthrop Street. Its entrance and outdoor tables sit below the pale columns and latticework beside Winthrop Park."
+  },
+  {
+    "name": "Mr. Bartley’s Burger Cottage",
+    "group": "Shops and restaurants",
+    "id": "mr-bartleys",
+    "city": "401-2",
+    "address": "1246 Massachusetts Avenue",
+    "source": "https://www.mrbartley.com/",
+    "note": "A red bowler-hat sign spans two granite-framed windows at 1246 Massachusetts Avenue. The public entrance is the next bay to the right, beside the projecting red sign."
+  },
+  {
+    "name": "Hong Kong Restaurant",
+    "group": "Shops and restaurants",
+    "id": "hong-kong",
+    "city": "401-3",
+    "address": "1238 Massachusetts Avenue",
+    "source": "https://harvardsquare.com/places/hong-kong-restaurant/",
+    "note": "The restaurant entrance at 1238 Massachusetts Avenue sits beneath a curved section of the green awning. Red and gold signs mark the three-story cream facade."
+  },
+  {
+    "name": "Malkin Athletic Center",
+    "group": "Campus",
+    "id": "malkin-athletic-center",
+    "city": "405-20",
+    "address": "39 Holyoke Street",
+    "source": "https://recreation.gocrimson.com/sports/2021/5/14/facility-hours",
+    "note": "From Holyoke Street, two flights of steps lead to five black doors in pedimented limestone frames. Fan-shaped window muntins follow the arched openings above them."
+  },
+  {
+    "name": "Smith Campus Center",
+    "group": "Campus",
+    "id": "smith",
+    "city": "357-2",
+    "address": "1350 Massachusetts Avenue",
+    "source": "https://commonspaces.harvard.edu/smith-campus-center",
+    "note": "Across Massachusetts Avenue, the glazed pavilion frames an entrance to the Smith Campus Center. Behind it, alternating window panels and horizontal floor lines mark the tower designed by Josep Lluís Sert."
+  },
+  {
+    "name": "Barker Center",
+    "group": "Campus",
+    "id": "barker-center",
+    "city": "333-7",
+    "address": "12 Quincy Street",
+    "source": "https://harvardplanning.emuseum.com/sites/895/barker-center",
+    "note": "From Harvard Street, face the former Harvard Union. Twin brick gables frame its round, glazed pavilion. Tall chimneys rise behind the slate roof."
+  },
+  {
+    "name": "Apley Court",
+    "group": "Campus",
+    "id": "apley-court",
+    "city": "389-13",
+    "address": "16 Holyoke Street",
+    "source": "https://harvardplanning.emuseum.com/sites/916/apley-court",
+    "note": "A stone base and pale corner blocks frame the red brick on Holyoke Street. Paired windows sit above the stone entrance."
+  },
+  {
+    "name": "Greenough Hall",
+    "group": "Campus",
+    "id": "greenough-hall",
+    "city": "349-18",
+    "address": "10 Prescott Street",
+    "source": "https://harvardplanning.emuseum.com/sites/935/greenough-hall",
+    "note": "Projecting brick bays alternate with wider windows on the Prescott Street elevation. Pale sills run under the paired sashes."
+  },
+  {
+    "name": "Hurlbut Hall",
+    "group": "Campus",
+    "id": "hurlbut-hall",
+    "city": "349-1",
+    "address": "391 Harvard Street",
+    "source": "https://harvardplanning.emuseum.com/sites/937/hurlbut-hall",
+    "note": "The brick wings enclose a small court. Paired windows and a columned entrance face the approach from the north."
+  },
+  {
+    "name": "Pennypacker Hall",
+    "group": "Campus",
+    "id": "pennypacker-hall",
+    "city": "349-2",
+    "address": "387 Harvard Street",
+    "source": "https://harvardplanning.emuseum.com/sites/959/pennypacker-hall",
+    "note": "Pale columns support a balcony over the Harvard Street entrance. Iron railings mark the upper balconies above it."
+  },
+  {
+    "name": "Gund Hall",
+    "group": "Campus",
+    "id": "gund-hall",
+    "city": "299-6",
+    "address": "48 Quincy Street",
+    "source": "https://harvardplanning.emuseum.com/sites/378/gund-hall",
+    "note": "Two long ribbons of glass run across Gund Hall’s Quincy Street front. Slender concrete columns support the deep overhang. The studio roof steps down toward the east."
+  },
+  {
+    "name": "Carpenter Center for the Visual Arts",
+    "group": "Arts and worship",
+    "id": "carpenter",
+    "city": "333-2",
+    "address": "24 Quincy Street",
+    "source": "https://carpenter.center/building",
+    "note": "From Prescott Street, look up at Le Corbusier’s curved studio wing, concrete sunbreakers and slender columns. Follow the ramp from either street to cross the open third-level passage."
+  },
+  {
+    "name": "Harvard Art Museums",
+    "group": "Arts and worship",
+    "id": "harvard-art-museums",
+    "city": "333-1",
+    "address": "32 Quincy Street",
+    "source": "https://harvardplanning.emuseum.com/sites/455/32-quincy-street/",
+    "note": "Across Quincy Street, the historic Fogg entrance rises above a broad stair. A carved stone cartouche crowns the door. On Prescott Street the 2014 wing has cedar siding and a stepped glass roof."
+  },
+  {
+    "name": "Harvard Hillel · Rosovsky Hall",
+    "group": "Arts and worship",
+    "id": "harvard-hillel",
+    "city": "424-7",
+    "address": "59 Plympton Street",
+    "source": "https://www.safdiearchitects.com/projects/harvard-rosovsky-hall",
+    "note": "Look up through the glass dome above Rosovsky Hall’s entrance. Follow the curve of the brick wings around to the courtyard and look for the three vaulted skylights."
+  },
+  {
+    "name": "Farkas Hall",
+    "group": "Arts and worship",
+    "id": null,
+    "city": "389-9",
+    "address": "12 Holyoke Street",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/160-38",
+    "note": "Three concentric brick arches and four stone medallions mark the home of Hasty Pudding Theatricals. Count the six sash windows over the entrance."
+  },
+  {
+    "name": "Old Cambridge Baptist Church",
+    "group": "Arts and worship",
+    "id": null,
+    "city": "408-5",
+    "address": "400 Harvard Street",
+    "source": "https://www.oldcambridgebaptist.org/our-history",
+    "note": "Dark masonry and arched openings face Harvard Street. The tall church also has a frontage on Massachusetts Avenue."
+  },
+  {
+    "name": "Ikeda Center for Peace, Learning, and Dialogue",
+    "group": "Arts and worship",
+    "id": null,
+    "city": "408-6",
+    "address": "396 Harvard Street",
+    "source": "https://www.ikedacenter.org/",
+    "note": "A two-story red brick building with a round-arched entrance stands beside Old Cambridge Baptist Church."
+  },
+  {
+    "name": "Arrow Street Arts",
+    "group": "Arts and worship",
+    "id": null,
+    "city": "439-16",
+    "address": "2 Arrow Street",
+    "source": "https://www.arrowstarts.org/",
+    "note": "The corner at Massachusetts Avenue housed the American Repertory Theater’s OBERON. Its successor, Arrow Street Arts, occupies the same performance space."
+  },
+  {
+    "name": "Loeb Drama Center",
+    "group": "Arts and worship",
+    "id": null,
+    "city": "321-3",
+    "address": "64 Brattle Street",
+    "source": "https://americanrepertorytheater.org/venue/loeb-drama-center/",
+    "note": "The American Repertory Theater’s entrance is level with the sidewalk near Hilliard Street. Look for the long, low lobby along Brattle Street."
+  },
+  {
+    "name": "Regattabar",
+    "group": "Arts and worship",
+    "id": null,
+    "city": "398-2",
+    "address": "1 Bennett Street",
+    "source": "https://www.regattabarjazz.com/",
+    "note": "This jazz venue is part of the Charles Hotel complex. Look above the Bennett Street entrance for the upper floors of the hotel."
+  },
+  {
+    "name": "Harvard Square KiOSK",
+    "group": "Square and hotels",
+    "id": "kiosk",
+    "city": "357-1",
+    "address": "Harvard Square plaza",
+    "source": "https://www.cambridgema.gov/digital/stories/2025/thecambridgelifefallwinter2025/therebirthoftheharvardsquarekiosk",
+    "note": "The curved metal roof shelters the brick piers and glass walls of Cambridge’s restored subway headhouse. The former Out of Town News kiosk reopened as a civic space in 2025."
+  },
+  {
+    "name": "The Charles Hotel",
+    "group": "Square and hotels",
+    "id": null,
+    "city": "398-2",
+    "address": "1 Bennett Street",
+    "source": "https://www.charleshotel.com/",
+    "note": "The brick hotel and its courtyards fill much of Charles Square. Bennett Street leads to the restaurant terraces and the entrance to Regattabar."
+  },
+  {
+    "name": "Harvard Square Hotel",
+    "group": "Square and hotels",
+    "id": null,
+    "city": "380-6",
+    "address": "110 Mount Auburn Street",
+    "source": "https://www.harvardsquarehotel.com/",
+    "note": "This hotel stands on the Mount Auburn side of the block between Harvard Square and the river. Look for the broad street frontage near Bennett Street."
+  },
+  {
+    "name": "Hotel Veritas",
+    "group": "Square and hotels",
+    "id": null,
+    "city": "408-9",
+    "address": "1 Remington Street",
+    "source": "https://www.thehotelveritas.com/",
+    "note": "The small hotel turns the corner of Remington Street and Massachusetts Avenue near the former Inn at Harvard."
+  },
+  {
+    "name": "Harvard Square Business Association",
+    "group": "Square and hotels",
+    "id": null,
+    "city": "355-12",
+    "address": "2 Brattle Square",
+    "source": "https://www.harvardsquare.com/",
+    "note": "The association’s offices are on the mezzanine of this Brattle Square building. The street curves toward Mount Auburn just beyond it."
+  },
+  {
+    "name": "Cambridge Fire Headquarters",
+    "group": "Square and hotels",
+    "id": null,
+    "city": "323-2",
+    "address": "491 Broadway",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/137-1",
+    "note": "The broad apparatus doors face Broadway near the end of Quincy Street. Compare the width of the bays with the upper windows."
+  },
+  {
+    "name": "Corporal Burns Park",
+    "group": "Square and hotels",
+    "id": null,
+    "city": "532-1",
+    "address": "26–28 Surrey Street",
+    "source": "https://www.cambridgema.gov/propertydatabase/10195",
+    "note": "The small park shelter marks this riverside recreation ground. Look toward the playing courts at the foot of Banks Street."
+  },
+  {
+    "name": "University Place",
+    "group": "Square and hotels",
+    "id": null,
+    "city": "356-26",
+    "address": "124 Mount Auburn Street",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/165-53",
+    "note": "The broad commercial block fronts Mount Auburn Street near the western edge of the Square."
+  },
+  {
+    "name": "The Abbot",
+    "group": "Square and hotels",
+    "id": null,
+    "city": "376-1",
+    "address": "1 JFK Street",
+    "source": "https://eljefestaqueria.com/locations/",
+    "note": "The Brattle and JFK frontages meet at the head of this block. A single restaurant, El Jefe’s, spans the distance between them."
+  },
+  {
+    "name": "Weld Boathouse",
+    "group": "Campus",
+    "id": null,
+    "city": "437-11",
+    "address": "Memorial Drive at JFK Street",
+    "source": "https://commons.wikimedia.org/wiki/File:Weld_Boathouse_(54940852431).jpg",
+    "note": "Harvard’s boathouse sits at the Cambridge end of the Anderson Memorial Bridge. Look for the long waterside roof and the launch floats."
+  },
+  {
+    "name": "Hemenway Gymnasium",
+    "group": "Campus",
+    "id": null,
+    "city": "266-14",
+    "address": "1515 Massachusetts Avenue",
+    "source": "https://recreation.gocrimson.com/sports/2021/5/14/facility-hours",
+    "note": "The gym sits on the Law School side of the Yard. It is one of Harvard’s three main recreational gyms alongside the MAC and QRAC."
+  },
+  {
+    "name": "Quadrangle Recreational Athletic Center",
+    "group": "Campus",
+    "id": null,
+    "city": "201-16",
+    "address": "60 Garden Street",
+    "source": "https://recreation.gocrimson.com/sports/2021/5/14/facility-hours",
+    "note": "Known as the QRAC, this low athletic building is tucked behind the residential Houses at the Quad."
+  },
+  {
+    "name": "Harvard Kennedy School",
+    "group": "Campus",
+    "id": null,
+    "city": "398-1",
+    "address": "79 JFK Street",
+    "source": "https://harvardplanning.emuseum.com/sites/707/belfer-center",
+    "note": "The public policy school faces JFK Street near the river. The Belfer building forms part of a campus organized around a central courtyard."
+  },
+  {
+    "name": "Taubman Building",
+    "group": "Campus",
+    "id": null,
+    "city": "398-3",
+    "address": "15 Eliot Street",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/164-5",
+    "note": "This Kennedy School building faces Eliot Street opposite the short blocks of Winthrop Square."
+  },
+  {
+    "name": "Kennedy School Gateway Building",
+    "group": "Campus",
+    "id": null,
+    "city": "398-8",
+    "address": "19 Eliot Street",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/164-5",
+    "note": "The Gateway Building forms the Eliot Street approach to the Kennedy School courtyard."
+  },
+  {
+    "name": "David Rubenstein Building",
+    "group": "Campus",
+    "id": null,
+    "city": "398-9",
+    "address": "Harvard Kennedy School",
+    "source": "https://www.hks.harvard.edu/more/about/history",
+    "note": "This building connects parts of the Kennedy School campus near the central courtyard. Look for the shorter link between the larger wings."
+  },
+  {
+    "name": "Peabody Terrace",
+    "group": "Campus",
+    "id": null,
+    "city": "560-3",
+    "address": "Peabody Terrace",
+    "source": "https://www.huhousing.harvard.edu/our-properties/peabody-terrace",
+    "note": "This 1964 riverside housing complex steps from low residential wings to much taller towers. The repeated balcony grid is visible from across the Charles."
+  },
+  {
+    "name": "DeWolfe Street Housing",
+    "group": "Campus",
+    "id": null,
+    "city": "457-13",
+    "address": "DeWolfe Street",
+    "source": "https://www.huhousing.harvard.edu/",
+    "note": "Two residential blocks continue the line of student housing between the River Houses and the Banks Street neighborhood."
+  },
+  {
+    "name": "Harvard Faculty Club",
+    "group": "Campus",
+    "id": null,
+    "city": "333-3",
+    "address": "20 Quincy Street",
+    "source": "https://www.hfc.harvard.edu/",
+    "note": "The club faces Quincy Street across from the Yard. Its entrance sits between the Barker Center and the Carpenter Center."
+  },
+  {
+    "name": "Dana-Palmer House",
+    "group": "Campus",
+    "id": null,
+    "city": "333-5",
+    "address": "16 Quincy Street",
+    "source": "https://commons.wikimedia.org/wiki/File:CambridgeMA_DanaPalmerHouse.jpg",
+    "note": "The low clapboard house sits close to the larger brick buildings of the Barker Center. Look for the central doorway and balanced rows of windows."
+  },
+  {
+    "name": "Warren House",
+    "group": "Campus",
+    "id": null,
+    "city": "333-6",
+    "address": "11 Prescott Street",
+    "source": "https://harvardplanning.emuseum.com/sites/339/barker-center-warren-house",
+    "note": "This smaller domestic building belongs to the Barker Center complex. Its Prescott Street frontage faces the first-year residence halls."
+  },
+  {
+    "name": "Harvard Extension School",
+    "group": "Campus",
+    "id": null,
+    "city": "319-21",
+    "address": "51 Brattle Street",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/169-14",
+    "note": "The Division of Continuing Education occupies the tall brown-brick building. An arched entrance interrupts the row of shopfronts."
+  },
+  {
+    "name": "The Inn at Harvard",
+    "group": "Campus",
+    "id": null,
+    "city": "408-3",
+    "address": "1201 Massachusetts Avenue",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/134-1",
+    "note": "The former hotel stands at the Massachusetts Avenue bend near Harvard Street. Its compact upper stories surround an interior atrium."
+  },
+  {
+    "name": "Fairfax Hall",
+    "group": "Campus",
+    "id": null,
+    "city": "389-6",
+    "address": "1304 Massachusetts Avenue",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/160-25",
+    "note": "A row of shops fills the Massachusetts Avenue base of Fairfax Hall. Leavitt & Peirce occupies the end near Holyoke Street."
+  },
+  {
+    "name": "Hampden Hall",
+    "group": "Campus",
+    "id": null,
+    "city": "401-2",
+    "address": "1244–1256 Massachusetts Avenue",
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/133-53",
+    "note": "The upper floors tie together the façades of Harvard Book Store and Mr. Bartley’s. Around the corner the same building reaches Plympton Street."
+  },
+  {
+    "name": "Burke-McCoy Hall",
+    "group": "Campus",
+    "id": null,
+    "city": "389-11",
+    "address": "67 Mount Auburn Street",
+    "source": "https://www.hsa.net/",
+    "note": "The red entrance and bronze plaques identify the home of Harvard Student Agencies. Its cleaners occupy the adjacent shopfront."
+  },
+  {
+    "name": "Tasty Burger",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "357-9",
+    "address": "40 JFK Street",
+    "source": "https://www.tastyburger.com/location/harvard-square/",
+    "note": "The burger shop occupies the JFK Street edge of The Garage. Walk around the block to see the stable arches on Dunster Street."
+  },
+  {
+    "name": "Joe’s Pizza",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "345-16",
+    "address": "3 Brattle Street",
+    "source": "https://www.districtadvisors.com/recent-deals",
+    "note": "The pizza storefront shares the curved end of the Brattle block with Cardullo’s. Look for the narrow bays below the brick upper floors."
+  },
+  {
+    "name": "The Painted Burro",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "345-1",
+    "address": "32 Church Street",
+    "source": "https://www.cambridgeday.com/2023/11/20/painted-burro-opens-harvard-square-flagship-glowing-rustic-renovation-for-site-in-2019-fire/",
+    "note": "The Mexican restaurant reopened this part of the Church Street block in 2023 after a 2019 fire. Look for the broad windows under the brick upper story."
+  },
+  {
+    "name": "The Smoke Shop BBQ",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "389-18",
+    "address": "8 Holyoke Street",
+    "source": "https://thesmokeshopbbq.com/harvard-square/",
+    "note": "Red signs stand out against the dark storefront glass. The restaurant occupies the low building beside Farkas Hall."
+  },
+  {
+    "name": "Dickson Bros. Hardware",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "376-4",
+    "address": "26 Brattle Street",
+    "source": "https://csindie.com/dickson-bros-site-in-harvard-square-is-proposed-to-be-four-stories-of-korean-barbecue-including-a-deck/",
+    "note": "The hardware store closed in 2020. Its familiar yellow and blue sign spanned the two display windows and recessed entrance."
+  },
+  {
+    "name": "Grolier Poetry Book Shop",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "401-2",
+    "address": "6 Plympton Street",
+    "source": "https://www.grolierpoetrybookshop.org/",
+    "note": "The small poetry bookshop faces Plympton Street just around the corner from Harvard Book Store. Both occupy the Hampden Hall block."
+  },
+  {
+    "name": "Bob Slate Stationer",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "376-5",
+    "address": "30 Brattle Street",
+    "source": "https://harvardsquare.com/places/bob-slate-stationer/",
+    "note": "The stationer occupies a broad storefront on Brattle Street near the former Dickson Bros. hardware shop."
+  },
+  {
+    "name": "Brattle Square Florist",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "345-15",
+    "address": "31 Brattle Street",
+    "source": "https://harvardsquare.com/places/brattle-square-florist/",
+    "note": "Look for the florist on the odd-numbered side of Brattle Street. The shop shares its building with the neighboring storefront at number 29."
+  },
+  {
+    "name": "Bonde Fine Wine Shop",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "345-6",
+    "address": "54 Church Street",
+    "source": "https://harvardsquare.com/places/bonde-fine-wine-shop/",
+    "note": "The wine shop occupies the Church Street frontage of a brick block that wraps around toward Brattle Street."
+  },
+  {
+    "name": "Cambridge Artists Cooperative Gallery",
+    "group": "Arts and worship",
+    "id": null,
+    "city": "319-26",
+    "address": "59-A Church Street",
+    "source": "https://harvardsquare.com/places/cambridge-artists-cooperative-gallery/",
+    "note": "The cooperative gallery is set into a low row of brick storefronts near the end of Church Street."
+  },
+  {
+    "name": "Crimson Galeria",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "396-10",
+    "address": "57 JFK Street",
+    "source": "https://harvardsquare.com/places/crimson-galeria/",
+    "note": "The shopping arcade occupies the corner where Winthrop Street meets JFK. Its second frontage stretches along Winthrop Street."
+  },
+  {
+    "name": "Lovestruck Books",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "355-4",
+    "address": "44 Brattle Street",
+    "source": "https://harvardsquare.com/places/lovestruck-books/",
+    "note": "The romance bookstore occupies the ground floor of a taller commercial frontage near the Brattle Theatre."
+  },
+  {
+    "name": "Leavitt & Peirce",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "389-6",
+    "address": "1316 Massachusetts Avenue",
+    "source": "https://harvardsquare.com/places/leavitt-peirce-inc/",
+    "note": "The shop occupies the Fairfax Hall frontage opposite Harvard Yard, close to the entrance of the Porcellian Club."
+  },
+  {
+    "name": "J. August",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "389-4",
+    "address": "1320 Massachusetts Avenue",
+    "source": "https://harvardsquare.com/places/j-august/",
+    "note": "The collegiate shop sits beneath the upper floors of the Porcellian Club. Look for the arched club entrance alongside it."
+  },
+  {
+    "name": "Hunt’s Photo & Video",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "376-7",
+    "address": "99 Mount Auburn Street",
+    "source": "https://harvardsquare.com/places/hunts-photo-video/",
+    "note": "The camera store occupies a Mount Auburn Street storefront near the turn into Brattle Square."
+  },
+  {
+    "name": "Fjällräven",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "319-26",
+    "address": "63 Church Street",
+    "source": "https://harvardsquare.com/places/fjallraven/",
+    "note": "The outdoor clothing shop stands in the same Church Street brick row as the Cambridge Artists Cooperative."
+  },
+  {
+    "name": "Bodhi Leaf",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "433-12",
+    "address": "1105 Massachusetts Avenue",
+    "source": "https://harvardsquare.com/places/bhodi-leaf/",
+    "note": "The shop sits on the eastward walk from Harvard Square toward Putnam Square. Look for the low commercial frontage."
+  },
+  {
+    "name": "Market Square Jewelers",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "407-2",
+    "address": "1154 Massachusetts Avenue",
+    "source": "https://harvardsquare.com/places/market-square-jewelers/",
+    "note": "The shop belongs to the low block where Arrow Street meets Massachusetts Avenue. Look for the narrow bays continuing around the corner."
+  },
+  {
+    "name": "Mint Julep",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "345-6",
+    "address": "43 Brattle Street",
+    "source": "https://harvardsquare.com/places/mint-julep-clothing/",
+    "note": "The shop occupies the Brattle Street end of a long commercial block with another frontage on Church Street."
+  },
+  {
+    "name": "Forty Winks",
+    "group": "Shops and restaurants",
+    "id": null,
+    "city": "405-19",
+    "address": "56 JFK Street",
+    "source": "https://harvardsquare.com/places/forty-winks-lingerie/",
+    "note": "The shop sits in the brick row between Winthrop Street and the river, a short walk south of the corner pizza shops."
+  },
+  {
+    "name": "Harvard Yard",
+    "group": "Campus",
+    "id": "yard",
+    "city": null,
+    "address": "Harvard Yard",
+    "source": "https://memorialchurch.harvard.edu/",
+    "note": "Face the white steeple of Memorial Church across Tercentenary Theatre. Widener Library stands behind you, and the paths on your left lead into the Old Yard."
+  },
+  {
+    "name": "Widener Library",
+    "group": "Campus",
+    "id": "widener-library",
+    "city": "318-24",
+    "address": "Tercentenary Theatre",
+    "source": "https://library.harvard.edu/libraries/widener",
+    "note": "Monumental pale columned portico across a long brick face, high rectangular upper windows and a very broad flight of stairs from the Yard. Flat classical entablature above the colonnade."
+  },
+  {
+    "name": "Houghton Library",
+    "group": "Campus",
+    "id": "houghton-library",
+    "city": "318-30",
+    "address": "Quincy Street",
+    "source": "https://alumni.harvard.edu/community/stories/houghton-library-reopening-celebration",
+    "note": "Low red-brick frontage with a shallow bowed center, tall narrow windows flanking a pale formal doorway, white cornice and two tall brick stacks. The entry walkway crosses lower landscaped space."
+  },
+  {
+    "name": "Lamont Library",
+    "group": "Campus",
+    "id": "lamont-library",
+    "city": "318-35",
+    "address": "Quincy Street",
+    "source": "https://harvardplanning.emuseum.com/sites/587/lamont-library",
+    "note": "Red brick with a quiet roof edge. Rectangular windows form horizontal bands and a light stone portal projects across the glazed entrance."
+  },
+  {
+    "name": "Wadsworth House",
+    "group": "Campus",
+    "id": "wadsworth-house",
+    "city": "318-28",
+    "address": "Massachusetts Avenue",
+    "source": "https://www.nps.gov/places/wadsworth-house.htm",
+    "note": "Yellow horizontal siding, black shutters, formal dark door with white pedimented surround, two stories and a row of dormers between tall brick chimneys."
+  },
+  {
+    "name": "Wigglesworth Hall",
+    "group": "Campus",
+    "id": "wigglesworth-hall",
+    "city": "318-32",
+    "address": "Massachusetts Avenue",
+    "source": "https://harvardplanning.emuseum.com/sites/957/wigglesworth-hall",
+    "note": "Long low red-brick terraces with pale cornice, white window frames, green doors within triangular pedimented stone surrounds, dormers and iron wall lanterns."
+  },
+  {
+    "name": "Boylston Hall",
+    "group": "Campus",
+    "id": "boylston-hall",
+    "city": "318-29",
+    "address": "Harvard Yard",
+    "source": "https://college.harvard.edu/student-life/student-stories/day-my-life-harvard-college",
+    "note": "Gray coursed stone. Two tiers of round arches below a broad dark mansard."
+  },
+  {
+    "name": "Lehman Hall",
+    "group": "Campus",
+    "id": "lehman-hall",
+    "city": "318-25",
+    "address": "Harvard Yard",
+    "source": "https://gsas.harvard.edu/student-center/commons-lehman-hall",
+    "note": "Tall arched windows and slim upper rectangular lights flank the formal entry. Cream full-height pilasters rise to a triangular pediment."
+  },
+  {
+    "name": "Massachusetts Hall",
+    "group": "Campus",
+    "id": "massachusetts-hall",
+    "city": "318-18",
+    "address": "Johnston Gate",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_University_Massachusetts_Hall.jpg",
+    "note": "Long red-brick range with pale multi-pane sash. Paired steep brick end gables and chimneys frame the roof. dark simple doors contrast with white stone surrounds."
+  },
+  {
+    "name": "Memorial Church",
+    "group": "Arts and worship",
+    "id": "memorial-church",
+    "city": "318-13",
+    "address": "Tercentenary Theatre",
+    "source": "https://commons.wikimedia.org/wiki/File:Memorial_Church_of_Harvard_University_%2854939978802%29.jpg",
+    "note": "Pale classical portico on broad steps, deep triangular pediment and tall brick tower with a white tiered belfry and needle-like spire. Side walls are red brick with arched windows."
+  },
+  {
+    "name": "John Harvard statue",
+    "group": "Campus",
+    "id": "john-harvard",
+    "city": null,
+    "address": "University Hall",
+    "source": "https://ask.library.harvard.edu/faq/81910",
+    "note": "Look for the bronze shoe and book on the seated figure outside University Hall. Daniel Chester French sculpted the statue in 1884."
+  },
+  {
+    "name": "Johnston Gate",
+    "group": "Campus",
+    "id": "johnston-gate",
+    "city": null,
+    "address": "Massachusetts Avenue",
+    "source": "https://commons.wikimedia.org/wiki/File:Johnston_Gate_(Harvard_Yard)_-_IMG_8974.JPG",
+    "note": "Enter the Old Yard between the tall brick piers on Massachusetts Avenue. The carved tablets face the street, and the iron gates open onto the path between Harvard and Massachusetts halls."
+  },
+  {
+    "name": "Class of 1857 Gate",
+    "group": "Campus",
+    "id": "wadsworth-gate",
+    "city": null,
+    "address": "Massachusetts Avenue",
+    "source": "https://news.harvard.edu/gazette/story/2017/08/the-gates-that-frame-harvard-yard/",
+    "note": "The brick gate at Massachusetts Avenue leads towards Wadsworth House."
+  },
+  {
+    "name": "Peter J. Solomon Gate",
+    "group": "Campus",
+    "id": "solomon-gate",
+    "city": null,
+    "address": "Quincy Street",
+    "source": "https://news.harvard.edu/gazette/story/2020/12/new-peter-j-solomon-gate-reveals-hidden-treasures/",
+    "note": "The ironwork on Quincy Street marks the east entrance by the Lamont Library terrace."
+  },
+  {
+    "name": "Cambridge Savings Bank",
+    "city": "357-5",
+    "group": "Square and hotels",
+    "address": "1374 Massachusetts Avenue",
+    "id": null,
+    "source": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/04/08/63.jpg",
+    "note": "A clock and roof sign mark the corner above the balustrade. Follow the seven bays around the bend to find two fanlights over the storefronts."
+  },
+  {
+    "name": "Bank of America",
+    "city": "345-7",
+    "group": "Square and hotels",
+    "address": "1414 Massachusetts Avenue",
+    "id": null,
+    "source": "https://harvardplanning.emuseum.com/sites/04554/1414-massachusetts-avenue",
+    "note": "Three tiers of metal sunshades project from the wall above the storefront. The top floor steps back below a rooftop flag."
+  },
+  {
+    "name": "Cambridge Visitor Information Center",
+    "city": "999-878",
+    "group": "Square and hotels",
+    "address": "Harvard Square plaza",
+    "id": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Square_in_Cambridge,_Massachusetts.jpg",
+    "note": "The small booth can be picked out by its ribbed dome. The lettering follows a curve above the service windows."
+  },
+  {
+    "name": "St. Paul Church",
+    "city": "439-6",
+    "group": "Arts and worship",
+    "address": "Bow Street at Arrow Street",
+    "id": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Cambr_St_Paul_CIMG0468.JPG",
+    "note": "A broad rose window fills the Bow Street gable. The band of paired arches on the tower leads up to a clock and an eight-sided belfry."
+  },
+  {
+    "name": "Harvard Catholic Center",
+    "city": "439-1",
+    "group": "Arts and worship",
+    "address": "29 Mount Auburn Street",
+    "id": null,
+    "source": "https://www.harvardcatholic.org/",
+    "note": "Look up along the shared parish buildings for the narrow pointed gable with a shield. The center also has a student entrance on Arrow Street."
+  },
+  {
+    "name": "Saint Paul’s Choir School",
+    "city": "439-5",
+    "group": "Arts and worship",
+    "address": "25–29 Mount Auburn Street",
+    "id": null,
+    "source": "https://www.cambridgema.gov/assess/PropertyDatabase/133-61",
+    "note": "The school and Catholic Center share a cluster of brick buildings. From Mount Auburn Street, compare the stepped rooflines with the church tower rising behind them."
+  }
+]

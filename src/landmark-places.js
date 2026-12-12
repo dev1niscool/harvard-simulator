@@ -72,7 +72,7 @@ export const landmarkPlaces = [
   {
     id:'kirkland-jfk', name:'Kirkland House, JFK entrance', group:'River Houses',
     lat:42.3712043, lon:-71.1212950, heading:123, pitch:12,
-    description:'The western arch passes through Smith Halls into Kirkland’s courtyard. The white bay and balcony distinguish it from the limestone entrance across the court on Dunster Street.',
+    description:'Hold E or tap the Harvard shuttle here to visit the Science and Engineering Complex in Allston. The western arch passes through Smith Halls into Kirkland’s courtyard. The white bay and balcony distinguish it from the limestone entrance across the court on Dunster Street.',
     source:'https://commons.wikimedia.org/?curid=26641486'
   },
   {

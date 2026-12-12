@@ -1,3 +1,4 @@
+import {squareWestIds as westWalls} from './square-west.js'
 import {configureJefesRoomMaterial} from './el-jefes-light.js'
 import {addJefesRoom,carveJefesShell,jefesMeasuredMesh} from './jefes-room-shell.js'
 import {memorialHallTriangle, addMemorialHall} from './memorial-hall.js'
@@ -437,6 +438,10 @@ const houseBelfries = {
   '513-1': [86.91, 254.68, 22.31, 8.8]
 }
 
+// Keep the measured roofs and wall planes underneath the individually
+// built bays, columns and shopfronts. Suppress the old window atlas here.
+const churchWalls=new Set(['408-5','439-6','439-5','439-1'])
+const modeledFronts=new Set([...churchWalls,...westWalls,'357-5'])
 function pushMeasured(B,values,s,model,center,bounds) {
   const yardWall=model.id.startsWith('318-')?prepareYardWalls(model,values,(b,f)=>easternYardFace(b,f)||westernYardFace(b,f)||iconYardFace(b,f)):null
   const eave=model.eave||model.height||15
@@ -518,6 +523,12 @@ function pushMeasured(B,values,s,model,center,bounds) {
     // Northwest retains the registered roof triangles. Its new curtain wall
     // replaces only the municipal wall planes, including the recessed atrium.
     if(model.id==='241-65')continue
+    if(churchWalls.has(model.id)||westWalls.has(model.id)){
+      const west=westWalls.has(model.id),gothic=model.id==='408-5'
+      const uv=p=>[(p[0]*nz-p[2]*nx)/((west?4:5.25)*horizontal),p[1]/(west?4:4.4)]
+      B.tri(west?'brick':gothic?'stone':'kirk-masonry',west?0xffefe4:gothic?0x938f8a:0xe0bbab,a,b,c,uv(a),uv(b),uv(c))
+      continue
+    }
     const matherSurface=matherShell(model.id,a,b,c)
     if(matherSurface){
       const [w,h]=matherSurface.repeat
@@ -878,11 +889,12 @@ export async function addBuildings(THREE,scene,world) {
     if(!b.ring||b.ring.length<3||b.id==='424-2'||b.id==='318-8'||b.id==='438-8'||b.id==='999-559'||squareReplacement(b.id))continue
     const center=[average(b.ring.map(p=>p[0])),average(b.ring.map(p=>p[1]))]
     builder.select(center)
+    if(b.id==='437-11')continue
     if(b.id==='424-7'&&geometry&&b.meshes?.length){
       addRosovskyHall(THREE,scene,readMesh(geometry,world.meshes[b.meshes[0]]),b.height)
       continue
     }
-    const s=streetStyle(b,corridorStyle(b,look(b)))
+    const s=westWalls.has(b.id)?{...look(b),wall:'brick',facade:'brick',wallColor:0xffefe4,plainColor:null,streetProfile:null,classic:false}:streetStyle(b,corridorStyle(b,look(b)))
     if(b.id==='401-10'||b.id==='401-11')s.classic=false
     Object.assign(s,squareLandmarkStyle(b.id))
     if(isKirkland(b.id)){
@@ -916,7 +928,7 @@ export async function addBuildings(THREE,scene,world) {
       builder.measure(b.id);addMemorialHall(builder);builder.measure(null)
     }
     if(b.id==='376-1')addJefesRoom(THREE,builder)
-    streetFace(builder,b)
+    if(!modeledFronts.has(b.id))streetFace(builder,b)
     if(s.landmark==='widener')widener(builder,b)
     if(s.landmark==='church')church(builder,b)
     if(isYardClassic(b.id))addYardClassic(builder,b,{box,panel,round,roofFace,statue})

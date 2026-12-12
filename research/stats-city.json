@@ -7,7 +7,7 @@
       "rows": [
         {
           "name": "3D model components used by the scene",
-          "value": 2637,
+          "value": 2635,
           "unit": "meshes",
           "note": "Distinct city meshes whose vertex coordinates the game reads to construct campus architecture. A single building can have several components.",
           "url": "https://www.cambridgema.gov/gis/3d/3ddata/scenelayerpackage",
@@ -25,12 +25,12 @@
           "name": "Components matched to building footprints",
           "value": 2644,
           "unit": "meshes",
-          "note": "95 imported components have no active footprint link. The scene skips 7 linked shells where it uses custom architecture or keeps space open.",
+          "note": "95 imported components have no active footprint link. The scene skips 9 linked shells where it uses custom architecture or keeps space open.",
           "url": "assets/world.json"
         },
         {
           "name": "Source triangles read by the scene",
-          "value": 310897,
+          "value": 310473,
           "unit": "triangles",
           "note": "The full city extract holds 317,321 triangles. The renderer cuts doors, passages and light courts into this geometry and adds details.",
           "url": "assets/structures.bin"

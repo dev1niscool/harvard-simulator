@@ -106,7 +106,7 @@ panel.addEventListener('keydown',e=>{
 })
 function showHelp(){
   modal('help','Game controls');
-  const keys=[['Move','W A S D'],['Enter or leave the Lampoon','Hold E at either door'],['Pick up or put back a photo strip','E'],['Examine a nearby detail','E on foot'],['Campus walks','J'],['Turn or walk','Arrow keys'],['Look','Drag'],['Walk / Run / Fly / Web','1 / 2 / 3 / 4'],['Run while walking','Shift'],['Toggle web / fly','F / V'],['Swing','Hold Space or right mouse'],['Fly up / down','E or Space / Q'],['Switch camera','C'],['Hide the interface','P'],['Map / Field guide','M / G'],['Exit or close','Esc']];
+  const keys=[['Move','W A S D'],['Harvard shuttle at Kirkland’s JFK entrance','Hold E or tap to ride to the SEC'],['Open the Lampoon basement gate','E'],['Enter or leave the Lampoon','Hold E at either door'],['Pick up or put back a photo strip','E'],['Examine a nearby detail','E on foot'],['Campus walks','J'],['Turn or walk','Arrow keys'],['Look','Drag'],['Walk / Run / Fly / Web','1 / 2 / 3 / 4'],['Run while walking','Shift'],['Toggle web / fly','F / V'],['Swing','Hold Space or right mouse'],['Fly up / down','E or Space / Q'],['Switch camera','C'],['Hide the interface','P'],['Map / Field guide','M / G'],['Exit or close','Esc']];
   body.innerHTML=keys.map(([action,key])=>'<div class="keyrow">'+action+'<kbd>'+key+'</kbd></div>').join('')+'<p class="note">Touch and drag anywhere on the left half to move. Use your right thumb to look at the same time. The movement button lets you run, fly, or swing.</p>';
 }
 function applyProfile(persist=true){
@@ -158,6 +158,7 @@ async function showMap(){
   }catch{if(canvas.isConnected)feedback.textContent='Map data could not load. Reopen the map to retry.'}
 }
 const destinationAliases={
+  'kirkland-jfk':'Harvard shuttle SEC science and engineering complex Paulson SEAS Allston Western Avenue',
   'winthrop-grille':'Beren Hall Winthrop House Mill Street Plympton Street',
   'northwest-building':'Northwest Labs Northwest Science Building 52 Oxford Street',
   'malkin-athletic-center':'MAC gym',
@@ -169,7 +170,7 @@ function enterPoint(spot){return enter(nearestPlace(spot.x,spot.z).id,spot)}
 let guideData;
 async function guide(query=''){
   modal('guide','Field guide');
-  body.innerHTML='<div class="guide-head"><p>Compare the campus with its source photographs.</p><button data-action="walks">Campus walks →</button></div><label class="guide-search">Find a location<input type="search" placeholder="Building, street, or address…" autocomplete="off"></label><div class="guide-list"></div><p class="note"><a href="credits.html">All photo credits and map sources</a></p>';
+  body.innerHTML='<div class="guide-head"><p>Compare the campus with its source photographs.</p><button data-action="walks">Campus walks →</button></div><label class="guide-search">Find a location<input type="search" placeholder="Building, street, or address…" autocomplete="off"></label><div class="guide-list"></div><p class="note"><a href="research/square.html">Explore the Harvard Square directory</a> · <a href="credits.html">All photo credits and map sources</a></p>';
   const input=body.querySelector('input'),list=body.querySelector('.guide-list');
   input.value=query;
   const records=places.map(p=>({...p,category:p.group==='Yard'?'Harvard Yard':p.group}));
@@ -274,7 +275,7 @@ async function enter(id,spot=null){
   const progress=(msg,value)=>{$('#boot-label').textContent=msg;load.textContent=msg;if(value)$('#boot-bar').value=value};
   load.hidden=first;progress('Loading '+p.name+'…',12);
   try{
-    if(!enginePromise)enginePromise=Promise.all([loadGameModule('./campus-scene.js','./walk.js'),world()]).then(([m,data])=>{minimap=createMinimap($('#mini-map'),data,places);return m.createWalk($('#viewport'),data,places,(name,compass,x,z,heading)=>{$('#here').textContent=name;updateDiningEntrance(x,z);$('#compass').textContent=compass;minimap(x,z,heading,tours.path());markVisit(x,z);tours.update(x,z,heading,engine?.viewState().y??1.78)},progress)}).catch(e=>{enginePromise=null;throw e});
+    if(!enginePromise)enginePromise=Promise.all([loadGameModule('./campus-scene.js','./walk.js'),world()]).then(([m,data])=>{minimap=createMinimap($('#mini-map'),data,places);return m.createWalk($('#viewport'),data,places,(name,compass,x,z,heading)=>{$('#here').textContent=name;updateDiningEntrance(x,z);$('#compass').textContent=compass;if(engine?.inAllston?.())return;minimap(x,z,heading,tours.path());markVisit(x,z);tours.update(x,z,heading,engine?.viewState().y??1.78)},progress)}).catch(e=>{enginePromise=null;throw e});
     engine=await enginePromise;if(token!==enterToken)return;engine.enter(p);if(spot)engine.restoreView(spot);applyProfile(false);
     if(!resetTouch)resetTouch=bindTouchControls($('#viewport'),$('#joystick'),engine);
     clearTimeout(tipTimer);const tip=$('#touch-tip');tip.hidden=!first||!matchMedia('(pointer: coarse)').matches;if(!tip.hidden)tipTimer=setTimeout(()=>tip.hidden=true,5200);
@@ -305,7 +306,7 @@ panel.addEventListener('cancel',event=>{
   if(modalId==='panorama')backToGuide?.();else close();
 });
 panel.onclose=()=>{if(!panel.open&&modalId)finishModal()};
-window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input, select, textarea'))return;if(e.code==='Enter'&&walk.hidden&&!panel.open&&!e.target.closest('button,a')){e.preventDefault();document.querySelector('.play-game').click()}else if(e.code==='KeyJ'&&!panel.open){e.preventDefault();tours.show()}else if(e.code==='KeyE'&&!engine?.atCastleDoor?.()&&!engine?.insideCastle?.()&&(!walk.hidden&&!panel.open&&['walk','run'].includes(engine?.getMode()))){tours.inspect()}else if(e.code==='KeyM'&&!panel.open){e.preventDefault();showMap()}else if(e.code==='KeyG'&&!panel.open){e.preventDefault();guide()}else if(!panel.open&&!walk.hidden){if(e.code==='KeyC'){e.preventDefault();switchCamera()}else if(e.code==='KeyP'){e.preventDefault();photoMode()}else if(e.key==='Escape'){if(walk.classList.contains('photo-mode'))photoMode();else home()}}});
+window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input, select, textarea'))return;if(e.code==='Enter'&&walk.hidden&&!panel.open&&!e.target.closest('button,a')){e.preventDefault();document.querySelector('.play-game').click()}else if(e.code==='KeyJ'&&!panel.open){e.preventDefault();tours.show()}else if(e.code==='KeyE'&&!engine?.atShuttle?.()&&!engine?.atCastleDoor?.()&&!engine?.insideCastle?.()&&(!walk.hidden&&!panel.open&&['walk','run'].includes(engine?.getMode()))){tours.inspect()}else if(e.code==='KeyM'&&!panel.open){e.preventDefault();showMap()}else if(e.code==='KeyG'&&!panel.open){e.preventDefault();guide()}else if(!panel.open&&!walk.hidden){if(e.code==='KeyC'){e.preventDefault();switchCamera()}else if(e.code==='KeyP'){e.preventDefault();photoMode()}else if(e.key==='Escape'){if(walk.classList.contains('photo-mode'))photoMode();else home()}}});
 walk.addEventListener('movementmodechange',e=>{const mode=e.detail.mode;for(const b of walk.querySelectorAll('[data-quick-mode]'))b.setAttribute('aria-pressed',String(b.dataset.quickMode===mode));engine?.setSpeed(profile.speeds[mode]);$('#lift-controls').hidden=mode!=='fly';$('#touch-web').hidden=mode!=='web'});
 icons();
 const params=new URLSearchParams(location.search);

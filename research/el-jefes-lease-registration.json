@@ -53,10 +53,12 @@
   "gameElevation": {
     "thresholdMetresAboveSidewalk": 0.0,
     "brickSidewalkMetresAboveGameDatum": 0.104,
-    "upperLandingMetresAboveSidewalk": 1.60,
-    "centralConnection": "The model has eight 0.20 m risers over 5.20 m with an adjoining sloped walking surface. Their design, width and placement are estimates informed by the floor plan.",
-    "streetGradeAdaptation": "Both game streets use a common flat datum. The JFK front dining floor and its tables sit at sidewalk height. Beyond the entry apron, an additional 3.55 m indoor slope leads to the elevated interior. The level front apron extends 2.20 m at the doorway and 5.90 m along the window seating. This ramp is a game adaptation. The sources locate the actual stair and lift between the Brattle and JFK levels.",
-    "cityShell": "Cambridge model 376-1, object 17234, has an outer JFK wall beginning above grade and a parallel partition 3.815 m behind it. The simulator cuts the registered tenant volume through the survey mesh below its room ceiling, replaces only the two restaurant frontage spans, and continues the neighboring outer brick to the virtual sidewalk."
+    "centralConnection": "The first and last riser are at local depths 14.40 and 17.28 m from Brattle. The model uses ten estimated 160 mm risers spaced 320 mm apart, with red expanded metal guards, steel tread edges and a gated lift landing. The lift is stationary.",
+    "streetGradeAdaptation": "JFK tables, landing, display, doorway and the 3.81 m deep sidewalk share an upper level. The grade eases over approximately 8.7 m along adjoining frontages and across 12.09 m of street surface to meet the wider map. These transitions are simulation estimates. Both rooms are flat.",
+    "cityShell": "Cambridge model 376-1, object 17234, has an outer JFK wall beginning above grade and a parallel partition 3.815 m behind it. The simulator cuts the registered tenant volume through the survey mesh below its room ceiling, replaces only the two restaurant frontage spans, and continues the neighboring outer brick to the virtual sidewalk.",
+    "brattleThresholdMetres": 0.104,
+    "jfkThresholdMetres": 1.704,
+    "upperLandingMetresAboveBrattle": 1.6
   },
   "streetApproaches": {
     "photographs": ["../assets/references/storefronts/jefe-brattle-supplied.webp", "../assets/references/storefronts/jefe-jfk-supplied.webp"],

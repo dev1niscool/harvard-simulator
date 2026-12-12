@@ -3,15 +3,15 @@
 import {createElevationBatch} from './house-upgrades.js'
 import {windowOptics,reflectionFunction,configureGlazing} from './window-glazing.js'
 import {elJefesLetters} from './el-jefes-lettering.js'
-import {jefesFronts} from './jefes-layout.js'
+import {jefesBase,jefesFronts,jefesGrade,jefesRise} from './jefes-layout.js'
 
 const textureRoot=new URL('../assets/storefronts/',import.meta.url)
 const facade={at:(u,y,d=0)=>[u,y,d]}
 const bronze=0xab9471,brassEdge=0xc8b48d,bronzeSide=0x706251,steel=0x49433e,mortar=0x59555a
 const base=.055,fascia=4.32,granite='jefe-cut-granite'
 const shopfronts=[
-  {...jefesFronts.brattle,id:'Brattle',display:[[2.23,5.44],[6.16,9.37]],setback:.32},
-  {...jefesFronts.jfk,id:'JFK',display:[[4.58,7.90]],setback:.42}
+  {...jefesFronts.brattle,id:'Brattle',display:[[2.23,5.44],[6.16,9.37]],setback:.32,rise:0},
+  {...jefesFronts.jfk,id:'JFK',display:[[4.58,7.90]],setback:.42,rise:jefesRise}
 ]
 
 function block(B,x,y,z,w,h,d,color,mat){B.block(facade,x,y,z,w,h,d,color,mat)}
@@ -59,11 +59,11 @@ function louvers(B,l,r,y,h){
     B.quad('solid',bronze,[l+.04,yy,-.073],[r-.04,yy,-.073],[r-.04,yy+.012,-.070],[l+.04,yy+.012,-.070])
   }
 }
-function glazed(B,l,r,b,t,d,cols,split){
+function glazed(B,l,r,b,t,d,cols,split,trim=bronze){
   panel(B,'solid-shop-window',(l+r)/2,b,d,r-l,t-b)
-  casing(B,l,r,b,t,d+.025,.065,bronze,.075)
-  for(let i=1;i<cols;i++)block(B,l+(r-l)*i/cols,b,d+.024,.053,t-b,.08,bronze)
-  if(split)block(B,(r+l)/2,split,d+.03,r-l,.074,.09,bronze)
+  casing(B,l,r,b,t,d+.025,.065,trim,.075)
+  for(let i=1;i<cols;i++)block(B,l+(r-l)*i/cols,b,d+.024,.053,t-b,.08,trim)
+  if(split)block(B,(r+l)/2,split,d+.03,r-l,.074,.09,trim)
 }
 function display(B,l,r,brattle){
   const h=brattle?3.59:3.56,low=brattle?.24:.37,glass=-.232
@@ -85,7 +85,11 @@ function plaque(B,x,y,z,w,h,mat,col=0x3d3837){
 }
 function blade(B,x,y,texture,width,height,near=.15){
   const far=near+width,edge=.054
-  for(const h of [y+.115,y+height-.11])block(B,x,h,near/2,.055,.042,near+.13,steel)
+  for(const h of [y+.115,y+height-.11]){
+    block(B,x,h-.041,.075,.108,.117,.033,0x2b2929)
+    block(B,x,h,near/2,.055,.042,near+.13,steel)
+    for(const s of [-1,1])block(B,x+s*.039,h+.012,.095,.013,.013,.013,brassEdge)
+  }
   block(B,x,y,(near+far)/2,2*edge,height,width,steel)
   quad(B,texture,0xffffff,[x+edge+.002,y,far],[x+edge+.002,y,near],[x+edge+.002,y+height,near],[x+edge+.002,y+height,far])
   quad(B,texture,0xffffff,[x-edge-.002,y,near],[x-edge-.002,y,far],[x-edge-.002,y+height,far],[x-edge-.002,y+height,near])
@@ -137,9 +141,14 @@ function grille(B,l,r,b,h,z){
   casing(B,l-.025,r+.025,b-.02,b+h+.04,z-.010,.060,steel,.12)
   block(B,(l+r)/2,b+.045,z+.003,w,.079,.10,0x5f5753)
 }
-function upper(B,S){
-  const br=S.id==='Brattle',left=br?1.46:0,w=S.width,high=S.eave,longTop=fascia+(high-fascia)*.568
-  const bays=br?[[2.16,5.41],[6.14,9.37]]:[[.42,3.78],[4.56,7.90]]
+function upper(B,S,neighbor=false){
+  // The eave is a survey height. Only the wall above the storefront gives
+  // up height on JFK, keeping the bronze frame and lettering at full scale.
+  const br=S.id==='Brattle',left=neighbor?-S.width:br?1.46:0,w=neighbor?0:S.width,high=S.eave-S.rise,longTop=fascia+(high-fascia)*.568
+  const bays=br?[[2.16,5.41],[6.14,9.37]]:neighbor?[[-7.90,-4.56],[-3.78,-.42]]:[[.42,3.78],[4.56,7.90]]
+  // The neighboring shop retains the city wall as its solid backing. Keep
+  // all its relief in front of that plane, including the recessed glass.
+  const face=neighbor?.18:-.018
   const sill=fascia+.13,lowTop=longTop,upperBase=fascia+(high-fascia)*.678,upperTop=high-.91
   const openings=[]
   for(const [l,r] of bays)openings.push([l,r,sill,lowTop])
@@ -153,32 +162,105 @@ function upper(B,S){
   for(let i=1;i<levels.length;i++){
     const b=levels[i-1],t=levels[i],holes=openings.filter(q=>q[2]<=b+.001&&q[3]>=t-.001)
     let prev=left
-    for(const [l,r] of holes){brickField(B,prev,l,b,t);prev=r}brickField(B,prev,w,b,t)
+    for(const [l,r] of holes){brickField(B,prev,l,b,t,face);prev=r}brickField(B,prev,w,b,t,face)
   }
   for(const [l,r,b,t] of openings){
-    const tall=b===sill,depth=tall?-.285:-.235
-    sleeve(B,l,r,b,t-b,-.008,depth,steel)
-    const glass=[[l,b,depth],[r,b,depth],[r,t,depth],[l,t,depth]],glassUV=([x,y])=>[.052+.89*x/S.width,.080+.84*(y-fascia)/(high-fascia)]
+    const tall=b===sill,depth=neighbor?.054:tall?-.285:-.235
+    sleeve(B,l,r,b,t-b,face+.01,depth,steel)
+    const glass=[[l,b,depth],[r,b,depth],[r,t,depth],[l,t,depth]],glassUV=([x,y])=>[.052+.89*(x+(neighbor?S.width:0))/S.width,.080+.84*(y-fascia)/(high-fascia)]
     for(const ix of [[0,1,3],[1,2,3]])B.tri('jefe-upper-reflection',tall?0xccccca:0xb9b8b4,ix.map(i=>glass[i]),ix.map(i=>glassUV(glass[i])))
     casing(B,l,r,b,t,depth+.036,.066,steel,.092)
     if(tall){
       for(const percent of [.22,.52,.79])block(B,l+(r-l)*percent,b,depth+.065,percent===.52?.16:.055,t-b,.11,steel)
       block(B,(l+r)/2,t-.26,depth+.039,r-l-.10,.20,.09,0x796f68)
-      grille(B,l+.045,r-.045,b+(t-b)*.382,(t-b)*.207,-.032)
+      grille(B,l+.045,r-.045,b+(t-b)*.382,(t-b)*.207,neighbor?.206:-.032)
     }else{
       block(B,l+(r-l)*.38,b,depth+.062,.052,t-b,.085,steel)
       block(B,(l+r)/2,t-.535,depth+.061,r-l-.12,.055,.085,steel)
     }
   }
   for(const [y,h,d,col] of [[fascia+.045,.095,.13,0x6a625d],[upperBase-.55,.08,.13,0x7a6e68],[upperBase-.46,.21,.09,0x8b7c72],[high-.45,.13,.12,0x63564f],[high-.27,.10,.18,0x6e615a],[high-.14,.12,.23,0x534a46]])
-    block(B,(w+left)/2,y,d*.2,w-left,h,d,col)
+    block(B,(w+left)/2,y,d*.2+(neighbor?.198:0),w-left,h,d,col)
+  if(!br){
+    for(let i=0;i<8;i++)for(const x of [left+.148,w-.148])
+      block(B,x,upperBase+.066+i*.262,face+.011,.29,.22,.073,0x9a6753)
+  }
+  if(neighbor){
+    for(const x of [left+.009,-.009])block(B,x,fascia,.067,.018,high-fascia,.223,0x684c42)
+    return
+  }
   if(br){
     // Skinny, recessed 14 Brattle vertical return adjoining the granite work.
     panel(B,'solid-glass',left/2,fascia,-.32,left,high-fascia,0x66757c)
     casing(B,0,left,fascia,high,-.25,.072,steel,.14)
     block(B,left/2,10.86,-.24,left,.31,.19,steel)
     block(B,left/2,fascia,-.22,.067,high-fascia,.14,steel)
+    // The adjacent bank has a shallower reveal and its granite projects
+    // beyond the restaurant's. Return the stone and brick to that plane.
+    block(B,w-.014,base,.044,.041,fascia-base,.342,0x655f60)
+    block(B,w-.014,fascia,.058,.041,high-fascia,.242,0x744f49)
+    block(B,left,fascia,-.159,.049,high-fascia,.319,0x4d4342)
+  }else{
+    // Narrow closure strips at the two seams cut from the municipal mesh.
+    for(const x of [0,w]){
+      block(B,x,base,-.036,.056,fascia-base,.167,0x514c4c)
+      block(B,x,fascia,-.038,.052,high-fascia,.108,0x764f48)
+    }
   }
+}
+
+// On the leasing gallery's JFK view, two more grille bays carry across the
+// adjoining lobby and display. The narrow strip at the other end is glazed.
+// Sloped aprons meet the grade at every sidewalk station, while the occupied
+// floors and their headers stay level. Neither neighbor is a working entrance.
+function jfkReturns(B,S){
+  const left=-S.width,high=S.eave-S.rise
+  const grade=x=>jefesGrade(x)-S.rise+jefesBase
+  function apron(l,r,top){
+    const xs=[l]
+    for(let i=Math.floor(l)+1;i<r;i++)xs.push(i)
+    xs.push(r)
+    for(let i=1;i<xs.length;i++){
+      const a=xs[i-1],b=xs[i]
+      quad(B,granite,0xaba9a8,[a,grade(a)-.069,.115],[b,grade(b)-.069,.115],[b,top,.115],[a,top,.115])
+    }
+  }
+  apron(left,0,.215)
+  plinth(B,left,0,3.56,fascia-.15)
+  for(const [l,r] of [[left,-7.9],[-4.56,-3.78],[-.42,0]])pier(B,l,r)
+  block(B,left/2,fascia-.148,.087,-left,.057,.107,0x353337)
+  block(B,left/2,fascia-.087,.093,-left,.085,.133,0x726e6e)
+  for(const [l,r] of [[-7.9,-4.56],[-3.78,-.42]]){
+    const c=(l+r)/2
+    panel(B,'solid-glass',c,.18,.053,r-l,2.69,0x485967)
+    casing(B,l,r,.179,2.861,.11,.074,bronze,.096)
+    for(let i=1;i<=2;i++)block(B,l+(r-l)*i/3,.183,.101,.066,2.67,.08,bronze)
+    block(B,c,2.366,.103,r-l-.149,.071,.08,bronze)
+    block(B,c,2.852,.073,r-l,.708,.098,0x443d35)
+    block(B,c,2.868,.119,r-l-.116,.153,.061,bronze)
+    for(let k=0;k<9;k++)block(B,c,3.04+k*.044,.129,r-l-.131,.022,.048,brassEdge)
+  }
+  const jamb=0x2c2927
+  block(B,-2.627,.092,.13,2.307,2.686,.067,jamb)
+  for(const x of [-3.147,-2.107]){
+    panel(B,'solid-glass',x,.123,.168,.98,2.255,0x282e36)
+    casing(B,x-.493,x+.493,.124,2.399,.191,.07,jamb,.042)
+    const side=x< -2.63?1:-1
+    cylinder(B,x+side*.33,.245,.822,1.58,.017,brassEdge)
+    for(const y of [.851,1.51])block(B,x+side*.33,y,.215,.024,.054,.077,steel)
+  }
+  upper(B,S,true)
+  // The Comedy Studio entrance sits in the slim reveal beside the banner.
+  const l=S.width,r=9.64,m=(l+r)/2
+  apron(l,r,.15)
+  panel(B,'solid-glass',m,.144,.051,r-l,high-.177,0x38434b)
+  casing(B,l,r,.12,high,.086,.059,jamb,.113)
+  for(const y of [2.46,3.38,4.26,6.58,9.61,10.63,13.43])
+    block(B,m,y,.096,r-l-.114,.095,.09,steel)
+  block(B,m,3.51,.098,r-l-.12,.727,.085,steel)
+  casing(B,l+.089,r-.089,.127,2.46,.119,.064,steel,.079)
+  cylinder(B,l+.238,.228,.767,1.46,.017,steel)
+  for(const y of [.793,1.406])block(B,l+.238,y,.19,.031,.026,.089,jamb)
 }
 
 function cylinder(B,x,z,low,high,r,col){
@@ -190,9 +272,11 @@ function cylinder(B,x,z,low,high,r,col){
 function leaf(B,S,l,r,hinge,two,index,name){
   const w=r-l,depth=-S.setback,top=two?2.43:2.36
   B.setHouse(name)
-  panel(B,'solid-shop-window',(l+r)/2,base+.02,depth,w-.02,top-base-.025)
-  casing(B,l+.008,r-.008,base+.012,top,depth+.015,two?.083:.070,two?bronze:steel,.09)
-  block(B,(r+l)/2,base+.055,depth+.025,w-.085,.173,.08,two?bronze:steel)
+  const toe=jefesBase+.024
+  panel(B,'solid-shop-window',(l+r)/2,toe+.009,depth,w-.02,top-toe-.015)
+  casing(B,l+.008,r-.008,toe,top,depth+.015,two?.083:.070,two?bronze:steel,.09)
+  block(B,(r+l)/2,toe+.042,depth+.013,w-.122,.173,.086,two?bronze:steel)
+  for(const y of [.325,1.20,2.072])cylinder(B,hinge,depth-.046,y,y+.113,.019,brassEdge)
   const handle=hinge===l?r-.115:l+.115
   for(const side of [-1,1]){
     const front=depth+side*.115
@@ -202,9 +286,43 @@ function leaf(B,S,l,r,hinge,two,index,name){
   if(!two||index===0)panel(B,'jefe-white-decal',(l+r)/2,1.13,depth+.059,two?.48:.51,two?.37:.40)
   if(two&&index===1)panel(B,'jefe-hours-decal',(l+r)/2,1.18,depth+.059,.42,.30)
 }
+function threshold(B,S){
+  // Flush, honed granite apron under the doors. Its two courses return to
+  // the recessed sill, with a continuous metal weather strip at the pivot.
+  const [l,r]=S.door,two=S.id==='JFK',mid=(l+r)/2,y=jefesBase+.004
+  const back=-S.setback-.072,front=.047,depth=front-back
+  // Let the continuous mapped slab handle walking. Even a few millimetres
+  // of projecting metal can catch a player's capsule at the sidewalk seam.
+  B.setHouse(S.id+' threshold')
+  block(B,mid,y-.032,(back+front)/2,r-l,.03,depth,0x474447)
+  const count=two?4:3,step=(r-l)/count
+  for(let i=0;i<count;i++)for(let row=0;row<2;row++){
+    const x0=l+step*i+.004,x1=x0+step-.008
+    const z0=back+row*depth/2+.004,z1=z0+depth/2-.008
+    quad(B,granite,(i+row)%2?0xece9df:0xe0dfde,[x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0])
+  }
+  block(B,mid,y+.0005,-S.setback,r-l-.033,.0015,.106,brassEdge)
+  B.setHouse(S.id)
+  if(!two)return
+  // The double doors have a pale ceiling over the recess and dark granite
+  // returns on the feet of the sidelights. Keep the walking span clear.
+  const underside=2.727
+  quad(B,'solid',0xe8dcc6,[l,underside,-.042],[l,underside,-.35],[r,underside,-.35],[r,underside,-.042])
+  for(const [a,b] of [[.41,l],[r,3.78]]){
+    block(B,(a+b)/2,.373,-.092,b-a,.025,.375,brassEdge)
+    const x=a===r?a+.003:b-.003
+    quad(B,granite,0xb6b4b0,[x,y,.083],[x,.374,.083],[x,.374,back],[x,y,back])
+  }
+  for(const x of [mid-.277,mid+.277]){
+    block(B,x,underside-.017,-.19,.074,.017,.074,steel)
+    quad(B,'solid-jefe-letters',0xffedc9,[x-.025,underside-.019,-.215],[x+.025,underside-.019,-.215],
+      [x+.025,underside-.019,-.165],[x-.025,underside-.019,-.165])
+  }
+}
 function door(B,S,pivots){
   const [l,r]=S.door,two=S.id==='JFK',d=-S.setback
   const openingTop=two?2.59:2.54
+  threshold(B,S)
   if(two){
     const a=.41,b=3.78,y=.37
     panel(B,'solid',(a+b)/2,2.79,-.27,b-a,.77,steel)
@@ -221,14 +339,16 @@ function door(B,S,pivots){
     block(B,(a+b)/2,3.38,-.094,b-a-.12,.135,.11,steel)
     // Looking up from the threshold reveals the underside of the lintel.
     sleeve(B,l,r,base,2.75-base,-.177,d-.065,bronzeSide)
+    for(const x of [l,r])block(B,x,.392,-.134,.051,2.343,.164,bronze)
     glazed(B,l+.021,r-.021,2.44,2.72,d,3,0)
     panel(B,'jefe-door-number',(r+l)/2,2.49,d+.054,.21,.20)
   }else{
     for(const [a,b] of [[0,l],[r,1.71]])if(b>a)block(B,(a+b)/2,base,-.12,b-a,fascia-base,.31,steel)
     sleeve(B,l,r,base,fascia-base,.034,d-.05,steel)
-    glazed(B,l+.018,r-.018,2.38,3.81,d,2,2.93)
+    glazed(B,l+.018,r-.018,2.38,3.81,d,2,2.93,steel)
     panel(B,'jefe-door-number-brattle',(l+r)/2,2.54,d+.055,.31,.18)
     block(B,(r+l)/2,3.81,d+.048,r-l,.50,.10,steel)
+    for(const y of [3.861,4.172])block(B,.85,y,.047,1.706,.05,.079,0x33302d)
   }
   for(const x of [l-.016,r+.016])block(B,x,base,d+.011,.06,openingTop-base,.145,two?bronze:steel)
   const mid=(r+l)/2
@@ -257,6 +377,7 @@ function renderFront(T,B,S,pivots){
   if(!br){
     plaque(B,8.17,1.05,.102,.29,.51,'jefe-jfk-poster')
     blade(B,8.30,3.12,'jefe-comedy-sign',.64,.37)
+    jfkReturns(B,S)
   }
   upper(B,S)
 }
@@ -306,8 +427,9 @@ export function addElJefesExterior(T,root){
   for(const S of shopfronts){
     const group=new T.Group(),[tx,tz]=S.tangent
     group.name='El Jefe’s • '+S.id
-    group.position.set(S.origin[0],0,S.origin[1]);group.rotation.y=-Math.atan2(tz,tx);collections.add(group)
+    group.position.set(S.origin[0],S.rise,S.origin[1]);group.rotation.y=-Math.atan2(tz,tx);collections.add(group)
     meshParents.set(S.id,{group,moving:false})
+    meshParents.set(S.id+' threshold',{group,moving:false,trim:true})
     const pivots=[]
     renderFront(T,B,S,pivots)
     for(const p of pivots){
@@ -316,15 +438,15 @@ export function addElJefesExterior(T,root){
       meshParents.set(p.name,{group:hinge,moving:true});p.group=hinge
     }
     const center=(S.door[0]+S.door[1])/2
-    allDoors.push({x:S.origin[0]+center*tx+S.setback*tz,z:S.origin[1]+center*tz-S.setback*tx,tx,tz,pivots,angle:0})
+    allDoors.push({x:S.origin[0]+center*tx+S.setback*tz,z:S.origin[1]+center*tz-S.setback*tx,tx,tz,rise:S.rise,pivots,angle:0})
   }
   B.finish()
   const batch=lightingScene.getObjectByName(batchName),configured=new Set()
   for(const mesh of [...batch.children]){
-    const [id,materialName]=mesh.name.split('/'),{group,moving}=meshParents.get(id)
+    const [id,materialName]=mesh.name.split('/'),{group,moving,trim}=meshParents.get(id)
     group.add(mesh)
-    if(moving){
-      mesh.position.copy(group.position).multiplyScalar(-1)
+    if(moving)mesh.position.copy(group.position).multiplyScalar(-1)
+    if(moving||trim){
       mesh.userData.noPlayerCollision=true
     }else{
       mesh.userData.playerSolid=true
@@ -344,7 +466,7 @@ export function addElJefesExterior(T,root){
     for(const door of allDoors){
       const dx=x-door.x,dz=z-door.z
       const along=dx*door.tx+dz*door.tz,outward=-dx*door.tz+dz*door.tx
-      const target=eyeY<4.5&&Math.abs(along)<1.22&&Math.abs(outward)<2.90?1.53:0
+      const target=eyeY>=door.rise&&eyeY<door.rise+4.5&&Math.abs(along)<1.22&&Math.abs(outward)<2.90?1.53:0
       if(Math.abs(target-door.angle)<.00001)continue
       const step=Math.min(.15,Math.max(0,dt))*4.10
       door.angle+=Math.sign(target-door.angle)*Math.min(Math.abs(target-door.angle),step)

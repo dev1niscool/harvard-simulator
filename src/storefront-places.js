@@ -15,7 +15,7 @@ export const storefrontPlaces = [
   {
     id:'el-jefes-jfk', name:'El Jefe’s Taqueria · JFK entrance', group:'Harvard Square shops',
     lat:42.37300884, lon:-71.11965656, heading:301.5, pitch:8,
-    description:'The recessed double doors at 7 JFK Street open into El Jefe’s dining room. Look for the white lettering over the dark stone and the Comedy Studio sign next door. The passage through the restaurant leads out to Brattle Street.',
+    description:'The recessed double doors at 7 JFK Street open into El Jefe’s dining room. Look for the white lettering over the dark stone and the Comedy Studio sign next door. Pass the salsa shelves and take the red-railed staircase down to the Brattle Street taco counter.',
     source:'https://www.studiotyak.com/el-jefes-taqueria-hs',
   },
   {

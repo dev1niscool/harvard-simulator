@@ -1,0 +1,11 @@
+# Harvard Square plaza details
+
+Cambridge's [3D city model](https://www.cambridgema.gov/gis/3d/3ddata/scenelayerpackage) supplies the wall planes. The return depths, trim, lettering, lights and furnishings in `src/square-hub.js` are visual estimates. These are exterior studies. The signs, clock reading, folded leaflets and flags are drawn details. No whole photograph appears on a wall.
+
+* **1374 Massachusetts Avenue, 357-5** — the [Cambridge assessment photograph](https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/04/08/63.jpg) shows the Cambridge Savings Bank roof sign, digital clock, central pediment, balustrade and two storefronts. The seven bays around the corner above two fanlights and the five-part screen follow the same photograph. Compare [the local reference](../assets/references/streets/357-5.webp) with the front at `[-153,-274,201,18]`.
+* **1414 Massachusetts Avenue, 345-7** — [Harvard's property gallery](https://harvardplanning.emuseum.com/sites/04554/1414-massachusetts-avenue) shows the Bank of America fascia, three tiers of metal sunbreakers, vent grilles and roof flag. Both surveyed buildings meet under this elevation. The measured upper setback is retained. [Reference](../assets/references/corridor-extra/345-7.webp) and camera `[-157,-304,288,13]`.
+* **Restored KiOSK, 357-1** — the [June restoration view](https://commons.wikimedia.org/wiki/File:Harvard_Square_Subway_Kiosk,_June_2025.jpg) shows open glazed doors, black-and-cream hanging lamps and a freestanding information sign. The [later plaza view](https://commons.wikimedia.org/wiki/File:Harvard_Square_Subway_Kiosk_(station).jpg) clarifies the shallow arched Harvard Square legend. Camera `[-173.65,-280.9,69,4]`.
+* **Visitor information booth, 999-878** — [the plaza photograph](https://commons.wikimedia.org/wiki/File:Harvard_Square_in_Cambridge,_Massachusetts.jpg) shows the curved letter band, service windows, bracketed eave and ribbed dome. This is a record of the photographed condition. Camera `[-164.7,-276,244,6]`.
+* **Malkin Athletic Center, 405-20** — [the College tour](../assets/references/college-panoramas/294469-view.webp) places the two upper handrails between the outer pairs of doors. The lower railings have a wider spacing. Camera `[-158.2472,-24.16664,284,11]`.
+
+Pose order is east, south, bearing and upward pitch, at walking height.

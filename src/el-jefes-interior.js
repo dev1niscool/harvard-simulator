@@ -3,15 +3,16 @@
 // boundaries come from jefes-layout. Furniture positions are reconstructed
 // from the two window views, the kitchen photograph and the dining-room view.
 import {createElevationBatch} from './house-upgrades.js';
-import {configureJefesRoomMaterial} from './el-jefes-light.js';
-import {jefesBase,jefesFloor,jefesFronts,jefesLocal,jefesOutline,jefesPoint,jefesTreadStart,neckRise} from './jefes-layout.js';
+import {configureJefesRoomMaterial,finishJefesLighting} from './el-jefes-light.js';
+import {addTaqueria,taqueriaAtlas} from './jefes-taqueria.js';
+import {jefesFloor,jefesFronts,jefesLocal,jefesOutline,jefesPoint} from './jefes-layout.js';
 
 const groupName='El Jefe’s • dining rooms and serving line';
 const red=0xa73531, green=0x4e8663, mint=0xa1c5ae, wood=0xaa7746;
 const steel=0xb6b5aa, iron=0x4d5047, cream=0xe6dfc9;
 const paint='solid',art='solid-interior-lettering',light='solid-bulb',clear='solid-counter-glass';
-const chart={logo:[0,0,512,256],service:[0,256,512,128],dining:[0,384,512,128],
-  scorpion:[512,0,256,256],picante:[768,0,256,128],wire:[768,128,256,128],
+const chart={logo:[0,0,512,256],service:[172,256,340,128],dining:[0,384,512,128],
+  scorpion:[512,0,256,256],picante:[768,0,256,128],wire:[768,128,256,128],soda:[0,290,170,94],bath:[0,256,170,34],
   wood:[512,256,512,128],brick:[512,384,512,128]};
 
 // One small atlas for shop lettering and the painted finishes. All marks are
@@ -48,19 +49,28 @@ function paintedAtlas(T){
   g.fillStyle='#f7edcd';g.fillRect(144,162,224,42);words('TAQUERIA',256,187,214,37,'#a83a39');
   planks(0,256,512,128,'#e9e5d7','#8a887b');
   g.fillStyle='#ddb63d';g.fillRect(0,257,512,7);g.fillRect(0,376,512,7);
-  words('TAQUERIA',258,324,384,87,'#ba4c42');
-  for(const [x,y] of [[24,322],[42,322],[466,322],[484,322]]){
+  words('EL JEFE’S',343,322,317,99,'#317348');
+  g.fillStyle='#124eac';g.fillRect(0,256,170,128)
+  g.fillStyle='#f3f7ff';g.beginPath();g.arc(32,321,22,0,7);g.fill()
+  g.fillStyle='#ee293d';g.beginPath();g.arc(32,321,19,3,5.95);g.fill()
+  words('pepsi',111,320,96,44,'#ffffff')
+  g.fillStyle='#d5a127';g.fillRect(0,256,170,34);words('baños  →',85,273,148,32,'#263632');
+  for(const [x,y] of [[183,322],[503,322]]){
     g.fillStyle='#6e9971';g.beginPath();g.moveTo(x-8,y);g.lineTo(x+6,y-9);g.lineTo(x+6,y+9);g.fill();
   }
-  g.fillStyle='#ede8dc';g.fillRect(0,384,512,128);
+  planks(0,384,512,128,'#eee9df','#cbc3aa');
   words('TAQUERIA',257,453,479,100,'#833f42');words('TAQUERIA',254,449,479,100,'#b94f53');
   g.fillStyle='#e9e4d9';g.fillRect(512,0,256,256);
   g.save();g.translate(638,131);g.strokeStyle='#353934';g.fillStyle='#353934';g.lineCap='round';g.lineJoin='round';
   // The painted scorpion climbs the white end wall beside the dining rail.
-  g.save();g.rotate(-.58);g.beginPath();g.ellipse(0,0,33,16,0,0,7);g.fill();g.restore();
+  g.scale(1.4,1.25);g.save();g.rotate(-.58);g.beginPath();g.ellipse(0,0,33,16,0,0,7);g.fill();g.restore();
   for(const side of [-1,1])for(let i=0;i<4;i++){
     g.lineWidth=4.5;g.beginPath();g.moveTo(-17+i*8,12-i*4);g.lineTo(-35+i*13+side*15,side*23+6-i*5);
     g.lineTo(-45+i*14+side*24,side*35+1-i*4);g.stroke();
+  }
+  for(let i=0;i<9;i++){
+    const t=i/8;
+    g.beginPath();g.ellipse(28+42*Math.sin(t*2.75),-14-t*72,5.2,7.2,t*.51,0,7);g.fill();
   }
   g.lineWidth=7;g.beginPath();g.moveTo(27,-12);g.bezierCurveTo(83,-31,71,-87,45,-83);g.stroke();
   for(const side of [-1,1]){
@@ -128,12 +138,26 @@ function stool(B,f,x,d,color=green,seat=.69){
         f.at(topX+delta[0],seat,topD+delta[1]),f.at(topX,seat,topD));
     }
   }
-  B.block(f,x,.22,d-back,.34,.026,.026,color);B.block(f,x,.22,d+back,.34,.026,.026,color);
+  for(const k of [-1,1]){
+    B.block(f,x,.22,d+k*back,.34,.026,.026,color)
+    B.block(f,x+k*back,.22,d,.026,.026,.34,color)
+    B.block(f,x+k*.163,seat-.012,d,.031,.041,.344,color)
+  }
+  B.block(f,x,seat+.049,d,.021,.004,.106,0x25332c)
 }
 function diningChair(B,f,x,d,sign){
-  stool(B,f,x,d,red,.45);
-  for(const j of [-1,1])B.block(f,x+j*.156,.484,d+.16*sign,.028,.34,.032,red);
-  B.block(f,x,.765,d+.16*sign,.34,.086,.05,red);
+  const color=0xb6252a
+  stool(B,f,x,d,color,.45)
+  // Pressed metal back in one continuous curve, with a narrow central spine.
+  const arc=(i,h,r=.202)=>f.at(x+r*Math.sin(i*.185),h,d+sign*r*Math.cos(i*.185))
+  for(let i=-7;i<7;i++){
+    B.quad(paint,color,arc(i,.795),arc(i+1,.795),arc(i+1,.836),arc(i,.836))
+    B.quad(paint,0xd64339,arc(i,.836),arc(i+1,.836),arc(i+1,.836,.174),arc(i,.836,.174))
+  }
+  for(const s of [-1,1]){
+    B.quad(paint,color,f.at(x+s*.187,.47,d+sign*.144),f.at(x+s*.155,.47,d+sign*.118),arc(s*7,.81),arc(s*6,.81))
+  }
+  B.block(f,x,.46,d+sign*.174,.11,.343,.031,color)
 }
 function lamp(B,f,x,d,y){
   const sides=12,ring=(r,h,i)=>f.at(x+r*Math.cos(i*2*Math.PI/sides),h,d+r*Math.sin(i*2*Math.PI/sides));
@@ -151,6 +175,50 @@ function bottle(B,f,x,y,d,c){
     for(const [r1,h1,r2,h2,tint] of [[.034,0,.035,.055,c],[.035,.055,.035,.107,0xe1cfa9],[.035,.107,.017,.145,c],[.017,.145,.016,.174,0x664c3e]])
       B.quad(paint,tint,pt(r1,h1,k),pt(r1,h1,k+1),pt(r2,h2,k+1),pt(r2,h2,k));
   }
+}
+
+function stairLanding(B){
+  // The surveyed inside corner turns sharply to the upper tables. These
+  // plank walls carry the painted sign, red door and raised planter visible
+  // beside the service line in the January 2023 customer photographs.
+  const wall=frame(3.945,21.27,.673,-.74,-.74,-.673);
+  B.block(wall,0,0,.053,3.755,4.176,.10,0xd4a432);
+  for(let i=1;i<27;i++)B.block(wall,0,i*.153,.11,3.753,.01,.008,0xad7c28);
+  B.block(wall,0,.01,.115,3.74,.11,.046,0x524439);
+  for(const x of [-1.82,1.82])B.block(wall,x,.022,.098,.069,4.121,.102,0x85b4a7);
+  B.block(wall,.343,.01,.125,1.22,2.395,.093,0x78bcb2);
+  B.block(wall,.343,.036,.19,1.113,2.295,.068,0xad2e30);
+  B.block(wall,.795,.931,.288,.055,.214,.058,steel);
+  B.block(wall,.71,1.023,.329,.192,.036,.057,steel);
+  picture(B,wall,.343,1.332,.261,.388,.473,'scorpion');
+  picture(B,wall,.343,2.51,.124,1.184,.314,'bath');
+  for(const x of [-.924,1.37]){
+    B.block(wall,x,2.742,.241,.08,.11,.302,iron)
+    lamp(B,wall,x,.43,2.552)
+  }
+  // Brattle-facing brick return and service-side face of the yellow bay.
+  const reverse=frame(6.32,2.819,-1,0,0,1);
+  picture(B,reverse,0,.158,.007,5.964,2.906,'brick')
+  for(let i=0;i<3;i++){
+    B.block(reverse,1.58-i*1.635,.78,.061,1.377,1.027,.067,0x977052)
+    picture(B,reverse,1.58-i*1.635,.826,.101,1.281,.938,i===1?'scorpion':'logo')
+  }
+  const lift=frame(1.929,17.75,1,0,0,-1);
+  plantedLedge(B,lift)
+  picture(B,lift,0,.256,.177,.913,.316,'bath')
+  for(let i=0;i<3;i++){
+    const f=frame(1.83,15.735,.68,.734,.734,-.68)
+    const y=.13+i*.955
+    picture(B,f,-.24,y,.043,1.51,.935,'brick')
+  }
+  const side={at:(x,y,d=0)=>jefesPoint(5.47-.088*x-.996*d,1.38+.28*x+y,16.885+.996*x-.088*d)}
+  picture(B,side,.107,.381,.059,5.186,2.831,'brick')
+  for(let j=0;j<3;j++){
+    B.block(side,-1.812+j*1.884,3.195,.196,.04,.067,.297,iron)
+    lamp(B,side,-1.812+j*1.884,.399,2.996)
+  }
+  const rear=frame(3.6,13.884,-1,0,0,1)
+  picture(B,rear,0,3.546,.2,4.303,.71,'service')
 }
 
 function brattleWindow(B){
@@ -177,58 +245,7 @@ function brattleWindow(B){
 
 const bronzeLamp=0x9b6a44;
 function serviceLine(B){
-  const f=brattleSide(8.67,-1,1.23);
-  // Open cooking line, yellow-trimmed fascia on red posts, glass sneeze
-  // guard, steam-table pans and stainless prep shelf behind the window.
-  B.block(f,0,.03,0,7.26,.90,1.0,0xb9b6a9);
-  B.block(f,0,.04,.53,7.17,.76,.065,0xb5b6aa);
-  B.block(f,0,.93,.04,7.36,.083,1.15,steel);
-  for(let i=0;i<12;i++)B.block(f,-3.44+i*.62,.09,.566,.012,.68,.018,0x92978f);
-  const fillings=[0xab603e,0x84724d,0x6f803b,0xb54e38,0xe7cb7d,0x633f31];
-  for(let i=0;i<10;i++){
-    const x=-3+i*.57;
-    for(let j=0;j<2;j++){
-      const d=.15+j*.24;
-      B.block(f,x,1.018,d,.49,.023,.209,0xe0dfd2);
-      B.block(f,x,1.041,d,.427,.015,.153,fillings[(i+2*j)%fillings.length]);
-    }
-  }
-  B.panel(f,clear,0,1.07,.563,7.13,.49,0xc3d8c9);
-  for(const x of [-3.58,-1.78,0,1.78,3.58])B.block(f,x,1.013,.58,.048,.57,.049,0xaa463b);
-  B.block(f,0,1.56,.57,7.24,.042,.062,steel);
-  B.block(f,0,2.11,0,7.33,.65,.65,0xd9b64c);picture(B,f,0,2.15,.332,7.20,.55,'service');
-  B.block(f,0,2.09,.307,7.20,.033,.058,0xffdfa1,light);
-  B.block(f,0,2.94,-.15,7.44,.93,.91,0xa6c4af);
-  B.block(f,-.73,3.01,.32,1.19,.63,.045,0x414641);
-  B.block(f,-.73,3.055,.347,1.10,.53,.012,0x26312c);
-  for(const x of [-3.42,-1.2,1.18,3.42])B.block(f,x,2.74,.01,.043,.33,.043,red);
-  // Stainless prep wall and the white appliances behind the glass.
-  B.block(f,0,.96,-.96,7.07,1.37,.048,0x9faaa4);
-  for(const x of [-2.80,-1.45,-.10,1.25,2.60])B.block(f,x,.98,-.93,.016,1.30,.016,0x708078);
-  B.block(f,0,1.94,-.65,6.87,.059,.45,steel);
-  for(const x of [-2.1,-1.12,.55,2.44]){
-    B.block(f,x,2.00,-.69,.53,.12,.28,0xd7d5c3);
-    B.block(f,x,2.12,-.68,.58,.025,.32,steel);
-  }
-  for(const [x,w] of [[-2.56,.62],[1.52,.40],[2.27,.40]]){
-    B.block(f,x,1.02,-.46,w,.49,.37,0xe8e6d6);
-    B.block(f,x,1.14,-.265,w*.67,.11,.025,0x45544a);
-    B.block(f,x+w*.22,1.32,-.26,.047,.043,.028,red);
-  }
-  for(const x of [-3.11,-1.88,-.65,.58,1.81,3.04]){
-    B.block(f,x,.58,.578,.24,.032,.052,0x68746d);
-    B.block(f,x,.61,.60,.20,.016,.037,steel);
-  }
-  B.block(f,0,1.54,-.67,6.95,.055,.35,steel);
-  for(const x of [-2.65,-1.42,-.12,.93,2.39]){
-    B.block(f,x,1.60,-.67,.46,.14,.26,0xdddccf);
-    B.block(f,x,1.75,-.67,.50,.034,.29,steel);
-  }
-  for(const x of [-2.80,2.65]){
-    top(B,f,x,1.032,1.24,1.25,.36);
-    for(const off of [-.53,.53])B.block(f,x+off,.03,1.24,.043,.923,.13,red);
-    stool(B,f,x,1.73);
-  }
+  addTaqueria(B,brattleSide(8.67,-1,1.23));
 }
 
 function serviceCeiling(B){
@@ -267,12 +284,17 @@ function pantry(B){
     B.block(f,x,.12,.605,.67,.69,.027,0x4a7851);
     B.block(f,x+.23,.51,.64,.024,.135,.03,iron);
   }
-  B.block(f,3.75,.05,.33,.83,2.91,.60,0x4c8053);
+  B.block(f,3.75,.05,.33,.83,3.86,.60,0x24553b);
+  for(const side of [-1,1])for(const [h,span] of [[.097,.73],[.903,1.74],[2.729,1.10]]){
+    B.block(f,3.75+side*.2,h,.651,.387,span,.054,0x418350);
+    B.block(f,3.75+side*.058,h+span*.31,.696,.019,.13,.036,0x282e29)
+  }
+  for(const side of [-1,1])B.block(f,2.065+side*.87,.947,.17,.031,.965,.236,wood)
   picture(B,f,2.08,1.88,.11,1.63,.56,'picante');
-  for(let row=0;row<3;row++){
-    const base=.99+row*.273;
+  for(let row=0;row<4;row++){
+    const base=.99+row*.222;
     B.block(f,2.06,base,.16,1.71,.042,.18,wood);
-    for(let i=0;i<9;i++)bottle(B,f,1.34+i*.181,base+.042,.18,[0xad5a35,0x96502e,0xc58a35,0x57754e][(i+row*2)%4]);
+    for(let i=0;i<14;i++)bottle(B,f,1.33+i*.111,base+.042,.18,[0xad5a35,0x96502e,0xc58a35,0x57754e][(i+row*2)%4]);
   }
   for(const x of [-2.70,-1.01]){
     top(B,f,x,.73,.60,1.28,.68);
@@ -286,22 +308,48 @@ function pantry(B){
   }
 }
 
-function stairGuard(B){
-  const u=5.08,start=jefesTreadStart,end=18.25;
-  // The vertical posts land on the treads; the top rail and screen follow
-  // their continuous pitch, as in the upper dining room photograph.
-  function grade(v){return jefesBase+neckRise(v);}
-  const rail={at:(x,y,d)=>jefesPoint(u+d,y+grade(start+x),start+x)};
-  for(const height of [.16,.96])B.block(rail,(end-start)/2,height,0,end-start,.042,.045,red);
-  for(let i=0;i<=4;i++){
-    const v=start+(end-start)*i/4;
-    const f=frame(u,v,0,1,1,0);
-    B.block(f,0,0,0,.047,grade(v)-jefesFloor(u,v)+1.013,.048,red);
-    B.block(f,0,.007,0,.13,.021,.11,red);
-    if(i<4)picture(B,rail,(v-start)+(end-start)/8,.197,0,(end-start)/4-.045,.763,'wire');
+function fountain(B){
+  // Stainless drink tray, individual nozzles, paddles and split green base.
+  const f=brattleSide(13.135,1,.18)
+  B.block(f,0,0,.35,1.02,.8,.69,0x337649)
+  for(const s of [-1,1]){
+    B.block(f,s*.248,.07,.701,.477,.686,.022,0x408451)
+    B.block(f,s*.058,.549,.722,.024,.157,.023,iron)
+  }
+  B.block(f,0,.79,.38,1.045,.054,.72,steel)
+  B.block(f,0,.844,.32,.963,.965,.47,0x242628)
+  B.block(f,0,.866,.671,.93,.049,.20,0x545556)
+  for(let i=-10;i<=10;i++)B.block(f,i*.042,.916,.676,.022,.005,.163,steel)
+  B.block(f,0,1.336,.549,1.01,.526,.372,0x29292e)
+  picture(B,f,0,1.471,.738,.97,.375,'soda')
+  for(let i=0;i<8;i++){
+    const x=-.413+i*.118
+    B.block(f,x,1.272,.646,.045,.072,.043,iron)
+    B.block(f,x,1.077,.591,.03,.213,.023,steel)
+    B.block(f,x,1.35,.741,.092,.102,.018,[0xe2e3e0,0xff6b45,0x0058a7,0x2e372e,0xa8231f,0x187144,0xffb632,0x346fae][i])
   }
 }
-
+function hall(B){
+  const f=frame(4.84,12.99,1,0,0,-1)
+  // A concrete pier and the mustard return box sit at the end of the line,
+  // directly under the overlook. Do not narrow the turning path to the steps.
+  B.block(f,.42,0,0,.49,4.25,.59,0xbab8af)
+  B.block(f,.88,0,.48,1.31,1.05,.735,0xd5982e)
+  for(let i=0;i<7;i++)B.block(f,.88,.105+.138*i,.854,1.283,.013,.014,0xa2702b)
+  for(const x of [.238,1.52])B.block(f,x,0,.851,.063,1.08,.065,mint)
+  B.block(f,.88,1.05,.49,1.356,.07,.803,0x77756a)
+  B.block(f,.88,1.12,.49,1.38,.038,.825,steel)
+  const a=frame(3.6,13.89,1,0,0,-1)
+  B.block(a,0,3.49,0,4.42,.801,.381,0xdcab25)
+  picture(B,a,0,3.542,.192,4.32,.69,'service')
+  B.block(a,0,3.493,.201,4.3,.025,.042,0xffd685,light)
+  // Slim red pipes and hangers at the exposed ceiling.
+  for(const offset of [.1,.42]){
+    B.block(a,-1.44+offset,3.815,4.71,.057,.057,9.4,0xa82d20)
+    B.block(a,-1.434+offset,3.818,.02,3.11,.057,.057,0xa82d20)
+  }
+  fountain(B)
+}
 function plantedLedge(B,f){
   B.block(f,0,.03,0,1.0,.70,.30,0xbf9c43);
   B.block(f,0,.73,0,1.03,.065,.33,0x659183);
@@ -318,6 +366,96 @@ function plantedLedge(B,f){
   }
 }
 
+// The customer photographs looking both ways along the line show the
+// cooler opposite the stainless pans, with a narrow aisle between them.
+function coldCase(B){
+  const f=frame(4.72,10.05,0,1,1,0)
+  const edge=0x242525
+  B.block(f,0,.055,0,1.31,1.28,.631,edge)
+  B.block(f,0,1.337,0,1.367,.047,.673,0x393633)
+  B.block(f,0,.159,.322,1.231,1.067,.022,0xb5bebe)
+  for(let s=0;s<4;s++){
+    const y=.183+s*.252
+    B.block(f,0,y,.393,1.2,.016,.128,0xe0e2e4)
+    for(let i=0;i<12;i++){
+      const x=-.552+i*.1,c=[0x378444,0xc2272c,0xcbc8c6,0xcd7827,0x1364a6,0x8fb245][(s+(i>>1))%6]
+      for(let j=0;j<6;j++){
+        const ring=(k,h)=>f.at(x+Math.cos(k*Math.PI/3)*.04,y+h,.388+.04*Math.sin(k*Math.PI/3))
+        for(const [a,b,tint] of [[.015,.131,c],[.131,.152,0xe3e2d1],[.152,.19,c],[.19,.198,steel]])
+          B.quad(paint,tint,ring(j,a),ring(j+1,a),ring(j+1,b),ring(j,b))
+      }
+    }
+  }
+  for(const s of [-1,1]){
+    B.panel(f,clear,s*.31,.149,.457,.57,1.101,0x87b7ad)
+    for(const i of [.031,.609]){
+      B.block(f,s*i,.129,.474,.046,1.15,.054,edge)
+    }
+    B.block(f,s*.089,.727,.508,.027,.398,.039,steel)
+    B.block(f,s*.321,1.221,.436,.53,.026,.034,0xf7faf4,light)
+  }
+  for(const y of [.113,1.232])B.block(f,0,y,.44,1.271,.091,.113,edge)
+  B.block(f,-1.55,0,0,.444,4.16,.508,0xb8a794)
+  for(const y of [.3,1.64,2.98])B.block(f,-1.55,y,.001,.45,.012,.516,0x897767)
+  // Red direction arrows in the order aisle. Leave the crossing clear.
+  for(let i=0;i<3;i++){
+    const z=-3.27+1.45*i
+    B.block(f,z,.007,1.20,.25,.006,.059,red)
+    B.tri(paint,red,[f.at(z+.12,.014,.99),f.at(z+.12,.014,1.41),f.at(z+.332,.014,1.20)])
+  }
+}
+
+function upperCounter(B,coord,tx,tv,nx,nv){
+  // Extra salsa rack on the other side of the upstairs dining aisle.
+  const f=frame(...coord(4.27,3.54),nx,nv,tx,tv)
+  B.block(f,0,0,0,2.36,3.042,.166,0xad7734)
+  B.block(f,0,.052,.248,2.403,.863,.411,0xe4b738)
+  for(let r=0;r<6;r++)B.block(f,0,.094+.132*r,.457,2.39,.009,.009,wood)
+  for(const y of [.035,.827])B.block(f,0,y,.487,2.46,.055,.054,0x80beb1)
+  top(B,f,0,.975,.297,2.51,.562)
+  for(let i=0;i<4;i++){
+    const y=1.124+i*.355
+    top(B,f,0,y,.209,2.331,.235)
+    for(let j=0;j<13;j++)bottle(B,f,-1.06+j*.176,y+.009,.221,[0xa23b29,0x7f351c,0xffaa12,0x41714b,0xd28621][(i+j*3)%5])
+  }
+  for(const x of [-1.193,0,1.193])B.block(f,x,1,.196,.056,1.52,.296,wood)
+  // Return the painted finish around the end of the shelf facing the door.
+  const back=frame(...coord(4.15,3.54),-nx,-nv,-tx,-tv)
+  picture(B,back,0,.133,.007,2.337,2.794,'logo')
+  for(const side of [-1,1])B.block(back,side*1.159,.042,.025,.065,2.99,.084,mint)
+  for(const height of [.068,2.91])B.block(back,0,height,.018,2.376,.057,.077,mint)
+  const entry=frame(...coord(.368,2.575),nx+.101*tx,nv+.101*tv,tx,tv)
+  picture(B,entry,0,.12,.028,4.448,3.739,'brick')
+  for(let j=0;j<2;j++){
+    const x=-1.12+2.27*j
+    B.block(entry,x,1.086,.061,1.42,1.281,.09,0x795138)
+    B.panel(entry,paint,x,1.132,.114,1.326,1.192,0xf1eace)
+    picture(B,entry,x,1.193,.12,1.246,1.042,j?'scorpion':'logo')
+    B.block(entry,x,2.446,.172,.053,.098,.248,iron)
+    lamp(B,entry,x,.329,2.348)
+  }
+  const turn=frame(...coord(1.937,4.865),tx,tv,-nx,-nv)
+  picture(B,turn,0,.085,.052,2.9,3.287,'brick')
+  B.block(turn,0,1.75,.089,1.911,.557,.086,0x358568)
+  picture(B,turn,0,1.782,.139,1.852,.488,'service')
+  const plant=frame(...coord(3.87,3.5),nx,nv,-tx,-tv)
+  plantedLedge(B,plant)
+  plantedLedge(B,frame(...coord(3.87,4.52),nx,nv,-tx,-tv))
+  const tile=frame(...coord(4.08,1.08),nx,nv,-tx,-tv)
+  B.block(tile,0,0,0,1.19,3.561,.355,0xcfb9a0)
+  for(let j=0;j<18;j++)for(let k=0;k<6;k++){
+    const x=(k-2.5)*.19,y=.098+.192*j
+    B.quad(paint,(k+j)%2?0xdfaa47:0x6d9aa0,tile.at(x-.09,y,.18),tile.at(x,y+.091,.18),tile.at(x+.09,y,.18),tile.at(x,y-.091,.18))
+  }
+  B.block(tile,0,0,.453,.738,.805,.513,0x298358)
+  B.block(tile,0,.807,.468,.787,.047,.572,steel)
+  for(const y of [1.051,1.39]){
+    B.block(tile,0,y,.306,.701,.062,.214,wood)
+    B.block(tile,0,y+.103,.426,.701,.031,.029,iron)
+    for(let i=0;i<3;i++)B.block(tile,-.21+i*.21,y+.065,.274,.195,.24,.046,i%2?0x923526:0xbd8b4e)
+  }
+}
+
 function jfkSeats(B){
   function coord(t,d){
     const [x,,z]=jefesFronts.jfk.at(t,0,d);
@@ -325,44 +463,70 @@ function jfkSeats(B){
   }
   const [u,v]=coord(0,0),[eastU,eastV]=coord(1,0),[inU,inV]=coord(0,1);
   const tx=eastU-u,tv=eastV-v,nx=inU-u,nv=inV-v;
+  upperCounter(B,coord,tx,tv,nx,nv)
   const window=frame(...coord(6.25,.45),tx,tv,nx,nv);
   top(B,window,0,1.0,.01,3.20,.46);
   for(const x of [-1.28,1.28])B.block(window,x,.03,.02,.057,.89,.13,iron);
   for(const x of [-1.12,-.36,.40,1.15])stool(B,window,x,.70);
-  const f=frame(...coord(8.14,2.88),-nx,-nv,-tx,-tv);
-  B.block(f,0,.025,0,5.48,2.91,.085,cream);
-  picture(B,f,0,.93,.051,4.89,1.74,'dining');
-  for(const x of [-1.70,-.27]){
-    top(B,f,x,.746,.66,1.25,.62);
-    B.block(f,x,.065,.66,.093,.603,.105,iron);
-    B.block(f,x,.04,.66,.48,.041,.41,iron);
-    diningChair(B,f,x,1.13,1);
-    B.block(f,x,2.76,.15,.055,.12,.25,iron);
-    lamp(B,f,x,.43,2.52);
+  const f=frame(...coord(8.14,2.98),-nx,-nv,-tx,-tv);
+  B.block(f,0,.018,0,5.83,3.53,.105,0xf4eee4);
+  picture(B,f,0,.845,.054,5.47,1.76,'dining');
+  for(const x of [-2.21,-1.22,-.23,.76,1.75]){
+    top(B,f,x,.757,.636,.907,.644);
+    B.block(f,x,.062,.636,.093,.617,.105,iron);
+    B.block(f,x,.022,.636,.43,.041,.416,iron);
+    diningChair(B,f,x,1.21,1);
+    B.block(f,x,2.679,.17,.035,.09,.316,iron);
+    B.block(f,x,2.571,.31,.035,.154,.035,iron);
+    lamp(B,f,x,.392,2.522);
+    for(const offset of [-.42,.42])B.block(f,x+offset,.315,.108,.035,.523,.078,wood);
   }
-  // Long common bench against the hand-lettered wall.
-  B.block(f,-.98,.42,.27,2.78,.074,.33,wood);B.block(f,-.98,.48,.12,2.83,.273,.068,wood);
-  const end=frame(...coord(7.38,5.88),tx,tv,-nx,-nv);
-  picture(B,end,0,.24,0,1.31,2.32,'scorpion');
-  B.block(end,0,.03,-.055,1.32,2.78,.1,cream);
-  plantedLedge(B,frame(...coord(6.75,5.25),tx,tv,-nx,-nv));
-  // Metal ceiling ducts replace point lights in the distant view. The actual
-  // brushed shades emit light on their undersides without live shadow maps.
-  B.block(f,0,2.84,.94,5.21,.20,.28,mint);
-  for(const x of [-2.25,-.83,.65,2.12])B.block(f,x,2.83,.94,.036,.223,.30,0x83a994);
+  B.block(f,-.22,.42,.254,4.96,.074,.339,wood);
+  B.block(f,-.22,.48,.119,4.96,.299,.071,0xc6a17c);
+  const end=frame(...coord(7.38,5.884),-tx,-tv,nx,nv);
+  B.block(end,0,.03,-.018,1.62,3.488,.155,0xf2ede3);
+  picture(B,end,0,.334,.063,1.61,2.458,'scorpion');
+  // Duct, exposed joists, conduit and insulation over the JFK tables.
+  B.block(f,0,3.155,1.392,5.25,.52,.756,0x81a8a1);
+  for(let x=-2.8;x<2.4;x+=.67){
+    B.block(f,x,3.726,3.71,.075,.258,7.49,0xc1d6cf);
+    B.block(f,x,3.706,3.71,.172,.022,7.49,0xf6f0dc);
+    B.block(f,x+.34,3.894,3.71,.62,.152,7.49,0xd6ceba);
+    for(let j=0;j<7;j++)B.block(f,x+.34,3.867,.43+j*1.02,.562,.066,.034,0xa58d6c)
+  }
+  for(const x of [-2.25,-.83,.65,2.12])B.block(f,x,3.129,1.392,.036,.56,.785,0x668a89);
+  const landing=frame(1.683,18.922,-1,0,0,1)
+  // Window onto the service room. Painted slats, expanded-metal mesh,
+  // planting, a continuous wood ledge and four green stools.
+  B.block(landing,0,.041,0,2.455,.635,.355,0xcb962f);
+  for(let j=0;j<5;j++)B.block(landing,0,.09+j*.128,.187,2.41,.012,.016,0xb2802d)
+  for(const x of [-1.227,0,1.227])B.block(landing,x,.07,.197,.048,.95,.038,0x73a394)
+  B.block(landing,0,.692,0,2.478,.074,.412,0x6b9483)
+  B.block(landing,0,.771,0,2.41,.018,.321,0x43382f)
+  picture(B,landing,0,.731,.214,2.456,.376,'wire')
+  for(let j=0;j<2;j++)plantedLedge(B,frame(1.1+j*1.176,18.843,-1,0,0,1));
+  top(B,landing,0,1.113,.297,2.512,.354)
+  for(const x of [-.9,-.30,.30,.90])stool(B,landing,x,.74,0x569139,.748)
+  B.block(landing,0,2.95,.472,2.93,.042,.04,0x322a21)
+  for(const x of [-.962,0,.962]){
+    B.block(landing,x,2.78,.472,.068,.207,.081,iron)
+    B.block(landing,x,2.757,.472,.064,.022,.079,0xffebbc,light)
+  }
 }
 
 export function addJefesInterior(T,scene){
   const B=createElevationBatch(T,scene,undefined,groupName);
   B.setHouse('taqueria');
-  brattleWindow(B);serviceLine(B);serviceCeiling(B);pantry(B);stairGuard(B);jfkSeats(B);
+  brattleWindow(B);serviceLine(B);serviceCeiling(B);pantry(B);hall(B);coldCase(B);jfkSeats(B);stairLanding(B);
   B.finish();
   const root=scene.getObjectByName(groupName),atlas=paintedAtlas(T);
   for(const mesh of root.children){
     mesh.userData.noPlayerCollision=true;mesh.castShadow=false;mesh.receiveShadow=true;
     const mat=mesh.material;
     configureJefesRoomMaterial(mat,false);
-    if(mesh.name.endsWith('/'+art)){
+    if(mesh.name.endsWith('/solid-jefes-menu')){
+      mat.map=taqueriaAtlas(T);mat.emissive.setHex(0xfff4da);mat.emissiveMap=mat.map;mat.emissiveIntensity=.25;
+    }else if(mesh.name.endsWith('/'+art)){
       mat.map=atlas;mat.alphaTest=.30;mat.emissive.setHex(0xffe6be);mat.emissiveMap=atlas;mat.emissiveIntensity=.09;
     }else if(mesh.name.endsWith('/'+clear)){
       mat.transparent=true;mat.depthWrite=false;mat.opacity=.19;
@@ -370,5 +534,6 @@ export function addJefesInterior(T,scene){
       mat.emissive.setHex(0xffd693);mat.emissiveIntensity=.84;
     }
   }
+  finishJefesLighting(T,root);
   return root;
 }

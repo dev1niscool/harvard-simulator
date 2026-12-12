@@ -9,7 +9,7 @@
 
 The modeled facades follow measured street wall lines and eaves. The relative width and position of individual retail bays come from the street photographs. The Mount Auburn scene combines the opening-week feather flag with the later installed blade sign. El Jefe’s moved from The Garage to The Abbot in August 2022. Its Brattle service counter, window seats, condiment cabinet, stair rails and JFK dining room appear in four interior photographs by Melissa Ostrow. The two supplied exterior photographs bring the storefront photo ledger to twelve archived views and sheets. [Studio Tyak’s project and photographic credits](https://www.studiotyak.com/el-jefes-taqueria-hs) · [Opening report](https://www.thecrimson.com/article/2022/8/18/jefes-brattle-st/) · [Storefront photo ledger](../assets/references/storefronts/sources.json).
 
-El Jefe’s has separate photo comparisons for the [Brattle Street windows](el-jefes-comparisons/brattle.webp) and the [JFK Street entrance](el-jefes-comparisons/jfk.webp). The street photographs supplied the granite, window details and signage. The [registered tenant plan](el-jefes-lease-registration.json) records how the model places the two entrances and the split-level dining rooms.
+El Jefe’s has separate photo comparisons for the [Brattle Street windows](el-jefes-comparisons/brattle.webp) and the [JFK Street entrance](el-jefes-comparisons/jfk.webp). The street photographs supplied the granite, window details and signage. The [interior photo study](el-jefes-photos.md) compares the raised JFK dining room with the lower serving line. The [registered tenant plan](el-jefes-lease-registration.json) records how the model places the two entrances and the split-level dining rooms.
 
 ## Additional commercial streets
 

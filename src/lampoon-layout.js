@@ -16,8 +16,8 @@ export function castleLevel(x,y,z){
   if(!inCastle(x,z))return ''
   const [u,v]=castleLocal(x,z)
   if(y<2.84){
-    if(u<1.09)return 'Blot'
-    if(u<4.10)return 'Castle stairs'
+    if(u<2.09&&v>-.22&&y<.25)return 'Blot'
+    if(u<4.10)return u>2&&v>-.26?'Elmer Room':'Castle stairs'
     if(u<9.6)return 'Elmer Room'
     if(u<19.85)return 'Lower Starr'
     return 'Lampoon basement'

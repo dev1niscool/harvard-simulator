@@ -17,14 +17,42 @@ export function createCastleRoom(T){
   const eye=new T.PerspectiveCamera(69,1,.043,96)
   const mapEye=new T.Vector3()
   const convert=()=>mapEye.copy(eye.position).sub(origin).multiplyScalar(1/scale).add(origin)
+  const hinge=scene.userData.hinge
+  let opening=false,angle=0
+  function canOpen(p){
+    if(opening||p.y>.28)return false
+    const [x,z]=castleLocal(p.x,p.z)
+    return x>2.15&&x<4.12&&z> -1.98&&z<1.41
+  }
+  function openGate(){
+    if(canOpen(convert()))opening=true
+  }
   function arrive(x,z,y=1.4){
+    opening=false;hinge.rotation.y=angle=0
     eye.position.fromArray(castlePoint(x,y,z)).sub(origin).multiplyScalar(scale).add(origin)
     eye.position.y+=EYE_HEIGHT+.006
     motion.reset(true)
     return convert()
   }
   function step(dx,dz,dt){
+    if(opening&&angle<1){
+      angle=Math.min(1,angle+dt/.55)
+      hinge.rotation.y=-Math.PI/2*angle*angle*(3-2*angle)
+    }
+    // The collision grid is static. Sweep the moving gate separately in
+    // room coordinates and clamp motion normal to the closed threshold.
+    const old=convert(),below=old.y<.60
+    const v=below?castleLocal(old.x,old.z)[1]:0
     motion.update(eye.position,dx,dz,dt)
+    if(below){
+      const end=convert(),[u,w]=castleLocal(end.x,end.z)
+      if(u>2.05&&u<4.1){
+        const dz=angle>=.91?0:(v<-.25?Math.min(-.592,w):Math.max(.092,w))-w
+        const dx=angle>=.91&&w>-.48&&w<1.5?Math.max(0,2.69-u):0
+        eye.position.x+=scale*(.924*dx-.383*dz)
+        eye.position.z+=scale*(.383*dx+.924*dz)
+      }
+    }
     return convert()
   }
   function view(camera){
@@ -37,7 +65,7 @@ export function createCastleRoom(T){
   function displayPrint(print,visible){
     for(const part of papers.get(print)||[])part.visible=visible
   }
-  return {scene,scale,collision,arrive,step,view,eye,displayPrint}
+  return {scene,scale,collision,arrive,step,view,eye,displayPrint,canOpen,openGate}
 }
 
 // Match thresholds in the exterior and in the separately built rooms.
@@ -59,18 +87,23 @@ export function nearestDoor(point,inside){
 
 export function castleVisit(T,section,transition){
   const prompt=section.querySelector('#castle-door'),label=prompt.querySelector('strong')
-  let room=null,inside=false,door=null,held=null,print=null
+  let room=null,inside=false,door=null,held=null,print=null,gate=false
   function cancel(){
     held=null
     prompt.style.removeProperty('--hold')
   }
   function reset(){
     cancel()
-    inside=false;door=null;print=null
+    inside=false;door=null;print=null;gate=false
     prompt.hidden=true
     section.classList.remove('in-castle')
   }
   function activate(){
+    if(gate&&!prompt.hidden){
+      room.openGate()
+      gate=false;prompt.hidden=true
+      return
+    }
     if(print&&!prompt.hidden){
       const souvenir=print
       cancel()
@@ -103,7 +136,7 @@ export function castleVisit(T,section,transition){
     get near(){return !!door},
     key(down,repeat){
       if(!down){cancel();return false}
-      if(print){if(!repeat)activate();return true}
+      if(print||gate){if(!repeat)activate();return true}
       if(!door)return false
       if(!repeat&&held===null)held=performance.now()
       return true
@@ -111,13 +144,18 @@ export function castleVisit(T,section,transition){
     update(p,t,enabled){
       const next=enabled?nearestDoor(p,inside):null
       const found=inside&&!next&&enabled?nearbyPrint(p):null
-      if(door!==next||print!==found){
+      const atGate=inside&&enabled&&room.canOpen(p)
+      if(door!==next||print!==found||atGate!==gate){
         cancel()
-        door=next;print=found
-        prompt.hidden=!door&&!print
+        door=next;print=found;gate=atGate
+        prompt.hidden=!door&&!print&&!gate
+        prompt.toggleAttribute('data-gate',gate)
         prompt.toggleAttribute('data-print',!!print)
-        prompt.querySelector('.hold-cue').firstChild.nodeValue=print?'Press ':'Hold '
-        if(print){
+        prompt.querySelector('.hold-cue').firstChild.nodeValue=print||gate?'Press ':'Hold '
+        if(gate){
+          label.textContent='Open the iron gate'
+          prompt.querySelector('small').textContent='Elmer Room'
+        }else if(print){
           label.textContent='Pick up photo strip'
           prompt.querySelector('small').textContent='Lampy Halloween'
         }else if(door){

@@ -3,7 +3,7 @@ import {smithCampusCenter,smithWallCut} from './smith-campus-center.js';
 
 const rootURL=new URL('../assets/square-landmarks/',import.meta.url);
 const smithIds=new Set(['357-2','357-3','357-6','357-10','357-11']);
-export const squareReplacement=id=>id==='357-1'||id==='333-2'||carpenterRampBuilding(id);
+export const squareReplacement=id=>id==='357-1'||id==='999-878'||id==='333-2'||carpenterRampBuilding(id);
 export function squareLandmarkStyle(id) {
   if(!smithIds.has(id))return null;
   const tower=id==='357-2';
@@ -104,12 +104,14 @@ function kiosk(B) {
   }
   for(const u of [-5.62,-1.84,1.84,5.62])for(const v of [-2.72,2.72])pier(u,v);
   for(const v of [-2.74,2.74]){
-    B.part(f,0,1.56,v,11.2,2.80,.018,0x77959a,B.box,'clear');
-    for(const u of [-5.63,-4.3,-3.14,-1.86,-.73,.72,1.85,3.1,4.32,5.63]){
+    // Leave the threshold open between the two angled leaves in square-hub.
+    for(const s of [-1,1])B.part(f,s*3.59,1.56,v,4.02,2.80,.018,0x77959a,undefined,'clear');
+    B.part(f,0,2.79,v,3.16,.369,.018,0x77959a,undefined,'clear');
+    for(const u of [-5.63,-4.3,-3.14,-1.86,-1.58,1.58,1.85,3.1,4.32,5.63]){
       B.part(f,u,1.55,v,.062,2.82,.09,black);
     }
-    for(const y of [.19,2.65,2.99])B.part(f,0,y,v,11.57,.074,.13,bronze);
-    for(const u of [-.74,.71])B.part(f,u,1.12,v+Math.sign(v)*.09,.035,.44,.09,0x938c71);
+    for(const s of [-1,1])B.part(f,s*3.68,.19,v,4.2,.074,.13,bronze);
+    for(const y of [2.65,2.99])B.part(f,0,y,v,11.57,.074,.13,bronze);
   }
   for(const sign of [-1,1]){
     const u=sign*5.63;

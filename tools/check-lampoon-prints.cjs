@@ -131,7 +131,7 @@ async function run(){
       const a=Math.PI*(1-i/18)
       return [1.16*Math.cos(a),.538+1.16*Math.sin(a)]
     })
-    await move([[-1.25,-1.14],[-1.95,-.081],[-1.36,0],...stairs,[1.16,0],[6.12,.17]])
+    await move([[3.16,-1.14],[1.44,-.13],[-1.25,-.13],[-1.95,-.081],[-1.36,0],...stairs,[1.16,0],[6.12,.17]])
     await inspect('landing',true,'button')
     await inspect('landing',false,'Escape')
     assert.deepEqual(errors,[])

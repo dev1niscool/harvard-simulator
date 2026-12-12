@@ -1,3 +1,11 @@
+import {createTrip,kirklandStop,addStopSolid} from './sec-shuttle.js';
+import {createSecPlan} from './sec-plan.js';
+import {addSquareLanes} from './square-lanes.js';
+import {addSquareArts} from './square-arts.js';
+import {addSquareRiver} from './square-river.js';
+import {addSquareChurches} from './square-churches.js';
+import {addSquareHub} from './square-hub.js';
+import {addSquareWest} from './square-west.js';
 import {jefesCeiling,jefesLocal,jefesSurfaceHeight} from './jefes-layout.js';
 import {loadMasonryRelief,setMasonryRelief} from './masonry-relief.js';
 import {addRoofEquipment} from './roof-equipment.js';
@@ -123,6 +131,12 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     await new Promise(requestAnimationFrame);
     await Promise.all([addBuildings(THREE,scene,world),addStreetscape(THREE,scene,world)]);
     await Promise.all([addLamontBronze(THREE,scene),addRoofCaps(THREE,scene),addHouseUpgrades(THREE,scene,world),addYardMonuments(THREE,scene,world),addClubhouses(THREE,scene,world),addSquareLandmarks(THREE,scene,world),addCorridorLandmarks(THREE,scene,world)]);
+    await addSquareWest(THREE,scene,world);
+    await addSquareHub(THREE,scene,world);
+    await addSquareChurches(THREE,scene,world);
+    await addSquareRiver(THREE,scene,world);
+    await addSquareArts(THREE,scene,world);
+    await addSquareLanes(THREE,scene,world);
     addSmithInscriptions(THREE,scene,world);
     addRiverWestFronts(THREE,scene);
     addHouseWestRefinements(THREE,scene,world);
@@ -139,6 +153,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   materials.onProgress=undefined;
   const navigation=makeNavigator(world),keys=new Set(),sound=createCampusSound(world);
   const section=document.querySelector('#walk'),hint=document.querySelector('#hint'),modeLabel=document.querySelector('#mode-label');
+  addStopSolid(THREE,scene);
   const collision=createCampusCollision(THREE,scene,world,puseyGround);
   const player=createPlayer(THREE,scene,camera,collision),peers=new Map(),lamps=createEveningLights(THREE,scene);
   const pedestrians=campusLife(THREE,scene,world,navigation,collision);
@@ -157,6 +172,14 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   let stickSide=0,stickForward=0,stickUp=0;
   let active=false,paused=false,yaw=0,pitch=0,previous=0,lastStatus=0,frame=0,pointer=null,lastX,lastY;
   const destinations=places.map(p=>({place:p,point:localPoint(p)}));
+  const secPlan=createSecPlan(section);
+  const shuttle=createTrip(THREE,scene,section,skyPhotograph,compact,(x,y,z,heading,tilt)=>{
+    setMode('walk');
+    placePlayer(x,y,z,heading,tilt,true);
+    view.focus({preventScroll:true});
+    lastDraw=null;previous=performance.now();budget.resetTiming();
+    hint.textContent=shuttle.atSec?'Enter straight ahead · Return to Western Avenue for the shuttle':hints.walk;
+  });
   const castle=castleVisit(THREE,section,(p,heading,tilt)=>{
     setMode('walk');
     placePlayer(p.x,p.y,p.z,heading,tilt,true);
@@ -164,9 +187,12 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     lastDraw=null;previous=performance.now();budget.resetTiming();
     hint.textContent=castle.inside?'Follow the stairs to the Great Hall · Return to either door to leave':hints.walk;
   });
-  function clearInput(){castle.cancel();keys.clear();stickSide=stickForward=stickUp=0;swing.release()}
+  function clearInput(){castle.cancel();shuttle.cancel();keys.clear();stickSide=stickForward=stickUp=0;swing.release()}
   function setMode(next){
-    if(!modes.includes(next))return false;
+    if(!modes.includes(next)||shuttle.riding)return false;
+    if(shuttle.atSec&&next!=='walk'&&next!=='run'){
+      hint.textContent='Walk or run at the SEC · Take the shuttle back to fly or swing';return false;
+    }
     if(castle.inside&&next!=='walk'&&next!=='run'){
       hint.textContent='Leave through either door to fly or swing';return false;
     }
@@ -191,7 +217,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   function key(e,down){
     if(!active||paused||e.altKey||e.metaKey||e.target?.closest?.('input, textarea, select, [contenteditable=true], dialog[open]'))return;
     if(e.ctrlKey&&mode!=='fly')return;
-    if(e.code==='KeyE'&&castle.key(down,e.repeat)){e.preventDefault();return}
+    if(e.code==='KeyE'&&(shuttle.key(down,e.repeat)||castle.key(down,e.repeat))){e.preventDefault();return}
     const shortcut={Digit1:'walk',Digit2:'run',Digit3:'fly',Digit4:'web',KeyF:mode==='web'?groundMode:'web',KeyV:mode==='fly'?groundMode:'fly'}[e.code];
     if(shortcut){e.preventDefault();if(down&&!e.repeat)setMode(shortcut);return}
     if(mode==='web'&&e.code==='Space'){e.preventDefault();if(!down||!e.repeat)setWebHeld(down);return}
@@ -244,7 +270,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     if(Number.isFinite(heading))yaw=-(heading%360)*Math.PI/180;
     if(Number.isFinite(tilt))pitch=THREE.MathUtils.clamp(tilt*Math.PI/180,-1.42,1.42);
     camera.rotation.set(pitch,yaw,0,'YXZ');lastStatus=0;dirty=true;
-    sound.update(x,y,z,-yaw,mode,!!scene.userData.dusk);
+    sound.update(shuttle.atSec?kirklandStop.x:x,y,shuttle.atSec?kirklandStop.z:z,-yaw,mode,!!scene.userData.dusk);
     return [x,z];
   }
   function teleportPoint(x,z,heading,tilt,arrivalMode=mode){
@@ -264,7 +290,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       }
       if(!found)return null;
     }
-    castle.reset();
+    castle.reset();shuttle.reset();
     safeGround=[x,z];
     return placePlayer(x,standingHeight(x,z),z,heading,tilt,true);
   }
@@ -280,7 +306,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
         const eye=Math.max(minimum,y)+clearance;probe.set(x,eye,z);
         if(!collision.clear(probe,onFoot)||!openToOutside(probe,onFoot))continue;
         if(eye<=minimum+.10&&!land.open(x,z)&&spot.mode!=='fly')continue;
-        castle.reset();setMode(spot.mode);
+        castle.reset();shuttle.reset();setMode(spot.mode);
         if(navigation.open(x,z)&&puseyOpen(x,z))safeGround=[x,z];
         return placePlayer(x,eye,z,heading,tilt,false);
       }
@@ -318,9 +344,47 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   THREE.DefaultLoadingManager.onLoad=()=>{dirty=true;renderer.shadowMap.needsUpdate=true};
   function resize(){dirty=true;if(!view.clientWidth)return;renderer.setSize(view.clientWidth,view.clientHeight);camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();}
   window.addEventListener('resize',resize);
+  function renderTrip(shot,t){
+    const eye=shot.camera,{x,y,z}=eye.position;
+    // Keep the whole bus in frame on phones without rendering the city at
+    // full walking resolution while travelling the length of JFK Street.
+    const ratio=Math.min(1,budget.setting(t,true).ratio);
+    if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
+    if(shot.allston)shuttle.area.updateCamera(eye);
+    else{
+      sky.position.copy(eye.position);
+      if(updateSun(x,y,z,sunlight))renderer.shadowMap.needsUpdate=true;
+      scene.userData.updateCanopy?.(x,y,z,!!scene.userData.dusk,true,eye);
+      scene.userData.updateRiver?.(t,eye,sky.material.uniforms,budget.peopleInterval);
+    }
+    timing.begin();renderCampus(shot.allston?shuttle.area.scene:scene,eye,true);timing.end(t);
+  }
+  function visitSec(t,dt,forward,side,boost){
+    const step=(mode==='run'||boost?6.6:3.1)*speed*dt;
+    const pos=camera.position;
+    shuttle.area.motion.update(pos,(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*step,(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*step,dt);
+    const {x,y,z}=pos;
+    camera.rotation.set(pitch,yaw,0,'YXZ');
+    const moved=!lastDraw||x!==lastDraw.x||z!==lastDraw.z||y!==lastDraw.y||yaw!==lastDraw.yaw||pitch!==lastDraw.pitch;
+    const quality=budget.setting(t,moved);
+    if(renderer.getPixelRatio()!==quality.ratio){renderer.setPixelRatio(quality.ratio);dirty=true}
+    if(t-lastStatus>180||!lastStatus){
+      const label=z<4?'Western Avenue':z>44?'Engineering Yard':y<0?'Lower Level':y>6&&x>96&&z>28?'Susan Wojcicki Library':
+        x>101&&z<28?'East Atrium':x>95&&z>27?'SEC Café':x>57?'Main Atrium':x>32&&z>25?'Auditorium':'Learning spaces';
+      if(z>4&&hint.textContent.startsWith('Enter straight'))hint.textContent='Return to the shuttle on Western Avenue · Look for the bus on the map';
+      secPlan(pos,yaw);
+      onPosition('SEC · '+label,['N','NE','E','SE','S','SW','W','NW'][((Math.round(-yaw/(Math.PI/4))%8)+8)%8],kirklandStop.x,kirklandStop.z,-yaw);
+      lastStatus=t;
+    }
+    if(moved||dirty){
+      shuttle.area.updateCamera(camera);
+      timing.begin();renderCampus(shuttle.area.scene,camera,quality.compactCrowns);timing.end(t);
+      lastDraw={x,y,z,yaw,pitch};dirty=false;
+    }
+  }
   function tick(t){
     if(!active)return;
-    const dt=Math.max(0,Math.min(.65,(t-previous)/1000));previous=t;
+    const elapsed=Math.max(0,(t-previous)/1000),dt=Math.min(.65,elapsed);previous=t;
     if(!paused&&!document.hidden){
       timing.frame(t);
       let forward=stickForward+Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));
@@ -328,6 +392,12 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       const magnitude=Math.hypot(side,forward);if(magnitude>1){side/=magnitude;forward/=magnitude}
       yaw+=(Number(keys.has('ArrowLeft'))-Number(keys.has('ArrowRight')))*1.65*dt;
       const boost=keys.has('ShiftLeft')||keys.has('ShiftRight');
+      const shot=shuttle.update(camera.position,t,elapsed,!castle.inside&&(mode==='walk'||mode==='run'),camera.aspect);
+      if(shot||shuttle.atSec){
+        if(shot)renderTrip(shot,t);
+        else visitSec(t,dt,forward,side,boost);
+        frame=requestAnimationFrame(tick);return;
+      }
       castle.update(camera.position,t,mode==='walk'||mode==='run');
       if(castle.inside){
         const stride=(mode==='run'||boost?4.1:2.46)*speed*dt;
@@ -397,7 +467,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
   }
   return {
     enter(place){
-      castle.reset();
+      castle.reset();shuttle.reset();
       if(!destinations.some(d=>d.place.id===place.id))destinations.push({place,point:localPoint(place)});
       const [x,z]=navigation.spawn(place);
       setMode('walk');
@@ -429,6 +499,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
       sunlight.set(-122,profile.dusk?51:143,103);lighting(profile.dusk?1:0,0,profile.dusk);
     },
     toggle(){if(active&&!paused)setMode(mode==='web'?groundMode:'web')},
+    atShuttle:()=>shuttle.near||shuttle.riding||shuttle.atSec,inAllston:()=>shuttle.atSec,
     atCastleDoor:()=>castle.near,insideCastle:()=>castle.inside,
     setMode,getMode:()=>mode,teleportPoint,restoreView,look,setWebHeld,
     setSensitivity(value){if(Number.isFinite(value))sensitivity=THREE.MathUtils.clamp(value,.3,3);return sensitivity},
@@ -440,9 +511,9 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
     setMove(side,forward){if(!active||paused)return;stickSide=THREE.MathUtils.clamp(Number(side)||0,-1,1);stickForward=THREE.MathUtils.clamp(Number(forward)||0,-1,1)},
     setVertical(value){if(active&&!paused)stickUp=THREE.MathUtils.clamp(Number(value)||0,-1,1)},
     raycast:(origin,direction,range)=>collision.raycast(origin,direction,range),
-    viewState(){return {x:camera.position.x,y:camera.position.y,z:camera.position.z,heading:(-yaw*180/Math.PI%360+360)%360,pitch:pitch*180/Math.PI,mode,speed}},
+    viewState(){if(shuttle.atSec||shuttle.riding)return {...kirklandStop,speed};return {x:camera.position.x,y:camera.position.y,z:camera.position.z,heading:(-yaw*180/Math.PI%360+360)%360,pitch:pitch*180/Math.PI,mode,speed}},
     pause(value){paused=value;budget.resetTiming();previous=performance.now();sound.setActive(active&&!value);clearInput();dirty=true},
-    leave(){castle.reset();swing.reset();flight.reset();active=false;sound.setActive(false);clearInput();cancelAnimationFrame(frame)},
-    position(){return [camera.position.x,camera.position.z]}
+    leave(){castle.reset();shuttle.reset();swing.reset();flight.reset();active=false;sound.setActive(false);clearInput();cancelAnimationFrame(frame)},
+    position(){if(shuttle.atSec||shuttle.riding)return [kirklandStop.x,kirklandStop.z];return [camera.position.x,camera.position.z]}
   };
 }

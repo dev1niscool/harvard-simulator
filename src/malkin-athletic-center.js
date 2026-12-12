@@ -384,7 +384,16 @@ function stair(B,f){
       field(B,f,flank-w0/2,flank+w0/2,y,y+.531,d+.012)
       B.block(f,flank,y+.529,d/2,w0+.081,.126,d+.121,pale)
     }
-    for(const [u,from,to,top,base] of [[sign*11.3,.8,middle-.12,2.90,1.76],[sign*13.5,middle+.45,middle+landingDepth+4*step-.09,1.68,.96]]){
+    // The College panorama puts the upper pair between doors 1/2 and
+    // 4/5. The lower flight has its own offset pair, clear of the landing.
+    for(const [u,from,to,top,base] of [[sign*6.645,.8,middle-.12,2.90,1.76],[sign*9.26,middle+.45,middle+landingDepth+4*step-.09,1.68,1.094]]){
+      B.fine(()=>{
+        for(const [v,y,ground] of [[from,top,top>2?landing:.665],[to,base,top>2?.825:.185]]){
+          B.block(f,u,ground+.003,v,.168,.03,.163,iron)
+          B.block(f,u,ground+.033,v,.099,.076,.098,0x4e4438)
+          B.block(f,u,y-.008,v,.069,.081,.082,0x4b4236)
+        }
+      })
       for(const sd of [-.032,.032])B.quad('solid',iron,f.at(u+sd,top,from),f.at(u+sd,base,to),f.at(u+sd,base+.065,to),f.at(u+sd,top+.065,from))
       for(const [v,y] of [[from,top],[to,base]])B.block(f,u,y-1.06,v,.062,1.09,.065,iron)
       for(const h of [0,.065])B.quad('solid',iron,f.at(u-.032,top+h,from),f.at(u-.032,base+h,to),f.at(u+.032,base+h,to),f.at(u+.032,top+h,from))

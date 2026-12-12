@@ -75,8 +75,9 @@ async function run() {
       const spot = await walk(target);
       const miss = Math.hypot(spot.x - target[0], spot.z - target[1]);
       assert(miss < .55, 'Walk to ' + target + ' stopped ' + miss.toFixed(2) + ' m short at ' + spot.x.toFixed(2) + ',' + spot.z.toFixed(2));
-      if (target === route[4]) assert(Math.abs(spot.y - 3.41) < .2, 'Missed the upper dining floor');
-      if (target === route.at(-1)) assert(Math.abs(spot.y - 1.76) < .2, 'Missed the JFK sidewalk elevation');
+      if (target === route[1]) assert(Math.abs(spot.y - 1.864) < .2, 'Missed the Brattle floor');
+      if (route.indexOf(target) >= 4 && target !== route.at(-1)) assert(Math.abs(spot.y - 3.464) < .2, 'Missed the upper dining floor');
+      if (target === route.at(-1)) assert(Math.abs(spot.y - 3.464) < .2, 'Missed the JFK sidewalk elevation');
     }
     for (const {street, center: [x, z], normal: [nx, nz]} of displays) {
       await arrive([x + 2.4 * nx, z + 2.4 * nz]);

@@ -18,7 +18,9 @@
     "newLinkedArchitectInteriors": 4,
     "previouslyArchivedArchitectExterior": 1,
     "previouslyArchivedNewsAndBlockViews": 2,
-    "distinctModelReferencePhotosForThisRestaurant": 9,
+    "additionalLinkedInteriorViews": 7,
+    "additionalLinkedJfkExterior": 1,
+    "distinctModelReferencePhotosForThisRestaurant": 17,
     "countingMethod": "Count each distinct photographic exposure once, independent of image sizes and the number of mapped entrances. The street-level tenancy diagram and licensing records are documentary sources."
   },
   "suppliedPhotographs": [
@@ -82,6 +84,41 @@
       "source": "https://invest.jll.com/at/en/listings/retail/the-abbot-harvard-square",
       "credit": "JLL, The Abbot Harvard Square",
       "view": "The three connected Brattle Street elevations at the Abbot. El Jefe’s and Chase occupy the center section. CAVA faces the plaza on the right."
+    }
+  ],
+  "additionalPhotoNotes": "research/el-jefes-photos.md",
+  "additionalLinkedViews": [
+    {
+      "imageUrl": "https://img05.restaurantguru.com/r013-El-Jefes-Taqueria-Harvard-Square-view-2023-01.jpg",
+      "view": "interior"
+    },
+    {
+      "imageUrl": "https://img05.restaurantguru.com/r3c5-El-Jefes-Taqueria-Harvard-Square-interior-2023-01.jpg",
+      "view": "interior"
+    },
+    {
+      "imageUrl": "https://img05.restaurantguru.com/r0f7-El-Jefes-Taqueria-Harvard-Square-photo-2023-01.jpg",
+      "view": "interior"
+    },
+    {
+      "imageUrl": "https://img05.restaurantguru.com/r690-El-Jefes-Taqueria-Harvard-Square-image-2023-01.jpg",
+      "view": "interior"
+    },
+    {
+      "imageUrl": "https://img05.restaurantguru.com/r485-El-Jefes-Taqueria-Harvard-Square-picture-2023-01.jpg",
+      "view": "interior"
+    },
+    {
+      "imageUrl": "https://img05.restaurantguru.com/r399-photo-El-Jefes-Taqueria-Harvard-Square-2023-01.jpg",
+      "view": "interior"
+    },
+    {
+      "imageUrl": "https://thumbnails.thecrimson.com/photos/2022/08/17/172648_1357272.jpeg.1500x1000_q95_crop-smart_upscale.jpg",
+      "view": "interior"
+    },
+    {
+      "imageUrl": "https://cdn10.localdatacdn.com/ma/cambridge/3464734/original/BdSIJdbCM2.jpeg",
+      "view": "exterior"
     }
   ],
   "documentarySources": [

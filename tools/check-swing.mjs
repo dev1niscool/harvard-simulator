@@ -88,12 +88,14 @@ try{
   globalThis.fetch=async url=>new Response(await readFile(url),{status:200});
   THREE.TextureLoader.prototype.load=()=>new THREE.Texture();
   await addSquareLandmarks(THREE,squareScene);
+  const {addSquareHub}=await import('../src/square-hub.js');
+  addSquareHub(THREE,squareScene,{buildings:[{id:'357-1'}]});
 }finally{globalThis.fetch=originalFetch;THREE.TextureLoader.prototype.load=originalLoad}
 const squareCollision=createCampusCollision(THREE,squareScene,{meta:{bounds:[-700,-1400,820,580]}});
 const frame=(u,y,v)=>new THREE.Vector3(-161.37+.346*u+.938*v,y,-285.48-.938*u+.346*v);
 const outside=frame(0,EYE_HEIGHT,3.6),lift=new THREE.Vector3(0,85,0);
 assert.ok(squareCollision.move(outside,lift).ceiling&&outside.y>2.6&&outside.y<3.8,'the restored kiosk canopy stops a flying head from underneath');
-const glass=frame(0,2,14),towardGlazing=new THREE.Vector3(-.938,0,-.346).multiplyScalar(70);
+const glass=frame(3.7,2,14),towardGlazing=new THREE.Vector3(-.938,0,-.346).multiplyScalar(70);
 assert.ok(squareCollision.move(glass,towardGlazing).wall,'the actual kiosk glazing stops a fast horizontal approach');
 const grounded=frame(0,90,0);
 assert.ok(squareCollision.move(grounded,new THREE.Vector3(0,-150,0)).grounded&&grounded.y>5.5&&grounded.y<6.5,'web falls land on the restored curved kiosk roof');
@@ -102,6 +104,10 @@ console.log('Continuous player volume verified at walls, edges, roofs, underside
 const {createGroundMotion,standingHeight}=await import('../src/ground-motion.js');
 const {carpenterRoutes}=await import('../src/carpenter-ramp.js');
 const groundMotion=createGroundMotion(THREE,squareCollision,{open:()=>true});
+const threshold=frame(0,EYE_HEIGHT,5);
+for(let i=0;i<100;i++)groundMotion.update(threshold,-.0938,-.0346,1/31);
+assert.ok(threshold.distanceTo(frame(0,EYE_HEIGHT,-5))<.025,'the gap between the angled kiosk doors is walkable across the raised floor');
+groundMotion.reset(true);
 for(const route of carpenterRoutes){
   const start=route[0],end=route.at(-1);
   const body=new THREE.Vector3(start.x,standingHeight(start.x,start.z),start.z);

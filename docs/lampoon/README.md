@@ -13,6 +13,8 @@ Wheelwright & Haven · Built in 1909 · Harvard Simulator architectural collecti
 
 Start at [the painted front door](https://dev1niscool.github.io/harvard-simulator/?play=1&camera=first&light=day&spot=-32.396,-70.252,112.5,0,3.17,walk) or [the Bow Street entrance](https://dev1niscool.github.io/harvard-simulator/?play=1&camera=first&light=day&spot=-24.60435,-70.3464,202.5,0,3.17,walk). Hold **E** for half a second, or tap **Enter Lampoon Castle**. Walk or run inside. Return to either door to go outside. Look for two *Lampy Halloween* souvenirs along the way. Press **E** or tap the prompt to pick one up, then select the print to enlarge it.
 
+From Freedom Square, the stair up to the Great Hall is on your right and the [doorway down](views/stair.webp) is on your left. From Bow Street, turn right and follow the passage toward the painted front door. At the foot of the basement stair, continue past the opening to Blot. Turn right at the [iron gate](Harvard-Lampoon.md#the-iron-gate), press **E** once or tap **Open the iron gate**, then turn left beyond the gate for Elmer and Lower Starr.
+
 The street and interior are separate scenes. Indoors, the space is enlarged by 14 percent around the tower, putting the eye at about 1.54 m in room coordinates. The inner stairs have smooth walking surfaces beneath the individual treads. You can use both doors regardless of where you entered. Flying and swinging resume outside.
 
 ## Find a drawing or photograph
@@ -24,7 +26,7 @@ The street and interior are separate scenes. Indoors, the space is enlarged by 1
 | [Exterior photograph collection](archive/exterior/) | Eleven full-resolution original JPEGs, photographers, dates, license terms and verification hashes. The twelfth view is a Massachusetts aerial | [Front](archive/exterior/E04-west-front.jpg) · [Ibis](archive/exterior/E05-ibis-detail.jpg) · [Bow Street](archive/exterior/E08-bow-approach.jpg) · [Plympton Street](archive/exterior/E09-plympton-rear.jpg) |
 | [Two basement records](archive/basement/) | Original-resolution downloads, attribution, upload dates and file fingerprints | Compare the lettering for Blot, Elmer Room and Lower Starr against the historic kitchen and lunch room |
 | [Public records](archive/records/) | National Register listing, Cambridge permits, page references for the nomination and the 2025 hearing drawings | Search under both 59 Mount Auburn Street and 44 Bow Street |
-| [Interior views](views/) | Fifteen rendered views with captions in the [illustrated guide](Harvard-Lampoon.md) | [Bow landing](views/side3.webp) · [Library](views/library.webp) · [Ibis](views/ibo.webp) · [Elmer](views/elmer.webp) · [Music corner](views/music.webp) |
+| [Interior views](views/) | Seventeen rendered views with captions in the [illustrated guide](Harvard-Lampoon.md) | [Bow landing](views/side3.webp) · [Basement stair](views/stair.webp) · [Gate](views/gate.webp) · [Library](views/library.webp) · [Ibis](views/ibo.webp) · [Elmer](views/elmer.webp) · [Music corner](views/music.webp) |
 
 ### Which plan shows which floor?
 

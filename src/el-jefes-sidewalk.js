@@ -1,12 +1,12 @@
-import {jefesFronts,jefesPaving} from './jefes-layout.js';
+import {jefesFronts,jefesPaving,jefesGrade,jefesPavingFaces,jefesRise} from './jefes-layout.js';
 
 // Local d is distance out toward the street. The JFK photograph shows the
 // dark curb, iron covers and one blue cart against the pier between the doors
 // and display. The warmer Brattle brick appears under both display windows.
 export function addElJefesSidewalk(T,group){
-  const paving={positions:[],uv:[]},fixtures={positions:[],colors:[]};
+  const paving={positions:[],uv:[]},road={positions:[],uv:[]},fixtures={positions:[],colors:[]};
   const stone={},tone=n=>stone[n]??(stone[n]=new T.Color(n));
-  const pavementY=jefesPaving.height;
+  const pavementY=jefesPaving.height+jefesRise;
   function quad(out,c,face,uv){
     for(const k of [0,1,2,0,2,3]){
       out.positions.push(...face[k]);
@@ -18,26 +18,26 @@ export function addElJefesSidewalk(T,group){
   function slab(F,left,right,near,far,y,color){
     quad(fixtures,color,[at(F,left,y,near),at(F,right,y,near),at(F,right,y,far),at(F,left,y,far)]);
   }
-  function walk(F,sections,granite){
+  for(const [id,F] of Object.entries(jefesFronts)){
+    const jfk=id==='jfk',sections=jefesPaving[id];
+    jefesPavingFaces(id,(kind,points,corners)=>{
+      if(kind==='brick')quad(paving,null,points,corners.map(([u,d])=>[d/2.5,u/2.5]));
+      else quad(road,null,points,points.map(([x,,z])=>[x/5,-z/5]));
+    });
     for(let i=1;i<sections.length;i++){
       const [l,n1,f1]=sections[i-1],[r,n2,f2]=sections[i];
-      const face=[[l,n1],[r,n2],[r,f2],[l,f1]];
-      quad(paving,null,face.map(([u,d])=>at(F,u,pavementY,d)),face.map(([u,d])=>[d/2.5,u/2.5]));
-      // The granite sits above the asphalt with a narrow worn horizontal top.
-      const top=pavementY+.001,profile=[[f1-.12,f2-.12,top],[f1-.015,f2-.015,top],[f1,f2,top-.016],[f1,f2,.032]];
+      // Wear bevel on the surveyed curb. The utility covers sit over the
+      // level part of the grade in front of the display, not on a ramp.
+      const top=jefesPaving.height+.001,profile=[[f1-.12,f2-.12,top],[f1-.015,f2-.015,top],[f1,f2,top-.016],[f1,f2,.032]];
+      const a=jfk?jefesGrade(l):0,b=jfk?jefesGrade(r):0;
       for(let j=1;j<profile.length;j++){
         const [dl,dr,y]=profile[j-1],[el,er,h]=profile[j];
-        quad(fixtures,j===3?0x555351:granite,[at(F,l,y,dl),at(F,r,y,dr),at(F,r,h,er),at(F,l,h,el)]);
+        quad(fixtures,j===3?0x555351:jfk?0x66635e:0xaaa39a,[at(F,l,y+a,dl),at(F,r,y+b,dr),at(F,r,h+b,er),at(F,l,h+a,el)]);
       }
+      if(jfk&&(r<=0||l>=F.width))quad(fixtures,0x71665b,[at(F,l,.02,n1),at(F,r,.02,n2),
+        at(F,r,jefesPaving.height+b,n2),at(F,l,jefesPaving.height+a,n1)]);
     }
   }
-  // Cambridge's SW-BRICK crosses behind the modeled Brattle front. Recover
-  // its 2.9 m width across the restaurant and the adjoining photographed piers.
-  // Gently reconnect to the pre-existing sidewalk beyond those storefronts.
-  walk(jefesFronts.brattle,jefesPaving.brattle,0xaaa39a);
-  // JFK's surveyed outer curb is 3.81 m from the corrected facade; the old
-  // brick starts 1.21–1.25 m from it, leaving asphalt at the display windows.
-  walk(jefesFronts.jfk,jefesPaving.jfk,0x66635e);
   const F=jefesFronts.jfk;
   // The two iron utility covers are flush with the pavers, close to the curb.
   function cover(u,d,w,h,drain){
@@ -97,11 +97,15 @@ export function addElJefesSidewalk(T,group){
     g.computeVertexNormals();g.computeBoundingSphere();
     const m=new T.Mesh(g,material);m.name=label;m.receiveShadow=true;m.castShadow=b===fixtures;group.add(m);return m;
   }
-  let map=null;
-  if(typeof document!=='undefined'){
-    map=new T.TextureLoader().load(new URL('../assets/environment/pavers.webp',import.meta.url).href);
-    map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=4;
+  function paved(surface,file,tint,label){
+    let map=null;
+    if(typeof document!=='undefined'){
+      map=new T.TextureLoader().load(new URL('../assets/environment/'+file+'.webp',import.meta.url).href);
+      map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=4;
+    }
+    mesh(surface,new T.MeshLambertMaterial({map,color:tint,side:T.DoubleSide}),label);
   }
-  mesh(paving,new T.MeshLambertMaterial({map,color:0xf1e6de,side:T.DoubleSide}), 'El Jefe’s brick sidewalk at both entrances');
+  paved(paving,'pavers',0xf1e6de,'El Jefe’s brick sidewalk at both entrances');
+  paved(road,'asphalt',0xffffff,'JFK Street • graded approach');
   mesh(fixtures,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}), 'El Jefe’s granite curbs, iron covers and blue recycling cart');
 }

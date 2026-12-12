@@ -25,19 +25,85 @@ function sconce(B,x,y,z,side=1){
   B.glow(x,y+.05,z+side*.27,.62)
   B.light(x,y+.1,z+side*.47,4.1,1.65)
 }
-// Stone winders and Moravian tile risers, eased collision surface and two continuous rails.
+// Stone winders and Moravian tile risers around built-up masonry cores.
 // A continuous ramp beneath each flight keeps mouse, keyboard and thumbstick
 // traversal smooth when the player's shoulders straddle several narrow steps.
+// Looking down with +x to the right and +z down, increasing angles
+// turn clockwise. Follow the tower drum, then run out tangent to the
+// last winder. The last straight treads face the cellar landing.
+export function cellarTread(j,r=1.16){
+  const a=pi+Math.min(j,12)*pi/21.6,d=Math.max(0,j-12)*.23
+  return [r*Math.cos(a)-d*Math.sin(a),base+(low-base)*j/18,-.53+r*Math.sin(a)+d*Math.cos(a)]
+}
+const ashlar=[0xa49076,0xb9a385,0xa99078,0x98846e,0xb9a88e,0xa59682]
+// Solid newels with staggered block joints. The wall backs are recessed
+// just enough to show a thin bed of mortar between successive courses.
+function drum(B,x,z,r,bottom,top){
+  const rows=Math.ceil((top-bottom)/.297),height=(top-bottom)/rows
+  // The landing cuts each core on its diameter. Full round columns here
+  // would narrow the passage between the two adjacent starts to 27 cm.
+  const s=Math.sign(z)
+  const point=(k,y,rad=r)=>[x+Math.cos(k*pi/12)*rad,y,z+s*Math.sin(k*pi/12)*rad]
+  B.quad(point(0,bottom),point(12,bottom),point(12,top),point(0,top),0xa8977e,'stone')
+  for(let j=0;j<12;j++){
+    B.quad(point(j,bottom,r-.012),point(j+1,bottom,r-.012),point(j+1,top,r-.012),point(j,top,r-.012),0x796b59,'stone')
+    B.tri(point(j,top),point(j+1,top),[x,top,z],0xac987c,'stone')
+    for(const y of [bottom,top-.065]){
+      B.quad(point(j,y,r+.017),point(j+1,y,r+.017),point(j+1,y+.065,r+.017),point(j,y+.065,r+.017),0xb0987d,'stone')
+    }
+    for(let i=0;i<rows;i++){
+      const k=j+i%2,h=bottom+i*height+.004,b=j+(k%3===2?.9:1)
+      B.quad(point(j,h),point(b,h),point(b,h+height-.009),point(j,h+height-.009),ashlar[(i+Math.floor(k/3)*5)%6],'stone')
+    }
+  }
+}
+
+function cellarEntrance(B){
+  // Seen from Bow Street this is a flat return, with a portal around
+  // the corner from the side door. No moving leaf at the stairhead.
+  const z=-.578,soffit=4.464
+  partition(B,[.884,-2.287],[.884,z],base,soffit)
+  partition(B,[-.414,z],[.884,z],base,soffit)
+  partition(B,[-2.383,z],[-1.838,z],base,soffit)
+  partition(B,[-1.838,z],[-.414,z],3.713,soffit)
+  B.box(-.477,4.461,-1.43,2.865,.089,1.71,0xc7b291,'plaster')
+  for(let k=0;k<3;k++){
+    const y=1.558+k*.323
+    for(let j=0;j<4;j++){
+      B.box(.938,y,-.783-j*.42,.064,.312,.407,ashlar[(k*3+j)%6],'stone')
+      B.box(-.243+j*.317,y,-.523,.303,.312,.053,ashlar[(k*3+j+2)%6],'stone')
+    }
+  }
+  B.box(.965,2.381,-1.429,.089,.087,1.77,oak,'wood')
+  B.box(.234,2.381,-.493,1.412,.087,.089,oak,'wood')
+  for(const x of [-1.844,-.408]){
+    B.box(x,2.536,z,.136,2.278,.236,walnut,'wood')
+    B.box(x,1.534,z,.191,.257,.282,0x9e896f,'stone')
+    B.box(x,2.55,z+.123,.081,1.83,.043,oak,'wood')
+    B.box(x,3.575,z,.192,.119,.297,old,'wood')
+  }
+  B.box(-1.126,3.693,z,1.683,.145,.33,walnut,'wood')
+  B.box(-1.126,3.794,z,1.772,.06,.373,old,'wood')
+  // Narrow brass latch plate set into the wooden reveal.
+  B.box(-.475,2.376,z,.014,.183,.065,bronze,'metal')
+  B.box(-.486,2.408,z,.012,.057,.037,trim)
+}
+
 function spiral(B,cx,cz,inner,outer,y0,y1,direction=1){
   const count=18
-  const on=(angle,r,h)=>[cx+direction*Math.cos(angle)*r,h,cz+direction*Math.sin(angle)*r]
+  const descending=y1<y0
+  function on(i,r,h){
+    if(descending){const p=cellarTread(i,r);p[1]=h;return p}
+    const angle=pi*(1-i/count)
+    return [cx+direction*Math.cos(angle)*r,h,cz+direction*Math.sin(angle)*r]
+  }
   const tint=[0x914829,0xad6133,0x82503a,0x9c5135,0xa6613d]
-  const at=(j,r,offset=0)=>on(pi*(1-j/count),r,y0+(y1-y0)*j/count+offset)
-  B.rod([cx,Math.min(y0,y1),cz],[cx,Math.max(y0,y1),cz],inner-.02,walnut,'wood',inner-.02,24)
-  B.solid(cx,(y0+y1)/2,cz,inner*1.48,Math.abs(y1-y0)-.01,inner*1.48)
+  const at=(j,r,offset=0)=>on(j,r,y0+(y1-y0)*j/count+offset)
+  drum(B,cx,cz,inner,Math.min(y0,y1),descending?4.415:y1+2.327)
+  B.solid(cx,(y0+y1)/2,cz+Math.sign(cz)*inner*.45,inner*1.48,Math.abs(y1-y0)-.01,inner*.9)
   for(let j=0;j<count;j++){
     const rise=(y1-y0)/count,step=(j+.5)*rise+y0
-    const p=(i,r,d=0)=>on(pi*(1-i/count),r,step+d)
+    const p=(i,r,d=0)=>on(i,r,step+d)
     const a=p(j,inner),b=p(j,outer),c=p(j+1,outer),d=p(j+1,inner)
     B.quad(a,b,c,d,[0x998770,0xa68d76,0xa4937d,0xb9a58b,0x988873][j%5],'stone')
     B.quad(a,b,p(j,outer,-rise),p(j,inner,-rise),tint[j%5],'tile')
@@ -51,16 +117,29 @@ function spiral(B,cx,cz,inner,outer,y0,y1,direction=1){
     }
     for(const r of [inner,outer]){
       B.quad(p(j,r),p(j+1,r),p(j+1,r,rise-.23),p(j,r,-.23),walnut,'wood')
-      B.rod(at(j,r,-.02),at(j,r,.9),.021,iron,'metal')
-      B.rod(at(j,r,.87),at(j+1,r,.87),.046,old,'wood')
-      B.rod(at(j,r,.17),at(j+1,r,.17),.019,iron,'metal')
+      if(descending&&r===inner&&j>=15)continue
       if(!(r===outer&&j===count-1))B.barrier(at(j,r,-.09),at(j+1,r,-.09),at(j+1,r,.86),at(j,r,.86))
-      if(j%3===0)B.ball(...at(j,r,.815),.041,.068,.041,bronze,'metal')
     }
-  }
-  for(const i of [0,count]){
-    B.rod(at(i,outer),at(i,outer,1.02),.065,walnut,'wood')
-    B.ball(...at(i,outer,1.04),.082,.083,.082,bronze,'metal')
+    if(descending){
+      // The curved part joins the run-out just before the cellar soffit.
+      // The last few inner edges stay open into the gate landing.
+      if(j>=12){
+        const l=on(j,outer,1.302),r=on(j+1,outer,1.302)
+        B.quad(at(j,outer,-.1),at(j+1,outer,-.1),r,l,0x847460,'stone')
+        if(j<15)B.quad(at(j,inner,-.12),at(j+1,inner,-.12),on(j+1,inner,1.302),on(j,inner,1.302),0xab9980,'stone')
+      }
+      continue
+    }
+    // A full plaster lining behind the winding flight, with individual
+    // dressed stones along its foot. Keep the inset floor above unobstructed.
+    const point=(i,h,r=outer+.036)=>on(i,r,h)
+    const ceiling=y1+2.61
+    B.quad(point(j,y0-.021),point(j+1,y0-.021),point(j+1,ceiling),point(j,ceiling),plaster,'plaster')
+    for(let k=0;k<3;k++){
+      const h=step+k*.278
+      B.quad(point(j,h,outer+.012),point(j+.974,h,outer+.012),point(j+.974,h+.267,outer+.012),point(j,h+.267,outer+.012),ashlar[(j+k*3)%6],'stone')
+    }
+    B.quad(point(j,step-.235,outer),point(j+1,step-.235,outer),point(j+1,step,outer),point(j,step,outer),0x73634f,'stone')
   }
 }
 
@@ -86,7 +165,7 @@ export function addCastleStairs(B){
         partition(B,a,b,7.08,10.43,0x917048,'wood',false)
       }
     }
-    if(x<0){
+    if(x<0&&z>0){
       const f=(v,h)=>[v[0],h,v[1]]
       B.tri([0,base,0],f(a,base),f(b,base),0xac7757,'tile')
       B.barrier([.001,base,0],f(a,base),f(b,base),[0,base,0])
@@ -138,35 +217,67 @@ export function addCastleStairs(B){
   B.light(-2.03,3.35,-.45,3.9,1.21,0xffe0b4)
   B.light(.18,4.04,1.78,3.55,1.47)
   B.light(-1.42,6.56,.14,4.6,1.6)
-  floor(B,0,3.83,-2.33,.035,base,0xac7757,'tile')
-  floor(B,0,1.0,.035,2.55,base,0xa87152,'tile')
+  // A single level landing connects the two winding flights. Leave
+  // the northern quadrant open down to the stone steps.
+  floor(B,-2.49,.86,-.53,-.001,base,0xac7757,'tile')
+  floor(B,.86,3.83,-2.33,.001,base,0xac7757,'tile')
+  floor(B,0,4.13,0,2.46,base,0xa87152,'tile')
+  floor(B,-2.41,-1.86,-1.27,-.53,base,0xa87152,'tile')
+  floor(B,-.40,.86,-.97,-.53,base,0xa87152,'tile')
+  cellarEntrance(B)
+  // Close the hollow below the rising stair and between its turn and
+  // the side-door vestibule. The first tread remains visible to the right.
+  partition(B,[-.395,.556],[1.948,.556],base,4.457)
+  partition(B,[1.948,.556],[1.948,2.435],base,4.457)
   for(const side of [-1,1]){
     const z=side<0?-2.28:2.45
     partition(B,[0,z],[side<0?2.45:3.56,z],base,7.26)
     B.box(2.87,7.31,z/2,1.46,.14,Math.abs(z)+.05,walnut,'wood')
   }
-  // Tower spiral, coat rail and the secondary turn towards the basement.
   spiral(B,0,.538,.40,1.90,base,upper)
-  spiral(B,2.586,.031,.272,1.484,base,low)
-  // Basement stair enclosure and Blot, at the narrow end of the 2019 plan.
-  floor(B,-2.31,4.12,-1.66,1.7,low,0x884a35,'tile')
-  for(const side of [-1,1])partition(B,[-2.31,side*1.64],[4.1,side*1.67],low,1.29,0xb0997d,'stone')
-  partition(B,[-2.29,-1.64],[-2.29,1.64],low,1.29,0x96513e,'brick')
-  partition(B,[.86,.006],[.86,1.65],low,1.29,0xc9ad8a)
-  partition(B,[.86,-1.65],[.86,.006],.41,1.29,0xc9ad8a)
-  floor(B,-2.31,1.08,-1.66,1.66,1.345,0xc7b591,'plaster',false)
-  for(const z of [-1.54,.03])B.box(.87,-.756,z,.17,2.42,.106,oak,'wood')
-  B.box(.86,.45,-.747,.19,.146,1.73,oak,'wood')
-  B.box(-1.863,-1.14,-.145,.772,.092,2.54,oak,'wood')
-  B.solid(-1.863,-1.53,-.145,.772,.85,2.54)
-  for(const z of [-1.27,.986])B.box(-1.86,-1.54,z,.69,.78,.148,walnut,'wood')
+  spiral(B,0,-.53,.40,1.82,base,low)
+  for(let j=0;j<12;j++){
+    const v=(i,y,r=1.831)=>{const [x,,z]=cellarTread(i,r);return [x,y,z]}
+    B.quad(v(j,low,1.85),v(j+1,low,1.85),v(j+1,4.44,1.85),v(j,4.44,1.85),0x746659,'stone')
+    for(let k=0;k<21;k++){
+      const y=low+k*.304
+      B.quad(v(j,y),v(j+.968,y),v(j+.968,y+.294),v(j,y+.294),ashlar[(j+5*k)%6],'stone')
+    }
+  }
+  // The right-hand door at the end of the passage opens into a
+  // short stone return. It conceals the long view to Lower Starr.
+  floor(B,-2.4,4.12,-2.48,1.8,low,0x988570,'stone')
+  partition(B,[-2.35,-2.46],[4.14,-2.46],low,1.33,0x8e7e6b,'stone')
+  partition(B,[-2.35,1.72],[4.14,1.72],low,1.33,0xb0997d,'stone')
+  partition(B,[4.1,-2.46],[4.1,-.20],low,1.33,0x978473,'stone')
+  partition(B,[-2.29,-2.46],[-2.29,1.74],low,1.33,0x96513e,'brick')
+  partition(B,[2.09,-.25],[2.09,1.73],low,1.33,0x938272,'stone')
+  partition(B,[-2.29,-.25],[1.00,-.25],low,1.31,0x938272,'stone')
+  partition(B,[1,-.25],[2.09,-.25],.32,1.31,0x8e7d6b,'stone')
+  for(const x of [1.012,2.02])B.box(x,-.825,-.253,.085,2.25,.19,walnut,'wood')
+  B.box(1.54,.32,-.253,1.156,.122,.19,oak,'wood')
+  floor(B,-2.31,4.10,-.25,1.74,1.295,0xc7b591,'plaster',false)
+  floor(B,.86,4.10,-2.48,-.25,1.295,0x8d7962,'stone',false)
+  for(let row=0;row<10;row++){
+    for(let j=0;j<8;j++){
+      const a=Math.max(-2.43,-2.45+.391*(j-(row%2)*.5)),b=Math.min(-.33,a+.38)
+      if(a<b)B.box(4.035,low+.16+.31*row,(a+b)/2,.054,.302,b-a,
+        [0x807365,0x736454,0x938276,0x786958][(row+j*3)%4],'stone')
+    }
+  }
+  B.light(-1.15,1.67,-1.54,3.8,1.48,0xffd291)
+  B.light(1.48,.62,-1.68,2.8,.97,0xffbb79)
+  // Blot retains its writing desk under the west entry.
+  B.box(-1.863,-1.14,.736,.772,.092,1.78,oak,'wood')
+  B.solid(-1.863,-1.53,.736,.772,.85,1.78)
+  for(const z of [.04,1.46])B.box(-1.86,-1.54,z,.69,.78,.148,walnut,'wood')
   for(let j=0;j<18;j++){
-    B.box(-1.795,-1.08+j*.0148,-1.09,.447,.014,.29,j%3?0xc7ac82:0xe9d6bf,'plain',Math.sin(j)*.091)
+    B.box(-1.795,-1.08+j*.0148,.16,.447,.014,.29,j%3?0xc7ac82:0xe9d6bf,'plain',Math.sin(j)*.091)
     B.box(-2.09,-.416,.033+(j%9)*.155,.27,.42,.136,[oak,trim,0x355351,0x943537][j%4],'wood')
   }
   B.box(-2.074,-.67,.56,.41,.093,1.86,walnut,'wood')
-  sconce(B,-.39,.018,-1.54)
-  sconce(B,3.56,.045,-1.56)
+  sconce(B,-.39,.018,-.17)
+  sconce(B,2.83,.045,-2.38)
   B.light(2,.65,.87,3.8,1.2)
 
   // Side entrance. Look right (west) for the tower, left toward the
@@ -183,26 +294,14 @@ export function addCastleStairs(B){
   B.box(5.82,3.71,-1.15,.19,.17,1.85,walnut,'wood')
   for(const x of [2.41,3.91])B.box(x,2.58,-2.39,.12,2.37,.45,walnut,'wood')
   B.box(3.16,3.78,-2.38,1.76,.19,.47,oak,'wood')
-  // Curved guard and a tiled partition around the cellar stair.
-  for(let j=0;j<16;j++){
-    const edge=i=>[2.585-1.542*Math.cos(pi*i/16),.03+1.542*Math.sin(pi*i/16)]
-    const [u,v]=edge(j),[x,z]=edge(j+1)
-    B.rod([u,1.47,v],[u,2.25,v],.018,iron,'metal')
-    B.rod([u,2.24,v],[x,2.24,z],.041,oak,'wood')
-    B.rod([u,1.47,v],[x,1.47,z],.033,bronze,'metal')
+  // Wainscot, ironwork and portraits continue through the vestibule.
+  for(let i=0;i<6;i++){
+    const x=1.947+i*.36
+    B.box(x,1.84,2.349,.349,.839,.069,walnut,'wood')
+    B.box(x,1.835,2.291,.28,.72,.048,oak,'wood')
   }
-  B.box(3.687,1.41,.024,.913,.10,.095,walnut,'wood')
-  // Keep the way down in sight when arriving from Bow Street. The last
-  // few balusters sit on a half-wall above the lower end of the stairs.
-  partition(B,[3.05,.024],[4.09,.024],1.43,1.87,walnut,'wood')
-  for(let i=0;i<8;i++){
-    const x=3.064+i*.144
-    B.rod([x,1.87,.024],[x,2.23,.024],.019,iron,'metal')
-  }
-  B.beam([3.03,2.24,.024],[4.12,2.24,.024],.071,.087,oak)
-  B.box(3.06,1.869,.024,.109,.952,.11,walnut,'wood')
-  B.ball(3.06,2.37,.024,.075,.089,.075,bronze,'metal')
-  B.solid(3.58,2.04,.024,1.05,.46,.083)
+  B.box(2.91,2.31,2.285,2.28,.11,.17,walnut,'wood')
+  sconce(B,3.38,3.18,2.362,-1)
   partition(B,[4.12,.035],[4.12,2.56],base,4.52)
   // President's writing room behind the right jamb.
   for(const z of [.35,2.04]){
@@ -219,10 +318,10 @@ export function addCastleStairs(B){
   sconce(B,4.77,3.23,-2.294)
   sconce(B,.65,3,-2.203)
   // Cover the narrow space between the curved shell and the upper
-  // landings, so a look over the handrail sees the timber soffit.
+  // landings, closing the timber soffit above the vestibule.
   B.box(4.57,4.48,0,4.94,.095,4.675,walnut,'wood')
   B.box(1.359,4.482,-1.405,1.555,.094,1.735,walnut,'wood')
-  // Inscribed iron balusters in the tower overlook the west entry.
+  // The west tower landing opens onto the two upper offices.
   floor(B,.10,2.11,-.51,.538,upper,0x976040)
   floor(B,1.94,6.85,-.66,.66,upper,0x8f5a39)
   floor(B,2.11,6.83,-2.26,-.65,upper,0x885030)
@@ -252,22 +351,14 @@ export function addCastleStairs(B){
     }
     sconce(B,4.29,6.47,side*2.17,-side)
   }
-  // West-facing landing overlooks the hollow centre.
-  for(const z of [-.55,.53]) {
-    B.rod([.165,4.57,z],[.165,5.63,z],.057,oak,'wood')
-    B.ball(.165,5.64,z,.078,.088,.078,bronze,'metal')
-  }
-  B.beam([.165,5.53,-.55],[.165,5.53,.54],.054,.056,old)
-  B.barrier([.16,4.59,-.55],[.16,4.59,.54],[.16,5.52,.54],[.16,5.52,-.55])
+  partition(B,[.111,-.54],[.111,.548],upper,7.112,plaster)
   // Upper rise turns back around the tower to the Ibis room.
   spiral(B,0,-.508,.414,1.814,upper,7.22,-1)
   floor(B,-2.01,2.11,-.515,.535,7.22,0x886044)
   for(const side of [-1,1]){
     const z=side*.524
     const from=side===1?-1.97:-.34
-    for(let x=from;x<2.08;x+=.135)B.rod([x,7.22,z],[x,8.094,z],.019,iron,'metal')
-    B.beam([from,8.095,z],[2.1,8.095,z],.048,.063,old)
-    B.barrier([from,7.20,z],[from,8.12,z],[2.1,8.12,z],[2.1,7.2,z])
+    partition(B,[from,z],[2.1,z],7.22,9.904)
   }
   B.box(4.47,7.143,0,4.78,.072,4.56,oak,'wood')
   B.box(2.105,8.4,-1.48,.13,2.61,1.37,walnut,'wood')
@@ -276,22 +367,14 @@ export function addCastleStairs(B){
   B.light(6.37,6.47,.07,4.29,1.48)
   B.light(-.03,8.89,-.21,4.09,1.5)
   // Dressed stone at the ground-floor landing. Joints alternate and
-  // continue up beneath the handrail on the outer curve of the stair.
+  // continue around the outer curve of the stair.
   const stones=[0x998874,0xb19d88,0x9a8d7e,0xa59a85,0xb0a188]
   for(let row=0;row<3;row++)for(let i=0;i<6;i++){
-    const left=Math.max(0,(i-row%2*.5)*.475)
+    const left=Math.max(.908,(i-row%2*.5)*.475)
     const right=Math.min(2.33,(i+1-row%2*.5)*.475)
     if(right>left)B.box((left+right)/2,1.576+row*.305,-2.208,right-left-.012,.294,.058,stones[(row+3*i)%5],'stone')
   }
-  B.box(1.16,2.365,-2.173,2.32,.081,.132,oak,'wood')
-  for(let i=0;i<18;i++){
-    const point=(j,h)=>[-2.39*Math.cos(j*pi/18),1.4+j*3.2/18+h,.538+1.862*Math.sin(j*pi/18)]
-    for(let k=0;k<3;k++){
-      const h=k*.272
-      B.quad(point(i,h),point(i+.978,h),point(i+.978,h+.26),point(i,h+.26),stones[(i+k*3)%5],'stone')
-    }
-    B.beam(point(i,.826),point(i+1,.826),.059,.059,old)
-  }
+  B.box(1.624,2.365,-2.173,1.409,.081,.132,oak,'wood')
   // Original, small gilt-framed silhouettes made from simple shapes.
   const coats=[0x342539,0x6f3935,0x324652,0x43513a,0x5b5043]
   function portrait(x,y,z,a,w,i){
@@ -307,7 +390,14 @@ export function addCastleStairs(B){
     panel(.07,-w*.638,w*.316,.05,.021,bronze)
   }
   addPresidentDetail(B,portrait)
-  portrait(.206,3.058,-2.194,0,.56,8)
+  portrait(2.58,3.26,2.308,pi,.94,3)
+  portrait(.215,3.119,-.477,0,.643,8)
+  portrait(.968,3.133,-1.395,pi/2,.809,2)
+  portrait(.176,2.894,.492,pi,.66,3)
+  portrait(1.17,3.071,.499,pi,.75,4)
+  portrait(2.009,3.146,1.364,pi/2,.76,3)
+  portrait(.182,5.973,0,pi/2,.621,0)
+  sconce(B,.601,3.178,-.477)
   portrait(1.466,3.15,-2.194,0,.814,3)
   portrait(2.073,2.88,-2.194,0,.324,6)
   portrait(2.073,3.414,-2.194,0,.324,1)
@@ -317,13 +407,11 @@ export function addCastleStairs(B){
   for(const s of [-1,1]){
     for(const x of [2.98,5.84])portrait(x,5.99,.723*s,s<0?0:pi,.759,Math.floor(x*3)+s)
     for(let j=0;j<6;j++){
-      const a=1.011+.348*j
-      if(j<5){
-        const lower=s>0?5.85-j*.507:4.395+j*.486
-        portrait(2.38*Math.cos(a),lower,s*2.38*Math.sin(a),Math.atan2(-Math.cos(a),-s*Math.sin(a)),.46+(j%3)*.106,j+(s+2)*4)
-      }
-      portrait(2.386*Math.cos(a),s>0?6.68-j*.455:5.49+j*.48,s*2.386*Math.sin(a),
-        Math.atan2(-Math.cos(a),-s*Math.sin(a)),.55,j+(s+1)*3)
+      const a=.243+.513*j,c=Math.cos(a),v=Math.sin(a)*s
+      const r=s>0?1.853:1.765,x=r*c,z=(s>0?.538:-.508)+r*v
+      const y=s>0?upper-3.2*a/pi:upper+2.62*a/pi
+      portrait(x,y+1.504,z,Math.atan2(-c,-v),.499+(j%3)*.068,j+(s+2)*4)
     }
+    for(const x of [-.092,.851,1.663])if(s>0||x>.1)portrait(x,8.557,s*.461,s>0?pi:0,.547,Math.floor(x*4)+6)
   }
 }

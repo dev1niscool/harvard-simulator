@@ -8,7 +8,7 @@ import {addElJefesExterior} from '../src/el-jefes-exterior.js';
 import {addJefesInterior} from '../src/el-jefes-interior.js';
 import {addElJefesSidewalk} from '../src/el-jefes-sidewalk.js';
 import {createGroundMotion,standingHeight} from '../src/ground-motion.js';
-import {jefesBase,jefesFronts,jefesLocal,jefesOutline,jefesPoint,jefesSurfaceHeight} from '../src/jefes-layout.js';
+import {jefesBase,jefesRise,jefesFronts,jefesLocal,jefesOutline,jefesPoint,jefesSurfaceHeight} from '../src/jefes-layout.js';
 import {makeNavigator} from '../src/navigation.js';
 import {addStorefronts} from '../src/storefronts.js';
 
@@ -54,7 +54,9 @@ function walk(points,speed){
     assert(Math.abs(player.y-standingHeight(player.x,player.z))<.16,'Player left the visible floor');
   }
 }
-for(const route of [path,stairs])for(const speed of [3.1,8.4]){
+const grade=[-17,-15,-13,-11,-9,-7,-5,-4,-3,-2,-1,0,1,2].map(d=>jfk(2.1,d));
+const sidewalk=[-10,-7,-5,-3,0,3,6,9,11,13,15,18].map(t=>jfk(t,-1.85));
+for(const route of [path,stairs,grade,sidewalk])for(const speed of [3.1,8.4]){
   walk(route,speed);walk(route.slice().reverse(),speed);
 }
 for(const target of path.slice(1,-1)){
@@ -71,10 +73,19 @@ for(const target of [brattle(1.2,4),brattle(3.64,18.70)]){
   assert(ceiling&&ceiling.point.y-floor>3,'Upper survey mesh intrudes into the restaurant');
 }
 assert(Math.abs(jefesSurfaceHeight(path[5].x,path[5].z)-jefesBase-1.60)<.015,'Lost the measured room-to-room rise');
+for(let i=0;i<10;i++){
+  const p=brattle(3.8,14.56+i*.32);p.y=jefesBase+jefesRise+.32;
+  const slab=collision.raycast(p,down,2.3);
+  assert(slab&&Math.abs(slab.point.y-jefesBase-.16*(i+1))<.01,'Incorrect stair height at tread '+i);
+}
+for(const d of [-3,-1,.4,2,4]){
+  const p=jfk(2.1,d);
+  assert(Math.abs(eyeAt(p).y-3.467)<.01,'Unexpected ramp across the JFK dining room or threshold at '+d);
+}
 for(const d of [.9,2.88,4,5.6]){
-  const p=jfk(7.48,d);p.y=.24;
+  const p=jfk(7.48,d);p.y=jefesRise+.24;
   const slab=collision.raycast(p,down,.23);
-  assert(slab&&Math.abs(slab.point.y-jefesBase)<.01,'A window table lost its street-level apron');
+  assert(slab&&Math.abs(slab.point.y-jefesBase-jefesRise)<.01,'A window table lost its street-level apron');
 }
 for(const [side,t] of [[jefesFronts.brattle,3.85],[jefesFronts.jfk,6.1]]){
   const sidewalk=new T.Vector3(...side.at(t,0,-2.4)),arrival=eyeAt(sidewalk);arrival.y+=.008;
@@ -92,4 +103,4 @@ const neighbor=new T.Vector3(...jefesFronts.jfk.at(-.5,.44,-1));
 const inward=new T.Vector3(jefesFronts.jfk.inward[0],0,jefesFronts.jfk.inward[1]);
 const base=collision.raycast(neighbor,inward,1.2);
 assert(base&&Math.abs(base.distance-1)<.07,'Neighboring brick base exposes the room');
-console.log('Verified both El Jefe’s entrances, walking and running both ways, eight treads, map arrivals, real display colliders and the street-level seating apron.');
+console.log('Verified both El Jefe’s entrances, walking and running both ways, ten steps, the graded JFK approach, map arrivals, real display colliders and the elevated JFK street-level seating apron.');

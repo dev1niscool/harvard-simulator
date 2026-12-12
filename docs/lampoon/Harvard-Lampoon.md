@@ -18,7 +18,7 @@ At the top of the stair, a short passage opens into a room that seems too large 
 | **[The landing between the pantry and coat room](#the-landing-between-the-pantry-and-coat-room)** | The short passage into the Hall |
 | **[The Great Hall](#the-great-hall)** | [Reading the plans](#reading-the-plans) · [A joke in perspective](#a-joke-in-perspective) · [Looking toward the fireplace](#looking-toward-the-fireplace) · [Looking back toward the entrance](#looking-back-toward-the-entrance) · [The chimney recess and its contents](#the-chimney-recess-and-its-contents) · [The room in the simulator](#the-room-in-the-simulator) |
 | **[Ibis and the upper gallery](#ibis-and-the-upper-gallery)** | [A room beside the roof of a room](#a-room-beside-the-roof-of-a-room) · [The windows and the reading seats](#the-windows-and-the-reading-seats) · [Looking into the Hall](#looking-into-the-hall) |
-| **[The basement, from Blot to Lower Starr](#the-basement-from-blot-to-lower-starr)** | [Reading the wedge below ground](#reading-the-wedge-below-ground) · [Blot and the stair](#blot-and-the-stair) · [Elmer, the Dungeon](#elmer-the-dungeon) · [Lower Starr and the music corner](#lower-starr-and-the-music-corner) · [Blue at the far end](#blue-at-the-far-end) · [The editorial workspace](#the-editorial-workspace) |
+| **[The basement, from Blot to Lower Starr](#the-basement-from-blot-to-lower-starr)** | [Reading the wedge below ground](#reading-the-wedge-below-ground) · [Blot and the stair](#blot-and-the-stair) · [The iron gate](#the-iron-gate) · [Elmer, the Dungeon](#elmer-the-dungeon) · [Lower Starr and the music corner](#lower-starr-and-the-music-corner) · [Blue at the far end](#blue-at-the-far-end) · [The editorial workspace](#the-editorial-workspace) |
 | **[Evidence and verification](#evidence-and-verification)** | Sources, measurements and interpretive choices |
 
 ## Exterior architecture of the Lampoon Castle
@@ -149,43 +149,49 @@ Imagine the first-floor drawing on your desk, with the small end of the wedge at
 
 From Freedom Square the ascent starts in the open air. The low flanking walls draw the eye together as the steps rise. At the top, the paint on the door does a curious thing. The four triangular fields converge on one circular point, making a large piece of carpentry look almost like a flat emblem. In the reconstruction, turn around just inside the entry to see how the raised center, long joint between the leaves and chunky frame break the pattern into separate pieces. The repetition of the color scheme on the inner face is an artistic choice. The exterior photograph only establishes the treatment seen from the street.
 
-The turning stair fills the right of the view. A timber support interrupts the view of the upper flight. There is enough space between that support and the opposite wall to see a succession of smaller, darker rectangles ahead, each one a frame for the next room. A tiny spot of color at the very back of that view belongs to the books beyond the Public Room. Up close, at shoulder level, the first things to catch the light are the rims of the picture frames and the projecting ends of the sconces.
+Stand just inside the painted door and look toward the far end of the Castle. The first steps up are on your right. Their red-brown risers curve out of sight behind a round core of pale stone. On your left, a small brass plate catches the light on the inside edge of a dark wooden jamb. It marks the doorway to the stair down. Between the two flights, a strip of square tile runs straight ahead toward the offices. At the far end of that narrow view you can just make out the books beyond the Public Room.
 
-![A tiled entry hall with portraits to the left, a curving stair to the right and aligned doors ahead](views/front.webp)
+![A wood-lined doorway on the left and stone steps on the right flank the tiled passage to the offices](views/front.webp)
 
-*Simulator · Inside the west entry, the first turn of the stair and the long view into the offices share the same frame.*
+*Simulator · Looking in from Freedom Square. The two stair openings face each other across the passage.*
 
-The Bow Street entrance feels different. Here the stairs cross a visitor’s line of sight. A person recalling that approach put the rising stair to the right, the office rooms and library to the left and the stair down toward the basement straight ahead. The model leaves the top of the enclosure low enough to look over. Look for three different curves in this view. There is the lit handrail leading down, the shaded underside of the winding stair above it and, behind both, the radius of the tower wall. The separate lines help explain how so many changes in level fit near the point of the wedge.
+From Bow Street, the first thing you see is a wall. A visitor who knew this entrance remembered the flat face of the stair enclosure, a doorway at the head of the descent and the solid stone center around which the steps turned. They also remembered winding stairs without railings. The reconstruction follows that account. The small portraits, the paneling under them and the precise shape of the doorway are the modeler’s interpretation.
 
-![A low handrail curving down from a landing beneath the wooden underside of the rising stair](views/side3.webp)
+To find the stairs from this side, turn right toward the round tower and follow the tiled passage. The doorway down will be on your right, just before the painted front door. Across the passage on your left, the stone steps rise to the Great Hall. Turning left on entering from Bow Street takes you toward the offices and library.
 
-*Simulator · The Bow Street landing. The two rails separate where the stairs change direction.*
+![Portraits hang on the flat plaster walls of the Bow Street vestibule, with a glimpse of stone steps at the right edge](views/side3.webp)
+
+*Simulator · From the Bow Street entrance the corner of the enclosure hides the basement flight. Walk around the corner toward the tower to find the doorway.*
 
 ### Reading a stair in plan
 
 On [plate 38](https://archive.org/details/sim_architectural-forum_1910-03_19_3/page/n38/mode/1up), trace the fan of narrow lines inside the first-floor drum. The thin ends gather at the core and the wide ends reach the circumference. Every line is a leading edge seen from directly above. Where the stair overlaps itself on paper, the line of the cut matters. A plan gives a horizontal slice through a building. An apparent interruption of a tread on one drawing may simply indicate that the next few steps are above the height of that slice.
 
-The basement drawing is particularly instructive. Its turning stair leaves a short room at the narrow end. The amount of offset between the centers of the two historical stairs is difficult to determine from the printed plans. Above ground, the turns leading toward the Hall and Ibis return to the tower. In the simulator the three flights wind through the same family of surfaces, but the eye of the lower stair has its own center. Following a handrail down therefore brings the visitor out beside Blot. Following one up brings the visitor back onto the axis of the Hall.
+The basement drawing is particularly instructive. Its turning stair leaves a short room at the narrow end. The amount of offset between the centers of the two historical stairs is difficult to determine from the printed plans. The [modeled flights](../../src/lampoon-stairs.js) have separate centers. Seen from above, the descent curves clockwise around its stone core. The winders give way to six straight steps before the basement landing. The two upper flights turn in opposite halves of the tower, with a level passage between them.
 
-The [2023 account of the restoration in *The Boston Globe*](https://www.artarchitects.com/wp-content/uploads/2023/04/Boston-Globe-How-to-fix-the-funny-Harvard-Lampoon-building.pdf) mentions an eccentric reversal in the direction of the tiled spiral. The description alone leaves open which end of the stair the writer was facing. In the absence of an unequivocal modern view of every turn, the hand of each modeled flight, its count of eighteen divisions and its exact rise remain reconstruction choices. A continuous walking surface under the visible steps lets a visitor climb without snagging on the narrow ends of the winders.
+The [2023 account of the restoration in *The Boston Globe*](https://www.artarchitects.com/wp-content/uploads/2023/04/Boston-Globe-How-to-fix-the-funny-Harvard-Lampoon-building.pdf) mentions an eccentric reversal in the direction of the tiled spiral. The description alone leaves open which end of the stair the writer was facing. In the absence of an unequivocal modern view of every turn, the precise turn, the count of eighteen steps per flight and the rise of each step remain reconstruction choices. A continuous walking surface under the visible steps lets a visitor climb without snagging on the narrow ends of the winders.
 
 ### Stone, tile and the line of portraits
 
-The visitor remembered a stone staircase. Viewed from below, a stair shows far more of its vertical surfaces than it does from above. In the model, pale projecting stone nosings alternate with warm, individually divided tile risers. Looking down, the broad stony walking surfaces take over. Under the handrail a low apron of masonry climbs with the turns. There are slight differences in shade from block to block. A strip of darker wood follows the upper joint. The upper wall carries pictures in small groups, each group a little higher than the one before.
+The visitor remembered the weight of the stone and pictures wherever there was room for them. The model gives each core a curved face of dressed blocks. The joints line up in horizontal bands, with the vertical seams staggered from one course to the next. On the climb, the narrow ends of the steps disappear into this masonry. Their wide ends meet a plaster wall where three short courses of stone follow the slope below the pictures. From below, the warm tile risers fill the view. Turn around and the broad pale surfaces of the treads take their place.
 
-Two separate accounts inform those material choices. The visitor recalled the weight of the stone, and pictures wherever there was room for them. The historical accounts establish the importance of tile in the Castle. [Loth, page 8](https://www.artarchitects.com/wp-content/uploads/2023/04/Boston-Globe-How-to-fix-the-funny-Harvard-Lampoon-building.pdf#page=8), identifies Henry Chapman Mercer as the donor of Moravian floor tiles and records the trouble taken to age their replacements. A brown riser in the model is a recollection of that palette. No source identifies it as a particular Mercer pattern.
+The historical accounts establish the importance of tile in the Castle. [Loth, page 8](https://www.artarchitects.com/wp-content/uploads/2023/04/Boston-Globe-How-to-fix-the-funny-Harvard-Lampoon-building.pdf#page=8), identifies Henry Chapman Mercer as the donor of Moravian floor tiles and records the trouble taken to age their replacements. The simulated risers borrow that palette. No source identifies it as a particular Mercer pattern.
 
-At the turn, inspect the pictures in profile. Each modeled frame has a deep timber back, a finer metal-colored margin, a recessed field and a small plate below the sitter. The next frame presents a sliver of reflected light, then its face comes into view as the preceding one slips behind the central post. The arrangement reproduces the experience of meeting a wall full of portraits in motion. The figures are original silhouettes, with variations in the coats, hair, collars and grounds. The sitters are imaginary.
+At the turn, inspect the pictures in profile. Each modeled frame has a deep timber back, a finer metal-colored margin, a recessed field and a small plate below the sitter. The next frame presents a sliver of reflected light, then its face comes into view as the preceding one slips behind the stone core. The arrangement reproduces the experience of meeting a wall full of portraits in motion. The figures are original silhouettes, with variations in the coats, hair, collars and grounds. The sitters are imaginary.
 
-![Stone-edged steps rising past a brass-colored rail and a staggered group of portraits](views/up.webp)
+![Stone steps and dark tile risers curve between a masonry core and a plaster wall hung with portraits](views/up.webp)
 
 *Simulator · The portraits rise one group at a time along the tower wall.*
 
 ### Light above and below the landing
 
-At the top of the first rise, the tiled floor gives way to wood. Pause before entering the passage. Looking down between the uprights, a strip of bright floor and part of the rail appear detached from the steps supporting them. Now look up. The continuing flight has turned away, exposing its dark underside. The interruption of the bright wall by this second sweep of timber makes it easy to miss the continuation of the stair on a first visit.
+At the top of the first rise, face the wood passage between the pantry and coat room. The lights ahead belong to the Great Hall. Turn toward the opposite side of the landing to find the next flight up. Its stone steps wind back through the tower to a short passage lined with portraits. It ends in Ibis, where a small opening gives a view along the roof of the Hall.
 
-On the way down to the basement, the sequence reverses. A tight handrail turns in front of the darker wall and the upper floor closes across the field of view. The iron uprights become silhouettes against the lamps below. Red enters the picture obliquely from Elmer. A visitor turning away from that glow instead sees the shallow writing space at the narrow end. The colors of the light and the transitions between them are part of the reconstruction.
+At the entrance to the lower stair on the first floor, pause by the wooden jamb. Inside the opening, the wall seems almost straight at first. Follow one joint with your eye. It curves away to the right, then vanishes behind the stone core. A few steps down, the light from the landing disappears too. Only near the foot of the flight can you see the warm light through the grille of the gate to Elmer.
+
+![Looking down through a wooden doorway at fan-shaped stone steps curving between close masonry walls](views/stair.webp)
+
+*Simulator · The head of the basement stair. The wood-lined opening is always clear. The moving gate is at the bottom.*
 
 ## The Public Room, the offices and the Narthex
 
@@ -399,13 +405,25 @@ In the later plan, Blot fits across the short end of the building. Its long side
 
 At the turn of the stair, look at the relation between the curve and the straight side walls. The circular outline makes the available strip of floor expand and contract over a few steps. The effect is most apparent on the return journey, when the width of Lower Starr is still fresh in the eye. The material treatment draws on the Castle’s documented interest in ornamental tile, including the spiral mentioned in [Renée Loth’s 2023 account in *The Boston Globe*](https://www.artarchitects.com/wp-content/uploads/2023/04/Boston-Globe-How-to-fix-the-funny-Harvard-Lampoon-building.pdf). The colors and the individual patterns of the reconstructed treads are estimates.
 
+At the bottom, the last few steps point along a short passage. The first opening on the right leads back toward Blot. Take it and turn toward the narrow end to find the writing desk. To reach Elmer, stay in the passage a few steps longer. Around the end of the stone partition, a gate stands on the right.
+
+### The iron gate
+
+The gate on the way into the Dungeon comes from a visitor’s recollection. The later basement plan helps locate the rooms on either side. It gives little information about what a person approaching the doorway would see. The [modeled gate](../../src/lampoon-gate.js) gives the recollection a particular form, including a round stone arch, a fan of iron spokes and an hourglass in a little gilt circle. The hourglass repeats the meeting of the triangles on the painted door upstairs.
+
+![A stone arch encloses a gate with oak boards, iron bars, strap hinges and a brass-colored ring, lit from the other side in red](views/gate.webp)
+
+*Simulator · The approach from the foot of the stair. The arch and fan of ironwork stay in place as the rectangular gate swings open.*
+
+Step close and press **E** once, or tap **Open the iron gate**. Give the gate a moment to swing inward, then walk through and turn left into Elmer. The gate stays open for the rest of the visit. On the way back from Lower Starr, pass through Elmer and turn right through the same opening. The stair is to your left. The [walking checks](../../tools/check-lampoon-routes.mjs) test the closed gate from both sides and the return trip after opening it.
+
 ### Elmer, the Dungeon
 
 The later drawing uses the formal name Elmer Room. A firsthand recollection identifies this as the room called the Dungeon. Keeping both names helps connect the language of the drawings to the way someone might remember a night in the building.
 
 The memory of Elmer is unusually specific about color. At the foot of the stair, stone catches a deep red light. On the right are loops of chain against the wall. The weight of the links and the apparent thickness of the masonry give a fairly small space its medieval character. In the model the links turn in alternating planes. From the side, one catches the glow on its edge while its neighbor shows a dark open center. As the viewer moves, that pattern reverses.
 
-Elmer is short and narrow, with a long recess along one side of the plan. In the simulation short ribs divide a low segmental vault into bays. Shallow arches frame a pair of seats on the right, and red lanterns graze the stone joints. The middle of the floor stays clear between the stairs and the widening room beyond. The color, chains and masonry follow the firsthand account. The shape of the vault, arch profiles, stone seats and lantern designs are an interpretation of it.
+Elmer is short and narrow, with a long recess along one side of the plan. In the simulation short ribs divide a low segmental vault into bays. Shallow arches frame a pair of seats on the right, and red lanterns graze the stone joints. The middle of the floor stays clear between the gate and the widening room beyond. The color, chains and masonry follow the firsthand account. The shape of the vault, arch profiles, stone seats and lantern designs are an interpretation of it.
 
 ![Red light on the stone vault of Elmer, with a chain beside a rounded opening into a brighter room](views/elmer.webp)
 
@@ -445,7 +463,7 @@ To check the reconstruction, compare three features across the sources.
 
 | Feature | What can be checked | What remains an interpretation |
 | --- | --- | --- |
-| The wedge and tower | The four plans on [plates 38 and 39](archive/period/1910-03-brickbuilder.pdf#page=2) fit together at the spiral stair and widen toward Plympton Street. The first-floor scale bar gives about 83 feet from the stair center to the east wall. | Stair divisions, clearances and exact present-day partitions. |
+| The wedge and tower | The four plans on [plates 38 and 39](archive/period/1910-03-brickbuilder.pdf#page=2) fit together at the spiral stair and widen toward Plympton Street. The first-floor scale bar gives about 83 feet from the stair center to the east wall. | A visitor described the solid stair core, enclosed descent and gate. Stair divisions, clearances, the ironwork pattern and exact present-day partitions are reconstruction choices. |
 | The upper rooms | The [1910 hall photographs](archive/period/1910-04-architecture.pdf#page=5), [1912 frontispiece](archive/period/1912-boston-architectural-club.pdf) and [National Register description](https://npgallery.nps.gov/GetAsset/71cdd367-70ad-45f7-bff5-c4f070dae7bf#page=3) agree on the tall timber roof and deep eastern hearth. The nomination gives the 60-foot length and four graded chandeliers. | Gallery opening, current seating, placement of the bar and the color of the light. |
 | The remodeled rooms | The [1976 library redesign](https://www.artarchitects.com/wp-content/uploads/2023/04/Boston-Globe-How-to-fix-the-funny-Harvard-Lampoon-building.pdf#page=5) explains the difference between the rectangular plan and circular library. [Both basement uploads](archive/basement/README.md) identify Blot, Elmer and Lower Starr. | The fit of newer work within the historic shell, the Dungeon nickname and the arrangement of the music corner draw on recollection and design judgment. |
 

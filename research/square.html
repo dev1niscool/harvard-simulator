@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>Harvard Square field guide · Harvard Simulator</title>
+  <meta name="description" content="Browse the buildings, shops and landmarks around Harvard Square. See the architecture, follow the sources and step into the simulator at each location.">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="square.css">
+  <script type="module" src="square.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Harvard Simulator">
+    <a class="brand" href="../"><img src="../assets/mark.svg" alt="">Harvard Simulator</a>
+    <a href="architecture.html">Photo studies ↗</a>
+  </nav>
+  <header>
+    <div>
+      <p class="eyebrow">A Cambridge field guide</p>
+      <h1>Harvard Square <em>&amp; beyond</em></h1>
+    </div>
+    <div class="switch" role="group" aria-label="Browse by">
+      <button type="button" id="landmarks" aria-pressed="true">Landmarks <span></span></button>
+      <button type="button" id="addresses" aria-pressed="false">Addresses <span></span></button>
+    </div>
+  </header>
+  <form id="filters" role="search" hidden>
+    <label class="search">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <input type="search" aria-label="Search the field guide" placeholder="Search by place, street or detail" autocomplete="off" id="query">
+    </label>
+    <select id="group" aria-label="Filter by category or street"></select>
+    <label class="refined"><input type="checkbox" id="refined"><span>Refined this update</span></label>
+  </form>
+  <div class="summary">
+    <p id="total" role="status">Loading the field guide…</p>
+    <button type="button" id="reset" hidden>Clear filters</button>
+  </div>
+  <noscript>Enable JavaScript to search and visit places in the simulator.</noscript>
+  <div class="directory">
+    <div id="results" role="group" aria-label="Place list"></div>
+    <article id="detail" aria-labelledby="title" hidden>
+      <figure>
+        <div id="visual"></div>
+        <figcaption id="caption"></figcaption>
+      </figure>
+      <div class="detail-body">
+        <p id="category" class="eyebrow"></p>
+        <h2 id="title"></h2>
+        <p id="address"></p>
+        <p id="note"></p>
+        <div class="links">
+          <a id="visit">Walk here <span aria-hidden="true">→</span></a>
+          <a id="source" target="_blank" rel="noopener noreferrer">Source ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <footer>
+    <p>Street records pair <a href="corridor-buildings.csv">Cambridge assessments</a> with <a href="street-architecture.csv">architectural observations</a>. Photographs and aerials may show earlier storefronts.</p>
+    <a href="../">Back to the simulator →</a>
+  </footer>
+</main>
+</body>
+</html>

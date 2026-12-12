@@ -1,3 +1,4 @@
+import {addGateFrame,addGateLeaf} from './lampoon-gate.js'
 import {addLampoonSanctum} from './lampoon-sanctum.js'
 import {addLampoonIbis} from './lampoon-ibis.js'
 import {castleWorkshop} from './lampoon-workshop.js'
@@ -15,11 +16,16 @@ export function addLampoonInterior(T,scene){
   root.rotation.y=-Math.atan2(.383,.924)
   root.scale.set(Math.hypot(.924,.383),1,Math.hypot(.924,.383))
   const rooms=[
-    [addCastleStairs,'Tower and tiled stairs'],[addLampoonCellar,'Elmer and Lower Starr'],
+    [addGateFrame,'Elmer gatehouse'],[addCastleStairs,'Tower and tiled stairs'],[addLampoonCellar,'Elmer and Lower Starr'],
     [addLampoonOffice,'Public room and office'],[addLampoonLibrary,'Narthex'],
     [addLampoonSanctum,'Sanctum and shop'],[addLampoonHall,'Great Hall'],[addLampoonIbis,'Ibis Room']
   ]
   const lights=rooms.map(([build,name])=>castleWorkshop(T,root,build,name))
+  const hinge=new T.Group()
+  hinge.position.set(2.375,-1.95,-.25)
+  root.add(hinge)
+  castleWorkshop(T,hinge,addGateLeaf,'Elmer gate')
+  scene.userData.hinge=hinge
   scene.add(root)
   let previous=-Infinity
   scene.userData.updateCastle=(x,y,z,t,interval)=>{

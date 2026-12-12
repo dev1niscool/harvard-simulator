@@ -288,6 +288,7 @@ def supplementary(files):
     material_count += len(room_crops)
     jefes_photos = read("research/el-jefes-frontages.json")["architectGallery"]["photographs"]
     jefes_interiors = {r["imageUrl"] for r in jefes_photos if not r.get("existingLocalImage")}
+    jefes_interiors.update(r["imageUrl"] for r in read("research/el-jefes-frontages.json")["additionalLinkedViews"] if r["view"]=="interior")
     north_ledgers = [read("research/"+name+"-evidence.json") for name in ("memorial-hall", "science-center")]
     accounted = material_count + comparison_count + pano_count + field_count
     if accounted != len(extra):
@@ -298,8 +299,8 @@ def supplementary(files):
                f"{len(archive & files.keys()):,} appear in the guide. The other {len(extra)} are "
                f"{pano_count} full panoramas, {field_count} additional photos and plans, "
                f"{material_count} cropped surface details and {comparison_count} game views or comparison plates."),
-        metric("El Jefe’s interior photographs", len(jefes_interiors), "externally linked design photographs",
-               "research/el-jefes-frontages.json", "Melissa Ostrow’s photographs for Studio Tyak informed the serving counter, seating and changes in floor level. The architect’s exterior photograph and both supplied street views appear in the local guide image count."),
+        metric("El Jefe’s interior photographs", len(jefes_interiors), "externally linked photographs",
+               "research/el-jefes-frontages.json", "Four Studio Tyak views, six customer photographs and one Crimson photograph informed the split-level seating, stair and serving counter. The architect’s exterior photograph and both supplied street views appear in the local guide image count."),
         metric("House and student film catalog", len(films["records"]), "video listings",
                "research/house-film-archive.json",
                f"{films['videosWithReviewedSamples']} videos supplied reviewable previews. The project inspected "
