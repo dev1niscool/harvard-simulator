@@ -82,9 +82,19 @@ function canonical(url){
       const body=(await response.text()).replace('engine=await enginePromise','engine=window.testGame=await enginePromise');
       await route.fulfill({response,body});
     });
+    await page.addInitScript(()=>{
+      // Watch the entire transition so a slow first render cannot hide an
+      // incorrect title that disappears after the welcome animation.
+      window.arrivalShown=false;
+      new MutationObserver(records=>{
+        if(records.some(r=>r.target.id==='arrival'&&r.target.classList.contains('show')))window.arrivalShown=true;
+      }).observe(document,{attributes:true,attributeFilter:['class'],subtree:true});
+    });
     await page.goto(links[0]);
     await page.waitForFunction(()=>window.testGame&&document.querySelector('#home').hidden);
     const entryPose=await page.evaluate(()=>testGame.viewState());
+    assert.equal(await page.evaluate(()=>window.arrivalShown),false,
+      'Shared photo viewpoints should open without the nearest unrelated start covering the view');
     const [x,z,heading,pitch,y]=records[0].pose;
     assert(Math.hypot(entryPose.x-x,entryPose.y-y,entryPose.z-z)<.12,'Opening a gallery link must spawn at the pictured viewpoint');
     assert(Math.abs(((entryPose.heading-heading+540)%360)-180)<.05&&Math.abs(entryPose.pitch-pitch)<.05,'Opening a gallery link must preserve the camera angles');

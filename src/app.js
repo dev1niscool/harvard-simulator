@@ -235,7 +235,17 @@ async function enter(id,spot=null){
     engine=await enginePromise;if(token!==enterToken)return;engine.enter(p);if(spot)engine.restoreView(spot);applyProfile(false);
     if(!resetTouch)resetTouch=bindTouchControls($('#viewport'),$('#joystick'),engine);
     clearTimeout(tipTimer);const tip=$('#touch-tip');tip.hidden=!first||!matchMedia('(pointer: coarse)').matches;if(!tip.hidden)tipTimer=setTimeout(()=>tip.hidden=true,5200);
-    if(panel.open){engine.pause(true);if(!panel.contains(document.activeElement))($('#panel-body input, #panel-body select')||$('#close')).focus({preventScroll:true})}$('#boot-bar').value=100;await new Promise(requestAnimationFrame);if(token!==enterToken)return;walk.classList.remove('booting');load.hidden=true;$('#home').hidden=true;arrival(p);
+    if(panel.open){engine.pause(true);if(!panel.contains(document.activeElement))($('#panel-body input, #panel-body select')||$('#close')).focus({preventScroll:true})}
+    $('#boot-bar').value=100;
+    await new Promise(requestAnimationFrame);
+    if(token!==enterToken)return;
+    walk.classList.remove('booting');load.hidden=true;$('#home').hidden=true;
+    // A shared camera can face an entirely different subject from the
+    // nearest spawn, especially over the river. Leave that view clear.
+    if(spot&&spot===sharedSpot){
+      clearTimeout(arrivalTimer);
+      $('#arrival').classList.remove('show');
+    }else arrival(p);
   }catch(e){console.error(e);if(token!==enterToken)return;walk.classList.remove('booting');load.hidden=false;load.innerHTML='The 3D scene could not open.<br>Check your connection and WebGL settings, then try Play again.<button data-action="home">Return to title</button>'}
 }
 function home(){++enterToken;resetTouch?.();room.leave();walk.classList.remove('photo-mode');$('#show-hud').hidden=true;engine?.leave();walk.hidden=true;$('#home').hidden=false;$('#boot-progress').hidden=true;$('#start-actions').hidden=false;document.body.style.overflow='';close()}
