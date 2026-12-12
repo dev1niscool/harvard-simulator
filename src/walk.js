@@ -389,7 +389,7 @@ export async function createWalk(view,world,places,onPosition,onProgress) {
         const label=z<4?'Western Avenue':z>44?'Engineering Yard':y<0?'Lower Level':y>6&&x>96&&z>28?'Susan Wojcicki Library':
           x>101&&z<28?'East Atrium':x>95&&z>27?'SEC Café':x>57?'Main Atrium':x>32&&z>25?'Auditorium':'Learning spaces';
         if(z>4&&hint.textContent.startsWith('Enter straight'))hint.textContent='Return to the shuttle on Western Avenue · Look for the bus on the map';
-        secPlan(pos,yaw);
+        secPlan(pos,yaw,shuttle.near);
         current='SEC · '+label;
       }
       onPosition(current,['N','NE','E','SE','S','SW','W','NW'][((Math.round(-yaw/(Math.PI/4))%8)+8)%8],anchor.x,anchor.z,-yaw);

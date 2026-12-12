@@ -3,6 +3,7 @@ import {createShuttle} from './harvard-shuttle.js'
 import {EYE_HEIGHT} from './collision.js'
 
 const jfk=[-355.9,-21.9,2.588],western=[57,-17.45,-Math.PI/2]
+const busWidth=2.58,busLength=12.13
 const clip=v=>Math.max(0,Math.min(1,v))
 const smooth=v=>clip(v)**2*(3-2*clip(v))
 export const kirklandStop={x:-364.65,y:EYE_HEIGHT,z:-18.15,heading:70,pitch:6,mode:'walk'}
@@ -11,7 +12,7 @@ export const kirklandStop={x:-364.65,y:EYE_HEIGHT,z:-18.15,heading:70,pitch:6,mo
 // camera uses a different rig, so this never needs a moving collision mesh.
 export function addStopSolid(T,scene,allston=false){
   const [x,z,yaw]=allston?western:jfk
-  const body=new T.Mesh(new T.BoxGeometry(2.58,3.25,12.13))
+  const body=new T.Mesh(new T.BoxGeometry(busWidth,3.25,busLength))
   body.position.set(x,1.625,z);body.rotation.y=yaw
   body.name='Shuttle stop';body.visible=false;body.userData.playerSolid=true
   scene.add(body)
@@ -133,7 +134,13 @@ export function createTrip(T,scene,section,sky,compact,arrive){
     update(pos,t,dt,onFoot,aspect){
       if(!ride){
         const [x,z]=atSec?western:jfk
-        const close=onFoot&&Math.abs(pos.y-EYE_HEIGHT)<1.15&&Math.hypot(x-pos.x,z-pos.z)<(atSec?7.8:10.25)
+        const dx=Math.abs(pos.x-x),dz=Math.abs(pos.z-z)
+        // Western Avenue runs parallel to X. Include the corners of the
+        // full bus and allow a short step while releasing a thumbstick.
+        const margin=near ? .9 : 0
+        const alongside=atSec&&Math.hypot(Math.max(0,dx-busLength/2),Math.max(0,dz-busWidth/2))<3.32+margin
+        const close=onFoot&&Math.abs(pos.y-EYE_HEIGHT)<1.15&&
+          (alongside||Math.hypot(dx,dz)<(atSec?7.8:10.25)+margin)
         if(near!==close)prompt(close)
         if(held!==null){
           const f=clip((t-held)/540)

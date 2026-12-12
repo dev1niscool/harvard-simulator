@@ -142,7 +142,7 @@ export function createSecPlan(section){
   const route=button.querySelector('.plan-route')
   section.append(button)
   let prevLevel,prevPose,prevRoute
-  return ({x,y,z},yaw)=>{
+  return ({x,y,z},yaw,atStop)=>{
     // Coordinates are eye heights. Switch at the intermediate landings,
     // with a little hysteresis for motion on the edge of a stair tread.
     const level=y<(prevLevel===-1?-.42:-.65)?-1:y>(prevLevel===1?4.23:4.56)?1:0
@@ -159,10 +159,10 @@ export function createSecPlan(section){
     const pose='translate('+X.toFixed(1)+' '+Z.toFixed(1)+') rotate('+Math.round(-yaw*180/Math.PI)+')'
     if(pose!==prevPose){pin.setAttribute('transform',pose);prevPose=pose}
     const range=Math.hypot(x-57,z+17.45),distance=Math.round(range)
-    const label=level===-1?'Stairs ↑':level===1?'Stairs ↓':range<7.8?'Shuttle stop':'Shuttle '+distance+' m'
+    const label=level===-1?'Stairs ↑':level===1?'Stairs ↓':atStop?'Shuttle stop':'Shuttle '+distance+' m'
     if(changed||label!==prevRoute){
       route.textContent=label
-      const cue=level===-1?'Take the stairs up':level===1?'Take the stairs down':'Shuttle '+distance+' metres away'
+      const cue=level===-1?'Take the stairs up':level===1?'Take the stairs down':atStop?'Shuttle stop':'Shuttle '+distance+' metres away'
       button.setAttribute('aria-label','SEC '+levelText.textContent+'. '+cue+'. Open campus map')
       prevRoute=label
     }

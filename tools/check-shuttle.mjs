@@ -176,6 +176,26 @@ async function check(){
   board.click()
   completeRide(false)
   assert.equal(arrivals.length,1)
+  // The sidewalk approach runs beside the front corner of the 12.13 m bus.
+  // Do not re-prompt at arrival. Keep the tap target when a joystick
+  // coasts past the first frame of the boarding prompt.
+  const approach=(dx,dz)=>update(new T.Vector3(57+dx,EYE_HEIGHT,-17.45+dz))
+  approach(6.6,5.35)
+  assert(!trip.near,'drop-off should leave the forward view clear')
+  for(const side of [-1,1]){
+    approach(side*8,2)
+    assert(trip.near&&!board.hidden,'boarding at a bus end')
+    approach(side*8.86,2)
+    assert(trip.near&&!board.hidden,'release margin at the bumper')
+    approach(side*10.5,2)
+    assert(!trip.near&&board.hidden,'left the stop')
+  }
+  approach(6.6,4)
+  assert(trip.near)
+  approach(6.6,-4.95)
+  assert(trip.near&&!board.hidden,'far curb at the end of the bus')
+  approach(6.6,-7)
+  assert(!trip.near)
   update(western)
   assert(trip.near)
   trip.key(true,false)
