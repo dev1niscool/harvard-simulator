@@ -1,6 +1,8 @@
 // Ground-floor passage and business office. The order of the rooms comes
 // from a visitor's account. Materials follow the public-room photographs in
 // Architecture (1910, p.61) and David L. Ryan's 2023 Globe office photograph.
+// IShowSpeed, Day 9 (Boston), 8:25:55–8:26:07 and 8:29:35–8:29:51
+// show the casements, letter slots, chandelier and Narthex door in use.
 // The photo booth and little cover designs are interpretive, drawn here.
 const floor=1.4,start=5.92,finish=15.35,pi=Math.PI
 const north=x=>-2-.066*x,south=x=>2.44+.05*x
@@ -55,16 +57,20 @@ function envelope(B){
   const perimeter=h=>[[start,h,north(start)],[start,h,south(start)],[finish,h,south(finish)],[finish,h,north(finish)]]
   B.quad(...perimeter(floor),0x8b4b35,'tile')
   B.barrier(...perimeter(floor))
-  // Checkered inset bordered by two rows of dark quarry tiles.
-  const t=.136
-  for(let i=0;i<25;i++)for(let j=0;j<17;j++){
-    const x=7.47+i*t,z=-.05+j*t,rim=Math.min(i,j,24-i,16-j)
-    const color=rim===0||rim===2?0x30211d:rim===1?0xa64e30:(i+j)%2?0xae5238:0x3b302b
-    B.quad(...plane(1.405,x,z,t-.004,t-.004),color)
+  // Terracotta and charcoal checks run from the threshold into the
+  // business office. A narrow key line turns the corner with the pattern.
+  function checks(x,z,columns,rows){
+    const t=.2
+    B.quad(...plane(floor+.002,x,z,columns*t,rows*t),0x241c1a)
+    for(let i=0;i<columns;i++)for(let j=0;j<rows;j++){
+      const dark=(i+j)%2===0
+      B.quad(...plane(floor+.004,x+i*t,z+j*t,t-.004,t-.004),dark?0x312527:0xa24135,'rug')
+    }
   }
-  for(let i=0;i<2;i++){
-    const s=i?.109:.128
-    B.quad([9.164,1.407+i*.002,1.105-s],[9.164-s,1.407+i*.002,1.105],[9.164,1.407+i*.002,1.105+s],[9.164+s,1.407+i*.002,1.105],i?ink:brass)
+  checks(5.96,-2,25,8)
+  checks(7.36,-.4,18,15)
+  for(const [x,z,w,d] of [[5.96,-2,5,.055],[5.96,-.455,1.455,.055],[7.36,-.4,.055,3],[10.905,-2,.055,4.6],[7.36,2.545,3.6,.055]]){
+    B.quad(...plane(floor+.006,x,z,w,d),ink)
   }
   // The raised library book crown occupies its own aperture in this deck.
   const panels=[[start,11.13,north(11.14),south(11.14)],[11.13,finish,1.18,south(finish)],[11.13,finish,north(finish),-2.17]]
@@ -175,7 +181,7 @@ function booth(B){
 // arch, or spire and a seven-letter masthead distinguish the little issues.
 function issue(B,f,x,h,z,i,width=.255){
   const {box,p,face,rod,text}=f
-  const sky=[0x152e42,0xe3ac48,0x883734,0x5b797f,0xe2b682,0x4a5977,0x3b554e]
+  const sky=[0x152e42,0xe3ac48,0xb33525,0x538563,0xf0c373,0x4a5977,0x3b554e]
   const sun=i%3===1?claret:0xffdca4
   box(x,h,z,width,.337,.033,sky[i%7],'plain')
   const v=z+.018
@@ -279,6 +285,18 @@ function builtIns(B,rand){
     }
   }
   west.rod([-.289,.841,.425],[-.289,.984,.425],.058,brass,'metal',.053,10)
+  // A few normal-scale objects anchor the desk height. Loose pages
+  // overlap the leather blotter. The cup holds a fan of pencils.
+  for(let j=0;j<6;j++){
+    const a=j*2.4
+    west.rod([-.289,.868,.425],[-.289+.061*Math.cos(a),1.029+(j%3)*.025,.425+.061*Math.sin(a)],.006,j%2?ink:oak,'plain')
+  }
+  sunny.box(-.511,.839,.425,.581,.009,.372,mahogany)
+  sunny.box(-.511,.846,.425,.543,.008,.34,0x334234,'rug')
+  const [sx,,sz]=sunny.p(-.552,0,.429),sheet=frame(B,sx,sz,pi-.213)
+  sheet.box(0,.854,0,.226,.005,.291,paper,'plain')
+  for(let i=0;i<10;i++)sheet.box(0,.857,-.108+i*.019,i%5===4?.104:.163,.001,.003,walnut,'plain')
+  sunny.rod([-.405,.859,.535],[-.371,.859,.377],.008,claret,'plain')
   for(let i=0;i<6;i++)box(.916,.843+i*.009,.379,.244,.009,.304,i%2?paper:cream,'plain')
   // Twin casements flanking a closed cupboard; centreline matches the
   // surveyed street bays to within the depth of the interior reveals.
@@ -290,84 +308,196 @@ function builtIns(B,rand){
     sunny.box(x,1.812,.291,.039,1.107,.058,ink)
     for(let j=0;j<7;j++)sunny.box(x,1.277+j*.18,.289,.56,.014,.039,mahogany)
     sunny.box(x,1.238,.245,.73,.069,.317,walnut)
-    for(let j=0;j<8;j++)sunny.box(x+.091+j*.025,1.841,.351+j%2*.029,.032,1.082,.055,j%2?0x353333:0x28262b,'rug')
+    for(const t of [-1,1])curtain(B,sunny,x+t*.299,1.81,.356,t===s?.092:.263,1.031,-t)
     B.light(...sunny.p(x,1.655,.483),2.307,1.21,0xc4e2ff)
     sunny.box(s*.302,1.809,.168,.594,1.377,.323,walnut)
     sunny.box(s*.302,1.809,.333,.534,1.295,.037,edge)
     sunny.box(s*.302,1.809,.356,.493,1.262,.028,walnut)
-    sunny.box(s*.066,1.782,.394,.022,.147,.045,brass,'metal')
+    sunny.rod([s*.062,1.713,.423],[s*.062,1.861,.423],.013,brass)
+    for(const y of [1.713,1.861])sunny.rod([s*.062,y,.371],[s*.062,y,.426],.021,brass,'metal',.012)
   }
   sunny.box(0,2.643,.224,3.77,.564,.467,mahogany)
   sunny.box(0,2.423,.428,3.83,.057,.184,edge)
-  for(let i=0;i<12;i++)if(i!==6&&i!==5)issue(B,sunny,(i-5.5)*.278,2.628,.481,i)
+  for(let i=0;i<12;i++)issue(B,sunny,(i-5.5)*.278,2.628,.481,i)
+}
+
+function mailDesk(B,rand){
+  // A third bank of pigeonholes frames the right of the library doorway.
+  // The lower letter slots are much wider than the file partitions above.
+  const f=frame(B,10.995,.291,-pi/2)
+  const {box,face,rod,p,solid}=f
+  solid(0,.422,.315,1.418,.844,.627)
+  solid(0,1.876,.161,1.418,2.068,.346)
+  box(0,.421,.254,1.406,.81,.533,mahogany)
+  for(const s of [-1,1]){
+    const x=s*.347
+    box(x,.449,.529,.661,.677,.033,walnut)
+    box(x,.449,.55,.553,.587,.037,edge)
+    box(x,.449,.569,.514,.551,.014,walnut)
+    rod([s*.093,.647,.567],[s*.093,.647,.617],.011,brass,'metal',.034,10)
+  }
+  box(0,.829,.331,1.451,.061,.676,0x5a3525)
+  box(0,.865,.338,1.46,.014,.691,edge)
+  for(let i=-5;i<=5;i++){
+    const x=i*.126
+    face(x,.955,.134,.123,.13,0xe0e3d6)
+    face(x,.946,.136,.009,.076,enamel)
+    for(const s of [-1,1])B.tri(p(x,.942,.137),p(x+s*.028,.986,.137),p(x+s*.031,.955,.137),enamel)
+  }
+  box(0,2.027,.093,1.385,1.981,.184,mahogany)
+  for(const h of [1.052,1.57,1.781,1.992,2.203,2.414,2.844])box(0,h,.252,1.432,.037,.274,walnut)
+  for(let i=0;i<5;i++)box((i-2)*.344,2.201,.235,.025,1.277,.298,walnut)
+  for(let i=0;i<4;i++){
+    const u=(i-1.5)*.344
+    // One shutter stays closed. Loose issues and bound volumes fill
+    // the other bays unevenly, leaving the shadow lines visible.
+    if(i===0){
+      box(u,2.004,.376,.327,.846,.052,walnut)
+      face(u,2.004,.404,.27,.788,edge,'wood')
+      face(u,2.004,.407,.245,.76,walnut,'wood')
+      rod([u+.124,2.002,.412],[u+.124,2.002,.444],.012,brass,'metal',.022)
+    }else for(let j=0;j<4;j++){
+      for(let k=0;k<3+(j+i)%4;k++){
+        const x=u+.04*(rand()-.5),h=1.603+j*.211+k*.027
+        box(x,h,.255+rand()*.028,.251,.021,.149,k%3===1?0xa78053:paper,'plain')
+      }
+    }
+    for(let k=0;k<8;k++){
+      const x=u+(k-3.5)*.039,h=.252+rand()*.104
+      box(x,2.435+h/2,.267,.036,h,.167,colors[Math.floor(rand()*colors.length)],'plain')
+      face(x,2.381+h,.352,.033,.009,brass)
+    }
+  }
+  for(const x of [-.345,.345])for(const h of [1.193,1.433]){
+    box(x,h,.249,.672,.227,.28,walnut)
+    box(x,h,.404,.614,.181,.036,mahogany)
+    box(x,h,.433,.336,.089,.021,0xb5854f,'metal')
+    face(x,h,.445,.298,.052,0x271818)
+    box(x,h+.031,.457,.318,.013,.039,brass,'metal')
+  }
+  // The small painted ceramic rooster seen beside the open door.
+  const white=0xe9e1ca
+  const bead=(x,h,v,w,t,d,c)=>B.ball(...p(x,h,v),d,t,w,c,'plain')
+  bead(-.33,.948,.503,.117,.088,.084,white)
+  bead(-.379,1.013,.502,.052,.073,.049,white)
+  bead(-.374,1.081,.498,.036,.021,.015,claret)
+  bead(-.419,1.011,.508,.011,.028,.014,claret)
+  bead(-.391,1.038,.547,.006,.006,.006,ink)
+  rod([-.414,1.031,.512],[-.461,1.025,.529],.018,brass,'plain',.002)
+  rod([-.275,.943,.499],[-.213,1.051,.491],.046,enamel,'plain',.01)
+  bead(-.308,.951,.568,.072,.044,.025,enamel)
+  for(let j=0;j<7;j++)bead(-.371+j*.016,.922+.034*Math.sin(j*pi/6),.589,.006,.007,.005,paper)
+  for(let j=0;j<4;j++)box(.289+j*.006,.882+j*.019,.42,.365,.018,.262,j%2?paper:0x843126,'plain')
+  rod([.214,.954,.345],[.396,.954,.511],.007,ink,'plain')
+  B.light(...p(-.217,1.677,.842),2.85,.826,0xffcc9c)
 }
 
 function chandelier(B,x,z){
   const f=frame(B,x,z)
-  f.rod([0,2.91,0],[0,2.976,0],.107,brass,'metal',.136,14)
-  f.rod([0,2.47,0],[0,2.91,0],.022,brass)
-  B.ball(...f.p(0,2.479,0),.085,.098,.085,brass,'metal')
-  f.rod([0,2.33,0],[0,2.47,0],.022,brass,'metal',.048,8)
-  for(let j=0;j<6;j++){
-    const a=j*pi/3
-    const p=(r,y)=>[Math.cos(a)*r,y,Math.sin(a)*r]
-    const arm=[p(.035,2.475),p(.185,2.397),p(.259,2.431),p(.286,2.49),p(.286,2.563)]
-    for(let i=1;i<arm.length;i++)f.rod(arm[i-1],arm[i],.012,brass)
-    f.rod(p(.286,2.547),p(.286,2.577),.059,brass,'metal',.036)
-    f.rod(p(.286,2.577),p(.286,2.686),.073,j%3?0xffdb9d:0xf0b762,'emit',.045,10)
-    B.glow(...f.p(...p(.286,2.636)),.43,0xffd78b)
+  // Lobed brass urn, ring finial and six scrolled arms. Only the little
+  // pleated shades emit light. The candle over the manuscripts is unlit.
+  const stem=[[2.17,.016],[2.24,.04],[2.273,.086],[2.305,.094],[2.37,.046],[2.409,.054],[2.436,.02],[2.77,.012],[2.8,.042],[2.89,.048],[2.943,.136],[2.968,.145]]
+  for(let i=1;i<stem.length;i++){
+    const [h,r]=stem[i-1],[y,t]=stem[i]
+    f.rod([0,h,0],[0,y,0],r,brass,'metal',t,12)
   }
-  B.light(...f.p(0,2.403,0),3.9,1.60,0xffc782)
+  const ring=i=>[Math.sin(i*pi/6)*.048,2.126+.058*Math.cos(i*pi/6),0]
+  for(let i=0;i<12;i++)f.rod(ring(i),ring(i+1),.008,brass)
+  for(let j=0;j<6;j++){
+    const a=j*pi/3+.31
+    const p=(r,y)=>[Math.cos(a)*r,y,Math.sin(a)*r]
+    const arm=[p(.05,2.3),p(.138,2.3),p(.194,2.243),p(.246,2.224),p(.312,2.232),p(.357,2.265),p(.377,2.329),p(.377,2.431)]
+    for(let i=1;i<arm.length;i++)f.rod(arm[i-1],arm[i],.012,brass)
+    f.rod(p(.377,2.328),p(.377,2.371),.031,brass,'metal',.067)
+    f.rod(p(.377,2.371),p(.377,2.447),.024,cream,'plain')
+    f.rod(p(.377,2.435),p(.377,2.591),.096,0xffd987,'emit',.055,12)
+    for(const [y,r] of [[2.431,.099],[2.591,.057]])f.rod(p(.377,y),p(.377,y+.009),r,brass,'metal',r,12)
+    B.glow(...f.p(...p(.377,2.501)),.49,0xffc34f)
+  }
+  B.light(...f.p(0,2.384,0),4.36,1.97,0xffc479)
+}
+
+function curtain(B,f,x,h,v,w,height,side){
+  // Gather the velvet tightly against the jamb at the top, with a
+  // scalloped hem slightly above the sill.
+  const fold=(i,j)=>f.p(x+side*w*(i/12)*(j===0?.78:1),h-height*(j/2-.5)+.008*Math.sin(i*2),v+.023*(i%2)+.016*j)
+  for(let i=0;i<12;i++)for(let j=0;j<2;j++){
+    B.quad(fold(i,j),fold(i+1,j),fold(i+1,j+1),fold(i,j+1),i%2?0x36333a:0x211f26,'rug')
+  }
 }
 
 function gallery(B){
-  const hall=frame(B,8.51,north(8.51),Math.atan(.066))
-  // Raised dark rails and restrained framed drawings along the walk.
-  for(let i=0;i<5;i++){
-    const u=(i-2)*.964
-    hall.box(u,1.731,.051,.715,.974,.092,walnut)
-    hall.face(u,1.731,.103,.634,.894,brass,'metal')
-    hall.face(u,1.731,.106,.599,.868,cream)
-    hall.face(u,1.79,.109,.492,.571,colors[(i+4)%7])
-    hall.face(u,1.388,.116,.233,.038,brass)
-    // Small pen-and-ink townscapes, with a distinct skyline on each.
-    for(let k=0;k<7;k++){
-      const x=u+(k-3)*.062,y=1.546,h=.134+.053*((i+k*3)%5)
-      hall.face(x,y+h/2,.117,.06,h,k%2?0x503c31:0x885d44)
-      B.tri(hall.p(x-.03,y+h,.118),hall.p(x,y+h+.053,.118),hall.p(x+.03,y+h,.118),ink)
-      for(let j=0;j<3;j++)hall.face(x,y+.032+j*.038,.121,.017,.02,paper)
+  const angle=Math.atan(.066),hall=frame(B,8.51,north(8.51),angle)
+  const {box,face,rod,p}=hall
+  // The approach and the reverse walk show two dark casements separated
+  // by a wide pier. The sill on each slopes down to the dado cap.
+  const plaster=0xeee1ca
+  box(0,.464,.132,5.16,.915,.264,0x70503d)
+  hall.solid(0,1.404,.135,5.16,2.808,.27)
+  box(0,2.586,.121,5.16,.653,.242,plaster,'plaster')
+  for(const [a,b] of [[-2.58,-2.13],[-.94,.19],[1.38,2.58]])box((a+b)*.5,1.581,.121,b-a,1.36,.242,plaster,'plaster')
+  for(const u of [-1.535,.785]){
+    const jamb=(s,h,v)=>p(u+s*(v<.1?.39:.595),h,v)
+    for(const s of [-1,1]){
+      B.quad(jamb(s,.91,.244),jamb(s,1.18,.033),jamb(s,2.225,.033),jamb(s,2.265,.244),plaster,'plaster')
+      box(u+s*.375,1.706,.046,.054,1.11,.062,ink)
+      curtain(B,hall,u+.349*s,1.708,.077,s===1?.122:.255,1.015,-s)
     }
-    for(const s of [-1,1])hall.box(u+s*.333,1.731,.105,.023,.971,.033,edge)
+    B.quad(jamb(1,.91,.244),jamb(1,1.18,.033),jamb(-1,1.18,.033),jamb(-1,.91,.244),plaster,'plaster')
+    B.quad(jamb(-1,2.265,.244),jamb(-1,2.225,.033),jamb(1,2.225,.033),jamb(1,2.265,.244),plaster,'plaster')
+    face(u,1.72,.024,.755,1.081,0xe4ecf3,'glass')
+    box(u,1.714,.048,.032,1.065,.024,ink)
+    for(const h of [1.193,1.775,2.208])box(u,h,.046,.752,.042,.059,ink)
+    B.light(...p(u,1.689,.483),2.94,.898,0xfff1df)
   }
-  hall.box(0,.346,.123,1.219,.643,.203,0x393536,'metal')
-  for(let j=-12;j<=12;j++)hall.box(j*.046,.361,.262,.026,.532,.059,0x645b52,'metal')
-  hall.solid(0,.35,.146,1.23,.7,.29)
-  for(const u of [-1.414,1.414]){
-    hall.box(u,2.042,.056,.144,.293,.117,mahogany)
-    hall.rod([u,1.935,.049],[u,1.963,.274],.016,brass)
-    hall.rod([u,1.944,.269],[u,2.152,.269],.031,brass)
-    hall.rod([u,2.056,.269],[u,2.18,.269],.102,0xffdfad,'emit',.07)
-    B.glow(...hall.p(u,2.118,.272),.43)
-    B.light(...hall.p(u,2.117,.45),2.823,1.24,0xffc177)
+  for(const [h,t,d] of [[.076,.146,.054],[.19,.038,.042],[.861,.065,.043],[.916,.056,.076],[2.828,.177,.064]]){
+    box(0,h,.264+d/2,5.16,t,d,mahogany)
   }
-  const front=frame(B,10.99,.277,-pi/2)
-  front.box(0,1.257,.16,1.11,2.52,.406,mahogany)
-  front.solid(0,1.257,.16,1.11,2.52,.406)
-  for(const s of [-1,1]){
-    for(const i of [0,1]){
-      const x=.271*s,y=.708+i*1.16
-      front.box(x,y,.382,.529,1.132,.057,walnut)
-      front.box(x,y,.415,.424,1.023,.02,edge)
-      front.box(x,y,.433,.39,.978,.03,walnut)
-      front.rod([s*.046,y,.457],[s*.046,y,.496],.016,brass,'metal',.033)
-      for(const dh of [-.369,.369]){
-        front.face(s*.431,y+dh,.462,.173,.034,ink)
-        front.face(s*.484,y+dh,.464,.023,.16,ink)
+  for(let i=0;i<12;i++){
+    const u=(i-5.5)*.427
+    box(u,.52,.27,.389,.61,.014,walnut)
+    face(u,.52,.28,.337,.545,0x674534,'wood')
+  }
+  // Ebonized frames, separate mats and sepia pages. The lettering in
+  // the stream is indistinct, so leave the body type as irregular lines.
+  for(const [x,y,w,count] of [[-2.352,1.63,.381,1],[-.373,1.684,.997,2],[1.88,1.65,.454,1]]){
+    const pitch=(w-.08)/count
+    box(x,y,.268,w,.694,.046,ink)
+    face(x,y,.293,w-.045,.65,0xf1e2c9)
+    for(let j=0;j<count;j++){
+      const u=x+(j-(count-1)/2)*pitch
+      face(u,y,.295,pitch-.063,.495,walnut)
+      face(u,y,.298,pitch-.083,.473,count===2?0xd2b38b:cream)
+      face(u,y+.179,.301,pitch*.429,.024,walnut)
+      for(let i=0;i<16;i++){
+        const t=(pitch-.133)*(i%6===3?.618:.86+.114*Math.cos(i*4.09+j))
+        face(u+(t-pitch+.133)*.5,y+.132-i*.021,.302,t,.008,0x886e52)
       }
     }
   }
-  for(const y of [.064,1.268,2.481])front.box(0,y,.278,1.175,.095,.449,edge)
-  B.light(...front.p(0,2.186,.707),2.674,.79,0xffc08f)
+  const u=-.373
+  box(u,1.148,.262,.099,.148,.027,cream,'plain')
+  box(u,1.148,.281,.057,.099,.019,0xd3c7ae,'plain')
+  box(u,2.277,.273,.079,.262,.064,0x67422f,'metal')
+  rod([u,2.219,.303],[u,2.173,.384],.014,brass)
+  rod([u,2.173,.384],[u,2.19,.465],.014,brass)
+  rod([u,2.184,.465],[u,2.238,.465],.028,brass,'metal',.061)
+  rod([u,2.238,.465],[u,2.364,.465],.023,cream,'plain')
+  rod([u,2.348,.465],[u,2.508,.465],.108,cream,'rug',.067,12)
+  // Open tongue-and-groove door, folded against the office return.
+  // Its leading edge stays clear of both walking lines.
+  const leaf=frame(B,10.369,-.472,pi)
+  leaf.solid(0,1.064,0,1.188,2.128,.073)
+  leaf.box(0,1.064,0,1.188,2.128,.073,mahogany)
+  for(let j=0;j<8;j++)leaf.box((j-3.5)*.145,1.07,.039,.14,2.094,.013,0x4b2b20)
+  for(const h of [.138,.934,1.992])leaf.box(0,h,.054,1.186,.144,.042,mahogany)
+  for(const s of [-1,1])leaf.box(.555*s,1.064,.047,.077,2.128,.048,mahogany)
+  leaf.box(.485,.972,.077,.062,.201,.025,brass,'metal')
+  leaf.rod([.485,.992,.077],[.485,.992,.154],.025,brass,'metal',.049,10)
+  const head=frame(B,11.003,-1.164,-pi/2)
+  head.box(0,2.58,.014,1.51,.38,.114,plaster,'plaster')
+  head.box(0,2.554,.101,.243,.117,.087,cream,'plain')
+  for(const s of [-1,1])head.rod([s*.106,2.586,.096],[s*.143,2.577,.171],.048,cream,'plain',.059,10)
 
   // The business editors' passage rounds the south side of the library.
   const pass=frame(B,13.213,1.36)
@@ -401,5 +531,6 @@ export function addLampoonOffice(B){
   gallery(B)
   booth(B)
   builtIns(B,rand)
-  chandelier(B,9.32,1.35)
+  mailDesk(B,rand)
+  chandelier(B,9.001,.896)
 }

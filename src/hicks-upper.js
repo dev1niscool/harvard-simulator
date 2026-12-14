@@ -238,6 +238,26 @@ function hearth(B,x,z,a,paneled){
   f.text(0,1.296,.34,.487,.047,'CAMBRIDGE',brown,0xe5cf9c)
 }
 
+// The 9IrkQ5bfQcg Kirkland film preview shows gilt sets grouped together
+// beside unrelated bindings. The Gazette's 112815_libraries_0010 shows
+// their little white labels. Group runs without reseeding the other books.
+function series(x,z,row,n){
+  const seed=Math.abs(Math.round(31*x+43*z))
+  if(n<6||(seed+row)%3!==0)return null
+  const length=Math.min(13,n-1),start=seed%(n-length)
+  return {
+    start,end:start+length,
+    height:.252+.009*((seed+row)%5),
+    color:[0x672a24,0x372623,0x693b22,0x2e3931][(seed+row)%4]
+  }
+}
+function tooling(face,u,y,d,w,h){
+  face(u,y+h*.691,d+.001,w*.88,h*.205,0x401f19)
+  for(const v of [.258,.554,.82,.922])face(u,y+v*h,d+.002,w*.96,.005,0xb58b4a)
+  face(u,y+h*.701,d+.002,w*.693,.009,0xe3bd75)
+  face(u,y+h*.644,d+.002,w*.413,.005,0xd3a761)
+  face(u,y+h*.365,d+.002,w*.216,.011,0xd8b16a)
+}
 function stacks(B,random,x,z,yaw,w,rows=7){
   const f=frame(B,x,z,yaw),{box,face,p}=f
   const h=rows*.335+.181
@@ -259,11 +279,14 @@ function stacks(B,random,x,z,yaw,w,rows=7){
     box(0,y,.212,w-.073,.028,.291)
     box(0,y,.369,w-.057,.017,.026,cherry)
     const n=Math.max(4,Math.floor((w-.118)/.048))
-    const pitch=(w-.128)/n
+    const pitch=(w-.128)/n,run=series(x,z,j,n)
     for(let i=0;i<n;i++){
       const u=(i-(n-1)/2)*pitch
-      const c=bindings[Math.floor(random()*bindings.length)]
-      const height=.187+random()*.113,d=.289+random()*.055
+      const matched=run&&i>=run.start&&i<run.end
+      const cover=bindings[Math.floor(random()*bindings.length)]
+      const c=matched?run.color:cover
+      const height=matched?run.height+random()*.006:.187+random()*.113
+      const d=matched?.317+random()*.009:.289+random()*.055
       const b=y+.015
       face(u,b+height/2,d,pitch-.003,height,c)
       for(const s of [-1,1]){
@@ -272,6 +295,7 @@ function stacks(B,random,x,z,yaw,w,rows=7){
       }
       B.quad(p(u-pitch*.48,b+height,d),p(u+pitch*.48,b+height,d),p(u+pitch*.48,b+height,d-.141),p(u-pitch*.48,b+height,d-.141),0xd3c39f)
       face(u,b+.032,d+.0018,pitch*.6,.031,ivory)
+      if(matched){tooling(face,u,b,d,pitch-.003,height);continue}
       face(u,b+height-.041,d+.002,pitch*.73,.012,0xd4b575)
       if((i+j)%3)face(u,b+height-.062,d+.002,pitch*.42,.006,chalk)
     }
@@ -281,7 +305,7 @@ function stacks(B,random,x,z,yaw,w,rows=7){
 // White inner shutters, ribbed cast iron radiators and the green floor
 // covering are visible in Rose Lincoln's photographs of the second floor.
 // https://news.harvard.edu/wp-content/uploads/2016/02/112815_libraries_0008_922.jpg
-function shutters(B,x,z,a){
+function shutters(B,x,z,a,pile=false){
   const f=frame(B,x,z,a),{box}=f
   for(const s of [-1,1]){
     const [u,,v]=f.p(s*.521,0,.385)
@@ -291,13 +315,45 @@ function shutters(B,x,z,a){
     panel.box(0,1.688,.015,.421,.063,.019,ivory)
     B.ball(...panel.p(s*.16,1.694,.051),.018,.018,.018,brass,'metal')
   }
-  box(0,.438,.199,.766,.642,.123,0x646467,'metal')
+  // The deeper radiator projects beyond the sill underneath the books.
+  const z0=pile?.392:.199
+  box(0,.438,z0,.766,.642,.123,0x646467,'metal')
   for(let j=-6;j<=6;j++){
-    box(j*.059,.452,.199,.037,.714,.179,0x908f88,'metal')
-    box(j*.059,.807,.198,.038,.014,.15,0xaea89b,'metal')
+    box(j*.059,.452,z0,.037,.714,.179,0x908f88,'metal')
+    box(j*.059,.807,z0,.038,.014,.15,0xaea89b,'metal')
   }
-  f.rod([.427,.012,.203],[.427,.787,.203],.018,brass,'metal')
-  f.rod([.427,.77,.203],[.427,.821,.203],.039,brown,'metal')
+  f.rod([.427,.012,z0],[.427,.787,z0],.018,brass,'metal')
+  f.rod([.427,.77,z0],[.427,.821,z0],.039,brown,'metal')
+  if(pile){
+    // Books resting on the cast iron fins in 112815_libraries_0010.
+    let bottom=.815
+    for(let i=0;i<10;i++){
+      const w=.246+.024*Math.sin(i*3.7),h=.025+.005*(i%4),u=.015*Math.sin(i*2),angle=.107*Math.cos(i*7)
+      const c=bindings[(i*5+3)%bindings.length]
+      box(u,bottom+h/2,z0,w,h,.136,c,'wood',angle)
+      box(u-.01*Math.sin(angle),bottom+h/2,z0-.01*Math.cos(angle),w+.002,h-.009,.122,ivory,'plain',angle)
+      box(u+.069*Math.sin(angle),bottom+h/2,z0+.069*Math.cos(angle),w*.35,.006,.003,brass,'plain',angle)
+      bottom+=h
+    }
+  }
+}
+// A broad parchment shade around the bulb, with piped edges, seams,
+// an open mouth and a wire spider visible from above and below.
+function shade(B,p,h){
+  const at=(i,t)=>{
+    const a=i*pi/12,r=.299-.158*t
+    return p(r*Math.cos(a),h+.309*t,r*Math.sin(a))
+  }
+  for(let i=0;i<24;i++){
+    for(const [a,b,col] of [[0,.03,0xb18854],[.03,.62,i%2?0xffd398:0xfed08c],[.62,.965,0xeabd7e],[.965,1,0xca955d]]){
+      B.quad(at(i,a),at(i+1,a),at(i+1,b),at(i,b),col,'emit')
+    }
+    if(i%4===0)B.beam(at(i,0),at(i,1),.004,.004,0xd9a46b,'emit')
+    if(i%8===0)B.rod(at(i,1),p(0,h+.308,0),.003,brown,'metal',.003,5)
+  }
+  B.rod(p(0,h-.008,0),p(0,h+.313,0),.011,brass,'metal')
+  B.ball(...p(0,h+.147,0),.047,.063,.047,0xffedbc,'emit')
+  B.ball(...p(0,h+.324,0),.016,.022,.016,brass,'metal')
 }
 function lamp(B,x,z,torch=false){
   const {p,rod}=frame(B,x,z)
@@ -310,9 +366,7 @@ function lamp(B,x,z,torch=false){
     rod([0,h,0],[0,h+.114,0],.084,ebony,'metal',.204,14)
     rod([0,h+.111,0],[0,h+.129,0],.211,0xffd597,'emit',.193,14)
   }else{
-    rod([0,h,0],[0,h+.34,0],.242,0xffce86,'emit',.132,14)
-    rod([0,h-.008,0],[0,h+.01,0],.247,0xf8ce93,'rug',.247,14)
-    B.ball(...p(0,h+.356,0),.023,.021,.023,brass,'metal')
+    shade(B,p,h)
   }
   B.light(...p(0,h+.167,0),2.56,1.21,0xffdfa8);B.glow(...p(0,h+.148,0),.42)
 }
@@ -448,7 +502,7 @@ export function addHicksUpper(B){
   for(const [x,z,w,d] of [[2.303,3.057,4.311,5.786],[9.422,3.057,4.423,5.786],[8.74,9.74,3.402,3.49],[5.721,10.63,2.40,3.371]]){
     B.box(x,Y+.010,z,w,.012,d,0x244b44,'rug')
   }
-  for(const x of [1.18,3.54,8.26,10.62])shutters(B,x,.11,0)
+  for(const x of [1.18,3.54,8.26,10.62])shutters(B,x,.11,0,x===8.26)
   for(const z of [1.532,4.558])shutters(B,11.66,z,-half)
   // South common room, deep bay and the historic paneled chimney face.
   for(const x of [.774,1.66,2.546])shelf(x,6.03,pi,.867)
@@ -491,4 +545,4 @@ export function addHicksUpper(B){
   }
 }
 
-export const hicksJoinery={frame,stacks,windsor,club,writing,lamp,rail}
+export const hicksJoinery={frame,stacks,windsor,club,writing,lamp,rail,series,tooling,shade}

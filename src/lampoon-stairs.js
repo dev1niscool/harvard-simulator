@@ -1,3 +1,4 @@
+import {addBowVestibule} from './lampoon-delft.js'
 import {addPresidentDetail} from './lampoon-president.js'
 // The street tower, vestibule, double-height stair and library passage.
 // Heights meet the west stair landing and the exterior belt above the windows.
@@ -294,14 +295,7 @@ export function addCastleStairs(B){
   B.box(5.82,3.71,-1.15,.19,.17,1.85,walnut,'wood')
   for(const x of [2.41,3.91])B.box(x,2.58,-2.39,.12,2.37,.45,walnut,'wood')
   B.box(3.16,3.78,-2.38,1.76,.19,.47,oak,'wood')
-  // Wainscot, ironwork and portraits continue through the vestibule.
-  for(let i=0;i<6;i++){
-    const x=1.947+i*.36
-    B.box(x,1.84,2.349,.349,.839,.069,walnut,'wood')
-    B.box(x,1.835,2.291,.28,.72,.048,oak,'wood')
-  }
-  B.box(2.91,2.31,2.285,2.28,.11,.17,walnut,'wood')
-  sconce(B,3.38,3.18,2.362,-1)
+  addBowVestibule(B)
   partition(B,[4.12,.035],[4.12,2.56],base,4.52)
   // President's writing room behind the right jamb.
   for(const z of [.35,2.04]){
@@ -315,7 +309,6 @@ export function addCastleStairs(B){
   B.light(5.11,2.63,1.58,2.9,2.18)
   for(let j=0;j<6;j++)B.box(5.43,2.34+j*.032,.62,.38,.03,.26,0xd3be9c,'plain',Math.sin(j)*.13)
   B.solid(5.52,1.856,1.19,.65,.91,2.09)
-  sconce(B,4.77,3.23,-2.294)
   sconce(B,.65,3,-2.203)
   // Cover the narrow space between the curved shell and the upper
   // landings, closing the timber soffit above the vestibule.
@@ -390,20 +383,15 @@ export function addCastleStairs(B){
     panel(.07,-w*.638,w*.316,.05,.021,bronze)
   }
   addPresidentDetail(B,portrait)
-  portrait(2.58,3.26,2.308,pi,.94,3)
   portrait(.215,3.119,-.477,0,.643,8)
   portrait(.968,3.133,-1.395,pi/2,.809,2)
   portrait(.176,2.894,.492,pi,.66,3)
   portrait(1.17,3.071,.499,pi,.75,4)
-  portrait(2.009,3.146,1.364,pi/2,.76,3)
   portrait(.182,5.973,0,pi/2,.621,0)
   sconce(B,.601,3.178,-.477)
   portrait(1.466,3.15,-2.194,0,.814,3)
   portrait(2.073,2.88,-2.194,0,.324,6)
   portrait(2.073,3.414,-2.194,0,.324,1)
-  portrait(4.165,2.968,-2.245,0,.51,2)
-  portrait(5.419,2.978,-2.285,0,.628,4)
-  portrait(3.611,3.126,2.342,pi,.716,0)
   for(const s of [-1,1]){
     for(const x of [2.98,5.84])portrait(x,5.99,.723*s,s<0?0:pi,.759,Math.floor(x*3)+s)
     for(let j=0;j<6;j++){

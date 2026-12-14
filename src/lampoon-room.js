@@ -124,7 +124,7 @@ export function castleVisit(T,section,transition){
       const p=front?room.arrive(-1.95,-.081):room.arrive(3.16,-1.41)
       transition(p,front?112.51:214,front?-4:-18)
     }else{
-      const p=front?castlePoint(-3.99,3.165,0):castlePoint(3.16,3.165,-3.06)
+      const p=front?castlePoint(-3.99,3.165,0):castlePoint(3.16,EYE_HEIGHT+.006,-3.66)
       transition(new T.Vector3(...p),front?292.51:22.51,-8)
     }
   }

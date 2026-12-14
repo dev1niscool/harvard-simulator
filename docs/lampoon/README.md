@@ -11,11 +11,13 @@ Wheelwright & Haven · Built in 1909 · Harvard Simulator architectural collecti
 
 ## Visit in the browser
 
-Start at [the painted front door](https://dev1niscool.github.io/harvard-simulator/?play=1&camera=first&light=day&spot=-32.396,-70.252,112.5,0,3.17,walk) or [the Bow Street entrance](https://dev1niscool.github.io/harvard-simulator/?play=1&camera=first&light=day&spot=-24.60435,-70.3464,202.5,0,3.17,walk). Hold **E** for half a second, or tap **Enter Lampoon Castle**. Walk or run inside. Return to either door to go outside. Look for two *Lampy Halloween* souvenirs along the way. Press **E** or tap the prompt to pick one up, then select the print to enlarge it.
+Start at [the painted front door](https://dev1niscool.github.io/harvard-simulator/?play=1&camera=first&light=day&spot=-32.396,-70.252,112.5,0,3.17,walk) or [the Bow Street entrance](https://dev1niscool.github.io/harvard-simulator/?play=1&camera=first&light=day&spot=-24.248,-71.206,202.5,-10,1.76,walk). Hold **E** for half a second, or tap **Enter Lampoon Castle**. Walk or run inside. Return to either door to go outside. Look for two *Lampy Halloween* souvenirs along the way. Press **E** or tap the prompt to pick one up, then select the print to enlarge it.
 
 From Freedom Square, the stair up to the Great Hall is on your right and the [doorway down](views/stair.webp) is on your left. From Bow Street, turn right and follow the passage toward the painted front door. At the foot of the basement stair, continue past the opening to Blot. Turn right at the [iron gate](Harvard-Lampoon.md#the-iron-gate), press **E** once or tap **Open the iron gate**, then turn left beyond the gate for Elmer and Lower Starr.
 
 The street and interior are separate scenes. Indoors, the space is enlarged by 14 percent around the tower, putting the eye at about 1.54 m in room coordinates. The inner stairs have smooth walking surfaces beneath the individual treads. You can use both doors regardless of where you entered. Flying and swinging resume outside.
+
+[Walk from Bow Street to the Narthex with the film timestamps](../../research/walkthroughs.md#lampoon-castle). The 2025 stream and the 2018 CBS broadcast show the same library under different lighting.
 
 ## Find a drawing or photograph
 

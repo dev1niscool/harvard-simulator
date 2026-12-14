@@ -12,7 +12,8 @@ const red=0xa73531, green=0x4e8663, mint=0xa1c5ae, wood=0xaa7746;
 const steel=0xb6b5aa, iron=0x4d5047, cream=0xe6dfc9;
 const paint='solid',art='solid-interior-lettering',light='solid-bulb',clear='solid-counter-glass';
 const chart={logo:[0,0,512,256],service:[172,256,340,128],dining:[0,384,512,128],
-  scorpion:[512,0,256,256],picante:[768,0,256,128],wire:[768,128,256,128],soda:[0,290,170,94],bath:[0,256,170,34],
+  scorpion:[512,0,256,256],picante:[768,0,256,64],wire:[768,128,256,128],soda:[0,290,170,94],bath:[0,256,170,34],
+  exit:[768,64,105,64],pop:[873,64,86,64],tile:[959,64,64,64],
   wood:[512,256,512,128],brick:[512,384,512,128]};
 
 // One small atlas for shop lettering and the painted finishes. All marks are
@@ -58,8 +59,12 @@ function paintedAtlas(T){
   for(const [x,y] of [[183,322],[503,322]]){
     g.fillStyle='#6e9971';g.beginPath();g.moveTo(x-8,y);g.lineTo(x+6,y-9);g.lineTo(x+6,y+9);g.fill();
   }
-  planks(0,384,512,128,'#eee9df','#cbc3aa');
-  words('TAQUERIA',257,453,479,100,'#833f42');words('TAQUERIA',254,449,479,100,'#b94f53');
+  // Painted on the white wall in the upper room. A cream reveal separates
+  // the lettering from the hard, lower-left shadow in Ostrow's dining view.
+  g.fillStyle='#f4eee4';g.fillRect(0,384,512,128)
+  words('TAQUERIA',251,455,489,98,'#403031')
+  words('TAQUERIA',254,452,489,98,'#f4eee4')
+  words('TAQUERIA',257,449,489,98,'#bc3b43')
   g.fillStyle='#e9e4d9';g.fillRect(512,0,256,256);
   g.save();g.translate(638,131);g.strokeStyle='#353934';g.fillStyle='#353934';g.lineCap='round';g.lineJoin='round';
   // The painted scorpion climbs the white end wall beside the dining rail.
@@ -77,7 +82,26 @@ function paintedAtlas(T){
     g.beginPath();g.moveTo(-21,12);g.quadraticCurveTo(-33+side*11,35,-60+side*12,44);
     g.lineTo(-74+side*16,39);g.stroke();
   }g.restore();
-  g.fillStyle='#d9ceba';g.fillRect(768,0,256,128);words('picante',896,65,242,64,'#b64b42');
+  g.clearRect(768,0,256,64)
+  g.save();g.translate(896,32);g.transform(1,0,-.15,1,0,0)
+  words('picante',0,1,234,59,'#bf362a');g.restore()
+  g.fillStyle='#171f1c';g.fillRect(768,64,105,64);words('EXIT',820,97,94,48,'#65fa7a')
+  g.fillStyle='#f8edbd';g.fillRect(873,64,86,64)
+  for(let i=0;i<3;i++){
+    g.fillStyle='#20643a'
+    g.beginPath();g.arc(901+i*15,88-(i%2)*7,10,0,7);g.fill()
+    g.fillRect(897+i*15,74-(i%2)*7,8,12)
+  }
+  words('JARRITOS',916,111,80,19,'#ac3924')
+  // Tiny rosette tiles on the pier between the JFK window and double doors.
+  g.save();g.translate(991,96)
+  g.fillStyle='#ebdba6';g.fillRect(-32,-32,64,64)
+  for(let i=0;i<4;i++){
+    g.rotate(Math.PI/2)
+    g.fillStyle='#b6752d';g.beginPath();g.moveTo(0,29);g.lineTo(29,29);g.lineTo(29,0);g.lineTo(12,12);g.fill()
+    g.fillStyle='#477d87';g.beginPath();g.ellipse(0,14,7,15,0,0,7);g.fill()
+  }
+  g.fillStyle='#a6552a';g.beginPath();g.arc(0,0,8,0,7);g.fill();g.restore()
   g.save();g.beginPath();g.rect(768,128,256,128);g.clip();g.strokeStyle='#ad4438';g.lineWidth=1.35;
   g.beginPath();
   for(let x=632;x<1160;x+=8){
@@ -159,22 +183,81 @@ function diningChair(B,f,x,d,sign){
   }
   B.block(f,x,.46,d+sign*.174,.11,.343,.031,color)
 }
-function lamp(B,f,x,d,y){
+function lamp(B,f,x,d,y,wall=false){
   const sides=12,ring=(r,h,i)=>f.at(x+r*Math.cos(i*2*Math.PI/sides),h,d+r*Math.sin(i*2*Math.PI/sides));
-  B.block(f,x,y+.15,d,.024,.49,.024,iron);
+  if(wall){
+    // The dining-room shades hang on goosenecks fixed to a single conduit.
+    // Use two ribbons at right angles to keep each curved arm legible below.
+    B.block(f,x,y+.15,d,.066,.087,.066,iron)
+    B.block(f,x,y+.062,.078,.088,.088,.04,iron)
+    const pt=(t,s,w)=>f.at(x+s,y+.106+.128*t+.226*Math.sin(Math.PI*t)**2,.096+(d-.096)*t+w)
+    for(let j=0;j<10;j++)for(const [s,w] of [[.01,0],[0,.01]]){
+      const a=j/10,b=a+.1
+      B.quad(paint,iron,pt(a,s,w),pt(a,-s,-w),pt(b,-s,-w),pt(b,s,w))
+    }
+  }else B.block(f,x,y+.15,d,.024,.49,.024,iron);
   for(let i=0;i<sides;i++){
     const j=(i+1)%sides;
     B.quad(paint,0x7b8078,ring(.29,y,i),ring(.29,y,j),ring(.075,y+.15,j),ring(.075,y+.15,i));
     B.tri(light,0xffdfa2,[ring(.287,y-.004,i),ring(.287,y-.004,j),f.at(x,y+.013,d)]);
   }
 }
-function bottle(B,f,x,y,d,c){
-  const facets=6;
-  for(let k=0;k<facets;k++){
-    const pt=(r,h,i)=>f.at(x+Math.cos(i*2*Math.PI/facets)*r,y+h,d+Math.sin(i*2*Math.PI/facets)*r);
-    for(const [r1,h1,r2,h2,tint] of [[.034,0,.035,.055,c],[.035,.055,.035,.107,0xe1cfa9],[.035,.107,.017,.145,c],[.017,.145,.016,.174,0x664c3e]])
-      B.quad(paint,tint,pt(r1,h1,k),pt(r1,h1,k+1),pt(r2,h2,k+1),pt(r2,h2,k));
+function bottle(B,f,x,y,d,i,large=false){
+  const [sauce,label,cap]=[
+    [0xaf4122,0xeebf42,0xf9e1b6],[0x905b2f,0xeee1c3,0xb51a10],
+    [0xb56628,0xe5ac2f,0x875234],[0x748040,0xd6ce8e,0xc2af75],
+    [0x9b3216,0xd59253,0xe8d6ba],[0xbf771b,0x997a30,0xdcad27]
+  ][i%6]
+  const h=large ? .273 : .165+(i%4)*.016,r=large ? .047 : .034
+  const pt=(radius,height,k)=>f.at(x+Math.cos(k*Math.PI/3)*r*radius,y+height*h,d+Math.sin(k*Math.PI/3)*r*radius)
+  for(let k=0;k<6;k++){
+    for(const [r1,h1,r2,h2,tint] of [[1,0,1,.13,sauce],[1,.13,1,.54,large?0x302822:label],
+      [1,.54,.44,.82,sauce],[.44,.82,.44,.92,sauce],[.51,.92,.51,1,large?0x252220:cap]])
+      B.quad(paint,tint,pt(r1,h1,k),pt(r1,h1,k+1),pt(r2,h2,k+1),pt(r2,h2,k))
   }
+  B.panel(f,paint,x,y+h*.28,d+r*.949,r*1.37,h*.12,large?cream:sauce)
+}
+
+// El Jefe's brand film, 00:19–00:25, shows oval fibre bowls, tortilla
+// chips, two salsa cups, lime and fruit-punch sodas on bare wood. The
+// dishes are illustrative. The clip does not establish the branch.
+function lunch(B,f,x,y,z,fruit=false){
+  const soda=fruit?0xb32926:0x9bb531
+  function taper(dx,dz,h,w,l,H,scale,color){
+    const p=(k,s=1,t=0)=>f.at(x+dx+w*Math.cos(k*Math.PI/6)*s,y+h+t,z+dz+l*Math.sin(k*Math.PI/6)*s)
+    for(let k=0;k<12;k++){
+      B.quad(paint,color,p(k),p(k+1),p(k+1,scale,H),p(k,scale,H))
+      B.tri(paint,color,[p(k,scale,H),p(k+1,scale,H),p(k,0,H)])
+    }
+  }
+  taper(0,0,0,.098,.067,.055,1.23,0xe1d5bf)
+  taper(0,0,.055,.124,.086,.006,1,cream)
+  taper(0,0,.061,.114,.076,.003,1,0x854620)
+  // Keep the irregular vegetable pieces in clusters, as in a made-to-order
+  // bowl. Each low mound sits on the filling, inside the pressed paper rim.
+  for(let k=0;k<56;k++){
+    const a=k*2.4,r=.013*Math.sqrt(k)
+    const color=[0x9eae4c,0x47302c,0xe4c892,0xce4a25,0xda8d30,0x854521][Math.floor((a%6.28)*.95)]
+    const pt=(j,l,H=0)=>f.at(x+r*Math.cos(a)+j,y+.063+H,z+.65*r*Math.sin(a)+l)
+    const peak=pt(.004,.002,.012+.005*(k%3))
+    const rim=[pt(-.014,-.012),pt(.013,-.014),pt(.014,.012),pt(-.012,.013)]
+    for(let i=0;i<4;i++)B.tri(paint,color,[rim[i],rim[(i+1)%4],peak])
+  }
+  for(let k=0;k<8;k++){
+    const a=k*2.4,u=fruit ? .044 : -.155
+    const chip=(angle,h)=>f.at(x+u+.035*Math.sin(a)+.041*Math.cos(angle),y+(fruit ? .064 : .003)+h,z+.013+.05*Math.cos(a)+.037*Math.sin(angle))
+    B.tri(paint,k%2?0xf1bd45:0xd59b33,[chip(a,0),chip(a+2,.014),chip(a+4,.034+.01*(k%3))])
+  }
+  for(const s of [-1,1]){
+    taper(.042*s,.135,0,.025,.025,.04,1.32,0xdcd3b7)
+    taper(.042*s,.135,.04,.03,.03,.002,1,s<0?0x759333:0xc34023)
+  }
+  const u=fruit?-.172:.179
+  taper(u,-.043,0,.034,.034,.139,1,soda)
+  taper(u,-.043,.139,.034,.034,.062,.43,soda)
+  taper(u,-.043,.201,.0146,.0146,.037,.91,soda)
+  taper(u,-.043,.238,.016,.016,.009,1,0xdab35d)
+  picture(B,f,x+u,y+.048,z-.008,.056,.045,'pop')
 }
 
 function stairLanding(B){
@@ -229,8 +312,16 @@ function brattleWindow(B){
   picture(B,f,6.77,.19,.075,4.68,2.84,'logo');
   for(const y of [.10,2.99])B.block(f,6.33,y,.088,6.21,.048,.047,mint);
   for(const x of [3.255,4.39,9.39])B.block(f,x,.04,.092,.055,3.05,.05,mint);
-  B.panel(f,paint,3.82,.81,.087,1.04,1.62,0x9c5043);
-  for(let i=0;i<15;i++)B.block(f,3.82,.86+i*.098,.101,.95,.018,.019,0xbd7567);
+  // Recessed supply cabinet behind the mesh at the Brattle window.
+  B.panel(f,paint,3.82,.81,.087,1.04,1.62,0x78422c)
+  for(const s of [-1,1])B.block(f,3.82+s*.532,.81,.205,.032,1.64,.244,red)
+  for(let i=0;i<4;i++){
+    const base=.81+i*.404
+    B.block(f,3.82,base,.204,1.041,.026,.242,red)
+    for(let k=0;k<4;k++)B.block(f,3.46+k*.238,base+.027,.187,.216,.172+.05*((k+2*i)%3),.15,(k+i)%3?cream:0xbf7d3b)
+    picture(B,f,3.82,base+.026,.331,1.032,.378,'wire')
+  }
+  B.block(f,3.82,2.427,.204,1.068,.03,.242,red)
   for(const [x,w] of [[3.81,3.08],[7.73,3.10]]){
     top(B,f,x,.98,2.20,w,.43);
     for(const off of [-1.22,1.22])B.block(f,x+off,.035,2.16,.07,.87,.10,iron);
@@ -280,22 +371,30 @@ function pantry(B){
   // the service kitchen. Individual labels are visible under the metal shelf.
   B.block(f,2.07,.05,.31,2.29,.88,.55,0x54885b);
   B.block(f,2.07,.923,.33,2.33,.038,.61,steel);
-  for(const x of [1.22,2.03,2.87]){
-    B.block(f,x,.12,.605,.67,.69,.027,0x4a7851);
-    B.block(f,x+.23,.51,.64,.024,.135,.03,iron);
+  for(let j=0;j<4;j++){
+    const x=1.218+j*.565,s=j%2?-1:1
+    B.block(f,x,.111,.605,.55,.78,.027,0x236138)
+    B.block(f,x,.153,.621,.467,.675,.012,0x2d6d3e)
+    B.block(f,x+.228*s,.668,.64,.024,.135,.03,0x202221)
   }
   B.block(f,3.75,.05,.33,.83,3.86,.60,0x24553b);
   for(const side of [-1,1])for(const [h,span] of [[.097,.73],[.903,1.74],[2.729,1.10]]){
     B.block(f,3.75+side*.2,h,.651,.387,span,.054,0x418350);
     B.block(f,3.75+side*.058,h+span*.31,.696,.019,.13,.036,0x282e29)
   }
-  for(const side of [-1,1])B.block(f,2.065+side*.87,.947,.17,.031,.965,.236,wood)
-  picture(B,f,2.08,1.88,.11,1.63,.56,'picante');
-  for(let row=0;row<4;row++){
-    const base=.99+row*.222;
-    B.block(f,2.06,base,.16,1.71,.042,.18,wood);
-    for(let i=0;i<14;i++)bottle(B,f,1.33+i*.111,base+.042,.18,[0xad5a35,0x96502e,0xc58a35,0x57754e][(i+row*2)%4]);
+  // Three wire-guarded shelves, larger bottles above, and the painted
+  // picante wordmark directly on the brickwork in the Studio Tyak close-up.
+  B.block(f,2.065,1.124,.086,1.58,.863,.043,0x77482c)
+  for(const side of [-1,1])B.block(f,2.065+side*.795,1.124,.191,.054,.866,.206,0xb67e45)
+  picture(B,f,2.08,2.335,.075,1.605,.36,'picante')
+  for(let row=0;row<3;row++){
+    const base=1.126+row*.278
+    B.block(f,2.065,base,.191,1.573,.034,.20,wood)
+    B.block(f,2.065,base+.107,.298,1.612,.012,.014,iron)
+    for(let i=0;i<14;i++)bottle(B,f,1.36+i*.108,base+.034,.207,i+row*3)
   }
+  B.block(f,2.065,1.959,.191,1.60,.036,.20,wood)
+  for(let i=0;i<4;i++)bottle(B,f,1.788+i*.175,1.996,.188,i,true)
   for(const x of [-2.70,-1.01]){
     top(B,f,x,.73,.60,1.28,.68);
     for(const off of [-.53,.53])B.block(f,x+off,.03,.59,.11,.62,.41,iron);
@@ -306,6 +405,7 @@ function pantry(B){
     }
     lamp(B,f,x,.66,2.24);
   }
+  B.fine(()=>lunch(B,f,-1.06,.733,.646,true))
 }
 
 function fountain(B){
@@ -416,7 +516,8 @@ function upperCounter(B,coord,tx,tv,nx,nv){
   for(let i=0;i<4;i++){
     const y=1.124+i*.355
     top(B,f,0,y,.209,2.331,.235)
-    for(let j=0;j<13;j++)bottle(B,f,-1.06+j*.176,y+.009,.221,[0xa23b29,0x7f351c,0xffaa12,0x41714b,0xd28621][(i+j*3)%5])
+    B.block(f,0,y+.092,.349,2.361,.014,.016,iron)
+    for(let j=0;j<12;j++)bottle(B,f,(j-5.5)*.188,y+.006,.221,2*i+j)
   }
   for(const x of [-1.193,0,1.193])B.block(f,x,1,.196,.056,1.52,.296,wood)
   // Return the painted finish around the end of the shelf facing the door.
@@ -443,17 +544,18 @@ function upperCounter(B,coord,tx,tv,nx,nv){
   plantedLedge(B,frame(...coord(3.87,4.52),nx,nv,-tx,-tv))
   const tile=frame(...coord(4.08,1.08),nx,nv,-tx,-tv)
   B.block(tile,0,0,0,1.19,3.561,.355,0xcfb9a0)
-  for(let j=0;j<18;j++)for(let k=0;k<6;k++){
-    const x=(k-2.5)*.19,y=.098+.192*j
-    B.quad(paint,(k+j)%2?0xdfaa47:0x6d9aa0,tile.at(x-.09,y,.18),tile.at(x,y+.091,.18),tile.at(x+.09,y,.18),tile.at(x,y-.091,.18))
-  }
+  for(let j=0;j<30;j++)for(let k=0;k<10;k++)
+    picture(B,tile,(k-4.5)*.118,.005+.118*j,.182,.115,.115,'tile')
   B.block(tile,0,0,.453,.738,.805,.513,0x298358)
   B.block(tile,0,.807,.468,.787,.047,.572,steel)
-  for(const y of [1.051,1.39]){
-    B.block(tile,0,y,.306,.701,.062,.214,wood)
-    B.block(tile,0,y+.103,.426,.701,.031,.029,iron)
-    for(let i=0;i<3;i++)B.block(tile,-.21+i*.21,y+.065,.274,.195,.24,.046,i%2?0x923526:0xbd8b4e)
+  for(const [y,c] of [[1.224,0x93382d],[1.578,0xe39c2c]]){
+    const crate={at:(x,h,d=0)=>tile.at(x,y+h*.84-d*.54,.228+d*.84+h*.54)}
+    B.block(crate,0,.10,.044,.678,.302,.088,c)
+    for(let j=0;j<4;j++)B.block(crate,0,.12+j*.081,.097,.669,.011,.02,0x784220)
+    for(const s of [-1,1])B.block(crate,s*.338,.073,.071,.034,.348,.151,c)
+    B.block(tile,0,y+.108,.463,.712,.018,.017,iron)
   }
+  for(const s of [-1,1])B.block(tile,s*.362,1.21,.316,.026,.749,.026,iron)
 }
 
 function jfkSeats(B){
@@ -467,20 +569,42 @@ function jfkSeats(B){
   const window=frame(...coord(6.25,.45),tx,tv,nx,nv);
   top(B,window,0,1.0,.01,3.20,.46);
   for(const x of [-1.28,1.28])B.block(window,x,.03,.02,.057,.89,.13,iron);
-  for(const x of [-1.12,-.36,.40,1.15])stool(B,window,x,.70);
+  for(const x of [-1.28,-.77,-.26,.25])stool(B,window,x,.58);
+  // The two reverse views of the JFK room (Restaurant Guru r399 and
+  // r690) put the shared table across the end of the row of two-tops.
+  const common=frame(...coord(6.05,2.305),-tx,-tv,nx,nv)
+  top(B,common,0,.768,0,1.234,.782)
+  for(const s of [-1,1]){
+    B.block(common,s*.381,.032,0,.083,.674,.083,0x28282a)
+    B.block(common,s*.381,.011,0,.385,.029,.483,0x28282a)
+    for(const x of [-.308,.308])diningChair(B,common,x,s*.574,s)
+  }
+  B.fine(()=>lunch(B,common,.308,.771,.107))
+  const exit=frame(...coord(6.25,.45),-tx,-tv,nx,nv)
+  B.block(exit,0,2.72,.034,.428,.232,.065,0x181c1a)
+  picture(B,exit,0,2.736,.071,.397,.199,'exit')
+  // A small television sits high over the sauce display by the window.
+  const tvWall=frame(...coord(4.28,2.102),nx,nv,tx,tv)
+  B.block(tvWall,0,2.763,.196,1.292,.728,.078,0x171717)
+  B.block(tvWall,0,2.786,.241,1.226,.675,.017,0x273135)
+  B.block(tvWall,.56,2.766,.238,.017,.01,.006,0xe33114,light)
   const f=frame(...coord(8.14,2.98),-nx,-nv,-tx,-tv);
   B.block(f,0,.018,0,5.83,3.53,.105,0xf4eee4);
-  picture(B,f,0,.845,.054,5.47,1.76,'dining');
+  picture(B,f,0,.926,.058,5.469,1.45,'dining');
+  B.block(f,-.23,2.64,.076,4.102,.02,.021,iron)
   for(const x of [-2.21,-1.22,-.23,.76,1.75]){
-    top(B,f,x,.757,.636,.907,.644);
-    B.block(f,x,.062,.636,.093,.617,.105,iron);
-    B.block(f,x,.022,.636,.43,.041,.416,iron);
-    diningChair(B,f,x,1.21,1);
-    B.block(f,x,2.679,.17,.035,.09,.316,iron);
-    B.block(f,x,2.571,.31,.035,.154,.035,iron);
-    lamp(B,f,x,.392,2.522);
-    for(const offset of [-.42,.42])B.block(f,x+offset,.315,.108,.035,.523,.078,wood);
+    top(B,f,x,.757,.735,.907,.689);
+    B.block(f,x,.062,.735,.093,.617,.105,0x262728);
+    B.block(f,x,.022,.735,.43,.041,.416,0x262728);
+    diningChair(B,f,x,1.235,1);
+    lamp(B,f,x,.425,2.541,true);
+    for(const offset of [-.44,.44]){
+      B.block(f,x+offset,.036,.118,.047,.785,.069,wood)
+      B.block(f,x+offset,.799,.118,.06,.044,.076,0x986337)
+      B.block(f,x+offset,.033,.372,.055,.413,.061,0xa4784b)
+    }
   }
+  B.fine(()=>lunch(B,f,-1.22,.76,.748,true))
   B.block(f,-.22,.42,.254,4.96,.074,.339,wood);
   B.block(f,-.22,.48,.119,4.96,.299,.071,0xc6a17c);
   const end=frame(...coord(7.38,5.884),-tx,-tv,nx,nv);

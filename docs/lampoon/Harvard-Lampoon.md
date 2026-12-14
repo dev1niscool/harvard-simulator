@@ -155,11 +155,15 @@ Stand just inside the painted door and look toward the far end of the Castle. Th
 
 *Simulator · Looking in from Freedom Square. The two stair openings face each other across the passage.*
 
-From Bow Street, the first thing you see is a wall. A visitor who knew this entrance remembered the flat face of the stair enclosure, a doorway at the head of the descent and the solid stone center around which the steps turned. They also remembered winding stairs without railings. The reconstruction follows that account. The small portraits, the paneling under them and the precise shape of the doorway are the modeler’s interpretation.
+The [Boston livestream, September 5, 2025](https://www.youtube.com/watch?v=Szn31z9IjVU&t=30330s), shows the turn off the brick sidewalk through the side entrance. A low stone sill meets the painted leaf. Pale yellow and lilac papers obscure much of the paint. Compare the [daylight doorway on CBS in 2018](https://archive.org/details/KPIX_20180409_020000_60_Minutes/start/2760/end/2820) to see the number 44, the red circular boss and the metal letter plate. In the simulation the notices remain on the adjoining opening and the painted boards are visible.
+
+Directly ahead, blue and white scenes fill a tiled wall. A two-handled vase and a spray of flowers extend across the joints of a rectangular center panel. Rows of warmer, purplish tiles anchor the wall near the floor. The modeled tile pictures are new drawings. The [film comparison](../../research/walkthroughs.md#lampoon-castle) follows the camera in both directions between this wall and the library.
+
+Around the corner the wall changes character. A visitor who knew this entrance remembered the flat face of the stair enclosure, a doorway at the head of the descent and the solid stone center around which the steps turned. They also remembered winding stairs without railings. The reconstruction follows that account. The small portraits, the paneling under them and the precise shape of the doorway are the modeler’s interpretation.
 
 To find the stairs from this side, turn right toward the round tower and follow the tiled passage. The doorway down will be on your right, just before the painted front door. Across the passage on your left, the stone steps rise to the Great Hall. Turning left on entering from Bow Street takes you toward the offices and library.
 
-![Portraits hang on the flat plaster walls of the Bow Street vestibule, with a glimpse of stone steps at the right edge](views/side3.webp)
+![A vase of flowers spans several blue and white tiles across the Bow Street vestibule](views/side3.webp)
 
 *Simulator · From the Bow Street entrance the corner of the enclosure hides the basement flight. Walk around the corner toward the tower to find the doorway.*
 
@@ -235,7 +239,7 @@ On the adjoining wall, papers stand on end behind small glazed doors and lie fla
 
 The reconstruction follows the photograph closely in the arrangement of the writing surfaces, casements, cupboard, chairs and files. The little covers are new illustrations drawn for the model. A visitor’s recollection helps place the furniture in the larger sequence of rooms. Walking on from the tower, the visitor remembered an office to the right, a photo booth amid the dark woodwork and the library straight ahead. The simulator follows that memory at the turn into the office. The booth’s red curtain, stool, sample strips and bright flash panel are an interpretation of the remembered object. Neither the 1910 plan nor the published office photograph establishes its design.
 
-![The photo booth beside the office windows, tiled floor and open door to the library](views/office.webp)
+![A hanging light over the red and black checkered floor, wooden drawers and a sightline to the library](views/office.webp)
 
 *Simulator · The office and the route to the Narthex. The photograph documents the desks and files, while a visitor remembered the booth.*
 
@@ -246,6 +250,8 @@ The reconstruction follows the photograph closely in the arrangement of the writ
 Ryan’s photograph shows how much variety fits into a circle. Runs of matching burgundy volumes occupy several low shelves. Above them the bindings vary in color, height and inclination. Three bright windows punctuate the cases, with deep reveals and dark red curtains gathered close to the glass. A desk faces out into the open carpet. Several wooden chairs stand shoulder to shoulder on one side, with a pair of red folding seats farther around the room. A blue book lies closed on the desk.
 
 Above the cases, backlighting picks out the branches of a candelabrum, the wheels of miniature vehicles and the outlines of a collection of keepsakes. A pale ceiling curves in broad lobes around the dark rim of the overhead bookcase. In the model, separate lengths of curved trim cast the outline of that ceiling against a warm recess. The books have individual bindings and page edges, including the sideways stacks overhead. The display pieces are small sculpted interpretations of the silhouettes. The photograph is a wide view, so the diameter of the room and depth of its ceiling have been fitted to the available space in the model.
+
+The [wide shot at 45:24 in the 2018 broadcast](https://archive.org/details/KPIX_20180409_020000_60_Minutes/start/2700/end/2760) places a shallow chest of drawers and a large round wooden platter to the right of the windows. On the opposite side, [the closer view at 42:54](https://archive.org/details/KPIX_20180409_020000_60_Minutes/start/2520/end/2580) picks out upright folio slots beside two narrow ruby panels filled with circles. A [reverse view near the end of the livestream](https://www.youtube.com/watch?v=Szn31z9IjVU&t=30564s) shows how the light in the upper recesses falls away between groups of keepsakes. The model preserves the writing desk under the middle window and moves the chairs nearer the walls to open up the carpet.
 
 ![Curved banks of books framing red curtains and a circular ceiling recess lined with more books](views/library.webp)
 

@@ -7,7 +7,7 @@ const timeout=120000
 
 async function test(browser,layout,door,touch){
   const front=door==='front',place=front?'Freedom Square':'Bow Street'
-  const start=front?[-4,3.17,0]:[3.16,3.17,-3.07]
+  const start=front?[-4,3.17,0]:[3.16,1.76,-4]
   const [x,y,z]=layout.castlePoint(...start)
   const url=new URL(base)
   url.search=new URLSearchParams({play:1,camera:'first',light:'day',spot:[x,z,front?112.5:202.5,0,y,'walk'].join(',')})
@@ -40,7 +40,7 @@ async function test(browser,layout,door,touch){
     const [u,v]=layout.castleLocal(+x,+z)
     await page.locator('#close').click()
     await page.locator('dialog[open]').waitFor({state:'hidden'})
-    const expected=inside?(front?[-1.95,-.081]:[3.16,-1.41]):(front?[-3.99,0]:[3.16,-3.06])
+    const expected=inside?(front?[-1.95,-.081]:[3.16,-1.41]):(front?[-3.99,0]:[3.16,-3.66])
     assert.equal(layout.inCastle(+x,+z),inside)
     assert(Math.hypot(u-expected[0],v-expected[1])<.16,JSON.stringify({u,v,expected}))
     assert.equal(mode,'walk')
@@ -48,6 +48,7 @@ async function test(browser,layout,door,touch){
       assert(Math.abs(+height-(1.4+1.76/1.14))<.08,'Indoor camera scale '+height)
       assert(Math.abs(+heading-(front?112.51:214))<.1,'Incorrect room orientation')
     }
+    if(!inside)assert(Math.abs(+height-(front?3.16:1.76))<.09,'Outdoor return elevation '+height)
     return [x,height,z].map(Number)
   }
   try{

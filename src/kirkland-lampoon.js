@@ -64,7 +64,7 @@ function lampoon(B,H){
       [...Array.from({length:6},(_,i)=>[8.28+i*1.64,.64,.73,1.90]),[4.35,1.05,1.69,1.85]]:
       Array.from({length:8},(_,i)=>[5.72+i*2.42,.75,.56,1.83])
     const cuts=lower.map(([u,y,w,h])=>[u-w/2,u+w/2,y,y+h])
-    if(s===-1)cuts.push([2.455,3.879,1.39,3.71])
+    if(s===-1)cuts.push([2.455,3.879,.105,2.415])
     const roofCuts=[]
     for(const [u,,peak,large] of gables){
       const w=large?2.45:1.72,bottom=large?4.24:6.16
@@ -79,10 +79,8 @@ function lampoon(B,H){
       const eave=u=>f.p(u,roofY+(ridgeY-roofY)*inset/Math.abs(W(u,s)),W(u,s)+s*(.18-inset))
       B.quad(clay,white,eave(a),eave(b),f.p(b,ridgeY,0),f.p(a,ridgeY,0),roofUv(a,inset),roofUv(b,inset),roofUv(b,slope),roofUv(a,slope))
     }
-    if(s===-1){
-      for(const [l,r] of [[0,2.266],[4.067,end]])box(B,face,(l+r)/2,3.10,.015,r-l,.18,.22,stone)
-      lampoonSideEntry(B,face,box)
-    }else box(B,face,end/2,3.10,.015,end,.18,.22,stone)
+    box(B,face,end/2,3.10,.015,end,.18,.22,stone)
+    if(s===-1)lampoonSideEntry(B,face,box)
     box(B,face,end/2,4.20,.02,end,.10,.16,stone)
     let corniceStart=0
     for(const [u,w] of [...gables,[end,0]]){

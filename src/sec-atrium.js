@@ -143,7 +143,7 @@ function gallery(B,y,walk){
   guard(west,front,start,front)
   guard(start+width,front,east,front)
   guard(east,front,east,back,true)
-  guard(west,front,west,back)
+  guard(west,front,west,back,true)
   guard(west,back,end,back)
   if(walk){
     guard(end+width,back,75.85,back)
@@ -169,7 +169,7 @@ function columns(B){
   for(const [x,z,r,from,to,tint,limit] of [
     [66.01,27.1,.44,base,15.91,0xc4cf2a,3.15],
     [78.14,33.55,.38,base,15.91,yellow,3.08],
-    [90.72,28.18,.521,base,15.91,grey,base],
+    [90.72,28.18,.521,base,15.91,lime,2.98],
     [91.42,40.12,.49,base,15.91,grey,base],
     [63.57,39.17,.46,0,15.91,grey,0],
     [62.54,25.21,.4,0,15.91,yellow,2.85],
@@ -225,31 +225,51 @@ function table(B,x,y,z,r){
   post(.011,.043,.3,grey);post(.043,.699,.038,zinc)
   post(.699,.743,r,white)
 }
-function chair(B,x,y,z,angle,color,lounge=false){
+function chair(B,x,y,z,angle,color,lounge=false,timber=false){
   const s=Math.sin(angle),c=Math.cos(angle)
   const p=(u,h,v)=>[x+u*c+v*s,y+h,z-u*s+v*c]
   if(!lounge){
-    B.box(x,y+.435,z,.465,.045,.457,color,'plain',angle)
-    B.box(...p(0,.618,-.193),.461,.39,.041,color,'plain',angle)
-    for(const side of [-1,1]){
-      B.rod(p(side*.219,.024,-.191),p(side*.219,.024,.19),.013,steel,'metal')
-      for(const end of [-1,1])
-        B.rod(p(side*.219,.023,end*.19),p(side*.193,.424,end*.18),.012,steel,'metal')
+    // The lime chairs are one continuous molded shell, flaring at the
+    // seat and narrowing where the back curls around the sitter.
+    const profile=[[.21,.423,.195],[.176,.456,.228],[-.129,.436,.235],[-.193,.46,.214],
+      [-.225,.534,.198],[-.268,.762,.231],[-.273,.823,.203]]
+    const edge=([v,h,w],u)=>p(w*u,h+(h>.5?-.024:.015)*u*u,v+(h>.5?.058:-.013)*u*u)
+    for(let i=1;i<profile.length;i++)for(let u=-1;u<1;u+=.5){
+      const a=profile[i-1],b=profile[i]
+      B.quad(edge(a,u),edge(a,u+.5),edge(b,u+.5),edge(b,u),color)
     }
+    B.near(30)
+    for(const side of [-1,1]){
+      B.beam(p(side*.219,.024,-.191),p(side*.219,.024,.19),.019,.021,steel,'metal')
+      for(const end of [-1,1])
+        B.beam(p(side*.219,.023,end*.19),p(side*.193,.445,end*.17),.021,.021,steel,'metal')
+    }
+    B.near(0)
     return
   }
-  // Raised, cupped shells on a four-spoke base like the lower atrium.
-  B.rod(p(0,.045,0),p(0,.378,0),.058,steel,'metal')
-  for(const sign of [-1,1])B.rod(p(sign*.32,.05,-.32),p(-sign*.32,.05,.32),.023,steel,'metal')
+  if(timber){
+    for(const u of [-1,1])for(const v of [-1,1])
+      B.rod(p(u*.245,0,v*.247),p(u*.172,.395,v*.172),.022,0xdfb27e,'wood',.04,6)
+  }else{
+    B.rod(p(0,.045,0),p(0,.378,0),.058,steel,'metal')
+    for(const sign of [-1,1])B.rod(p(sign*.32,.05,-.32),p(-sign*.32,.05,.32),.023,steel,'metal')
+  }
   B.ball(x,y+.394,z,.449,.124,.435,color,'rug')
-  for(let j=0;j<10;j++){
-    const point=(i,h)=>{
-      const q=(i/10-.5)*3.27,r=.346+h*.139
-      return p(r*Math.sin(q),.409+h*(.306+.34*Math.cos(q)),-r*Math.cos(q))
+  // Rolled upholstered rim and curved arms. Each transverse section
+  // closes back against the seat so the profile reads from either side.
+  const profile=[[.364,.297],[.439,.421],[.511,.984],[.491,1],[.456,.98],[.339,.488],[.364,.297]]
+  const point=(i,[r,h])=>{
+    const a=(i/12-.5)*3.5
+    const top=.379+.318*Math.cos(a)+.258*Math.pow(Math.cos(a),2)
+    return p(r*Math.sin(a),h>.8?top+h-1+.195:h,-r*Math.cos(a))
+  }
+  for(let j=0;j<12;j++)for(let k=1;k<profile.length;k++){
+    const a=profile[k-1],b=profile[k]
+    B.quad(point(j,a),point(j+1,a),point(j+1,b),point(j,b),color,'rug')
+    if(k<profile.length-1 && k>1 && (j===0 || j===11)){
+      const e=j===0?0:12
+      B.tri(point(e,a),point(e,b),point(e,profile[0]),color,'rug')
     }
-    const t=point(j,1),u=point(j+1,1)
-    B.quad(point(j,0),point(j+1,0),u,t,color,'rug')
-    B.beam(t,u,.041,.051,color,'rug')
   }
 }
 
@@ -302,14 +322,14 @@ function plantLedge(B,x,z,y,length){
   let seed=3891
   const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
   const shades=[0x447032,0x355629,0x658741,0x4a7934,0x79914b,0x799e48]
-  for(let i=0;i<Math.ceil(length*4.8);i++){
-    const px=x-length/2+.14+(.54+rnd()*.46)*.092+i*.205
+  for(let i=0;i<Math.ceil(length*6.0);i++){
+    const px=x-length/2+.14+(.54+rnd()*.46)*.092+i*.164
     const steps=Math.floor(5+21*rnd()),freq=rnd()*.28+.14
     const v=j=>[px+.082*Math.sin(j*freq+i),y+.211-.128*j,z-.369-.061*Math.cos(j*.125+i)]
     for(let j=0;j<steps;j++){
       const [u,h,w]=v(j),d=v(j+1)
       B.quad([u-.007,h,w],[u+.007,h,w],d,[d[0]-.011,d[1],d[2]],0x435828)
-      const w0=.058+rnd()*.072
+      const w0=.067+rnd()*.082
       for(const sign of [-1,1]){
         const color=shades[Math.floor(rnd()*shades.length)]
         B.quad([u,h,w],[u+.45*sign*w0,h+.017,w-.054],[u+sign*w0,h-.052,w-.11],[u+.31*sign*w0,h-.088,w-.07],color)
@@ -365,12 +385,18 @@ function lowerFloor(B){
 function lift(B,x,y,z){
   B.box(x,y+1.273,z+.045,1.77,2.554,.089,shadow,'metal')
   for(const sign of [-1,1]){
-    B.box(x+sign*.399,y+1.24,z+.093,.78,2.48,.023,0xc3c4c1,'metal')
+    B.box(x+sign*.399,y+1.24,z+.093,.78,2.48,.023,0x9a9d99,'metal')
     B.box(x+sign*.422,y+1.31,z+.107,.031,2.29,.009,0xcbd0ca,'metal')
   }
   B.box(x,y+2.814,z+.051,.349,.176,.046,0x2c383c)
-  B.tri([x-.06,y+2.77,z+.086],[x+.06,y+2.77,z+.086],[x,y+2.871,z+.086],0x9bffac,'emit')
+  B.tri([x-.06,y+2.77,z+.086],[x+.06,y+2.77,z+.086],[x,y+2.871,z+.086],0x6adeff,'emit')
   B.box(x+1.061,y+1.13,z+.068,.113,.33,.072,steel,'metal')
+  // Crimson placard, jambs and sill.
+  B.box(x-1.365,y+1.714,z+.038,.602,.419,.053,0xa42337)
+  for(let i=0;i<4;i++)B.box(x-1.571,y+1.79-i*.052,z+.067,.043,.02,.009,white)
+  for(let i=0;i<4;i++)B.box(x-1.35,y+1.79-i*.052,z+.067,i===3?.21:.315,.011,.009,white)
+  for(const side of [-1,1])B.box(x+side*.838,y+1.254,z+.106,.067,2.514,.062,steel,'metal')
+  B.box(x,y+.017,z+.123,1.774,.034,.086,steel,'metal')
   B.rod([x+1.061,y+1.187,z+.102],[x+1.061,y+1.187,z+.124],.024,white,'emit')
 }
 
@@ -379,8 +405,9 @@ function topLight(B){
   // stops at the circular return so the skylights are open to the roof.
   const z0=31.04,r=2.085,y=15.23
   const wells=[67.61,77.24,86.87]
+  B.box(76.965,16.04,31.365,31.43,.056,12.65,0x383734)
   function blade(a,b,z){
-    if(b-a>.078)B.box((a+b)/2,y,z,b-a,.235,.069,0xe0dfda,'metal')
+    if(b-a>.078)B.box((a+b)/2,y,z,b-a,.235,.081,0xa7a499)
   }
   for(let z=25.18;z<37.55;z+=.194){
     const chord=Math.sqrt(Math.max(0,r*r-(z-z0)**2))
@@ -398,18 +425,27 @@ function topLight(B){
     const pt=(i,r,h)=>[x+Math.cos(i*tau/40)*r,h,z0+Math.sin(i*tau/40)*r]
     for(let i=0;i<40;i++){
       B.quad(pt(i,r,15.09),pt(i+1,r,15.09),pt(i+1,1.46,15.981),pt(i,1.46,15.981),white)
-      B.quad(pt(i,r,15.09),pt(i+1,r,15.09),pt(i+1,r+.119,15.09),pt(i,r+.119,15.09),zinc,'metal')
-      B.quad(pt(i,r+.119,15.09),pt(i+1,r+.119,15.09),pt(i+1,r+.119,15.39),pt(i,r+.119,15.39),white)
+      B.quad(pt(i,r,15.09),pt(i+1,r,15.09),pt(i+1,r+.119,15.09),pt(i,r+.119,15.09),0x393935)
+      B.quad(pt(i,r+.119,15.09),pt(i+1,r+.119,15.09),pt(i+1,r+.119,15.39),pt(i,r+.119,15.39),shadow)
       B.tri(pt(i,1.48,15.98),pt(i+1,1.48,15.98),[x,15.98,z0],0xe1eeff,'emit')
     }
   }
   for(const z of [25.75,27.84,34.24,36.46]){
     B.rod([61.56,15.69,z],[92.41,15.69,z],.136,steel,'metal')
     for(let i=0;i<7;i++){
-      const x=63.847+i*4.396
-      B.box(x,15.126,z,2.351,.073,.157,shadow)
-      B.box(x,15.082,z,2.31,.022,.099,light,'emit')
+      const x=63.847+i*4.396+.712*Math.sin(z*3.82+i*2.1)
+      B.box(x,15.126,z,1.61,.073,.115,shadow)
+      B.box(x,15.082,z,1.57,.022,.061,light,'emit')
     }
+  }
+  // Broad, tapered air circulator between two of the luminous wells.
+  const x=81.85,z=32.87,h=14.19
+  B.rod([x,h,z],[x,15.43,z],.046,shadow,'metal')
+  B.rod([x,h-.134,z],[x,h+.078,z],.193,steel,'metal',.223,16)
+  for(let j=0;j<7;j++){
+    const a=tau*j/7,s=Math.sin(a),c=Math.cos(a)
+    const tip=(r,w)=>[x+r*c-w*s,h+.235*w,z+r*s+w*c]
+    B.quad(tip(.171,-.053),tip(.171,.073),tip(1.871,.177),tip(1.888,.064),0x837f77,'metal')
   }
   for(const x of [61.49,65.25,71.25,74.74,81.03,83.94,90.47]){
     B.box(x,15.54,31.38,.096,.169,16.09,zinc,'metal')
@@ -417,23 +453,102 @@ function topLight(B){
   }
 }
 
-function skyLobby(B){
-  for(const [y,col] of [[5.4,0xffbb13],[10.8,0xf9b515]]){
-    B.box(80.05,y+2.285,20.32,13.91,4.57,.297,col)
-    B.box(80.05,y+.047,20.494,13.93,.094,.072,steel,'metal')
-    B.box(80.05,y+4.534,20.496,13.94,.143,.041,0xdd9918)
-    if(y===5.4)B.solid(80.05,y+2.28,20.32,13.91,4.56,.3)
+// Behnisch's 2023 film, 04:20 and 04:54–05:05. The street-level
+// bank is white. Its two stacked counterparts are ochre. The seating
+// at each level is grouped along the edge, clear of the lift doors.
+function liftLobbies(B){
+  for(const [y,col] of [[0,0xf3f1eb],[5.4,0xf2b836],[10.8,0xf1b333]]){
+    const z=20.32
+    // Return the core to the glazed corridor behind, so the end
+    // of the shaft is substantial from both gallery approaches.
+    B.box(80.05,y+2.36,18.754,13.91,4.72,3.428,col)
+    B.box(80.05,y+.069,18.739,13.948,.138,3.44,steel,'metal')
+    for(const side of [-1,1]){
+      const u=80.05+side*6.956
+      for(let i=0;i<4;i++)B.box(u,y+2.43,17.464+i*.854,.019,4.571,.842,0xaeaea8,'metal')
+    }
+    B.box(80.05,y+.065,z+.174,13.93,.13,.072,steel,'metal')
+    B.box(80.05,y+4.589,z+.176,13.94,.094,.041,y?0xdd9918:grey)
+    if(y<10)B.solid(80.05,y+2.36,18.8,13.91,4.72,3.52)
     for(let i=0;i<3;i++){
       const x=75.36+i*4.72
-      lift(B,x,y,20.49)
-      B.rod([x,y+4.462,21.42],[x,y+4.544,21.42],.339,white,'emit',.339,14)
-      if(i!==2){
-        chair(B,x+2.42,y,21.49,.024,orange,true)
-        if(y===5.4)B.solid(x+2.42,y+.315,21.49,.63,.63,.61)
-        table(B,x+1.58,y,21.62,.305)
-      }
+      lift(B,x,y,z+.17)
+      B.rod([x,y+4.588,21.59],[x,y+4.713,21.59],.399,white,'emit',.399,18)
     }
-    B.text(73.641,y+1.825,20.481,.723,.77,0,y===5.4?'2':'3',0x5c4f39)
+    B.text(73.59,y+2.38,z+.161,.668,.77,0,String(1+y/5.4),0x5c4f39)
+    if(!y)continue
+    const row=y===5.4?23.25:24.15
+    for(const sign of [-1,1]){
+      const x=80.05+sign*1.15
+      chair(B,x,y,row,-sign*1.27,orange,true,true)
+      if(y===5.4)B.solid(x,y+.315,row,.63,.63,.61)
+    }
+    table(B,80.05,y,row+.046,.372)
+    if(y===5.4)B.solid(80.05,y+.35,row,.48,.7,.48)
+  }
+  // Stainless sorting station at the end of the ground bank.
+  for(const [x,c] of [[85.96,0x385984],[86.46,0x49784b],[86.96,0x43464b]]){
+    B.box(x,.515,20.965,.491,1.03,.68,0x989b99,'metal')
+    B.box(x,1.041,20.965,.494,.058,.69,c)
+    B.box(x,1.072,20.965,.298,.009,.31,0x282b2c)
+    B.box(x,.814,21.313,.282,.156,.018,c)
+  }
+  B.solid(86.46,.524,20.965,1.47,1.048,.672)
+}
+
+function cafe(B){
+  for(const [i,x] of [67.78,71.27,74.95,78.51,82.07,89.89,93.5].entries()){
+    const z=i%2?24.16:24.34
+    table(B,x,0,z,.569)
+    B.solid(x,.365,z,.84,.73,.84)
+    const count=i%3===2?3:4
+    for(let j=0;j<count;j++){
+      const a=j*tau/count+.456+i*.377
+      const u=x+.862*Math.sin(a),v=z+.862*Math.cos(a)
+      chair(B,u,0,v,a+Math.PI+.079,0xbacc44)
+      B.solid(u,.307,v,.341,.614,.341)
+    }
+    if(i%2===0){
+      // Tent cards, folded along the top.
+      B.near(26)
+      for(const side of [-1,1]){
+        const p=(u,h)=>[x+u,.745+h,z+side*(.055-h*.28)]
+        B.quad(p(-.098,0),p(.098,0),p(.098,.19),p(-.098,.19),0x941635)
+        B.beam(p(-.066,.103),p(.066,.103),.014,.011,white)
+      }
+      B.near(0)
+    }
+  }
+  // Two small upholstered benches between the table groups.
+  for(const x of [84.72,86.51]){
+    B.box(x,.386,25.331,1.53,.22,.699,0x7d9a37,'rug')
+    B.box(x,.623,25.606,1.53,.472,.195,0x77922e,'rug')
+    for(const s of [-1,1]){
+      B.box(x+s*.651,.157,25.331,.044,.303,.584,steel,'metal')
+      B.box(x+s*.651,.016,25.331,.167,.032,.623,zinc,'metal')
+    }
+    B.solid(x,.334,25.331,1.47,.668,.623)
+  }
+}
+
+function skyLobby(B){
+  // Timber deck and paired lounge settings at the open edge of level 2.
+  const y=5.414
+  B.box(60.6,y-.007,31.95,5.199,.014,15.495,0xc89664,'wood')
+  for(const [z,tone] of [[28.42,0xcc3524],[34.62,0xbb2922]]){
+    for(const sign of [-1,1]){
+      chair(B,61.22,y,z+sign*1.21,sign>0?3.49:-.362,tone,true,true)
+      B.solid(61.22,y+.31,z+sign*1.21,.622,.62,.619)
+      const x=sign<0?60.61:62.03
+      B.rod([x,y+.02,z],[x,y+.401,z],.259,sign<0?orange:scarlet,'rug',.349,16)
+      B.ball(x,y+.412,z,.345,.061,.345,sign<0?orange:scarlet,'rug')
+      B.solid(x,y+.226,z,.442,.452,.442)
+      const v=z+sign*.913,u=sign<0?60.336:62.007
+      for(const [h,r,t] of [[0,.192,.028],[.028,.021,.476],[.504,.344,.024]]){
+        B.rod([u,y+h,v],[u,y+h+t,v],r,0x292827,'metal',r,16)
+      }
+      B.solid(u,y+.254,v,.36,.508,.36)
+    }
   }
   // A small breakout alcove on the upper gallery, with an acoustic
   // curtain and a seam of daylight between wall and soffit.
@@ -458,6 +573,8 @@ export function addSecAtrium(B){
   plantLedge(B,71.09,39.824,5.4,11.16)
   plantLedge(B,86.27,39.824,5.4,8.36)
   plantLedge(B,73.68,38.49,10.8,8.24)
+  liftLobbies(B)
+  cafe(B)
   skyLobby(B)
   topLight(B)
 }

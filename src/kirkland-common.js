@@ -58,12 +58,17 @@ function floor(B,left,right,near,far,h){
   B.solid(x,-.09,z,w,.18,d)
   B.box(x,h+.067,z,w,.134,d,cream,'plaster')
   B.solid(x,h+.067,z,w,.134,d)
-  // Broken joints and narrow alternating blocks in the oak parquet.
+  // Four staves per block, turned 90° at each joint as in F0l788n9iCQ.
   const nx=Math.ceil(w/.418),nz=Math.ceil(d/.418)
-  const colors=[0xd39b60,0xc68a53,0xbf824b,0xdca66b,0xe3b678]
+  const colors=[0xcf9b64,0xc68f57,0xbd884f,0xd39c60,0xdba86c]
   for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
-    const a=left+i*w/nx,b=a+w/nx-.005,v=near+j*d/nz,V=v+d/nz-.005,h=.003
-    B.quad([a,h,v],[a,h,V],[b,h,V],[b,h,v],colors[(i*7+j*13+i*j)%5],'wood')
+    const turn=(i+j)%2,dx=w/nx-.004,dz=d/nz-.004
+    const at=(s,t)=>[left+i*w/nx+dx*(turn?s:t),.003,near+j*d/nz+dz*(turn?t:s)]
+    for(let k=0;k<4;k++){
+      const a=k/4,b=(k+.98)/4
+      const tone=colors[(i*7+j*13+i*j+k*3+k*j)%colors.length]
+      B.quad(at(a,0),at(b,0),at(b,1),at(a,1),tone,'wood')
+    }
   }
 }
 function carpet(B,x,z,w,d,red){
@@ -165,6 +170,10 @@ function bay(F,x){
   for(let k=0;k<=6;k++)F.box(x,bottom+k*(spring-bottom)/6,.154,r*2,k%3?.018:.045,.034,iron)
   F.box(x,bottom-.046,.168,1.983,.084,.31,lightOak)
   F.box(x,bottom-.132,.112,1.793,.082,.207,dark)
+  F.box(x,.31,.186,1.747,.391,.223,cherry)
+  F.box(x,.309,.304,1.637,.292,.018,iron,'metal')
+  for(let j=-3;j<=3;j++)F.box(x,.313+.038*j,.322,1.638,.014,.021,0x664835,'metal')
+  for(const s of [-1,1])F.box(x+s*.714,.304,.337,.024,.311,.014,bronze,'metal')
   for(const s of [-1,1]){
     F.box(x+s*(r+.042),2.039,.109,.098,spring-bottom+.02,.156,dark)
     for(let i=0;i<6;i++){
@@ -233,26 +242,86 @@ function casework(F,u,y,h,w){
     }
   }
 }
+// Kirkland film frames oXWtxxiUZO8 and hKKW7FJ36Mk locate the crest and
+// trophy case. The Gazette's 040518_Scherba_007/008 resolve the carved
+// flower wreath, ribbon, corner scrolls and drop garlands. Each leaf has
+// a raised midrib so the highlights change as you walk past the fire.
 function medal(F){
-  // The fireplace bears the three open Veritas books in carved relief.
-  for(const [z,r,c] of [[.303,1.049,oak],[.337,.956,dark],[.362,.811,cherry]]){
-    F.rod(0,3.067,z-.092,0,3.067,z,r,c,'wood',r,36)
+  const {B,p}=F,y0=3.067
+  function leaf(x,y,z,a,l,w,tint=oak){
+    const u=Math.cos(a),v=Math.sin(a)
+    const at=(t,r,h)=>p(x+u*l*t-v*w*r,y+v*l*t+u*w*r,z+w*h)
+    const base=at(0,0,0),peak=at(.5,0,.78),tip=at(1,0,.21)
+    for(const side of [-1,1]){
+      const edge=at(.48,side,.08)
+      B.tri(base,edge,peak,tint,'wood')
+      B.tri(peak,edge,tip,side<0?tint:cherry,'wood')
+    }
   }
-  F.box(0,3.168,.387,.868,.657,.042,dark)
-  F.B.tri(F.p(-.434,2.84,.406),F.p(.434,2.84,.406),F.p(0,2.587,.406),dark,'wood')
-  for(const [u,y,word] of [[-.205,3.288,'VE'],[.205,3.288,'RI'],[0,2.954,'TAS']]){
-    F.box(u,y,.438,.347,.248,.054,bronze)
-    F.box(u,y,.47,.013,.238,.018,dark)
-    F.B.text(...F.p(u,y,.486),.321,.198,pi,word,0xffce6c)
+  function rose(x,y,z,r){
+    for(let i=0;i<7;i++)leaf(x,y,z,i*tau/7,r,r*.51,oak)
+    for(let i=0;i<5;i++)leaf(x,y,z+r*.31,(i+.5)*tau/5,r*.49,r*.35,0x92583a)
   }
-  for(let i=0;i<32;i++){
-    const a=i*tau/32
-    F.ball(Math.cos(a)*.927,3.067+Math.sin(a)*.927,.341,.094,.089,.067,i%2?oak:bronze,'wood')
+  // Return the floral panel to the oak cornice with a pair of scrolls.
+  for(const s of [-1,1]){
+    for(let i=0;i<8;i++){
+      const y=2.074+i*.278,x=s*(1.182+.019*Math.sin(i*2))
+      for(const k of [-1,1])leaf(x,y,.303,k*.53-pi/2,.21,.051)
+      if(i%2)rose(x,y-.056,.35,.107)
+    }
+    for(const top of [-1,1]){
+      const point=i=>{
+        const r=.34-i*.011,a=i*.369
+        return [s*(.78-r*Math.cos(a)),y0+top*(.904+r*Math.sin(a))]
+      }
+      for(let i=0;i<24;i++){
+        const [x,y]=point(i),[u,v]=point(i+1)
+        F.beam(x,y,.303,u,v,.303,.049,.044,oak)
+        if(i%3===0)leaf(x,y,.311,Math.atan2(v-y,u-x)+s*top*.82,.127,.043)
+      }
+      rose(s*.78,y0+top*.904,.327,.108)
+    }
   }
-  for(const side of [-1,1])for(let i=0;i<16;i++){
-    const u=side*(1.206+.045*Math.sin(i*.865)),y=2.06+i*.126
-    F.beam(u-.048,y-.051,.302,u+.049,y+.051,.327,.075,.082,cherry)
-    F.beam(u+.052,y-.042,.301,u-.058,y+.066,.321,.082,.089,oak)
+  for(const [z,r,c] of [[.31,1.044,oak],[.335,1.013,dark],[.358,.824,oak],[.365,.79,cherry]])
+    F.rod(0,y0,z-.079,0,y0,z,r,c,'wood',r,56)
+  for(let i=0;i<18;i++){
+    const a=i*tau/18,x=.919*Math.cos(a),y=y0+.919*Math.sin(a)
+    rose(x,y,.345,.088)
+    for(const s of [-1,1])leaf(x,y,.349,a+pi/2+s*.236,.237,.048)
+  }
+  for(const s of [-1,1]){
+    F.beam(-.168*s,y0-1.254,.352,.101*s,y0-.831,.397,.106,.063,oak)
+    F.beam(-.168*s,y0-1.254,.391,.101*s,y0-.831,.433,.021,.017,0x94593a)
+  }
+  // A curved shield face and three projecting, open volumes. The
+  // binding clasps are visible in Harvard's seal film at 00:33.
+  for(const s of [-1,1]){
+    const edge=[[0,.49],[.183,.431],[.347,.425],[.468,.449],[.455,.03],[.417,-.157],
+      [.338,-.312],[.214,-.456],[0,-.592]]
+    for(let i=1;i<edge.length;i++){
+      const [x,y]=edge[i-1],[u,v]=edge[i]
+      const a=p(s*x,y+y0,.438),b=p(s*u,v+y0,.438)
+      B.tri(a,b,p(0,y0,.438),0x754028,'wood')
+      B.quad(a,b,p(s*u,v+y0,.36),p(s*x,y+y0,.36),dark,'wood')
+      F.beam(s*x,y+y0,.439,s*u,v+y0,.439,.018,.018,0x985b38)
+    }
+    for(let j=0;j<12;j++){
+      const a=(j-5.5)*.23,x=s*.559*Math.cos(a),y=y0+.635*Math.sin(a)
+      leaf(x,y,.372,a*s+pi/2+s*.42,.175,.051)
+      if(j%3===0)rose(x,y,.388,.067)
+    }
+  }
+  for(const [u,y,word] of [[-.207,3.291,'VE'],[.207,3.291,'RI'],[0,2.931,'TAS']]){
+    F.box(u,y,.453,.355,.258,.028,dark)
+    for(const s of [-1,1]){
+      const page=(t,side)=>p(u+s*t*.166,y+side*.118+(t===.5?.015:0),t===.5?.498:.481)
+      for(const k of [0,.5])B.quad(page(k,-1),page(k,1),page(k+.5,1),page(k+.5,-1),oak,'wood')
+      for(const k of [-1,1]){
+        F.box(u+s*.179,y+k*.078,.467,.031,.033,.036,bronze)
+        F.beam(u+s*.082,y+k*.118+.012,.496,u+s*.166,y+k*.118,.481,.007,.01,lightOak)
+      }
+    }
+    F.B.text(...p(u,y,.502),.304,.185,pi,word,0xe9b566)
   }
 }
 function fire(F){
@@ -286,11 +355,29 @@ function trophies(F,x){
   arch(F,x,3.43,.298,1.03,.038,lightOak)
   for(const v of [-1.134,0,1.134])F.box(x+v,2.325,.312,.061,2.303,.079,oak)
   for(const h of [1.232,2.181,3.343])F.box(x,h,.376,2.308,.095,.386,oak)
-  for(const [u,h,t,col] of [[-.528,1.298,1.47,steelCup],[.455,1.298,.766,gold],[.879,1.298,.454,steelCup],[.353,2.245,.513,brass],[.777,2.245,.746,steelCup]]){
-    F.box(x+u,h+.083,.444,.223,.159,.155,iron)
-    F.rod(x+u,h+.159,.444,x+u,h+t*.751,.444,.025,col,'metal',.056)
-    F.rod(x+u,h+t*.61,.444,x+u,h+t,.444,.039,col,'metal',.105+t*.055,12)
-    for(const s of [-1,1])F.rod(x+u+s*.18,h+t*.95,.444,x+u+s*.055,h+t*.662,.444,.014,col)
+  // Two salvers on the high shelf and the cups clear of the divider,
+  // as in The Crimson's 2025 Kirkland housing guide.
+  F.box(x,3.902,.311,.067,1.042,.094,oak)
+  for(const s of [-1,1]){
+    const u=x+s*.562,tint=s<0?brass:steelCup
+    for(const [z,r,c] of [[.353,.414,0x85776a],[.383,.404,tint],[.397,.373,0xb7aca2],
+      [.419,.344,tint],[.432,.316,s<0?0xb48952:0xaba9a5],[.447,.073,tint]]){
+      F.rod(u,2.711,z-.041,u,2.711,z,r,c,'metal',r,32)
+    }
+    for(const side of [-1,1])F.beam(u+side*.196,2.228,.49,u+side*.14,2.425,.426,.037,.048,dark)
+  }
+  for(const [dx,h,t,col] of [[-.752,1.282,.527,brass],[-.324,1.282,.795,steelCup],[.347,1.282,.713,gold],[.819,1.282,.468,steelCup]]){
+    const x0=x+dx
+    F.box(x0,h+.063,.411,.239,.126,.179,dark)
+    F.box(x0,h+.063,.504,.138,.051,.007,brass,'metal')
+    const level=v=>h+.127+v*(t-.127),r=.05+t*.126
+    for(const [a,b,r0,r1] of [[0,.1,.103,.029],[.1,.427,.029,.021],[.427,.51,.021,.062],
+      [.51,.614,.062,.055],[.614,.72,.055,r*.78],[.72,.974,r*.78,r],[.974,1,r*1.076,r*1.076]])
+      F.rod(x0,level(a),.401,x0,level(b),.401,r0,col,'metal',r1,12)
+    for(const s of [-1,1]){
+      const at=a=>F.p(x0+s*r*(.87+.54*Math.sin(a)),level(.811+.141*Math.cos(a)),.405)
+      for(let i=0;i<6;i++)F.B.rod(at(i*pi/6),at((i+1)*pi/6),.011,col,'metal',.011,5)
+    }
   }
 }
 const steelCup=0xcececd

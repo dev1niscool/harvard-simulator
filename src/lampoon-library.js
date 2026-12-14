@@ -2,6 +2,9 @@
 // 27 April 2023, shows the ceiling books, trophy ledge, three casements,
 // desk and mismatched chairs. The volumes and objects here are original
 // geometry. This is a visual reconstruction, not an inventory of the library.
+// Cross-checked against moving views in research/walkthroughs.md.
+import {mapChest,folios,cup as visitingCup,shelfToy,oval} from './lampoon-collections.js'
+
 const pi=Math.PI,X=13.15,Y=1.40,Z=-.805,radius=2.055
 const mahogany=0x472a21,dark=0x2e1e1a,edge=0x6d412e,oak=0x865039,brass=0xd6a456
 const paper=0xe6d5ac,ivory=0xebe6d4,red=0x983338
@@ -82,7 +85,7 @@ function stack(f,rand,u,h,r,n){
 }
 
 function bookcase(B,f,rand,k){
-  const {box,solid}=f
+  const {box,solid,face}=f
   const levels=[.083,.449,.797,1.113,1.396,1.685,1.972,2.255]
   solid(0,1.14,1.874,.698,2.28,.336)
   box(0,1.15,1.997,.82,2.30,.054,dark)
@@ -92,18 +95,31 @@ function bookcase(B,f,rand,k){
     box(sign*.337,1.155,1.687,.016,2.225,.016,edge)
   }
   for(let j=0;j<levels.length-1;j++){
+    if(k===-4&&j===4){folios(B,f);continue}
+    if(k===-4&&j===5)continue
     const y=levels[j],height=levels[j+1]-y
     box(0,y,1.844,.662,.027,.307)
     box(0,y+.003,1.687,.66,.012,.018,edge)
-    if(j>1&&(k*17+j*5)%4===0&&rand()<.78){
+    if(j===2&&(k===1||k===-1||k===4)){
+      // Piles of bound papers forward of the spines along the window wall.
+      for(const x of [-.153,.16])stack(f,rand,x,y+.015,1.669,6)
+    }else if(k===-5&&j===5){
+      box(.013,y+.141,1.783,.188,.246,.019,dark)
+      face(.013,y+.141,1.77,.16,.214,0xcab087)
+      face(.013,y+.141,1.767,.144,.198,0x65382d)
+      B.ball(...f.p(.016,y+.168,1.741),.039,.049,.017,0xd2a16f)
+      B.tri(f.p(-.05,y+.061,1.743),f.p(.069,y+.061,1.743),f.p(.018,y+.143,1.743),0x222127)
+      shelve(B,f,rand,-.315,.207,y+.014,1.74,height-.04)
+      shelve(B,f,rand,.14,.177,y+.014,1.74,height-.04)
+    }else if(j>1&&(k*17+j*5)%4===0&&rand()<.78){
       stack(f,rand,-.15,y+.015,1.71,3+Math.floor(rand()*3))
       if(rand()<.4)stack(f,rand,.15,y+.015,1.717,5)
       else shelve(B,f,rand,.01,.31,y+.014,1.734,height-.033)
-    }else shelve(B,f,rand,-.315,.63,y+.014,1.726,height-.037,j<2||j===2&&k<-3)
+    }else shelve(B,f,rand,-.315,.63,y+.014,1.726,height-.037,(j<2&&k!==6)||(j===2&&k<-3))
   }
 }
 
-function casement(B,f){
+function casement(B,f,j){
   const {box,p,face,solid}=f
   solid(0,1.135,1.918,.71,2.27,.243)
   box(0,1.13,1.997,.811,2.26,.05,ivory,'plaster')
@@ -122,19 +138,33 @@ function casement(B,f){
     const count=18
     function curtain(t,depth){
       const fold=Math.cos(t*Math.PI*count)
-      const width=.067+depth*.016
-      return p(s*(.21+(t-.5)*width*2+.033*Math.sin(depth*pi)),2.171-depth*(1.061+.011*fold+.025*t),1.795+.033*fold)
+      const width=(j?.124:.088)+depth*.007
+      return p(s*(((j?.154:.195)+(t-.5)*width*2+.011*Math.sin(depth*pi))),2.171-depth*(1.061+.011*fold+.025*t),1.795+.033*fold)
     }
     for(let i=0;i<count;i++)for(let j=0;j<4;j++){
       const a=i/count,b=(i+1)/count,d=j/4,e=(j+1)/4
-      B.quad(curtain(a,d),curtain(b,d),curtain(b,e),curtain(a,e),i%2?0x962632:0x7b1324,'rug')
+      B.quad(curtain(a,d),curtain(b,d),curtain(b,e),curtain(a,e),i%2?0xb3213b:0x6e0b1b,'rug')
     }
-    for(let j=0;j<4;j++)box(s*(.148+j*.045),2.19,1.786,.012,.053,.016,brass,'metal')
+    for(let i=0;i<6;i++)box(s*(.053+i*.046),2.19,1.786,.012,.053,.016,brass,'metal')
   }
-  box(0,1.67,1.927,.025,1.10,.055,dark)
+  box(0,1.67,1.927,.018,1.10,.055,dark)
+  if(j){
+    face(0,1.668,1.936,.10,.998,0xfff9ea,'emit')
+    face(0,1.67,1.899,.018,1.02,0xaba89b)
+  }
+  for(const s of [-1,1]){
+    const u=s*(j?.032:.069)
+    box(u,1.606,1.746,.01,.142,.018,brass,'metal')
+    for(const h of [1.537,1.677])box(u,h,1.765,.017,.011,.049,brass,'metal')
+  }
   box(0,2.20,1.78,.662,.019,.027,brass,'metal')
   box(0,1.092,1.822,.704,.042,.384,dark)
   box(0,1.116,1.82,.697,.018,.396,edge)
+  if(j===0){
+    box(0,.916,1.836,.672,.31,.266,mahogany)
+    face(0,.923,1.696,.231,.082,brass,'metal')
+    for(const t of [-1,0,1])face(0,.925+t*.016,1.694,t===1?.129:.172,.005,dark)
+  }
   box(0,.39,1.852,.694,.773,.231,ivory,'plaster')
   face(0,.39,1.728,.598,.566,0x53473e)
   for(let j=-15;j<=15;j++)face(j*.019,.39,1.719,.007,.574,ivory)
@@ -142,7 +172,7 @@ function casement(B,f){
   box(0,.791,1.816,.717,.055,.349,dark)
   box(0,.049,1.736,.711,.091,.091,0xbda580,'tile')
   for(let j=-4;j<=4;j++)face(j*.073,.05,1.684,.043,.041,0x456282,'tile')
-  B.light(...p(0,1.71,1.53),2.07,.50,0xd9e0ff)
+  B.light(...p(0,1.71,1.53),2.44,j?.57:.72,0xdde3ff)
 }
 
 // The display ledge breaks out from the cases beneath the lit coves.
@@ -210,6 +240,15 @@ function display(B,f,j){
       face(.04+s*.17,h+.108,1.72,.012,.029,brass)
     }
     bottle(-.229,1.812,j===1?0x633932:0x3f4534)
+  }else if(j===-2){
+    shelfToy(B,f)
+    bottle(-.189,1.755,0x454739)
+    plaque(-.109,1.86,true)
+  }else if(j===-4){
+    oval(B,f)
+  }else if(j===4){
+    visitingCup(B,f,.027,h,1.756)
+    bottle(-.239,1.793,0x323534)
   }else if(j===-3){
     // Painted souvenir football and a framed keepsake.
     for(let i=0;i<10;i++){
@@ -243,8 +282,8 @@ function display(B,f,j){
 }
 
 function chair(B,a,arms){
-  const {box,rod,solid}=bay(B,a)
-  const center=1.304,wood=arms?edge:oak
+  const {box,rod,solid,p}=bay(B,a)
+  const center=1.403,wood=arms?edge:oak
   solid(0,.438,center,.423,.876,.402)
   box(0,.447,center,.419,.057,.38,wood)
   box(0,.417,center,.361,.035,.319,mahogany)
@@ -264,16 +303,22 @@ function chair(B,a,arms){
   }
   rod([-.184,.185,center],[.184,.185,center],.016,wood)
   for(let j=-2;j<=2;j++)rod([j*.051,.46,center+.146],[j*.074,.922,center+.229],.009,dark)
-  box(0,.931,center+.234,.482,.078,.046,mahogany)
-  box(0,.966,center+.234,.499,.018,.053,wood)
+  // Curved crest rail, with two nested beads and splayed spindles.
+  for(let i=-6;i<6;i++){
+    const point=(j,y)=>[j*.042,y-.049*(j/6)**2,center+.244-.052*(j/6)**2]
+    const edgeAt=(j,y,z)=>{const [x,v,d]=point(j,y);return p(x,v,d+z)}
+    for(const d of [-.015,.015])B.quad(edgeAt(i,.91,d),edgeAt(i+1,.91,d),edgeAt(i+1,.978,d),edgeAt(i,.978,d),wood,'wood')
+    B.quad(edgeAt(i,.978,-.015),edgeAt(i+1,.978,-.015),edgeAt(i+1,.978,.015),edgeAt(i,.978,.015),wood,'wood')
+    for(const y of [.91,.978])rod(point(i,y),point(i+1,y),.008,edge)
+  }
 }
 
-function desk(B){
-  const {box,solid,rod,face,p}=bay(B,0),r=1.281
-  solid(0,.38,r,.973,.76,.62)
+function desk(B,rand){
+  const f=bay(B,0),{box,solid,rod,face,p}=f,r=1.391
+  solid(0,.38,r,.973,.76,.479)
   for(const s of [-1,1]){
     for(const d of [-1,1]){
-      const post=h=>[s*.409,h,r+d*.235]
+      const post=h=>[s*.409,h,r+d*.168]
       // Turned feet and legs.
       const profile=[[0,.051],[.064,.066],[.107,.039],[.163,.054],[.214,.033],[.362,.047],[.394,.062],[.539,.041]]
       for(let i=1;i<profile.length;i++){
@@ -281,26 +326,36 @@ function desk(B){
         rod(post(h),post(hh),r0,mahogany,'wood',r1,8)
       }
     }
-    box(s*.41,.163,r,.076,.065,.49)
+    box(s*.41,.163,r,.076,.065,.39)
   }
   box(0,.162,r,.822,.059,.052,dark)
-  box(0,.608,r,.908,.172,.556,mahogany)
-  box(0,.712,r,.979,.049,.615,edge)
-  box(0,.753,r,1.007,.043,.64,dark)
+  box(0,.608,r,.908,.172,.399,mahogany)
+  box(0,.712,r,.979,.049,.449,edge)
+  box(0,.753,r,1.007,.043,.474,dark)
   for(const side of [-1,1]){
-    const u=.22*side
-    box(u,.606,r-.285,.403,.121,.019,edge)
-    box(u,.606,r-.303,.381,.098,.022,mahogany)
+    const u=.22*side,front=r-.199
+    box(u,.606,front-.006,.403,.121,.019,edge)
+    box(u,.606,front-.024,.381,.098,.022,mahogany)
     for(const s of [-1,1]){
       for(let i=0;i<8;i++){
-        const point=j=>[u+s*(.114+.039*Math.cos(j*pi/4)),.606+.026*Math.sin(j*pi/4),r-.318]
+        const point=j=>[u+s*(.114+.039*Math.cos(j*pi/4)),.606+.026*Math.sin(j*pi/4),front-.039]
         rod(point(i),point(i+1),.0045,oak,'wood',.0045,4)
       }
-      B.ball(...p(u+s*.114,.607,r-.321),.005,.011,.012,brass,'metal')
+      B.ball(...p(u+s*.114,.607,front-.042),.005,.011,.012,brass,'metal')
     }
-    for(const s of [-1,1])face(u,.605+s*.039,r-.315,.317,.009,edge)
-    rod([u,.61,r-.315],[u,.61,r-.342],.017,brass,'metal',.01)
-    rod([u,.61,r-.34],[u,.61,r-.355],.019,brass,'metal')
+    for(const s of [-1,1])face(u,.605+s*.039,front-.036,.317,.009,edge)
+    rod([u,.61,front-.036],[u,.61,front-.063],.017,brass,'metal',.01)
+    rod([u,.61,front-.061],[u,.61,front-.076],.019,brass,'metal')
+  }
+  // Stacks of archived issues beneath the desk.
+  box(0,.21,r,.82,.037,.293,mahogany)
+  stack(f,rand,-.16,.231,r-.134,5)
+  stack(f,rand,.15,.231,r-.129,3)
+  for(const s of [-1,1])for(let i=0;i<7;i++){
+    const u=s*.22+.04*(i-3)
+    rod([u-.021,.493,r-.206],[u,.461,r-.206],.008,oak)
+    rod([u,.461,r-.206],[u+.021,.493,r-.206],.008,oak)
+    B.ball(...p(u,.484,r-.206),.007,.008,.008,brass,'metal')
   }
   // Blue cloth-bound volume with a gilt cartouche.
   box(.069,.787,r-.06,.212,.018,.269,0x283c59,'plain')
@@ -311,7 +366,7 @@ function desk(B){
 }
 
 function theatreSeats(B){
-  const {box,solid,rod}=bay(B,1.70)
+  const {box,solid,rod}=bay(B,-1.83)
   solid(0,.464,1.468,.975,.928,.313)
   for(const s of [-1,1]){
     const x=s*.24
@@ -325,7 +380,7 @@ function theatreSeats(B){
     box(x,.571,1.447,.056,.051,.337,edge)
     box(x,.018,1.493,.078,.033,.288,0x393533,'metal')
   }
-  const side=bay(B,1.206)
+  const side=bay(B,-2.333)
   side.rod([0,0,1.49],[0,.568,1.49],.115,0x252227,'metal',.12,12)
   side.rod([0,.562,1.49],[0,.586,1.49],.128,0x695449,'metal',.125,12)
   side.rod([0,.586,1.49],[0,.592,1.49],.115,0x19171a,'plain',.115,12)
@@ -339,9 +394,8 @@ function floorAndCeiling(B,rand){
       const inner=typeof r==='number'?()=>r:r,outer=typeof s==='number'?()=>s:s
       B.quad(polar(a,y,inner(a)),polar(a,h,outer(a)),polar(b,h,outer(b)),polar(b,y,inner(b)),color,finish)
     }
-    B.tri([X,Y+.009,Z],polar(b,.009,radius),polar(a,.009,radius),0x722431,'rug')
+    B.tri([X,Y+.009,Z],polar(b,.009,radius),polar(a,.009,radius),0x85243d,'rug')
     ring(1.584,.012,1.678,.012,0x521a25,'rug')
-    ring(1.608,.014,1.619,.014,0xb97449,'rug')
     // Curved pale quatrefoil soffit between dark mouldings. The two
     // elevations leave an open gold-lit cove above the display shelves.
     const lobe=t=>1.426-.294*Math.cos(4*t)
@@ -388,13 +442,31 @@ export function addLampoonLibrary(B){
     const a=start+(j+6)*arc,b=a+arc
     const f=bay(B,(a+b)/2)
     B.quad(polar(a,0,radius),polar(b,0,radius),polar(b,2.994,radius),polar(a,2.994,radius),ivory,'plaster')
-    if(j===0||Math.abs(j)===2)casement(B,f)
+    if(j===3)mapChest(B,f)
+    else if(j===0||Math.abs(j)===2)casement(B,f,j)
     else bookcase(B,f,rand,j)
     // Trapezoidal top shelves meet across the angles of the wall.
     for(const h of [2.242,2.30])
       B.quad(polar(a,h,1.641),polar(b,h,1.641),polar(b,h,radius),polar(a,h,radius),mahogany,'wood')
     f.box(0,2.271,1.62,.657,.063,.054,dark)
     f.box(0,2.29,1.59,.656,.012,.015,edge)
+    // The glowing recesses are interrupted by dark coves. Leave the
+    // shaded ledges open so the ceiling reads as a continuous lobed rim.
+    const lit=Math.abs(j)<=1||Math.abs(j)===4||Math.abs(j)===5
+    if(!lit)f.face(0,2.627,1.965,.794,.645,0x504137,'wood')
+    else{
+      const {p}=f
+      // Warmest behind the objects, then shaded at the underside of
+      // the soffit. The reflected amber falls off into the wood trim.
+      const stops=[[2.30,0xffbb51],[2.48,0xffd978],[2.74,0xf1ae48],[2.92,0xc47834]]
+      for(let i=1;i<stops.length;i++){
+        const [lo,base]=stops[i-1],[hi,top]=stops[i]
+        B.wash(p(-.397,lo,1.965),p(.397,lo,1.965),p(.397,hi,1.965),p(-.397,hi,1.965),base,top)
+      }
+      B.wash(p(-.397,2.92,1.967),p(.397,2.92,1.967),p(.307,2.916,1.528),p(-.307,2.916,1.528),0xc47834,0xffb854)
+      f.box(0,2.328,1.94,.735,.026,.032,0xffe097,'emit')
+      for(const side of [-1,1])f.box(side*.38,2.61,1.931,.02,.61,.085,edge)
+    }
     display(B,f,j)
   }
   // The two jambs stop short of the entry aisle.
@@ -407,12 +479,12 @@ export function addLampoonLibrary(B){
   door.box(0,2.64,1.893,1.436,.72,.084,ivory,'plaster')
   door.box(0,2.286,1.862,1.45,.089,.198,mahogany)
   door.box(0,2.334,1.856,1.461,.028,.223,edge)
-  for(const a of [0,pi/2,pi,3*pi/2]){
-    B.light(...polar(a,2.678,1.706),1.81,1.94,0xffbb59)
-    B.glow(...polar(a,2.78,1.624),.48,0xffb653)
+  for(const a of [0,1.74,pi,-1.74]){
+    B.light(...polar(a,2.678,1.706),2.03,a===pi?.64:2.30,0xffb854)
+    if(a!==pi)B.glow(...polar(a,2.68,1.645),.57,0xffbd53)
   }
-  B.light(X,Y+2.43,Z,3.35,.56,0xffdab3)
-  desk(B)
-  for(const a of [-1.722,-1.313,-.913,-.523,.565])chair(B,a,a>0)
+  B.light(X,Y+2.43,Z,3.56,.74,0xffe1cd)
+  desk(B,rand)
+  for(const a of [-1.26,-.648,.72,1.91])chair(B,a,a===.72||a===-1.26)
   theatreSeats(B)
 }

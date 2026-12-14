@@ -38,6 +38,8 @@ const routes={
   'Bow Street to Freedom Square':[bow,[1.44,-.13],[-1.23,-.13],front],
   'Presidential office':[...lobby,[4.7,1.18]],
   'Narthex':[...office,[11.6,-1.14],[13.15,-.805]],
+  'Bow Street to the writing desk and around the Narthex':[bow,...office.slice(4),[11.6,-1.14],
+    [13.15,-.805],[13.89,-.805],[13.55,-.17],[12.65,-.34],[12.62,-1.39],[13.44,-1.51]],
   'Business office, Sanctum and Shop':[...office,[9.43,.004],[9.55,1.596],[10.27,1.419],[11.69,2.068],[15.42,2.14],[17.72,2.14],[20.94,2.09],[21.14,.42]],
   'Great Hall':[...hall,[7.23,0,4.6]],
   'Ibis':[...hall,...stairs(0,-.508,2.62,-1.18,4.6),[-1.18,0,7.22],[3,0,7.22]],

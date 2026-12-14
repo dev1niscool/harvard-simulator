@@ -52,6 +52,17 @@ const fragment=`
       float distance=min(.5-seam.x,.5-seam.y);
       float joint=1.-smoothstep(.001,.004+fwidth(distance),distance);
       c*=1.+speckle*(f==4.?.34:.17)-joint*(f==4.?.04:.125);
+      // Polished ground concourse. Restrict the sheen to the main
+      // atrium's paving, fading to the dry stone of the corridors.
+      if(f==1. && abs(point.y)<.002 && max(g1.x,g1.y)<2.){
+        float polish=1.-smoothstep(-.45,2.,max(g1.x,g1.y));
+        float shine=.08*edge+.14*pow(max(0.,dot(n,normalize(v+sun))),21.);
+        // Soft reflected pools from the three disk lights over the lifts.
+        vec2 q=point.xz-vec2(80.08,21.59)-v.xz*(4.59/max(v.y,.075));
+        q.x-=4.72*clamp(floor(q.x/4.72+.5),-1.,1.);
+        shine+=.11*(1.-smoothstep(.24,.99,length(q)));
+        c=mix(c,c*.49+vec3(shine),polish);
+      }
     }else if(f==2.){
       c*=.82+.34*texture2D(grain,uv*vec2(.056,1.45)).r+.11*speckle;
     }else if(f==3.){

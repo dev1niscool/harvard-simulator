@@ -114,13 +114,20 @@ export function castleWorkshop(T,root,model,name){
     m.compose(center,q.setFromUnitVectors(up,axis.divideScalar(len)),size.set(w,len,d))
     return true
   }
-  function facet(points,c,f){
+  function facet(points,c,f,farColor){
     const i=positions.length/3,t=tint(c,f)
-    for(const p of points){positions.push(...p);surface.push(...t)}
+    const far=farColor===undefined?t:tint(farColor,f)
+    for(let k=0;k<points.length;k++){
+      positions.push(...points[k]);surface.push(...(k<2?t:far))
+    }
     faces.push(i,i+1,i+2)
     if(points.length===4)faces.push(i,i+2,i+3)
   }
   const B={
+    // A lit panel can fade from its first edge to its opposite edge
+    // using the same vertex buffer as the surrounding room.
+    wash(a,b,c,d,near,far){facet([a,b,c,d],near,'emit',far)},
+    textureMesh(build){build(T,root)},
     text(x,y,z,w,h,yaw,str,ink,bg=null){
       if(typeof document==='undefined'||!document.createElement)return
       const canvas=document.createElement('canvas')

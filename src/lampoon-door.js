@@ -176,68 +176,144 @@ export function addLampoonDoor(T,scene){
   return doors
 }
 
-// Bow Street. The close view in bow-approach.webp shows a dark timber
-// service door with a small painted panel to its right. Keep the facing
-// sidewalk open by running the reconstructed approach along the wall.
+// Bow Street. The CBS tour (KPIX, Apr 8 2018, 42:17 and 46:08) shows
+// the number, the letter slot and a single painted leaf. The 2025
+// stream at 8:25:36–42 distinguishes the adjoining hatch and notice
+// window. Preserve the approach and solid timber backing for interaction.
 const sideU=3.167,sideHalf=.71
 const pitch=Math.atan(.066),cosA=Math.cos(pitch),sinA=Math.sin(pitch)
-export function lampoonSideEntry(B,face,box){
-  const rail=0x3e3832
-  for(const sign of [-1,1]){
-    box(B,face,sideU+sign*(sideHalf+.095),1.35,-.064,.19,2.475,.45,stone)
-    box(B,face,sideU+sign*(sideHalf+.034),1.39,.061,.068,2.34,.095,bronze)
-    box(B,face,sideU+sign*(sideHalf+.10),1.398,.086,.205,.175,.22,light)
+const redTrim=0xa72236
+
+function paintedDoor(B,face,box){
+  // Local x increases to the visitor's right. Both painted fields share
+  // the same profile but the small hatch has no number or letter plate.
+  function field(u,h,w,t,d,n){
+    const p=(x,y,z=0)=>face.p(u-x,h+y,d+z)
+    const rect=(x,y,w,t,z,c)=>B.quad('solid',c,p(x-w/2,y-t/2,z),p(x+w/2,y-t/2,z),
+      p(x+w/2,y+t/2,z),p(x-w/2,y+t/2,z))
+    function boss(x,y,r,z,c,edge,count=12){
+      const vertex=(i,s,v)=>p(x+s*Math.cos(i*2*Math.PI/count),y+s*Math.sin(i*2*Math.PI/count),v)
+      for(let i=0;i<count;i++){
+        const a=vertex(i,r*.93,z),b=vertex(i+1,r*.93,z)
+        B.tri('solid',c,p(x,y,z+r*.06),a,b)
+        B.quad('solid',edge,a,b,vertex(i+1,r,z-.014),vertex(i,r,z-.014))
+      }
+    }
+    for(const s of [-1,1]){
+      B.tri('solid',0xffd91e,p(-w,t*s),p(w,t*s),p(0,0))
+      B.tri('solid',0x483575,p(w*s,-t),p(w*s,t),p(0,0))
+    }
+    // Fine V joints follow the vertical boards through both colors.
+    for(let i=1;i<n;i++){
+      const u=w*(2*i/n-1),y=Math.abs(u)*t/w
+      for(const s of [-1,1]){
+        rect(u,s*(y+t)/2,.005,t-y,.002,0xc88f22)
+        rect(u+.004,s*(y+t)/2,.003,t-y,.002,0xffed78)
+      }
+      rect(u,0,.006,2*y,.002,0x291f4d)
+      rect(u+.005,0,.004,2*y,.002,0x655192)
+    }
+    boss(0,0,.255*w,.023,0xbd2131,0x7a1424,20)
+    return {p,rect,boss}
   }
-  box(B,face,sideU,3.697,-.065,1.573,.23,.456,stone)
-  box(B,face,sideU,3.91,-.012,1.95,.081,.482,light)
-  // Narrow secondary hatch beside the entrance.
-  box(B,face,1.793,1.553,.066,.684,1.485,.16,0x48211d)
+  field(1.793,1.007,.282,.679,.158,9)
+  const {p,rect,boss}=field(sideU,1.257,.679,1.127,.07,19)
+  const iron=0x312629,brass=0xd5a559
+  function stud(x,y){
+    for(const s of [-1,1])B.quad('solid',iron,p(x-.039,y+s*.017,.006),p(x-.017,y+s*.039,.006),
+      p(x+.039,y-s*.017,.006),p(x+.017,y-s*.039,.006))
+    boss(x,y,.019,.017,0x64504a,iron,6)
+  }
   for(const s of [-1,1]){
-    const p=(x,y)=>face.p(1.793+x,2.292+y,.158)
-    B.tri('solid',0xf2c82d,p(-.282,.679*s),p(.282,.679*s),p(0,0))
-    B.tri('solid',0x432e74,p(.282*s,-.679),p(.282*s,.679),p(0,0))
+    for(const x of [-.56,-.28,0,.28,.56])stud(x,s*.918)
+    stud(0,s*.258)
+    stud(s*.26,0)
   }
-  box(B,face,1.793,2.211,.173,.162,.162,.028,0xad2435)
-  // Shallow landing over the threshold. An outward iron rail follows the
-  // seven lower treads. A metre of the pavement remains unobstructed.
-  box(B,face,sideU,0,.405,1.80,1.339,1.365,0xffffff,'lamp-masonry')
-  box(B,face,sideU,1.339,.405,1.81,.061,1.416,stone)
-  const rise=.175,run=.287,edge=sideU-.9
-  for(let i=0;i<7;i++){
-    const u=edge-(6.5-i)*run,h=(i+1)*rise
-    box(B,face,u,0,.519,run,h-.042,1.144,0xb5aca1)
-    box(B,face,u-.012,h-.042,.519,run+.025,.042,1.155,0xd6cab8)
-    if(i&&!(i%2))box(B,face,u,h,1.05,.046,.924,.046,rail)
+  // Projecting letter plate across the red roundel and its brass lip.
+  box(B,face,sideU,1.199,.115,.444,.116,.045,0x795634)
+  rect(0,.005,.438,.09,.07,brass)
+  rect(0,.014,.390,.039,.073,0x493321)
+  rect(0,.023,.37,.013,.075,0x241e18)
+  rect(0,.046,.435,.009,.074,0xf8dc88)
+  for(const x of [-.206,.206])boss(x,0,.007,.078,0x70532d,0x50371c,6)
+  boss(-.589,.18,.044,.032,brass,0x76421d)
+  boss(-.589,.18,.029,.037,0xe6b46b,0x855225)
+  boss(0,.445,.018,.016,iron,brass)
+  // Raised brass 44 with a darker bevel and small feet on the numerals.
+  for(const x of [-.075,.075]){
+    for(const [offset,z,c] of [[-.008,.009,0x563725],[0,.015,brass]]){
+      const at=(u,v)=>p(x+u,.60+v+offset,z)
+      B.quad('solid',c,at(-.058,-.022),at(-.036,-.022),at(.035,.086),at(.017,.086))
+      rect(x+.026,.6+offset,.02,.172,z,c)
+      rect(x,.572+offset,.114,.018,z,c)
+      rect(x+.026,.517+offset,.054,.012,z,c)
+    }
   }
-  for(const u of [edge,sideU-.3,sideU+.32,sideU+.86])box(B,face,u,rim,1.05,.045,.914,.045,rail)
-  box(B,face,sideU,rim+.878,1.05,1.885,.058,.061,rail)
-  for(const v of [.084,.579])box(B,face,sideU+.86,rim,v,.047,.91,.046,rail)
-  box(B,face,sideU+.86,rim+.878,.554,.06,.058,1.092,rail)
-  const p=(u,y,d)=>face.p(edge+u,y,1.05+d)
-  for(const d of [-.028,.028])B.quad('solid',rail,p(-5*run,1.362,d),p(0,2.265,d),p(0,2.327,d),p(-5*run,1.423,d))
-  for(const dy of [0,.061])B.quad('solid',rail,p(-5*run,1.362+dy,-.028),p(0,2.265+dy,-.028),p(0,2.265+dy,.028),p(-5*run,1.362+dy,.028))
+}
+
+// The recruitment notices seen on the window also temporarily cover
+// the entrance in the stream. Leave the painted door visible year round.
+function notices(B,face,box){
+  const u=4.733
+  box(B,face,u,.649,.047,.953,1.646,.134,stone)
+  box(B,face,u,.759,.118,.735,1.426,.031,bronze)
+  box(B,face,u,.630,.094,.982,.065,.195,light)
+  for(let i=0;i<12;i++){
+    const x=u+(i%2?-.168:.168),y=.937+Math.floor(i/2)*.215
+    const fold=i%3===1?.023:.006
+    const p=(a,b,d=0)=>face.p(x-a,y+b+.018*Math.sin(i*7)*a,.142+d+fold*Math.max(0,(-b-.068)/.036))
+    const quad=(c,l,r,b,t,d)=>B.quad('solid',c,p(l,b,d),p(r,b,d),p(r,t,d),p(l,t,d))
+    const gold=(i+Math.floor(i/2))%2
+    quad(gold?0xffeea4:0xe4c5e8,-.165,.165,-.068,.104,0)
+    quad(gold?0xeed489:0xcca6ce,-.165,.165,-.104,-.068,0)
+    for(let j=0;j<3;j++){
+      const w=.069+.031*Math.sin(i+j*2)
+      quad(0x76616a,-w,w,.033-j*.025,.039-j*.025,.002)
+    }
+    quad(0x665a64,-.14,-.118,-.062,-.04,.002)
+  }
+}
+export function lampoonSideEntry(B,face,box){
+  for(const sign of [-1,1]){
+    box(B,face,sideU+sign*(sideHalf+.095),.065,-.064,.19,2.475,.45,stone)
+    box(B,face,sideU+sign*(sideHalf+.015),.105,.061,.095,2.34,.125,redTrim)
+    box(B,face,sideU+sign*(sideHalf+.032),.105,.125,.018,2.34,.021,0xc03140)
+    box(B,face,sideU+sign*(sideHalf+.10),.113,.086,.205,.175,.22,light)
+  }
+  box(B,face,sideU,2.412,-.065,1.573,.23,.456,stone)
+  box(B,face,sideU,2.381,.061,1.55,.081,.125,redTrim)
+  box(B,face,sideU,2.625,-.012,1.95,.081,.482,light)
+  // Narrow secondary hatch beside the entrance.
+  box(B,face,1.793,.268,.066,.684,1.485,.16,redTrim)
+  box(B,face,1.793,.205,.089,.73,.071,.182,light)
+  paintedDoor(B,face,box)
+  notices(B,face,box)
+  // The filmed approach is directly off the brick walk. Only a shallow
+  // stone sill separates the painted leaf from the sidewalk.
+  box(B,face,sideU,0,.17,1.83,.098,.505,stone)
+  box(B,face,sideU,.098,.18,1.82,.017,.496,light)
+  box(B,face,sideU,.115,.102,1.42,.012,.105,bronze)
 }
 
 function sideDoor(T,doors){
   const jamb=new T.Group()
   jamb.name='Lampoon · Bow Street'
-  jamb.position.set(sideU*cosA,1.4,-2.29-sideU*sinA)
+  jamb.position.set(sideU*cosA,.115,-2.29-sideU*sinA)
   jamb.rotation.y=pitch
   doors.add(jamb)
   const parts=[],rail=0x702c22
   const part=(u,y,d,w,h,t,color)=>parts.push([u,y,d-.017,w,h,t,color])
   part(0,1.147,0,1.412,2.281,.088,0x4e211d)
-  for(const sign of [-1,1]){
-    for(const x of [-.312,.312]){
-      for(const [y,h] of [[.304,.375],[.807,.445],[1.648,1.018]]){
-        part(x,y,sign*.05,.524,h,.028,0x371a18)
-        part(x,y,sign*.063,.458,h-.067,.023,rail)
-      }
+  // Only the interior face has raised timber panels.
+  for(const x of [-.312,.312]){
+    for(const [y,h] of [[.304,.375],[.807,.445],[1.648,1.018]]){
+      part(x,y,.05,.524,h,.028,0x371a18)
+      part(x,y,.063,.458,h-.067,.023,rail)
     }
-    part(-.596,1.061,.083*sign,.107,.335,.034,0xc3965a)
-    part(-.538,1.031,.116*sign,.19,.035,.052,0xdcc389)
-    part(0,1.768,.082*sign,.43,.157,.025,0x927041)
   }
+  part(.596,1.061,.083,.107,.335,.034,0xc3965a)
+  part(.538,1.031,.116,.19,.035,.052,0xdcc389)
+  part(0,1.768,.082,.43,.157,.025,0x927041)
   const mesh=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshLambertMaterial(),parts.length)
   const matrix=new T.Matrix4()
   parts.forEach(([x,y,z,w,h,d,c],i)=>{

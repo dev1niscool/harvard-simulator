@@ -6,6 +6,9 @@
 // in Proceedings of the Cambridge Historical Society, vol. 20, pp. 110–124.
 // The Gazette's Oct 2021 Harvard class on supernatural stories shows the
 // dark shelves, labels and lamps. Specific furnishings are reconstructions.
+import {hicksJoinery} from './hicks-upper.js'
+const {series,tooling,shade}=hicksJoinery
+
 const pi=Math.PI,half=pi/2
 const white=0xede6d6,bead=0xd4c7ac,shadow=0xa7997c,sage=0xd5decd
 const walnut=0x573225,edge=0x885337,oak=0x986642,ebony=0x39241e
@@ -213,11 +216,15 @@ function casework(B,random,x,z,a,w,rows=7){
     box(0,y-.013,.24,w-.064,.026,.327,0x70412c)
     const n=Math.floor((w-.118)/.048),pitch=(w-.118)/n
     const loose=random()>.5?Math.ceil(random()*5):0
+    const run=series(x,z,row,n-loose)
     for(let i=0;i<n-loose;i++){
-      const x0=i*pitch-(w-.118)/2,x1=x0+pitch*(.73+.24*random())
-      const d=.326+random()*.048,hh=step*(.63+.28*random()),lean=i===n-loose-1&&loose?.061:0
+      const matched=run&&i>=run.start&&i<run.end
+      const x0=i*pitch-(w-.118)/2,x1=x0+pitch*(matched?.9+.04*random():.73+.24*random())
+      const d=matched?.352+random()*.009:.326+random()*.048
+      const hh=matched?run.height+.006*random():step*(.63+.28*random())
+      const lean=i===n-loose-1&&loose?.061:0
       const q=(x,t,k=0)=>p(x+t*lean,y+t*hh,d+k)
-      const col=covers[Math.floor(random()*covers.length)]
+      const cover=covers[Math.floor(random()*covers.length)],col=matched?run.color:cover
       B.quad(q(x0,0),q(x1,0),q(x1,1),q(x0,1),col)
       B.quad(q(x1,0),q(x1,0,-.18),q(x1,1,-.18),q(x1,1),col)
       B.quad(q(x0,1),q(x1,1),q(x1,1,-.18),q(x0,1,-.18),paper)
@@ -225,6 +232,7 @@ function casework(B,random,x,z,a,w,rows=7){
       const u=(x0+x1)*.5
       face(u+lean*.13,y+.13*hh,d+.001,(x1-x0)*.72,.036,0xe3dfcc)
       face(u+lean*.13,y+.13*hh,d+.002,(x1-x0)*.48,.004,0x746859)
+      if(matched){tooling(face,u,y,d,x1-x0,hh);continue}
       face(u+lean*.8,y+.8*hh,d+.001,(x1-x0)*.71,.008,0xbda87d)
       if(i%3)face(u+lean*.68,y+.68*hh,d+.001,(x1-x0)*.46,.015,0xbc9757)
     }
@@ -377,8 +385,7 @@ function lamp(B,x,z){
   const post=(y,h,r,R,col,m='metal')=>B.rod([x,y,z],[x,y+h,z],r,col,m,R,14)
   post(.005,.052,.164,.132,bronze);post(.057,1.55,.016,.013,bronze)
   post(.087,.058,.066,.029,brass);post(1.324,.16,.032,.022,bronze)
-  post(1.391,.331,.274,.129,0xffdc94,'emit')
-  post(1.40,.006,.276,.268,0xf6cc8c,'plain');post(1.716,.009,.134,.129,0xf7dfbb)
+  shade(B,frame(B,x,z).p,1.391)
   B.glow(x,1.56,z,.324,0xffdca0);B.light(x,1.551,z,2.94,1.57,0xffcb87)
 }
 function trestle(B,x,z,w){

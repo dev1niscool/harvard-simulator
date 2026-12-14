@@ -37,7 +37,7 @@ function arch(B,F,u,h,d,r,w,col,n=20,start=0,stop=pi){
 function sash(B,F,h=1.05,transom=false){
   const {p,box,panel}=F
   const r=.819,head=4.04,reveal=transom?.062:-.188,bar=reveal+.032
-  const glass=transom?0xd8cdb0:0xe6f4ff,lead=transom?shade:0x837d6e
+  const glass=transom?0xd8cdb0:0xe6f4ff,lead=transom?shade:0xbab4a6
   const ring=(angle,a,b,d)=>p(a*Math.cos(angle),head+b*Math.sin(angle),d)
   const taper=transom?0:.106
   for(let i=0;i<20;i++){
@@ -68,9 +68,23 @@ function sash(B,F,h=1.05,transom=false){
       if(i>0)B.tri(at(i,-w),at(i,w),p(side*(pts[i][0]+(i%2===1?.65:-.53)),h+pts[i][1]+.49,reveal+.009),0xb5b8ae,'glass')
     }
   }
-  for(let i=0;i<=5;i++)box((i-2.5)*r*.4,(h+head)/2,bar,.027,head-h,.025,lead)
-  const count=transom?3:8
-  for(let i=0;i<=count;i++)box(0,h+(head-h)*i/count,bar+.001,r*2,i===4?.061:.027,.038,lead)
+  // The court sash is five panes across, three courses above and three
+  // below a broad meeting rail. See Kirkland's 2017 film mk-XTN74ZAY
+  // and the Gazette's 041516_dininghalls_gallery_1798.
+  for(let i=0;i<=5;i++)box((i-2.5)*r*.4,(h+head)/2,bar,.023,head-h,.025,lead)
+  const count=transom?3:6
+  for(let i=0;i<=count;i++){
+    const rail=!transom&&i===3
+    box(0,h+(head-h)*i/count,bar+.001,r*2,rail?.061:.022,.038,rail?ivory:lead)
+  }
+  if(!transom){
+    for(const s of [-1,1]){
+      box(s*.8,(head+h)/2,bar+.024,.028,head-h,.035,bronze)
+      box(s*.784,(head+h)/2,bar+.048,.037,head-h,.041,ivory)
+      box(s*.535,(head+h)/2+.034,bar+.051,.111,.017,.03,brass,'metal')
+    }
+    box(0,(h+head)/2-.032,bar+.035,r*2,.013,.039,shade)
+  }
   for(const a of [.174,.54,.806])arch(B,F,0,head,bar,a,.026,lead)
   for(let i=1;i<8;i++){
     const a=i*pi/8
@@ -101,13 +115,19 @@ function pilaster(B,F,u,top=5.04){
 }
 function sconce(B,F,u,h=2.54){
   const {p}=F
-  B.rod(p(u,h-.18,.026),p(u,h-.18,.093),.083,bronze,'metal')
-  B.rod(p(u,h-.224,.079),p(u,h-.243,.247),.021,brass,'metal')
-  B.rod(p(u,h-.246,.248),p(u,h-.107,.248),.021,brass,'metal',.029)
-  B.rod(p(u,h-.134,.248),p(u,h-.104,.248),.028,brass,'metal',.077)
-  B.rod(p(u,h-.105,.248),p(u,h+.012,.248),.023,glow,'emit')
-  B.ball(...p(u,h+.054,.248),.033,.076,.033,0xfff8d6,'emit')
-  B.glow(...p(u,h+.054,.248),.77,0xffbd54)
+  B.rod(p(u,h-.18,.026),p(u,h-.18,.093),.084,bronze,'metal')
+  B.rod(p(u,h-.18,.089),p(u,h-.18,.142),.069,brass,'metal',.047)
+  B.rod(p(u,h-.333,.105),p(u,h-.231,.105),.014,bronze,'metal',.036)
+  for(const side of [-1,1]){
+    const x=u+side*.132
+    const curve=i=>p(u+side*.132*Math.sin(i*pi/8),h-.171-.061*Math.sin(i*pi/4),.121+.136*i/4)
+    for(let i=0;i<4;i++)B.rod(curve(i),curve(i+1),.012,brass,'metal',.012,6)
+    B.rod(p(x,h-.174,.257),p(x,h-.106,.257),.023,brass,'metal',.041)
+    B.rod(p(x,h-.12,.257),p(x,h-.103,.257),.063,bronze,'metal')
+    B.rod(p(x,h-.104,.257),p(x,h+.012,.257),.021,glow,'emit')
+    B.ball(...p(x,h+.054,.257),.032,.069,.032,0xfff8d6,'emit')
+    B.glow(...p(x,h+.054,.257),.445,0xffbd54)
+  }
 }
 function courtBay(B,z,side){
   const F=frame(B,side===1?north:-extension,z,-side*pi/2)

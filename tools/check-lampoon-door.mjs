@@ -1,4 +1,4 @@
-// Both outdoor staircases must remain walkable right up to the doors.
+// The front steps and level Bow Street approach must remain walkable right up to the doors.
 // Crossing the threshold requires the explicit Castle interaction.
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
@@ -43,7 +43,8 @@ function visit(door,points,beyond,speed,fps){
 }
 for(const speed of [3.1,8.4])for(const fps of [15,60]){
   for(const z of [-.30,0,.30])visit('front',[[-8,z,0],[-3.99,z]],[-1.6,z],speed,fps)
-  visit('bow',[[.352,-4.32,0],[.352,-2.925,.35],[3.16,-3.115]],[3.16,-1.90],speed,fps)
+  // Approach directly and from both directions along the brick sidewalk.
+  for(const u of [.352,3.16,8.17])visit('bow',[[u,-4.32,0],[u,-3.82,0],[3.16,-3.69,0],[3.16,-3.115,.115]],[3.16,-1.90,0],speed,fps)
 }
 for(const p of [[-8,0,0],[-4,0,5],[-3,2.1],[3.16,-1.4],[-1.7,0]])assert.equal(nearestDoor(at(p),false),null)
-console.log('Both Lampoon staircases, solid doors and return walks passed at two speeds and frame rates.')
+console.log('Lampoon front steps and three Bow Street approaches, solid doors and return walks passed at two speeds and frame rates.')
